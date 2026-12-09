@@ -1001,6 +1001,28 @@ body[data-tab=shop] .shw>div{border:2px solid #2a1838;border-radius:8px;backgrou
 body[data-tab=shop] .gsc{border:2px solid #2a1838;border-radius:12px;box-shadow:0 4px 0 #2a1838}
 body[data-tab=shop] .shl{font-family:Galmuri11,Pretendard,sans-serif;font-size:11px}
 
+/* ===== 앱 전체: 아늑한 도트 게임 메뉴 톤 ===== */
+:root{--pxb:light-dark(#3a2a3e,#05030a);--pxp:light-dark(#fffaf0,#1f1d24);--pxy:#ffd23f}
+body{background:light-dark(#f3ecdf,#141218)}
+.card{border:2px solid var(--pxb)!important;border-radius:12px!important;box-shadow:0 4px 0 var(--pxb)!important;background:var(--pxp)!important}
+.sht h3,.sec-h h3,.pg-h h2,.brand{font-family:Galmuri11,var(--serif),sans-serif!important;letter-spacing:0}
+.btn{border:2px solid var(--pxb)!important;border-radius:9px!important;box-shadow:0 3px 0 var(--pxb)!important;background:var(--pxp)!important;color:var(--ink)}
+.btn.pri{background:#ff6b5b!important;color:#fff!important;text-shadow:0 1px 0 #b8392b}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--pxb)!important}
+.seg,.seg3{border:2px solid var(--pxb);border-radius:10px!important;box-shadow:0 3px 0 var(--pxb)!important;background:var(--pxp)!important;padding:3px!important}
+.seg button.on,.seg3 button.on{background:var(--pxy)!important;color:#2a1838!important;border-radius:6px!important;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)!important;font-family:Galmuri11,Pretendard,sans-serif}
+.chip{border:2px solid var(--pxb)!important;box-shadow:0 2px 0 var(--pxb)!important;background:var(--pxp)!important}.chip.on{background:#ff6b5b!important;color:#fff!important}
+.tch{border:2px solid var(--pxb)!important;box-shadow:0 2px 0 var(--pxb)!important;background:var(--pxp)!important;font-family:Galmuri11,Pretendard,sans-serif}
+.tch.fl{background:#ffe9c9!important}
+.txp{border:1.5px solid var(--pxb);border-radius:2px;height:7px}.txp i{border-radius:0;background:repeating-linear-gradient(90deg,#ff6b5b 0 3px,#ff8f80 3px 6px)}
+.bnav{border-top:2px solid var(--pxb)!important;box-shadow:none;background:var(--pxp)}
+.bnav button{font-family:Galmuri11,Pretendard,sans-serif;font-size:10.5px}
+.bnav button.on{color:#2a1838}.bnav button.on::before{background:var(--pxy);border:2px solid var(--pxb);border-radius:10px;inset:5px 14%}
+.sh{border:2px solid var(--pxb);border-bottom:0;border-radius:18px 18px 0 0;background:var(--pxp)}
+.sh::before{background:var(--pxb);opacity:.35;border-radius:2px}
+.toast{border:2px solid #000;border-radius:10px;font-family:Galmuri11,Pretendard,sans-serif}
+.meter{border:1.5px solid var(--pxb);border-radius:3px!important;box-shadow:none}.meter i{border-radius:0!important}
+
 #fbgate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);padding:24px}
 #fbgate[hidden]{display:none}
 #fbgate .fbg{width:min(360px,100%);display:grid;justify-items:center;gap:10px;text-align:center}
