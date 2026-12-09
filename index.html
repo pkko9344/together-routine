@@ -589,6 +589,31 @@ b.neg{color:var(--seal)}
 .shl{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;color:var(--mu);white-space:nowrap}.shl svg.i{width:13px;height:13px}
 .gcall em{font-style:normal;color:var(--pri);font-weight:700}.gcall small{font-size:11px;color:var(--mu);font-weight:400}
 
+/* 소품·칭호 */
+.emj{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;line-height:1;font-style:normal}
+svg .emo{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+@media (prefers-reduced-motion:no-preference){svg .emo.fly{animation:emofly 6s ease-in-out infinite}svg .emo.pet{animation:emopet 2.4s ease-in-out infinite}}
+@keyframes emofly{50%{transform:translate(6px,-4px)}}@keyframes emopet{50%{transform:translateY(-2px)}}
+.shm>.emj{width:28px;height:28px;display:grid;place-items:center;font-size:22px}
+.shi:not(.own).lk .shm>.emj{filter:grayscale(1);opacity:.45}
+.shtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;margin-top:10px}.shtabs::-webkit-scrollbar{display:none}
+.shtabs button{flex:none;display:grid;justify-items:center;gap:2px;min-width:62px;padding:7px 6px;border-radius:12px;border:1px solid var(--ln);background:var(--card);font-size:12px}
+.shtabs button svg.i{width:20px;height:20px}.shtabs .emj{font-size:19px}.shtabs button.on{border-color:var(--pri);background:var(--tint);font-weight:700}
+.gemo{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:8px}
+.gemo button{display:grid;justify-items:center;gap:1px;padding:6px 0;border-radius:10px;background:var(--chip)}.gemo .emj{font-size:20px}.gemo .emj.off{filter:grayscale(1);opacity:.35}.gemo small{font-size:10px;color:var(--mu)}
+.gsum{font-size:12px;text-align:right;margin-top:6px}
+.ttl{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:999px;background:var(--tint);color:var(--pri);font-family:var(--sans,inherit);font-size:12px;font-weight:800;vertical-align:middle;letter-spacing:0}
+h2 .ttl{font-size:12px}b.ttl{margin-left:2px}
+.rkl{display:flex;gap:6px;overflow-x:auto;padding:4px 0;scrollbar-width:none}.rkl::-webkit-scrollbar{display:none}
+.rkl span{flex:none;display:grid;gap:1px;padding:6px 10px;border-radius:10px;background:var(--chip);font-size:12.5px;color:var(--mu)}.rkl small{font-size:10.5px}
+.rkl span.on{color:var(--ink)}.rkl span.cur{background:var(--pri);color:var(--prf);font-weight:700}.rkl span.cur small{color:inherit;opacity:.8}
+.ttg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+.ttg button{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px;align-items:center;text-align:left;padding:9px 10px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--mu);position:relative}
+.ttg button svg.i{grid-row:span 2;width:22px;height:22px;opacity:.35}.ttg b{font-size:13.5px}.ttg span{font-size:11.5px;line-height:1.35}
+.ttg button.on{color:var(--ink);background:var(--card)}.ttg button.on svg.i{opacity:1;color:var(--gold)}
+.ttg button.eq{border-color:var(--pri);background:var(--tint)}.ttg em{position:absolute;top:6px;right:8px;font-style:normal;font-size:10.5px;font-weight:800;color:var(--pri)}
+.gquick .emj{font-size:22px}
+
 #fbgate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);padding:24px}
 #fbgate[hidden]{display:none}
 #fbgate .fbg{width:min(360px,100%);display:grid;justify-items:center;gap:10px;text-align:center}
@@ -667,7 +692,7 @@ I.heart=sv('<path d="M12 20s-7.2-4.4-7.2-10.1A4.1 4.1 0 0112 7.4a4.1 4.1 0 017.2
 I.medal=sv('<circle cx="12" cy="14.6" r="5.6"/><path d="M8.4 3.4l2.1 6M15.6 3.4l-2.1 6M12 11.9l1 2 2.1.3-1.5 1.5.4 2.1-2-1-1.9 1 .4-2.1-1.5-1.5 2.1-.3z"/>');
 /* 인생 단계: 레벨이 오를 때마다 장면에 하나씩 생긴다 */
 /* 인생 단계 40개(7개 챕터): 경험치가 쌓일 때마다 장면에 하나씩 생기거나 자란다 */
-/* ---------- 꾸미기 상점: 차·집·옷·재테크·가족·여행. 경험치를 벌면 돈도 벌고, 돈과 직급으로 물건을 사요 ---------- */
+/* ---------- 꾸미기 상점: 경험치를 벌면 돈도 벌고, 돈과 레벨로 물건을 사요. 그림으로 그리는 6개 코스 + 이모지 소품 8개 코스 ---------- */
 const TRACKS={
   car:{n:'차',t:[['똥차','덜덜거려도 굴러는 가요'],['횬다이','국민 세단 출고!'],['BWM','독일 감성 수입 세단'],['폴쉐','빨간 스포츠카'],['람보르긔니','문이 위로 열려요'],['개인 전용기','이제 하늘로 출근']]},
   home:{n:'집',t:[['텐트','일단 비는 피해요'],['원룸','내 방 한 칸'],['투룸 빌라','방이 두 개!'],['흰래미안 아파트','드디어 아파트 입성'],['마당 있는 집','주말엔 잔디 깎기'],['한강뷰 펜트하우스','옥상에 헬기장']]},
@@ -675,35 +700,55 @@ const TRACKS={
   money:{n:'재테크',t:[['돼지저금통','동전 짤랑짤랑'],['적금 통장','매달 꼬박꼬박'],['주식 떡상','빨간 불기둥'],['코인 투더문','가즈아!'],['금괴','반짝반짝 금덩이'],['건물주','월세 받는 삶']]},
   fam:{n:'가족',t:[['반려식물','물 주기부터 시작'],['고양이','집사가 됐어요'],['강아지','산책 메이트'],['@partner','함께 걷는 사람'],['결혼','평생 메이트'],['@kid','우리 집 막내']]},
   trip:{n:'여행',t:[['동네 한 바퀴','발자국 콕콕'],['바다 당일치기','파도 소리 힐링'],['귤섬 여행','귤 한 박스 득템'],['벚꽃 열도','온천은 못 참지'],['유럽 배낭여행','철탑 앞에서 한 컷'],['우주여행','지구는 둥글어요']]}};
-const TRK=['car','home','fit','money','fam','trip'];
+/* 소품 코스: [이름, 한 줄 설명, 이모지] — 장착하면 캐릭터 장면에 이모지로 나와요 */
+Object.assign(TRACKS,{
+  hat:{n:'모자',e:'🧢',t:[['동네 야구모자','모자 쓰면 머리 안 감아도 돼요','🧢'],['밀짚모자','여름엔 역시 밀짚','👒'],['학사모','졸업은 했는데…','🎓'],['리본 머리띠','깜찍함 +100','🎀'],['안전제일 헬멧','공사장 감성','⛑️'],['신사의 실크햇','신사의 품격','🎩'],['황금 왕관','오늘부터 내가 왕','👑'],['천사 후광','성인군자 인증','😇']]},
+  pet:{n:'펫',e:'🐾',t:[['일개미','제일 부지런한 친구','🐜'],['금붕어','3초면 다 잊어요','🐠'],['햄찌','볼 빵빵 해바라기씨','🐹'],['수다쟁이 앵무새','“갓생! 갓생!”','🦜'],['고슴도치','가시 있지만 착해요','🦔'],['펭귄','에어컨 24시간 필수','🐧'],['알파카','침 뱉기 조심','🦙'],['드래곤','먹이는 루틴','🐉']]},
+  snack:{n:'간식',e:'🍙',t:[['편의점 삼각김밥','전자레인지 20초','🍙'],['컵라면','물 붓고 3분','🍜'],['스타벅수 아아','얼죽아의 상징','🥤'],['교춘 치킨','치킨은 진리','🍗'],['도미너스 피자','치즈 크러스트 추가','🍕'],['동네 오마카세','셰프님 맡길게요','🍣'],['투뿔 한우','입에서 녹아요','🥩'],['랍스터 코스','손가락까지 쪽쪽','🦞']]},
+  gadget:{n:'전자기기',e:'📱',t:[['삐삐','8282 빨리빨리','📟'],['효도 라디오','아날로그 감성','📻'],['에어폿 짝퉁','한쪽만 자꾸 잃어버려요','🎧'],['플레이스테숀','공부는 내일부터','🎮'],['겔럭시 폴더','접었다 폈다','📱'],['맥뿍 프로','카페 자리 필수템','💻'],['라이까 카메라','감성 사진 장인','📷'],['집사 로봇','루틴은 대신 못 해요','🤖']]},
+  hobby:{n:'취미',e:'🎸',t:[['대나무 낚싯대','세월을 낚아요','🎣'],['통기타','캠프파이어 필수곡 한 곡','🎸'],['이젤과 물감','오늘의 기분을 그려요','🎨'],['스케이트보드','넘어져도 다시','🛹'],['골프채 세트','나이스 샷!','⛳'],['서핑보드','양양 가자','🏄'],['천체망원경','별 보러 가자','🔭'],['인생 우승 트로피','인생 1등','🏆']]},
+  ride:{n:'탈것',e:'🛴',t:[['씽씽 킥보드','공유 킥보드 아님','🛴'],['롤러스케이트','바퀴 달린 신발','🛼'],['따릉따릉 자전거','따릉 따릉 비켜나세요','🚲'],['번개 배달 스쿠터','30분 안에 도착','🛵'],['할리데비씬','중년의 로망','🏍️'],['시골 트랙터','농촌 갓생','🚜'],['주말 요트','주말엔 바다로','🛥️'],['자가용 헬기','옥상에서 출발','🚁']]},
+  deco:{n:'정원',e:'🌷',t:[['길가 들꽃','작아도 꽃이에요','🌼'],['빨간 버섯','먹지 마세요','🍄'],['선인장','물 안 줘도 돼요','🌵'],['튤립 화단','봄 향기 솔솔','🌷'],['아름드리나무','그늘 맛집','🌳'],['모아이 석상','이스터섬에서 공수','🗿'],['분수대','동전 던지고 소원 빌기','⛲'],['우리 집 관람차','마당이 놀이공원','🎡']]},
+  sky:{n:'하늘',e:'🎈',t:[['풍선','둥실둥실','🎈'],['가오리연','바람 부는 날','🪁'],['나비 떼','봄이 왔어요','🦋'],['쌍무지개','비 갠 뒤 행운','🌈'],['불꽃놀이','매일이 축제','🎆'],['UFO','외계인도 응원 중','🛸'],['하늘 고래','구름 사이를 헤엄쳐요','🐋'],['은하수','별이 쏟아져요','🌌']]}});
+const TRK=['car','home','fit','money','fam','trip'],EMO=['hat','pet','snack','gadget','hobby','ride','deco','sky'],ALLK=[...TRK,...EMO];
 const tierName=(o,k,i)=>{if(!i)return'';const n=TRACKS[k].t[i-1][0],m=(o&&S.members[o])||{};return n==='@partner'?(m.partner==='bf'?'남자친구':'여자친구'):n==='@kid'?(m.kid==='daughter'?'딸':'아들'):n};
 const growOf=o=>{const g=(S.members[o]||{}).grow||{};return{h:Array.isArray(g.h)?g.h.filter(k=>TRACKS[k]).slice(0,400):[],pin:TRACKS[g.pin]?g.pin:''}};
 /* 가격(만 원)과 살 수 있는 최소 레벨: 비쌀수록·높은 단계일수록 오래 걸려요 */
-const PRICE={car:[100,2000,8000,25000,60000,120000],home:[30,3000,15000,50000,90000,150000],fit:[5,30,150,600,2000,5000],money:[5,500,3000,10000,40000,150000],fam:[3,50,100,500,5000,10000],trip:[1,10,50,150,800,200000]};
-const GATE={car:[1,3,8,15,23,31],home:[1,4,10,18,26,34],fit:[1,2,5,11,19,27],money:[1,3,7,14,22,30],fam:[1,2,4,8,15,23],trip:[1,2,5,11,19,37]};
+const PRICE={car:[100,2000,8000,25000,60000,120000],home:[30,3000,15000,50000,90000,150000],fit:[5,30,150,600,2000,5000],money:[5,500,3000,10000,40000,150000],fam:[3,50,100,500,5000,10000],trip:[1,10,50,150,800,200000],
+  hat:[5,20,80,300,500,1500,8000,40000],pet:[3,30,100,400,1000,3000,8000,50000],snack:[1,2,5,15,25,150,400,1500],gadget:[5,15,30,80,150,400,1200,20000],hobby:[10,40,80,150,800,1500,4000,30000],ride:[20,30,60,300,3000,6000,30000,100000],deco:[2,8,20,60,400,1500,5000,20000],sky:[10,30,100,200,800,3000,10000,50000]};
+const GATE={car:[1,3,8,15,23,31],home:[1,4,10,18,26,34],fit:[1,2,5,11,19,27],money:[1,3,7,14,22,30],fam:[1,2,4,8,15,23],trip:[1,2,5,11,19,37],
+  hat:[1,2,4,7,9,12,20,32],pet:[1,2,4,7,11,16,22,30],snack:[1,1,2,3,5,9,14,20],gadget:[1,2,3,4,5,8,13,28],hobby:[1,3,5,6,11,15,19,33],ride:[1,2,3,6,14,18,26,35],deco:[1,1,2,4,7,12,18,25],sky:[1,2,4,5,10,16,24,34]};
 /* 조사: 받침 있으면 a(이·을), 없으면 b(가·를) */
 const jo=(w,a,b)=>{w=String(w);const ch=w.replace(/[’'"”)\]\s]+$/,'').slice(-1),c=ch.charCodeAt(0);let j=false;if(c>=0xAC00&&c<=0xD7A3)j=(c-0xAC00)%28>0;else if(/[LMNRlmnr013678]/.test(ch))j=true;return w+(j?a:b)};
-const XP_WON=10;/* 경험치 1 = 10만 원 */
-/* 직급별 일당(만 원): 출석한 날 받아요 */
-const WAGES=[0,10,20,30,50,70,100,150,200,250,300,400,500,700,1000];
+const XP_WON=5;/* 경험치 1 = 5만 원 (12/9 오후에 10만 원 → 5만 원으로 낮춤. 그 전에 산 물건은 반값으로 쳐서 잔액 비율이 그대로예요) */
+/* 레벨 칭호별 출석 용돈(만 원): 출석한 날 받아요 */
+const WAGES=[0,5,10,15,25,35,50,75,100,125,150,200,250,350,500];
 const wageOf=L=>{let w=0;RANKS.forEach(([a],i)=>{if(L>=a)w=WAGES[i]||0});return w};
 const won=n=>{n=Math.round(+n||0);const neg=n<0;n=Math.abs(n);const e=Math.floor(n/10000),m=n%10000;return(neg?'−':'')+(n===0?'0원':e?`${e.toLocaleString()}억${m?' '+m.toLocaleString()+'만':''} 원`:`${m.toLocaleString()}만 원`)};
 const shopOf=o=>{const s=(S.members[o]||{}).shop;return s&&typeof s==='object'?{own:s.own&&typeof s.own==='object'?s.own:{},eq:s.eq&&typeof s.eq==='object'?s.eq:{}}:null};
 const owns=(o,k,i)=>{const s=shopOf(o);return!!(s&&s.own[k+':'+i])};
 /* 장면에 보이는 것: 상점에서 장착한 물건 (상점 이전 기록은 예전 성장 코스 단계) */
-const tiers=o=>memo('tr'+o,()=>{const T={};for(const k of TRK)T[k]=0;const s=shopOf(o);if(s){for(const k of TRK){const i=+s.eq[k]|0;if(i>0&&i<=tmax(k)&&s.own[k+':'+i])T[k]=i}return T}const L=prof(o).L;for(const k of growOf(o).h.slice(0,L-1))if(T[k]<TRACKS[k].t.length)T[k]++;return T});
-const spentOf=o=>{const s=shopOf(o);let n=0;if(s)for(const v of Object.values(s.own))n+=Math.max(0,+(v&&v.p)||0);return n};
+const tiers=o=>memo('tr'+o,()=>{const T={};for(const k of ALLK)T[k]=0;const s=shopOf(o);if(s){for(const k of ALLK){const i=+s.eq[k]|0;if(i>0&&i<=tmax(k)&&s.own[k+':'+i])T[k]=i}return T}const L=prof(o).L;for(const k of growOf(o).h.slice(0,L-1))if(T[k]<TRACKS[k].t.length)T[k]++;return T});
+const spentOf=o=>{const s=shopOf(o);let n=0;if(s)for(const v of Object.values(s.own)){const p=Math.max(0,+(v&&v.p)||0);n+=v&&v.v>=2?p:p/2}return Math.round(n)};
 const walletOf=o=>memo('wl'+o,()=>{const p=prof(o),sp=spentOf(o);return{earn:p.money,spent:sp,bal:p.money-sp,wage:wageOf(p.L)}});
 const ptsOf=o=>Math.max(0,prof(o).L-1-growOf(o).h.length);
 const tmax=k=>TRACKS[k].t.length;
-/* 직급: 레벨에 따라 */
-const RANKS=[[1,'백수'],[2,'알바생'],[3,'인턴'],[5,'신입사원'],[8,'주임'],[11,'대리'],[15,'과장'],[19,'차장'],[23,'부장'],[27,'이사'],[31,'상무'],[34,'전무'],[37,'사장'],[40,'회장'],[45,'전설의 회장']];
+/* 레벨 칭호: 레벨에 따라 바뀌어요 */
+const RANKS=[[1,'갓 태어난 병아리'],[2,'작심삼일러'],[3,'알람 끄는 자'],[5,'루틴 새싹'],[8,'꾸준함 수습생'],[11,'습관 장인'],[15,'자기관리 덕후'],[19,'갓생 지망생'],[23,'갓생러'],[27,'루틴 마스터'],[31,'의지의 한국인'],[34,'인간 알람시계'],[37,'자기계발 끝판왕'],[40,'루틴의 신'],[45,'전설의 갓생러']];
 const lvNeed=L=>L<=1?0:12*(L-1)*(L-1)+60*(L-1);
 const lvOf=xp=>{let L=1;while(xp>=lvNeed(L+1))L++;return L};
 const rankOf=L=>{let r=RANKS[0][1];for(const[a,n]of RANKS)if(L>=a)r=n;return r};
 const nextRank=L=>RANKS.find(([a])=>a>L)||null;
 const NUDGES=['오늘 약속 아직이야!','나 벌써 다 했다~','같이 힘내자','일기 쓰는 거 잊지 마','지금 집중 타이머 켜!'];
-const BADGES=[['first','첫 걸음','약속 1번 지키기',p=>p.done>=1],['d100','백 번의 약속','약속 100번 지키기',p=>p.done>=100],['d500','오백 번의 약속','약속 500번 지키기',p=>p.done>=500],['s7','7일 연속','하루 100%를 7일 연속',p=>p.best>=7],['s30','30일 연속','하루 100%를 30일 연속',p=>p.best>=30],['pw','완벽한 한 주','한 주 수행률 100%',p=>p.pw>=1],['j30','기록가','일기 30일 쓰기',p=>p.jd>=30],['ph30','인증 장인','사진 인증 30번',p=>p.photos>=30],['f10','집중 10시간','타이머로 10시간 집중',p=>p.fmin>=600],['duo7','함께 7일','함께 연속 기록 7일',p=>p.duo>=7],['ok10','인정받는 사람','친구에게 인정 10번 받기',p=>p.ok>=10],['q21','끊어냈다','끊기 습관 21일 연속 참기',p=>p.quitBest>=21]];
+/* 모으는 칭호: 조건을 채우면 열리고, 하나를 골라 이름 옆에 달아요 */
+const BADGES=[['first','첫 발자국','약속 1번 지키기',p=>p.done>=1],['att7','개근상','출석 7번',p=>p.att>=7],['ph1','찰칵러','사진 인증 1번',p=>p.photos>=1],['shop1','첫 지름','상점에서 처음 사기',p=>p.own>=1],['nudge','잔소리꾼','콕 찌르기 10번 보내기',p=>p.nudges>=10],['poop','똥손','친구 집에 똥 10번',p=>p.poops>=10],['early','새벽형 인간','새벽 4~6시에 약속 체크 5번',p=>p.early>=5],['night','올빼미','밤 12시~새벽 4시에 약속 체크 5번',p=>p.night>=5],['pw','완벽한 한 주','한 주 수행률 100%',p=>p.pw>=1],['s7','불꽃 일주일','하루 100%를 7일 연속',p=>p.best>=7],['duo7','환상의 짝꿍','함께 연속 기록 7일',p=>p.duo>=7],['appr','결재왕','친구 하루 결재 승인 20번',p=>p.appr>=20],['ok10','인정받는 사람','친구에게 인정 도장 10번 받기',p=>p.ok>=10],['q21','참을 인 세 번','끊기 습관 21일 연속 참기',p=>p.quitBest>=21],['g1','목표 사냥꾼','목표 1개 달성',p=>p.gdone>=1],['att30','출석 도장 깨기','출석 30번',p=>p.att>=30],['ph30','인증샷 장인','사진 인증 30번',p=>p.photos>=30],['f10','엉덩이 무거운 자','집중 타이머 10시간',p=>p.fmin>=600],['j30','TMI 기록가','일기 30일 쓰기',p=>p.jd>=30],['shop20','쇼핑 중독','물건 20개 모으기',p=>p.own>=20],['rich','억대 자산가','잔액 1억 원 모으기',p=>p.bal>=10000],['d100','약속 백 번','약속 100번 지키기',p=>p.done>=100],['s30','한 달의 기적','하루 100%를 30일 연속',p=>p.best>=30],['shop50','수집왕','물건 50개 모으기',p=>p.own>=50],['d500','약속의 화신','약속 500번 지키기',p=>p.done>=500],['rich10','재벌 2세','잔액 10억 원 모으기',p=>p.bal>=100000]];
+/* 칭호 조건에 쓰는 숫자들 */
+function tstat(o){return memo('ts'+o,()=>{const p=prof(o),sh=shopOf(o),f=o===S.me?fidNow():S.me;let early=0,night=0;
+  for(const v of Object.values(S.days)){if(!v||v.owner!==o||!v.c)continue;for(const c of Object.values(v.c)){if(!c||c.s!=='done'||!+c.at)continue;const h=new Date(+c.at).getHours();if(h<6&&h>=4)early++;if(h<4)night++}}
+  return{...p,duo:f&&f!==o?duo(o,f).best:0,own:sh?Object.keys(sh.own).length:0,bal:walletOf(o).bal,nudges:Object.values(S.nudges||{}).filter(n=>n&&n.from===o).length,poops:Object.values(S.visits||{}).filter(v=>v&&v.from===o&&v.kind==='poop').length,appr:Object.values(S.approvals||{}).filter(a=>a&&a.by===o&&a.kind==='day').length,early,night}})}
+const titlesOf=o=>{const p=tstat(o);return BADGES.filter(b=>b[3](p)).map(b=>b[0])};
+const titleOf=o=>{const id=(S.members[o]||{}).title,b=BADGES.find(x=>x[0]===id);return b&&titlesOf(o).includes(id)?b[1]:''};
+const titleTag=o=>{const t=titleOf(o);return t?`<span class="ttl">${esc(t)}</span>`:''};
 I.dots='<svg class="i" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor"/></svg>';
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>';
 const CATS={life:['생활',I.sun],fit:['운동',I.fit],food:['식단',I.food],grow:['성장',I.grow],mind:['마음',I.mind]};
@@ -1194,8 +1239,8 @@ function heatCard(o){
   return sec('s-heat','1년 잔디',`<p class="hint2" style="padding:0 2px">약속이 있던 날 <b>${act}일</b> · 모두 지킨 날 <b>${full}일</b> · 칸을 누르면 그날로 가요</p><div class="heat noswipe"><div class="hmo">${mo}</div><div class="hm">${hm}</div></div><div class="hlg">적음 <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> 많음</div>`);
 }
 function rankCard(o){
-  const other=o===S.me?fidNow():S.me,p={...prof(o),duo:other?duo(o,other).best:0},got=BADGES.filter(b=>b[3](p));
-  return sec('s-rank','성장과 배지',`${growCard(o)}<div class="bdg">${BADGES.map(b=>`<div class="${b[3](p)?'on':''}" title="${esc(b[2])}">${I.medal}<b>${b[1]}</b><span>${b[2]}</span></div>`).join('')}</div>`,{cnt:`배지 ${got.length}/${BADGES.length}`});
+  const got=titlesOf(o);
+  return sec('s-rank','성장과 칭호',`${growCard(o)}<div class="bdg">${BADGES.map(b=>`<div class="${got.includes(b[0])?'on':''}" title="${esc(b[2])}">${I.medal}<b>${b[1]}</b><span>${b[2]}</span></div>`).join('')}</div>`,{cnt:`칭호 ${got.length}/${BADGES.length}`});
 }
 function nudgeCard(){
   const seen=+LS.get('nseen.'+S.me)||0;if(!allowOf(S.me).nudge)return'';const L=Object.values(S.nudges||{}).filter(n=>n&&n.to===S.me&&!hidOf(S.me).includes(n.from)&&+n.at>seen&&Date.now()-n.at<3*864e5).sort((x,y)=>y.at-x.at);
@@ -1212,7 +1257,7 @@ function viewFriend(){
   let h=os.length>1?`<div class="fchips">${os.map(p=>`<button class="${p.id===f.id?'on':''}" data-act="fpick" data-id="${esc(p.id)}">${esc(p.nick)}</button>`).join('')}</div>`:'';
   const me=range(S.me,ws,t),fr=range(f.id,ws,t),ft=stat(f.id,t);
   const here=visOf(f.id).guests.some(x=>x.from===S.me),fpo=visOf(f.id).poops.length,pleft=Math.max(0,3-Object.values(S.visits||{}).filter(v=>v&&v.from===S.me&&v.to===f.id&&v.kind==='poop'&&v.date===t).length),fpen=prof(f.id).pen,fal=allowOf(f.id);
-  h+=`<section class="card fcard"><div class="fscene">${sceneSVG(f.id,{bubble:1,id:'fv'})}${fpo?`<span class="gnote">똥 ${fpo}개 방치 중${fpen?` · 명성 -${fpen}`:''}</span>`:''}</div>${S.canWrite&&S.me?`<div class="fplay"><button data-act="vTalk" data-id="${esc(f.id)}"${fal.visit?'':' class="off"'}>${I.chat}<span>말 걸기</span></button><button data-act="vPoop" data-id="${esc(f.id)}"${pleft&&fal.poop?'':' class="off"'}>${I.poop}<span>${fal.poop?`똥 싸기 ${pleft}/3`:'똥 막아 둠'}</span></button>${here?`<button class="on" data-act="vLeave" data-id="${esc(f.id)}">${I.home}<span>집으로 오기</span></button>`:`<button data-act="vVisit" data-id="${esc(f.id)}"${fal.visit?'':' class="off"'}>${I.walk}<span>놀러 가기</span></button>`}<button data-act="grow" data-o="${esc(f.id)}">${I.medal}<span>성장 보기</span></button></div>`:''}<div class="fhead"><div style="flex:1;min-width:0"><h2>${esc(f.nick)} 님의 수첩</h2><p>Lv.${fp.L} ${esc(rankOf(fp.L))} · ${attOf(f.id,t)?'출석 ✓ · ':''}${la?`최근 기록 ${ago(la)}`:'아직 기록 없음'} · 오늘 ${ft.n?`${ft.done}/${ft.n}`:'약속 없음'}</p>${live?`<p class="live">${I.timer}지금 집중 중 · ${esc(fo.title||'')} · <span data-since="${+fo.since}">${Math.floor((Date.now()-fo.since)/6e4)}</span>분째</p>`:''}</div>${S.canWrite&&fal.nudge?`<button class="btn sm" data-act="nudge" data-id="${esc(f.id)}">${I.poke}콕</button>`:''}</div>
+  h+=`<section class="card fcard"><div class="fscene">${sceneSVG(f.id,{bubble:1,id:'fv'})}${fpo?`<span class="gnote">똥 ${fpo}개 방치 중${fpen?` · 명성 -${fpen}`:''}</span>`:''}</div>${S.canWrite&&S.me?`<div class="fplay"><button data-act="vTalk" data-id="${esc(f.id)}"${fal.visit?'':' class="off"'}>${I.chat}<span>말 걸기</span></button><button data-act="vPoop" data-id="${esc(f.id)}"${pleft&&fal.poop?'':' class="off"'}>${I.poop}<span>${fal.poop?`똥 싸기 ${pleft}/3`:'똥 막아 둠'}</span></button>${here?`<button class="on" data-act="vLeave" data-id="${esc(f.id)}">${I.home}<span>집으로 오기</span></button>`:`<button data-act="vVisit" data-id="${esc(f.id)}"${fal.visit?'':' class="off"'}>${I.walk}<span>놀러 가기</span></button>`}<button data-act="grow" data-o="${esc(f.id)}">${I.medal}<span>성장 보기</span></button></div>`:''}<div class="fhead"><div style="flex:1;min-width:0"><h2>${esc(f.nick)} 님의 수첩${titleTag(f.id)}</h2><p>Lv.${fp.L} ${esc(rankOf(fp.L))} · ${attOf(f.id,t)?'출석 ✓ · ':''}${la?`최근 기록 ${ago(la)}`:'아직 기록 없음'} · 오늘 ${ft.n?`${ft.done}/${ft.n}`:'약속 없음'}</p>${live?`<p class="live">${I.timer}지금 집중 중 · ${esc(fo.title||'')} · <span data-since="${+fo.since}">${Math.floor((Date.now()-fo.since)/6e4)}</span>분째</p>`:''}</div>${S.canWrite&&fal.nudge?`<button class="btn sm" data-act="nudge" data-id="${esc(f.id)}">${I.poke}콕</button>`:''}</div>
 <div class="fvs"><div class="vs"><div class="row" style="--p:var(--acc)"><span>${esc(mname(S.me))}</span><span class="meter"><i style="width:${pctN(me.rate)}%"></i></span><b>${pct(me.rate)}</b></div><div class="row" style="--p:var(--seal)"><span>${esc(f.nick)}</span><span class="meter"><i style="width:${pctN(fr.rate)}%"></i></span><b>${pct(fr.rate)}</b></div><p class="mu" style="font-size:12px">이번 주 대결</p></div><div class="fduo">${I.flame}<b>${D.cur}일</b><span>함께 연속 · 최고 ${D.best}일</span><span class="dst"><span class="${D.me?'ok':''}">나 ${D.me===true?'지킴':D.me===null?'—':'아직'}</span><span class="${D.fr?'ok':''}">${esc(f.nick)} ${D.fr===true?'지킴':D.fr===null?'—':'아직'}</span></span></div></div></section>`;
   h+=`<div class="seg">${FSUB.map(([k,l])=>`<button class="${S.fsub===k?'on':''}" data-act="fsub" data-v="${k}">${l}</button>`).join('')}</div>`;
   return h+VIEW[S.fsub](f.id,true);
@@ -1270,7 +1315,9 @@ const poo=(x,y,fly)=>`<g class="poo${fly?' old':''}" transform="translate(${x.to
 const picOf=o=>{const pc=(S.members[o]||{}).pic;if(!pc||typeof pc!=='object')return null;if(typeof pc.a==='string'&&pc.a)return{u:'/_blob/'+encodeURIComponent(pc.a)};if(typeof pc.p==='string'&&pc.p)return S.photo[pc.p]?{u:S.photo[pc.p]}:{dp:pc.p};return null};
 const bug=(x,y,i)=>`<g class="bug" style="animation-delay:-${(i*1.7).toFixed(1)}s;animation-duration:${5+i%3}s"><g transform="translate(${x} ${y})"><path class="bgl" d="M-2-2l-2.5-2.5M0-2.4V-5.5M2-2l2.5-2.5M-2 2l-2.5 2.5M0 2.4V5.5M2 2l2.5 2.5"/><ellipse class="bgb" cx="0" cy="0" rx="3.6" ry="2.5"/></g></g>`;
 const web=(cx,flip)=>{const s=flip?-1:1,P=(a,b)=>`${cx+s*a} ${12+b}`;return`<g class="web"><path d="M${P(0,0)}L${P(46,0)}M${P(0,0)}L${P(0,46)}M${P(0,0)}L${P(40,22)}M${P(0,0)}L${P(22,40)}M${P(12,0)}Q${P(11,4)} ${P(10,6)}Q${P(7,10)} ${P(6,11)}Q${P(3,11)} ${P(0,12)}M${P(26,0)}Q${P(23,9)} ${P(22,12)}Q${P(16,19)} ${P(12,22)}Q${P(5,24)} ${P(0,26)}M${P(40,0)}Q${P(36,14)} ${P(34,19)}Q${P(25,30)} ${P(19,34)}Q${P(8,38)} ${P(0,40)}"/></g>`};
+const EPOS={hat:[176,158],pet:[152,240],snack:[195,212],gadget:[158,213],hobby:[130,238],ride:[330,244],deco:[46,244],sky:[118,44]};
 function hlPos(k,i){
+  if(EPOS[k])return EPOS[k];
   if(k==='car')return i>=6?[231,70]:[276,166];
   if(k==='home')return i>=6?[52,112]:i>=4?[55,132]:[56,156];
   if(k==='fit')return[176,198];
@@ -1347,7 +1394,12 @@ function sceneSVG(o,opt){
     if(wed)g+=`<g class="ln"><circle class="f-ringb" cx="199" cy="166" r="6"/><path class="f-gem" d="M196 159L199 154L202 159Z"/></g>`;}
   if(fam>=6){const dau=m.kid==='daughter';g+=stick(252,236,.6,pose==='stand'?'stand':'wave',dau?{pony:1,skirt:1}:{hair:'short'})}
   V.guests.forEach((x,i)=>{const gx=i?62:100;g+=stick(gx,238,.82,'wave',{fit:tiers(x.from).fit,pic:picOf(x.from),cid:`hp-${uid}-g${i}`});g+=`<text class="vnm" x="${gx}" y="253" text-anchor="middle">${esc(mname(x.from).slice(0,6))}</text>`});
+  {const E=(k,x,y,sz,cls)=>{const i=T[k];if(!i||!TRACKS[k].t[i-1])return'';return`<text class="emo${cls?' '+cls:''}" x="${x}" y="${y}" font-size="${sz}" text-anchor="middle">${TRACKS[k].t[i-1][2]}</text>`};
+    if(T.sky){const e=TRACKS.sky.t[T.sky-1][2];g+=(T.sky>=6?[[118,52,22]]:[[118,50,18],[238,92,15],[30,150,14]]).map(([x,y,sz])=>`<text class="emo fly" x="${x}" y="${y}" font-size="${sz}" text-anchor="middle">${e}</text>`).join('')}
+    g+=E('deco',46,252,19)+E('ride',330,252,21)+E('hobby',130,246,19)+E('pet',152,247,17,'pet')}
   g+=stick(176,236,1,pose,{fit:T.fit,shoes:trip>=1,pic:picOf(o),cid:`hp-${uid}-m`});
+  {const E=(k,x,y,sz)=>{const i=T[k];if(!i||!TRACKS[k].t[i-1])return'';return`<text class="emo" x="${x}" y="${y}" font-size="${sz}" text-anchor="middle">${TRACKS[k].t[i-1][2]}</text>`};
+    g+=E('hat',176,167,T.hat===8?15:19)+E('snack',195,218,13)+E('gadget',158,219,12)}
   if(pose==='cheer')g+=`<path class="spk" d="M150 146l3 6l6 3l-6 3l-3 6l-3-6l-6-3l6-3zM204 138l2 4l4 2l-4 2l-2 4l-2-4l-4-2l4-2z"/>`;
   /* 똥과 방치된 흔적: 하루 지나면 파리·냄새, 이틀이면 벌레, 사흘이면 거미줄·우울, 닷새면 먹구름 */
   if(dl>=3)g+=`<rect class="gloom" x="0" y="12" width="360" height="244" style="opacity:${dl>=4?.34:.2}"/>${web(0)}${web(360,1)}<g class="spd"><path class="thr" d="M300 12V58"/><g transform="translate(300 62)"><path class="bgl" d="M-3-1l-5-3M-3 1l-5 2M-3 3l-4 5M3-1l5-3M3 1l5 2M3 3l4 5"/><circle class="bgb" r="4.2"/></g></g>`;
@@ -1425,60 +1477,82 @@ function bellGo(i){
 }
 
 const TI={car:I.car,home:I.home,fit:I.shirt,money:I.won,fam:I.ppl,trip:I.plane};
-/* 홈·분석의 성장 카드: 레벨(직급), 지갑, 코스별 장착한 물건 */
-const nextBuy=o=>{const W=walletOf(o),L=prof(o).L;let best=null;for(const k of TRK)for(let i=1;i<=tmax(k);i++){if(owns(o,k,i))continue;const pr=PRICE[k][i-1];if(GATE[k][i-1]<=L&&pr<=W.bal&&(!best||pr>best.pr))best={k,i,pr}}return best};
+/* 홈·분석의 성장 카드: 레벨 칭호, 지갑, 코스별 장착한 물건, 모은 칭호 */
+const TIC=k=>TI[k]||`<span class="emj">${TRACKS[k].e}</span>`;
+const itemIc=(k,i)=>TRACKS[k].t[i-1]&&TRACKS[k].t[i-1][2]?`<span class="emj">${TRACKS[k].t[i-1][2]}</span>`:`<i>${i}</i>`;
+const nextBuy=o=>{const W=walletOf(o),L=prof(o).L;let best=null;for(const k of ALLK)for(let i=1;i<=tmax(k);i++){if(owns(o,k,i))continue;const pr=PRICE[k][i-1];if(GATE[k][i-1]<=L&&pr<=W.bal&&(!best||pr>best.pr))best={k,i,pr}}return best};
+const ownCount=o=>{const s=shopOf(o);return s?Object.keys(s.own).length:0};
 function growCard(o){
-  const p=prof(o),L=p.L,cur=lvNeed(L),nx=lvNeed(L+1),pr=(p.xp-cur)/(nx-cur),T=tiers(o),W=walletOf(o),mine=o===S.me&&S.canWrite,nb=mine?nextBuy(o):null,nr=nextRank(L);
+  const p=prof(o),L=p.L,cur=lvNeed(L),nx=lvNeed(L+1),pr=(p.xp-cur)/(nx-cur),T=tiers(o),W=walletOf(o),mine=o===S.me&&S.canWrite,nb=mine?nextBuy(o):null,nr=nextRank(L),tl=titlesOf(o).length,tt=titleOf(o);
   let h=`<div class="stg"><div class="stgh"><span class="lvb">Lv.${L}</span><b>${esc(rankOf(L))}</b><span class="sp"></span><span class="mu">다음 레벨까지 ${(nx-p.xp).toLocaleString()} XP</span>${o===S.me?'<button class="qm" data-act="xpHelp" aria-label="경험치 얻는 법">?</button>':''}</div><span class="meter"><i style="width:${pctN(pr)}%"></i></span>`;
-  h+=`<button class="gcall${nb?' hot':''}" data-act="grow" data-o="${esc(o)}">${I.won}<span>${mine?'내 돈':'가진 돈'} <b class="${W.bal<0?'neg':''}">${won(W.bal)}</b> · 일당 ${won(W.wage)}${nr?` <small>(${esc(jo(nr[1],'이','가'))} 되면 ${won(WAGES[RANKS.indexOf(nr)]||0)})</small>`:''}${nb?`<br><em>${esc(tierName(o,nb.k,nb.i))} 살 수 있어요!</em>`:''}</span><i>${mine?'상점':'보기'} ›</i></button>`;
-  h+=`<div class="gmini noswipe">${TRK.map(k=>{const n=Object.keys((shopOf(o)||{own:{}}).own).filter(x=>x.startsWith(k+':')).length;return`<button data-act="grow" data-v="${k}" data-o="${esc(o)}">${TI[k]}<b>${TRACKS[k].n}</b><small>${T[k]?esc(tierName(o,k,T[k])):'—'}</small><span class="gd">${Array.from({length:tmax(k)},(_,i)=>`<i class="${owns(o,k,i+1)||(!shopOf(o)&&i<T[k])?'on':''}"></i>`).join('')}</span></button>`}).join('')}</div></div>`;
-  return h;
+  h+=`<button class="gcall${nb?' hot':''}" data-act="grow" data-o="${esc(o)}">${I.won}<span>${mine?'내 돈':'가진 돈'} <b class="${W.bal<0?'neg':''}">${won(W.bal)}</b> · 출석 용돈 ${won(W.wage)}${nb?`<br><em>${esc(jo(tierName(o,nb.k,nb.i),'을','를'))} 살 수 있어요!</em>`:nr?`<br><small>Lv.${nr[0]} ‘${esc(nr[1])}’ 되면 용돈 ${won(WAGES[RANKS.indexOf(nr)]||0)}</small>`:''}</span><i>${mine?'상점':'구경'} ›</i></button>`;
+  h+=`<button class="gcall" data-act="titles" data-o="${esc(o)}">${I.medal}<span>칭호 ${tt?`<b class="ttl">${esc(tt)}</b>`:'<b>없음</b>'} · 모은 칭호 ${tl}/${BADGES.length}</span><i>›</i></button>`;
+  h+=`<div class="gmini noswipe">${TRK.map(k=>`<button data-act="grow" data-v="${k}" data-o="${esc(o)}">${TI[k]}<b>${TRACKS[k].n}</b><small>${T[k]?esc(tierName(o,k,T[k])):'—'}</small><span class="gd">${Array.from({length:tmax(k)},(_,i)=>`<i class="${owns(o,k,i+1)||(!shopOf(o)&&i<T[k])?'on':''}"></i>`).join('')}</span></button>`).join('')}</div>`;
+  h+=`<div class="gemo noswipe">${EMO.map(k=>`<button data-act="grow" data-v="${k}" data-o="${esc(o)}" aria-label="${TRACKS[k].n}"><span class="emj${T[k]?'':' off'}">${T[k]?TRACKS[k].t[T[k]-1][2]:TRACKS[k].e}</span><small>${TRACKS[k].n}</small></button>`).join('')}</div>`;
+  return h+`<p class="gsum mu">모은 물건 ${ownCount(o)}/${ALLK.reduce((a,k)=>a+tmax(k),0)}개</p></div>`;
 }
-/* 꾸미기 상점: 코스(차·집·옷…)를 고르면 단계별 물건과 가격·최소 직급. 사면 바로 장착, 가진 물건은 바꿔 끼울 수 있어요 */
+/* 꾸미기 상점: 코스를 고르면 단계별 물건과 가격·필요 레벨. 사면 바로 장착, 가진 물건은 바꿔 끼울 수 있어요 */
 function growSheet(sel,o,pv){
-  o=o&&S.members[o]?o:S.me;const ro=o!==S.me||!S.canWrite,T=tiers(o),p=prof(o),L=p.L,W=walletOf(o),k=TRACKS[sel]?sel:(S.shopK&&TRACKS[S.shopK]?S.shopK:'car');S.shopK=k;
+  o=o&&S.members[o]?o:S.me;const ro=o!==S.me||!S.canWrite,T=tiers(o),p=prof(o),L=p.L,W=walletOf(o),k=TRACKS[sel]&&ALLK.includes(sel)?sel:(S.shopK&&ALLK.includes(S.shopK)?S.shopK:'car');S.shopK=k;
   const pi=pv>=1&&pv<=tmax(k)?pv:0,nr=nextRank(L);
   let rows='';
   for(let i=1;i<=tmax(k);i++){const pr=PRICE[k][i-1],g=GATE[k][i-1],own=owns(o,k,i)||(!shopOf(o)&&i<=T[k]),eq=T[k]===i,lock=L<g,short=pr-W.bal;
     let btn='';
-    if(!ro){if(eq)btn=`<button class="btn sm" data-act="shEq" data-v="${k}" data-i="0">해제</button>`;else if(own)btn=`<button class="btn sm" data-act="shEq" data-v="${k}" data-i="${i}">장착</button>`;else if(lock)btn=`<span class="shl">${I.lock}Lv.${g} ${esc(rankOf(g))}부터</span>`;else if(short>0)btn=`<span class="shl">${won(short)} 더 필요</span>`;else btn=`<button class="btn pri sm" data-act="shBuy" data-v="${k}" data-i="${i}">구매</button>`}
+    if(!ro){if(eq)btn=`<button class="btn sm" data-act="shEq" data-v="${k}" data-i="0">해제</button>`;else if(own)btn=`<button class="btn sm" data-act="shEq" data-v="${k}" data-i="${i}">장착</button>`;else if(lock)btn=`<span class="shl">${I.lock}Lv.${g}부터</span>`;else if(short>0)btn=`<span class="shl">${won(short)} 부족</span>`;else btn=`<button class="btn pri sm" data-act="shBuy" data-v="${k}" data-i="${i}">구매</button>`}
     else btn=eq?'<span class="tag ok">장착 중</span>':own?'<span class="tag">보유</span>':'';
-    rows+=`<div class="shi${own?' own':''}${eq?' eq':''}${lock&&!own?' lk':''}${pi===i?' pv':''}"><button class="shm" data-act="shPv" data-v="${k}" data-i="${i}" data-o="${esc(o)}"><i>${i}</i><span><b>${esc(tierName(o,k,i))}</b><small>${esc(TRACKS[k].t[i-1][1])}</small><em>${own?(eq?'장착 중':'보유 중'):`${won(pr)} · Lv.${g} ${esc(rankOf(g))}`}</em></span></button>${btn}</div>`}
+    rows+=`<div class="shi${own?' own':''}${eq?' eq':''}${lock&&!own?' lk':''}${pi===i?' pv':''}"><button class="shm" data-act="shPv" data-v="${k}" data-i="${i}" data-o="${esc(o)}">${itemIc(k,i)}<span><b>${esc(tierName(o,k,i))}</b><small>${esc(TRACKS[k].t[i-1][1])}</small><em>${own?(eq?'장착 중':'보유 중'):`${won(pr)}${g>1?` · Lv.${g} ‘${esc(rankOf(g))}’부터`:''}`}</em></span></button>${btn}</div>`}
+  const nOwn=Array.from({length:tmax(k)},(_,i)=>owns(o,k,i+1)).filter(Boolean).length;
   openSheet(`${shh(ro?`${esc(mname(o))} 님의 꾸미기`:'꾸미기 상점')}
 <div class="gsc">${sceneSVG(o,{id:'gs',tv:pi?[k,pi]:null,still:1,noVis:1})}${pi&&pi!==T[k]?`<span class="gnew">미리보기 · ${esc(tierName(o,k,pi))}</span>`:''}</div>
-<div class="shw"><div><small>${ro?'가진 돈':'내 돈'}</small><b class="${W.bal<0?'neg':''}">${won(W.bal)}</b></div><div><small>일당 (출석한 날)</small><b>${won(W.wage)}</b></div><div><small>직급</small><b>Lv.${L} ${esc(rankOf(L))}</b></div></div>
-${!ro?`<p class="note" style="margin:0">경험치 1 = ${XP_WON}만 원이에요. 출석하면 직급만큼 일당도 받아요.${nr?` Lv.${nr[0]} ${esc(jo(nr[1],'이','가'))} 되면 일당 ${won(WAGES[RANKS.indexOf(nr)]||0)}.`:''}</p>`:''}
-<div class="gtr">${TRK.map(x=>`<button class="${x===k?'on':''}" data-act="gSel" data-v="${x}" data-o="${esc(o)}">${TI[x]}<b>${TRACKS[x].n}</b><small>${T[x]?esc(tierName(o,x,T[x])):'없음'}</small></button>`).join('')}</div>
+<div class="shw"><div><small>${ro?'가진 돈':'내 돈'}</small><b class="${W.bal<0?'neg':''}">${won(W.bal)}</b></div><div><small>출석 용돈</small><b>${won(W.wage)}</b></div><div><small>Lv.${L}</small><b>${esc(rankOf(L))}</b></div></div>
+${!ro?`<p class="note" style="margin:0">경험치 1 = ${XP_WON}만 원. 출석하면 레벨 칭호만큼 용돈도 받아요.${nr?` Lv.${nr[0]} ‘${esc(nr[1])}’ 되면 용돈 ${won(WAGES[RANKS.indexOf(nr)]||0)}.`:''}</p>`:''}
+<div class="shtabs noswipe">${ALLK.map(x=>`<button class="${x===k?'on':''}" data-act="gSel" data-v="${x}" data-o="${esc(o)}">${T[x]&&TRACKS[x].t[T[x]-1][2]?`<span class="emj">${TRACKS[x].t[T[x]-1][2]}</span>`:TIC(x)}<b>${TRACKS[x].n}</b></button>`).join('')}</div>
+<p class="lbl" style="margin:10px 2px 0">${TRACKS[k].n} · ${nOwn}/${tmax(k)}개 보유</p>
 <div class="shl2">${rows}</div>`);
+  requestAnimationFrame(()=>{const b=document.querySelector('#sheet .shtabs .on');if(b)b.scrollIntoView({inline:'center',block:'nearest'})});
 }
-function revealSheet(k,i,lv,names){
-  openSheet(`${shh(lv?`Lv.${lv} 레벨 업!`:'새로 샀어요!')}<div class="cel"><div class="celsc">${sceneSVG(S.me,{id:'cel',hl:k,still:1,noVis:1})}</div><p class="lvb">${TRACKS[k].n} ${i}/${tmax(k)}</p><h2>${esc(names&&names.length>1?names.join(' → '):tierName(S.me,k,i))}</h2><p class="mu">${esc(TRACKS[k].t[i-1][1])} · 남은 돈 ${won(walletOf(S.me).bal)}</p></div><div class="acts end"><button class="btn" data-act="grow" data-v="${k}">상점 보기</button><button class="btn pri" data-act="x">좋아요</button></div>`);
+function revealSheet(k,i){
+  openSheet(`${shh('새로 샀어요!')}<div class="cel"><div class="celsc">${sceneSVG(S.me,{id:'cel',hl:k,still:1,noVis:1})}</div><p class="lvb">${TRACKS[k].n} ${i}/${tmax(k)}</p><h2>${TRACKS[k].t[i-1][2]?TRACKS[k].t[i-1][2]+' ':''}${esc(tierName(S.me,k,i))}</h2><p class="mu">${esc(TRACKS[k].t[i-1][1])} · 남은 돈 ${won(walletOf(S.me).bal)}</p></div><div class="acts end"><button class="btn" data-act="grow" data-v="${k}">상점 보기</button><button class="btn pri" data-act="x">좋아요</button></div>`);
 }
 /* 처음 상점을 열 때: 예전 성장 코스에서 얻은 단계는 무료로 내 물건이 돼요 */
 function migrateShop(){
   const o=S.me,m=S.members[o];if(!m||!S.canWrite||!S.db||shopOf(o)||S.shopMig)return;S.shopMig=1;
-  const T=tiers(o),own={},eq={},at=Date.now();for(const k of TRK){for(let i=1;i<=T[k];i++)own[k+':'+i]={p:0,at};if(T[k])eq[k]=T[k]}
+  const T=tiers(o),own={},eq={},at=Date.now();for(const k of TRK){for(let i=1;i<=T[k];i++)own[k+':'+i]={p:0,at,v:2};if(T[k])eq[k]=T[k]}
   put('members/'+o,{...m,shop:{own,eq}});RC={};
 }
 function shopBuy(k,i){
   const o=S.me,m=S.members[o];if(!m||!TRACKS[k]||!(i>=1&&i<=tmax(k))||!canAct())return;migrateShop();
   if(owns(o,k,i))return toast('이미 가진 물건이에요.');const pr=PRICE[k][i-1],g=GATE[k][i-1],L=prof(o).L,W=walletOf(o);
-  if(L<g)return toast(`Lv.${g} ${jo(rankOf(g),'이','가')} 되면 살 수 있어요.`);if(W.bal<pr)return toast(`${won(pr-W.bal)}이 더 필요해요.`);
-  confirmSheet(`${jo('‘'+tierName(o,k,i)+'’','을','를').replace(/’(을|를)$/,'’$1')} ${won(pr)}에 살까요? 사고 나면 ${won(W.bal-pr)} 남아요.`,'구매',()=>{const m2=S.members[o],sh=shopOf(o)||{own:{},eq:{}};put('members/'+o,{...m2,shop:{own:{...sh.own,[k+':'+i]:{p:pr,at:Date.now()}},eq:{...sh.eq,[k]:i}}});RC={};revealSheet(k,i)});
+  if(L<g)return toast(`Lv.${g} ‘${rankOf(g)}’부터 살 수 있어요.`);if(W.bal<pr)return toast(`${won(pr-W.bal)}이 부족해요.`);
+  confirmSheet(`${jo('‘'+tierName(o,k,i)+'’','을','를')} ${won(pr)}에 살까요? 사고 나면 ${won(W.bal-pr)} 남아요.`,'구매',()=>{const m2=S.members[o],sh=shopOf(o)||{own:{},eq:{}};put('members/'+o,{...m2,shop:{own:{...sh.own,[k+':'+i]:{p:pr,at:Date.now(),v:2}},eq:{...sh.eq,[k]:i}}});RC={};revealSheet(k,i)});
 }
 function shopEquip(k,i){
   const o=S.me,m=S.members[o];if(!m||!TRACKS[k]||!canAct())return;migrateShop();const sh=shopOf(o)||{own:{},eq:{}};
   if(i&&!sh.own[k+':'+i])return;put('members/'+o,{...S.members[o],shop:{own:sh.own,eq:{...sh.eq,[k]:i}}});RC={};toast(i?`${tierName(o,k,i)} 장착!`:`${TRACKS[k].n} 장착을 해제했어요.`);growSheet(k,o);
 }
+/* 칭호: 레벨 칭호(자동) + 모으는 칭호(조건 달성 → 하나 골라 이름 옆에) */
+function titleSheet(o){
+  o=o&&S.members[o]?o:S.me;const ro=o!==S.me||!S.canWrite,got=titlesOf(o),cur=(S.members[o]||{}).title,L=prof(o).L,p=tstat(o);
+  openSheet(`${shh(ro?`${esc(mname(o))} 님의 칭호`:'칭호')}
+<p class="lbl" style="margin-top:6px">레벨 칭호 · 레벨이 오르면 자동으로 바뀌어요</p>
+<div class="rkl noswipe">${RANKS.map(([a,n])=>`<span class="${L>=a?'on':''}${rankOf(L)===n?' cur':''}"><small>Lv.${a}</small>${esc(n)}</span>`).join('')}</div>
+<p class="lbl" style="margin-top:14px">모으는 칭호 ${got.length}/${BADGES.length}${ro?'':' · 하나를 골라 이름 옆에 달아요'}</p>
+<div class="ttg">${BADGES.map(b=>{const on=got.includes(b[0]),eq=cur===b[0]&&on;return`<button class="${on?'on':''}${eq?' eq':''}"${ro||!on?' disabled':''} data-act="ttlSet" data-v="${eq?'':b[0]}">${I.medal}<b>${esc(b[1])}</b><span>${esc(b[2])}</span>${eq?'<em>달고 있음</em>':''}</button>`}).join('')}</div>`);
+}
+function setTitle(id){const m=S.members[S.me];if(!m||!canAct())return;const b=BADGES.find(x=>x[0]===id);put('members/'+S.me,{...m,title:b?id:''});RC={};toast(b?`칭호 ${jo('‘'+b[1]+'’','을','를')} 달았어요.`:'칭호를 뗐어요.');titleSheet(S.me)}
 function maybeCelebrate(){
   if(!S.me||!S.ready.routines||!S.ready.members||!WIN.base||!WIN.base.ready)return;
   migrateShop();if($('#sheet .ov'))return;
+  /* 새로 열린 칭호 */
+  const got=titlesOf(S.me),tk='ttl.'+S.me,seen=(LS.get(tk)||'').split(',').filter(Boolean);
+  if(!LS.get(tk)){LS.set(tk,got.join(','));}
+  else{const nw=got.filter(x=>!seen.includes(x));if(nw.length){LS.set(tk,got.join(','));const b=BADGES.find(x=>x[0]===nw[0]);toast(`새 칭호 ${jo('‘'+b[1]+'’','을','를')} 얻었어요!${nw.length>1?` (외 ${nw.length-1}개)`:''} 홈 ‘칭호’에서 달 수 있어요.`)}}
   const L=prof(S.me).L,k='lv.'+S.me,prev=+LS.get(k)||0;
   if(!prev||L<prev){if(prev&&L<prev)toast(`레벨이 Lv.${L}로 떨어졌어요. 못 지킨 약속이나 방치한 똥 때문에 경험치가 깎였어요!`);LS.set(k,String(L));return}
   if(L===prev)return;
-  LS.set(k,String(L));const promo=rankOf(L)!==rankOf(prev),un=[];for(const x of TRK)for(let i=1;i<=tmax(x);i++){const g=GATE[x][i-1];if(g>prev&&g<=L)un.push([x,i])}
-  openSheet(`${shh(promo?`승진! ${esc(rankOf(L))}`:`Lv.${L} 레벨 업!`)}<div class="cel"><div class="celsc">${sceneSVG(S.me,{id:'cel',still:1,noVis:1})}</div><p class="lvb">Lv.${L}${L-prev>1?` (+${L-prev})`:''} · ${esc(rankOf(L))}</p>${promo?`<h2>일당 ${won(wageOf(L))}</h2><p class="mu">출석할 때마다 받아요. 전에는 ${won(wageOf(prev))}이었어요.</p>`:`<h2>내 돈 ${won(walletOf(S.me).bal)}</h2>`}</div>
-${un.length?`<p class="lbl" style="margin:10px 0 6px">새로 살 수 있게 된 물건</p><div class="gquick">${un.slice(0,6).map(([x,i])=>`<button data-act="grow" data-v="${x}">${TI[x]}<b>${esc(tierName(S.me,x,i))}</b><small>${won(PRICE[x][i-1])}</small></button>`).join('')}</div>`:''}
+  LS.set(k,String(L));const promo=rankOf(L)!==rankOf(prev),un=[];for(const x of ALLK)for(let i=1;i<=tmax(x);i++){const g=GATE[x][i-1];if(g>prev&&g<=L)un.push([x,i])}
+  openSheet(`${shh(promo?'새 레벨 칭호!':`Lv.${L} 레벨 업!`)}<div class="cel"><div class="celsc">${sceneSVG(S.me,{id:'cel',still:1,noVis:1})}</div><p class="lvb">Lv.${L}${L-prev>1?` (+${L-prev})`:''}</p><h2>${promo?`‘${esc(rankOf(L))}’`:esc(rankOf(L))}</h2><p class="mu">${promo?`출석 용돈이 ${won(wageOf(prev))} → ${won(wageOf(L))}로 올랐어요.`:`내 돈 ${won(walletOf(S.me).bal)}`}</p></div>
+${un.length?`<p class="lbl" style="margin:10px 0 6px">새로 살 수 있게 된 물건 ${un.length}개</p><div class="gquick">${un.slice(0,6).map(([x,i])=>`<button data-act="grow" data-v="${x}">${TRACKS[x].t[i-1][2]?`<span class="emj">${TRACKS[x].t[i-1][2]}</span>`:TI[x]}<b>${esc(tierName(S.me,x,i))}</b><small>${won(PRICE[x][i-1])}</small></button>`).join('')}</div>`:''}
 <div class="acts end"><button class="btn" data-act="grow">상점 가기</button><button class="btn pri" data-act="x">좋아요</button></div>`);
 }
 /* ---------- 출석 체크 ---------- */
@@ -1528,7 +1602,7 @@ function pickPic(){if(!canAct())return;upT={pic:1};const f=$('#file');f.value=''
 function picDel(){const m=S.members[S.me];if(!m||!canAct())return;const b={...m};delete b.pic;put('members/'+S.me,b);const pv=$('#picPv');if(pv)pv.innerHTML=av(S.me,'xl');toast('프로필 사진을 지웠어요.')}
 function viewHome(o){
   const f=fidNow(),me=S.members[o]||{},t=today(),days=Math.max(1,diff(ds(new Date(+me.joinedAt||Date.now())),t)+1),W=skyNow(),V=visOf(o),did=attOf(o,t);
-  let h=`<section class="cpl2"><button class="pav" data-act="picSet" aria-label="프로필 사진 바꾸기">${av(o,'xl')}<i>${I.cam}</i></button><div class="cpm"><p class="nm">${esc(mname(o))}</p><p class="dct2">루틴 <b>${days}</b>일째 하는 중</p></div><button class="attb${did?' on':''}" data-act="attOpen">${I.stamp}<span>${did?`<b>${attStreak(o)}일</b> 연속 출석`:'<b>출석 체크</b> +5 XP'}</span></button></section>`;
+  let h=`<section class="cpl2"><button class="pav" data-act="picSet" aria-label="프로필 사진 바꾸기">${av(o,'xl')}<i>${I.cam}</i></button><div class="cpm"><p class="nm">${esc(mname(o))}${titleTag(o)}</p><p class="dct2">루틴 <b>${days}</b>일째 하는 중</p></div><button class="attb${did?' on':''}" data-act="attOpen">${I.stamp}<span>${did?`<b>${attStreak(o)}일</b> 연속 출석`:'<b>출석 체크</b> +5 XP'}</span></button></section>`;
   h+=`<section class="scene">${sceneSVG(o,{bubble:1,id:'me',clean:1})}<span class="wx">${SSN[W.season]} · ${TODN[W.tod]}</span>${V.guests.length?`<span class="gnote">${esc(V.guests.map(x=>mname(x.from)).join(', '))} 님이 놀러 왔어요</span>`:''}</section>`;
   if(V.poops.length){const pen=V.poops.reduce((a,v)=>a+poopPen(v),0),mx=V.poops.reduce((a,v)=>Math.max(a,poopAge(v)),0),left=Math.max(0,Math.ceil((1-mx)*24));
     h+=`<section class="dirt${pen?' bad':''}">${I.poop}<div><b>똥 ${V.poops.length}개${pen?` · 명성 -${pen} XP 깎이는 중`:''}</b><p>${pen?(mx>=3?'벌레에 거미줄까지… 빨리 치우지 않으면 레벨이 떨어지고 모은 것들이 사라져요.':'하루에 1개당 -15씩 계속 깎여요. 치워도 이미 깎인 건 돌아오지 않아요.'):`${left}시간 안에 치우면 괜찮아요. 똥을 눌러 하나씩 치울 수도 있어요.`}</p></div><button class="btn sm${pen?' pri':''}" data-act="vClean">모두 치우기</button></section>`}
@@ -1833,7 +1907,7 @@ function goalUndo(id){
 }
 function xpHelp(){
   const p=prof(S.me),L=p.L,nx=lvNeed(L+1);
-  openSheet(`${shh('경험치(XP)는 이렇게 쌓여요')}<p class="note" style="margin-top:4px">경험치가 쌓이면 레벨(직급)이 올라요. <b>경험치 1 = ${XP_WON}만 원</b>도 함께 벌고, 출석하면 <b>직급별 일당</b>(지금 ${won(wageOf(L))})도 받아요. 돈으로 꾸미기 상점에서 차·집·옷·재테크·가족·여행 물건을 사요. 비싼 물건은 직급 조건도 있어요.</p><p class="note"><b>약속 경험치는 친구가 결재(승인)해야 들어와요.</b> 친구가 승인하지 않아도 다음 날 오후 3시가 지나면 자동으로 들어와요. 친구가 ‘재인증 요청’한 약속은 다시 인증할 때까지 빠져요.</p><div class="xpt">${XPR.map(([n,v,k])=>`<div${typeof v==='number'&&v<0?' class="neg"':''}><span>${esc(n)}</span><b>${typeof v!=='number'?esc(v):k==='cap'?v:(v>0?'+':'')+v}</b></div>`).join('')}</div>${p.wait?`<p class="note">지금 결재 대기 중인 경험치 <b>+${p.wait} XP</b></p>`:''}${p.penT?`<p class="note">지금까지 못 지킨 약속으로 <b>−${p.penT} XP</b> 깎였어요.</p>`:''}${p.loss||p.pen?`<p class="note">방치한 똥 때문에 ${p.pen?`지금 명성 -${p.pen} 깎이는 중`:''}${p.pen&&p.loss?', ':''}${p.loss?`지금까지 -${p.loss} 날아갔어요`:''}.</p>`:''}<div class="xpn"><span class="lvb">Lv.${L}</span><span>지금 <b>${p.xp.toLocaleString()} XP</b> · 다음 단계까지 <b>${(nx-p.xp).toLocaleString()} XP</b></span></div><div class="acts end"><button class="btn" data-act="grow">꾸미기 상점</button><button class="btn pri" data-act="x">알겠어요</button></div>`);
+  openSheet(`${shh('경험치(XP)는 이렇게 쌓여요')}<p class="note" style="margin-top:4px">경험치가 쌓이면 레벨이 오르고 <b>레벨 칭호</b>(지금 ‘${esc(rankOf(L))}’)가 바뀌어요. <b>경험치 1 = ${XP_WON}만 원</b>도 함께 벌고, 출석하면 레벨 칭호만큼 <b>출석 용돈</b>(지금 ${won(wageOf(L))})도 받아요. 돈으로 꾸미기 상점에서 차·집·옷부터 펫·간식·탈것·하늘까지 100개 물건을 사요. 비싼 물건은 필요한 레벨이 있어요.</p><p class="note"><b>약속 경험치는 친구가 결재(승인)해야 들어와요.</b> 친구가 승인하지 않아도 다음 날 오후 3시가 지나면 자동으로 들어와요. 친구가 ‘재인증 요청’한 약속은 다시 인증할 때까지 빠져요.</p><div class="xpt">${XPR.map(([n,v,k])=>`<div${typeof v==='number'&&v<0?' class="neg"':''}><span>${esc(n)}</span><b>${typeof v!=='number'?esc(v):k==='cap'?v:(v>0?'+':'')+v}</b></div>`).join('')}</div>${p.wait?`<p class="note">지금 결재 대기 중인 경험치 <b>+${p.wait} XP</b></p>`:''}${p.penT?`<p class="note">지금까지 못 지킨 약속으로 <b>−${p.penT} XP</b> 깎였어요.</p>`:''}${p.loss||p.pen?`<p class="note">방치한 똥 때문에 ${p.pen?`지금 명성 -${p.pen} 깎이는 중`:''}${p.pen&&p.loss?', ':''}${p.loss?`지금까지 -${p.loss} 날아갔어요`:''}.</p>`:''}<div class="xpn"><span class="lvb">Lv.${L}</span><span>지금 <b>${p.xp.toLocaleString()} XP</b> · 다음 단계까지 <b>${(nx-p.xp).toLocaleString()} XP</b></span></div><div class="acts end"><button class="btn" data-act="grow">꾸미기 상점</button><button class="btn pri" data-act="x">알겠어요</button></div>`);
 }
 function memberForm(first){
   const me=S.me&&S.members[S.me],used=Object.values(S.members).map(m=>m&&m.color);
@@ -2040,6 +2114,8 @@ document.addEventListener('click',e=>{
     case'shBuy':shopBuy(v,+el.dataset.i);break;
     case'shEq':shopEquip(v,+el.dataset.i);break;
     case'shPv':growSheet(v,o,+el.dataset.i);break;
+    case'titles':titleSheet(o);break;
+    case'ttlSet':setTitle(v);break;
     case'gPin':growSheet(v);break;
     case'attOpen':attSheet();break;
     case'jPub':{const dd=el.dataset.d;if(!PJ()){toast('이 기기에서는 일기 공개 범위를 바꿀 수 없어요.');break}const was=jPub(S.me,dd);writeJ(dd,doc=>{doc.pub=!was}).then(ok=>{if(ok)toast(was?'이제 나만 볼 수 있어요.':'친구에게 공개했어요. 친구가 읽고 댓글을 달 수 있어요.')});break}
