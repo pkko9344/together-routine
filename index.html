@@ -957,6 +957,10 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pri)!imp
 .scn .bln.new .bbo{fill:#ff4d4d}
 .ithp img{position:relative;image-rendering:crisp-edges;image-rendering:pixelated;margin-top:-6px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
 .shi:not(.own).lk .ithp img{filter:grayscale(.85);opacity:.55}
+.scn .bfly{animation:bfly 9s ease-in-out infinite alternate}@keyframes bfly{25%{transform:translate(calc(var(--dx) * .5),-18px)}50%{transform:translate(var(--dx),4px)}75%{transform:translate(calc(var(--dx) * .3),-10px)}100%{transform:translate(calc(var(--dx) * -.4),-4px)}}
+.scn .bf1{animation:fa .3s steps(1,end) infinite}.scn .bf0{animation:fb .3s steps(1,end) infinite}
+.scn .ffly{fill:#fff6a0;animation:ffly 2.4s steps(4,end) infinite}@keyframes ffly{0%{opacity:0;transform:translate(0,0)}50%{opacity:1;transform:translate(6px,-8px)}100%{opacity:0;transform:translate(12px,0)}}
+@media (prefers-reduced-motion:reduce){.scn .bfly,.scn .ffly,.scn .bf0,.scn .bf1{animation:none}}
 /* 도트 날씨 */
 .scn .fx rect{transform:translateY(var(--y,0px));animation:fall linear infinite}.scn .fxT rect{animation-name:fallT}
 .scn .fx.snow rect{fill:#fff}.scn .fx.petal rect{fill:#ffb8cc}.scn .fx.leafF rect{fill:#f2a54a}
@@ -2114,11 +2118,13 @@ function sceneSVG(o,opt){
       if(fam>=4){const[px,py]=Pp.partner,bf=m.partner==='bf',wed=fam>=5;zp(py,pxShadow(px,py,15)+`<g class="idle" transform="translate(${px} ${py})">${pxCharSVG(o,{night:nt,fo:null,noEmo:1,frames:[pose==='cheer'?'cheer':'st'],hair:bf?'short':'long',skirt:!bf,veil:wed&&!bf,bow:wed&&bf,T:{}})}</g>`)}
       if(fam>=6){const[px,py]=Pp.kid,dau=m.kid==='daughter';zp(py,pxShadow(px,py,11)+`<g class="idle" transform="translate(${px} ${py})">${pxCharSVG(o,{night:nt,fo:null,noEmo:1,kid:1,frames:[pose==='stand'?'st':'wave'],hair:dau?'':'short',pony:dau,skirt:dau,T:{}})}</g>`)}
       if(VFm.e)zp(Pp.famE[1],pxShadow(Pp.famE[0],Pp.famE[1],14)+pxAt(pxEmoji(VFm.e,18,nt),Pp.famE[0],Pp.famE[1],'pet'));
+      {const am=pxAmbient(W,WD,TT,nt);if(am)Z.push([276,am])}
       if(S.walk&&S.walk.map===o)Z.push([S.walk.y,walkerSVG(o)]);
       Z.push([GBY,`<g data-z="${GBY}">${goalBoard(o)}</g>`]);
       const fw=fwalkerSVG(o,pose);if(fw)Z.push([FW.y,fw]);
       const BL=balloonsAt(o).slice().sort((a,b)=>wcl(a.pos.wy)-wcl(b.pos.wy));for(const B of BL)Z.push([wcl(B.pos.wy),balloonBase(B)]);
       g+=`<g id="wz">${Z.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')}</g>`;
+      g+=pxCritters(W,WD,TT);
       g+=`<g id="wbl">${BL.map(balloonSVG).join('')}</g><g id="wbb">${wBubLayer(o)}</g>`}}
   /* 방치 흔적: 먹구름·거미줄·벌레 */
   if(dl>=3)g+=`<rect class="gloom" x="0" y="${TT?-140:12}" width="${WW}" height="${TT?680:244}" style="opacity:${dl>=4?.34:.2}"/>${web(0)}${web(360,1)}`;
@@ -2135,6 +2141,18 @@ function sceneSVG(o,opt){
   const hk=opt.pv||opt.hl||(opt.tv&&opt.tv[0]);if(hk&&T[hk]){const[hx0,hy0]=hlPos(hk,T[hk]),ty=Math.max(14,hy0-40);g+=`<g class="hl"><circle cx="${hx0}" cy="${hy0}" r="24"/><rect x="${hx0-18}" y="${ty}" width="36" height="14" rx="7"/><text x="${hx0}" y="${ty+10.5}" text-anchor="middle">NEW</text></g>`}
   return`<svg class="scn pxs${opt.crop?' thm':''}" viewBox="${opt.crop?opt.crop.join(' '):WD?`${camX(o).toFixed(1)} -120 360 640`:TT?'0 -120 360 640':'0 12 360 244'}"${WD?' id="wsvg"':''}${TT?' preserveAspectRatio="xMidYMax slice"':''} role="img" aria-label="${esc(mname(o))}의 캐릭터: Lv.${L} ${esc(rankOf(L))}, ${SSN[W.season]} ${TODN[W.tod]}">${g}</svg>`;
 }
+/* 풍선(도트): 말풍선 위에 떠 있는 동그란 풍선 */
+function pxBalloon(me,night){return pxMake('bal:'+(me?1:0),14,18,(x)=>{const c=me?'#ff7f9e':'#5fb0ff';pE(x,7,7,6.5,7.2,c);pE(x,6,6,5,5.6,lt(c,.18));pR(x,3,3,2,3,'#ffffff');pD(x,5,2,'#ffffff');pR(x,9,10,2,2,dk(c,.12));pP(x,[[5,15],[9,15],[7,13]],dk(c,.2));pR(x,6,15,3,1,dk(c,.3))},{night:night?3:0})}
+/* 마당의 작은 생명: 낮엔 나비, 여름·가을 밤엔 반딧불, 겨울엔 눈사람 */
+function pxButterfly(c,fr){return pxMake('bf:'+c+':'+fr,9,7,(x)=>{if(fr){pE(x,2.5,3,2.2,2.6,c);pE(x,6.5,3,2.2,2.6,c);pR(x,1,1,2,1,lt(c,.4))}else{pE(x,2.8,3.4,1.6,2.4,c);pE(x,6.2,3.4,1.6,2.4,c)}pR(x,4,1,1,5,'#3a2a3a');pD(x,3,0,'#3a2a3a');pD(x,5,0,'#3a2a3a')})}
+function pxSnowman(night){return pxMake('snowman',18,26,(x)=>{pC(x,9,19,7,'#ffffff');pC(x,9,9,5.2,'#ffffff');pR(x,12,15,4,8,'#dfe7f6');pR(x,11,5,2,8,'#e8eef9');pR(x,7,8,1,1,'#2b2321');pR(x,10,8,1,1,'#2b2321');pP(x,[[9,10],[13,11],[9,12]],'#ff8a3d');pR(x,4,13,10,2,'#ef5a4f');pR(x,11,14,2,4,'#ef5a4f');pR(x,5,0,8,4,'#3a3050');pR(x,3,4,12,1,'#3a3050');pD(x,9,17,'#2b2321');pD(x,9,20,'#2b2321');pL(x,2,15,-2,11,'#8a6a4a');pL(x,16,15,20,11,'#8a6a4a')},{night:night?2:0})}
+function pxAmbient(W,WD,TT,night){if(!TT)return'';const s=W.season;let g='';
+  if(s==='winter')g+=`<g data-z="276">${pxShadow(586,276,16)}${pxAt(pxSnowman(night),586,276)}</g>`;
+  return g}
+function pxCritters(W,WD,TT){if(!TT)return'';const s=W.season,nt=W.tod==='evening'||W.tod==='night';let g='';
+  if(!nt&&s!=='winter'){const C=['#ffd23f','#ff9fbf','#9fd3ff'];[[120,300],[260,350],[420,320],[560,360],[650,300]].slice(0,WD?5:2).forEach(([x,y],i)=>{const c=C[i%3];g+=`<g class="bfly" style="animation-delay:-${i*2.3}s;--dx:${i%2?-40:40}px"><g transform="translate(${x} ${y})">${pxAt(pxButterfly(c,0),0,0,'bf0')}${pxAt(pxButterfly(c,1),0,0,'bf1')}</g></g>`})}
+  if(nt&&(s==='summer'||s==='autumn'))[[80,330],[180,290],[300,360],[420,300],[520,340],[640,310],[700,370],[240,400]].slice(0,WD?8:4).forEach(([x,y],i)=>{g+=`<rect class="ffly" x="${x}" y="${y}" width="3" height="3" style="animation-delay:-${(i*.9).toFixed(1)}s"/>`});
+  return g}
 /* ---------- 홈: 막대 인간과 성장 코스 ---------- */
 /* 지금 시각 → 하늘 (새벽·아침·낮·노을·저녁·밤), 지금 달 → 계절 */
 function skyNow(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,m=d.getMonth()+1;
@@ -3181,6 +3199,7 @@ const WLAY={partner:[58,370],kid:[102,376],famE:[22,384],pet:[146,396],pic:[292,
 function wObsOf(o){return memo('wob'+o,()=>{const T=tiers(o),L=[],has=k=>T[k]&&TRACKS[k]&&TRACKS[k].t[T[k]-1],VF=vis('fam',T.fam),fam=VF.b||0,P=WLAY,at=(p,rx,ry,low)=>L.push({x:p[0],y:p[1],rx,ry,low:!!low});
   if(has('pet'))at(P.pet,18,9,1);if(fam>=4)at(P.partner,26,12);if(fam>=6)at(P.kid,16,9);if(VF.e)at(P.famE,18,9,1);
   if(has('snack'))at(P.pic,40,11,1);
+  if(skyNow().season==='winter')at([586,276],14,7);
   if(has('deco'))at(P.deco,T.deco>=5?30:16,T.deco>=5?11:8,T.deco<5);if(has('hobby'))at(P.hobby,16,8,1);if(has('ride'))at(P.ride,28,10);
   L.push({x:GBX,y:GBY,rx:56,ry:8});
   return L})}
@@ -3300,9 +3319,9 @@ function balloonsAt(o){return memo('bln'+o,()=>{const seen=chatSeen();return Obj
 /* 풍선: 말뚝·줄은 그 자리 깊이에(앞사람에 가려요), 풍선은 머리 위 높이 떠서 위 층에 */
 function balloonGeo(B){const m=B.last,x=Math.min(WWD-20,Math.max(20,+B.pos.wx||320)),y=wcl(B.pos.wy),t=String(m.text||''),tx=t.length>9?t.slice(0,8)+'…':t,w=Math.round(Math.max(44,tx.length*10+20)),me=m.from===S.me;
   return{m,x,y,t,tx,w,h:22,by:-156,me,tf:`translate(${x.toFixed(1)} ${y.toFixed(1)})`,cls:`bln${me?' me':''}${B.unread?' new':''}`,act:`data-act="chatOpen" data-id="${esc(B.tid)}"`,dl:((+B.pos.at||0)%3000/1000).toFixed(2)}}
-function balloonBase(B){const G=balloonGeo(B),ky=G.by+G.h+6;return`<g class="${G.cls}" data-z="${G.y.toFixed(1)}" ${G.act} transform="${G.tf}" shape-rendering="crispEdges">${pxShadow(0,0,7)}<rect class="bpeg2" x="-2" y="-8" width="4" height="8"/>${(()=>{let st="";for(let y=-8,i=0;y>ky;y-=12,i++){const h0=Math.min(12,y-ky);st+=`<rect class="bst3" x="${i%2?1:-1}" y="${y-h0}" width="2" height="${h0}"/>`}return st})()}<text class="pxt bnm2" x="0" y="14" text-anchor="middle">${esc(mname(G.m.from).slice(0,6))}</text></g>`}
+function balloonBase(B){const G=balloonGeo(B),ky=G.by+G.h+6;return`<g class="${G.cls}" data-z="${G.y.toFixed(1)}" ${G.act} transform="${G.tf}" shape-rendering="crispEdges">${pxShadow(0,0,7)}<rect class="bpeg2" x="-2" y="-8" width="4" height="8"/>${(()=>{let st="";for(let y=-8,i=0;y>ky;y-=12,i++){const h0=Math.min(12,y-ky);st+=`<rect class="bst3" x="${i%2?1:-1}" y="${y-h0}" width="2" height="${h0}"/>`}return st})()}</g>`}
 function balloonSVG(B){const G=balloonGeo(B),{w,h,by}=G,ky=by+h,x0=-Math.round(w/2);
-  return`<g class="${G.cls}" ${G.act} role="button" aria-label="말풍선: ${esc(G.t)}" transform="${G.tf}" shape-rendering="crispEdges"><g class="bfl" style="animation-delay:-${G.dl}s"><rect class="bhit" x="${x0-6}" y="${by-8}" width="${w+12}" height="${h+22}"/><path class="bbo" d="M${x0+4} ${by}h${w-8}v2h2v2h2v${h-8}h-2v2h-2v2H${x0+4}v-2h-2v-2h-2V${by+4}h2v-2h2Z"/><path class="bbd2" d="M${x0+4} ${by+2}h${w-8}v2h2v${h-8}h-2v2H${x0+4}v-2h-2V${by+4}h2Z"/><rect class="bgl2" x="${x0+5}" y="${by+4}" width="6" height="2"/><rect class="bgl2" x="${x0+4}" y="${by+6}" width="2" height="4"/><path class="bkn2" d="M-4 ${ky}h8v2h-2v2h-4v-2h-2Z"/><text class="pxt btx" x="0" y="${by+15}" text-anchor="middle">${esc(G.tx)}</text>${B.n>1?`<rect class="bcnt2" x="${w/2-10}" y="${by-6}" width="16" height="12"/><text class="pxt bcnt3" x="${w/2-2}" y="${by+3}" text-anchor="middle">${B.n}</text>`:''}${B.unread?`<rect class="bdot2" x="${x0-2}" y="${by-4}" width="8" height="8"/>`:''}</g></g>`;
+  return`<g class="${G.cls}" ${G.act} role="button" aria-label="말풍선: ${esc(G.t)}" transform="${G.tf}" shape-rendering="crispEdges"><g class="bfl" style="animation-delay:-${G.dl}s"><rect class="bhit" x="${x0-6}" y="${by-40}" width="${w+12}" height="${h+54}"/>${pxAt(pxBalloon(G.me,isNt()),0,by+1)}<path class="bbo" d="M${x0+4} ${by}h${w-8}v2h2v2h2v${h-8}h-2v2h-2v2H${x0+4}v-2h-2v-2h-2V${by+4}h2v-2h2Z"/><path class="bbd2" d="M${x0+4} ${by+2}h${w-8}v2h2v${h-8}h-2v2H${x0+4}v-2h-2V${by+4}h2Z"/><rect class="bgl2" x="${x0+5}" y="${by+4}" width="6" height="2"/><rect class="bgl2" x="${x0+4}" y="${by+6}" width="2" height="4"/><path class="bkn2" d="M-4 ${ky}h8v2h-2v2h-4v-2h-2Z"/><text class="pxt btx" x="0" y="${by+15}" text-anchor="middle">${esc(G.tx)}</text>${B.n>1?`<rect class="bcnt2" x="${w/2-10}" y="${by-6}" width="16" height="12"/><text class="pxt bcnt3" x="${w/2-2}" y="${by+3}" text-anchor="middle">${B.n}</text>`:''}${B.unread?`<rect class="bdot2" x="${x0-2}" y="${by-4}" width="8" height="8"/>`:''}</g></g>`;
 }
 /* 답장 풍선 자리: 그 집 마당의 빈 곳 */
 function bSpot(o){const taken=balloonsAt(o).map(b=>({x:+b.pos.wx||0,y:+b.pos.wy||0})),ob=[...wObsOf(o),{x:180,y:350,rx:46,ry:24}];let best=null;
