@@ -257,7 +257,7 @@ div.lined{white-space:pre-wrap;min-height:calc(var(--lh) * 3)!important}
 </style>
 
 <style>
-.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--ln);padding:4px 6px calc(4px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--ln);padding:4px 4px calc(4px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
 .bnav button{min-height:54px;border-radius:14px;color:light-dark(#b3b0aa,#77757a);display:grid;justify-items:center;align-content:center;gap:2px;font-size:11px;position:relative;white-space:nowrap}
 .bnav button svg.i{width:25px;height:25px;stroke-width:1.7}
 .bnav button.on{color:var(--ink);font-weight:700}.bnav button.on svg.i{stroke-width:2.1}
@@ -556,6 +556,25 @@ button.gl{width:100%;text-align:left}.gl .glh{align-items:center}.gl .meter i{ba
 .gcl{display:flex;gap:10px;align-items:center}.gcl>div{display:grid;gap:2px}.gcl .mu{font-size:12.5px}
 .gcph{width:64px;height:64px;border-radius:12px;overflow:hidden;border:1px solid var(--ln);display:grid;place-items:center;font-size:10px;color:var(--mu);background:var(--bg);flex:none}.gcph img{width:100%;height:100%;object-fit:cover}
 
+/* 결재함 */
+.bnav .badge.num{width:auto;height:auto;min-width:17px;padding:2px 5px;top:4px;right:calc(50% - 22px);border-radius:999px;font-size:10px;font-weight:800;line-height:13px;color:#fff;text-align:center}
+.aph{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px}.aph .cap{font-size:16px;margin-top:2px}.aph .btn small{display:block;margin-top:1px}
+.sm2{font-size:12.5px;line-height:1.5}
+.aplbl{margin:18px 4px 8px;font-size:13px;font-weight:700;color:var(--mu)}
+.apd{padding:14px;display:grid;gap:10px;margin-bottom:10px}
+.apdh{display:flex;align-items:center;gap:8px;min-width:0}.apdh>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.apdh .mu{font-size:12.5px;white-space:nowrap}.apdh .sp{flex:1}
+.apx{font-family:var(--serif);font-size:18px;color:var(--pri);white-space:nowrap}
+.apr{display:grid;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.apri{display:grid;grid-template-columns:62px minmax(0,1fr) auto auto;gap:8px;align-items:center;min-height:44px;padding:4px 10px;border-bottom:1px solid var(--ln);font-size:14px}.apri:last-child{border-bottom:0}
+.apri .thumb{width:34px;height:34px}.apri .lnk{font-size:12px;color:var(--seal);white-space:nowrap}
+.apst{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--mu);white-space:nowrap}.apst svg.i{width:14px;height:14px;stroke-width:2.6}
+.apri.ok .apst{color:var(--acc)}.apri.no .aptt{color:var(--mu)}.apri.off{opacity:.6}.apri.rt .apst{color:var(--seal)}
+.aptt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.chips.sm .chip{min-height:34px;padding:0 12px;font-size:13px}
+.apmy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:6px 0;border-bottom:1px solid var(--ln);font-size:14px}.apmy:last-child{border-bottom:0}.apmy b{font-family:var(--serif);color:var(--pri)}.apmy .mu{grid-column:1/-1;font-size:12px}
+.aph2{margin-top:14px}.aph2 summary{font-size:13px;font-weight:700;color:var(--mu);padding:6px 4px;cursor:pointer}
+.apnone{display:grid;justify-items:center;gap:8px;text-align:center;color:var(--mu)}.apnone svg.i{width:34px;height:34px;stroke-width:1.5}
+
 #fbgate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);padding:24px}
 #fbgate[hidden]{display:none}
 #fbgate .fbg{width:min(360px,100%);display:grid;justify-items:center;gap:10px;text-align:center}
@@ -616,6 +635,7 @@ I.flame=sv('<path d="M12 21.2c-3.7 0-6.4-2.7-6.4-6.2 0-3.3 2.3-5.2 3.7-7.6.4 1.9
 I.timer=sv('<circle cx="12" cy="13.2" r="7.6"/><path d="M12 13.2V9.4M9.8 2.8h4.4M18.4 6.4l1.4-1.4"/>');
 I.play=sv('<path d="M8 5.8v12.4L18 12z"/>');I.pause=sv('<path d="M9 6v12M15 6v12"/>');I.goal=sv('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>');
 I.poke=sv('<path d="M8.2 13.2V5.4a1.6 1.6 0 013.2 0v5.4M11.4 10.6V4.2a1.6 1.6 0 013.2 0v6.4M14.6 10.6V6.4a1.6 1.6 0 013.2 0v7.4c0 4.2-2.7 7.2-6.7 7.2-2.7 0-4.4-1.3-5.8-3.5l-2.5-4a1.5 1.5 0 012.5-1.7l1.5 2.1"/>');
+I.stamp=sv('<circle cx="12" cy="5.2" r="2.4"/><path d="M10.6 7.6h2.8l1.1 4.2h-5z"/><rect x="4.5" y="11.8" width="15" height="4.2" rx="1.4"/><path d="M6 20h12"/>');
 I.shield=sv('<path d="M12 3l7 3v5.5c0 4.4-3 7.8-7 9.5-4-1.7-7-5.1-7-9.5V6z"/><path d="M8.6 12l2.3 2.3 4.6-4.8"/>');
 I.home=sv('<path d="M4 11.2L12 4.5l8 6.7"/><path d="M6.2 9.6V19.5h11.6V9.6"/><path d="M10 19.5v-5h4v5"/>');
 I.car=sv('<path d="M3.5 16v-3.6l2.2-4.6h12.6l2.2 4.6V16z"/><path d="M3.5 12.4h17"/><circle cx="7.4" cy="16.6" r="1.7"/><circle cx="16.6" cy="16.6" r="1.7"/>');
@@ -667,8 +687,8 @@ const REP={daily:'매일',weekdays:'평일',weekends:'주말',week:'요일 선�
 const MOODS=['평온','집중','버거움','뿌듯'];
 const QUOTES=[['천 리 길도 한 걸음부터 시작된다.','노자, 『도덕경』'],['배우고 때때로 익히면 또한 기쁘지 아니한가.','공자, 『논어』'],['아는 사람은 좋아하는 사람만 못하고, 좋아하는 사람은 즐기는 사람만 못하다.','공자, 『논어』'],['세 사람이 길을 가면 그중에 반드시 나의 스승이 있다.','공자, 『논어』'],['느린 것을 두려워하지 말고, 멈추는 것을 두려워하라.','중국 속담'],['일곱 번 넘어져도 여덟 번 일어난다.','일본 속담'],['물방울이 바위를 뚫는다.','고사성어 수적천석'],['도끼를 갈아 바늘을 만든다.','고사성어 마부작침'],['빨리 가려면 혼자 가고, 멀리 가려면 함께 가라.','아프리카 속담'],['쇠는 쇠로 날카로워지고, 사람은 친구로 다듬어진다.','『잠언』 27장 17절 (의역)'],['우리는 현실보다 상상 속에서 더 자주 괴로워한다.','세네카'],['삶이 짧은 것이 아니라, 우리가 많은 시간을 낭비하는 것이다.','세네카, 『인생의 짧음에 관하여』'],['앞길을 막는 장애물이 곧 길이 된다.','마르쿠스 아우렐리우스, 『명상록』'],['좋은 사람이 어떠해야 하는지 논하지 말고, 그런 사람이 되어라.','마르쿠스 아우렐리우스, 『명상록』'],['먼저 어떤 사람이 되고 싶은지 스스로에게 말하라. 그리고 해야 할 일을 하라.','에픽테토스'],['자기 자신을 다스리지 못하는 사람은 자유롭지 않다.','에픽테토스'],['잘 말하는 것보다 잘 해내는 것이 낫다.','벤저민 프랭클린'],['잃어버린 시간은 다시 찾을 수 없다.','벤저민 프랭클린'],['살아야 할 이유가 있는 사람은 거의 어떤 상황도 견딜 수 있다.','프리드리히 니체'],['천재는 1%의 영감과 99%의 노력으로 이루어진다.','토머스 에디슨'],['나무를 심기 가장 좋은 때는 20년 전이었다. 두 번째로 좋은 때는 지금이다.','중국 속담'],['로마는 하루아침에 이루어지지 않았다.','서양 속담'],['고생 끝에 낙이 온다.','고사성어 고진감래'],['어리석어 보여도 꾸준히 하면 산도 옮긴다.','고사성어 우공이산'],['시작이 반이다.','한국 속담'],['규율은 목표와 성취를 잇는 다리다.','짐 론']];
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const TABS=['home','today','sum','journal','friend'];
-const TABL={home:['홈',I.home],today:['하루',I.check2],sum:['정리',I.cal],journal:['일기',I.pen],friend:['친구',I.ppl]};
+const TABS=['home','today','sum','journal','ap','friend'];
+const TABL={home:['홈',I.home],today:['하루',I.check2],sum:['정리',I.cal],journal:['일기',I.pen],ap:['결재',I.stamp],friend:['친구',I.ppl]};
 const FSUB=[['today','하루'],['sum','정리'],['journal','일기']];
 
 const S={db:null,user:null,sample:null,assets:null,me:null,pid:null,canWrite:true,noDb:false,slow:false,err:'',
@@ -883,7 +903,7 @@ function renderTop(){
 }
 function renderNav(){
   const f=fidNow(),dot=f&&lastAct(f)>(+LS.get('seen.'+f)||0)&&S.tab!=='friend';
-  setHTML($('#bnav'),TABS.map(k=>`<button class="${S.tab===k?'on':''}" data-act="tab" data-tab="${k}">${TABL[k][1]}<span>${TABL[k][0]}</span>${k==='friend'&&dot?'<i class="badge"></i>':''}</button>`).join(''));
+  setHTML($('#bnav'),TABS.map(k=>`<button class="${S.tab===k?'on':''}" data-act="tab" data-tab="${k}">${TABL[k][1]}<span>${TABL[k][0]}</span>${k==='friend'&&dot?'<i class="badge"></i>':''}${k==='ap'&&apList().n?`<i class="badge num">${apList().n>9?'9+':apList().n}</i>`:''}</button>`).join(''));
 }
 function emptyMain(){
   const msg=S.noDb?'구글로 로그인하면 나만의 약속 수첩을 시작할 수 있어요.':S.ready.members?'이름을 정하면 바로 시작할 수 있어요.':'수첩을 펼치는 중…';
@@ -965,6 +985,39 @@ function item(o,d,r,ro){
   else if(ro&&S.me&&S.canWrite&&(s==='done'||(mu&&nd)))h+=`<div class="acts"><button class="btn sm ok" data-act="stamp" data-k="${esc(key)}" data-v="ok">인정</button><button class="btn sm warn" data-act="stamp" data-k="${esc(key)}" data-v="retry">재인증 요청</button></div>`;
   else if(ro&&s!=='done'&&!(mu&&nd))h+=`<p class="mu" style="font-size:13px">${s==='rest'?'휴식으로 정했어요.':s==='excl'?'제외했어요.':fut?'아직 예정된 약속이에요.':'아직 체크하지 않았어요.'}</p>`;
   return h+thread(key,ro?'응원이나 한마디':'친구에게 한마디')+'</div>';
+}
+/* ---------- 결재함: 친구 하루 기록·목표 인증·보상 정하기를 한곳에서 ---------- */
+function apList(){return memo('apl',()=>{const t=today(),days=[],goals=[],rw=[];
+  for(const p of others()){for(const d of[add(t,-1),t]){const C=dayCredit(p.id,d);if(C.wait&&!C.auto)days.push({o:p.id,d,C})}
+    for(const g of gOf(p.id)){const G=gState(g);if(G.st==='wait')goals.push({g,G});else if(!G.st&&!G.xp)rw.push({g,G})}}
+  return{days,goals,rw,n:days.length+goals.length+rw.length,xp:days.reduce((a,x)=>a+x.C.wait,0)}})}
+const RWX=[50,100,200,300,500];
+const rwChips=(g,G)=>`<div class="chips sm">${RWX.map(n=>`<button type="button" class="chip${G.xp===n?' on':''}" data-act="gRw" data-id="${esc(g.id)}" data-v="${n}">${n}</button>`).join('')}</div>`;
+function apItems(o,d){
+  return dueOf(o,d).map(r=>{const s=rs(o,d,r),q=isQuit(r),c=chk(o,d,r.id)||{},SP=rSteps(r),nd=sdOf(c,SP.length).filter(Boolean).length,rt=retried(o,d,r),key=`chk:${o}_${d}_${r.id}`,ok=s==='done'||(isMulti(r)&&nd>0);
+    const lab=s==='rest'?'휴식':s==='excl'?'제외':q?(s==='slip'?'했어요':'참음'):isMulti(r)&&s!=='done'?`${nd}/${SP.length}`:s==='done'?'완료':'못 함';
+    const cls=rt?'rt':s==='rest'||s==='excl'?'off':ok&&!(q&&s==='slip')?'ok':'no';
+    return`<div class="apri ${cls}"><span class="apst">${cls==='ok'?I.check:''}${esc(lab)}</span><span class="aptt">${esc(r.title)}</span>${ok&&c.ph?imgTag(c.ph,'thumb'):''}${rt?'<span class="tag warn">재인증 요청함</span>':ok&&!q&&S.canWrite?`<button class="lnk" data-act="stamp" data-k="${esc(key)}" data-v="retry">재인증 요청</button>`:''}</div>`}).join('');
+}
+function viewAp(){
+  const A=apList(),t=today();let h='';
+  h+=`<section class="card aph"><div><p class="lbl">결재함</p><p class="cap">${A.n?`결재할 일 <b>${A.n}건</b>${A.xp?` · 하루 기록 합계 <b>+${A.xp} XP</b>`:''}`:'지금은 결재할 일이 없어요'}</p><p class="mu sm2">친구가 승인하지 않아도 다음 날 오후 3시가 지나면 하루 기록은 자동 반영돼요.</p></div>${A.days.length>1&&S.canWrite?`<button class="btn pri" data-act="apAll">하루 기록 모두 승인<small>+${A.xp} XP</small></button>`:''}</section>`;
+  if(A.days.length){h+=`<p class="aplbl">하루 기록 ${A.days.length}</p>`;
+    for(const x of A.days){const C=x.C,br=[C.base?'약속 '+C.base:'',C.ph?'사진 '+C.ph:'',C.bonus?'모두 지킴 '+C.bonus:'',C.fm?'집중 '+C.fm:''].filter(Boolean).join(' · ');
+      h+=`<section class="card apd"><div class="apdh">${av(x.o,'sm')}<b>${esc(mname(x.o))}</b><span class="mu">${x.d===t?'오늘':'어제'} · ${md(x.d)}</span><span class="sp"></span><b class="apx">+${C.wait} XP</b></div><div class="apr">${apItems(x.o,x.d)}</div><p class="mu sm2">${br}${C.got?` · 이미 승인 ${C.got}`:''}${C.raw>C.x?` · 하루 최대 ${XP_DAY_CAP}`:''} · ${apWhen(x.d)} 자동 반영</p><div class="acts end"><button class="btn sm" data-act="apOpen" data-o="${esc(x.o)}" data-d="${x.d}">기록 자세히</button>${S.canWrite?`<button class="btn pri sm" data-act="apDay" data-o="${esc(x.o)}" data-d="${x.d}">승인 +${C.wait}</button>`:''}</div></section>`}}
+  if(A.goals.length){h+=`<p class="aplbl">목표 달성 인증 ${A.goals.length}</p>`;
+    for(const{g,G}of A.goals)h+=`<section class="card apd"><div class="apdh">${av(g.owner,'sm')}<b>${esc(mname(g.owner))}</b><span class="mu">목표 달성 인증</span></div><div class="gcl">${G.cl&&G.cl.ph?imgTag(G.cl.ph,'gcph'):''}<div><b>${esc(g.title)}</b><span class="mu">${G.cl?md(ds(new Date(+G.cl.at)))+' 인증':''} · 보상 ${G.xp?G.xp+' XP':'미정 (승인하면 100 XP)'}</span></div></div>${S.canWrite?`${rwChips(g,G)}<div class="acts end"><button class="btn sm" data-act="gOpen" data-id="${esc(g.id)}">목표 보기</button><button class="btn warn sm" data-act="gJudge" data-id="${esc(g.id)}" data-v="0">반려</button><button class="btn pri sm" data-act="gJudge" data-id="${esc(g.id)}" data-v="1">승인 +${G.xp||100}</button></div>`:''}</section>`}
+  if(A.rw.length){h+=`<p class="aplbl">달성 보상 정하기 ${A.rw.length}</p>`;
+    for(const{g,G}of A.rw)h+=`<section class="card apd"><div class="apdh">${av(g.owner,'sm')}<b>${esc(g.title)}</b><span class="sp"></span><button class="lnk" data-act="gOpen" data-id="${esc(g.id)}">보기</button></div><p class="mu sm2">${esc(mname(g.owner))} 님이 달성하면 줄 경험치를 골라 주세요.</p>${S.canWrite?rwChips(g,G):''}</section>`}
+  if(!A.n)h+=`<section class="card pad apnone">${I.stamp}<p>친구가 약속을 체크하거나 목표를 인증하면 여기에 모여요.</p></section>`;
+  /* 내 결재 현황 */
+  const mine=[];for(const d of[add(t,-1),t]){const C=dayCredit(S.me,d);if(C.wait&&!C.auto)mine.push(`<div class="apmy"><span>${d===t?'오늘':'어제'} 하루 기록</span><b>+${C.wait} XP</b><span class="mu">확인 대기 · ${apWhen(d)} 자동 반영</span></div>`)}
+  for(const g of gOf(S.me)){const G=gState(g);if(G.st==='wait')mine.push(`<div class="apmy"><span>목표 ‘${esc(g.title)}’</span><b>${G.xp?'+'+G.xp+' XP':'보상 미정'}</b><span class="mu">달성 승인 대기</span></div>`)}
+  if(mine.length)h+=`<p class="aplbl">내 기록 · 친구 확인 대기</p><section class="card apd">${mine.join('')}</section>`;
+  /* 최근 결재 내역 */
+  const hist=Object.values(S.approvals||{}).filter(a=>a&&a.by===S.me&&(a.kind==='day'||(a.kind==='goal'&&(a.ok||a.no)))).sort((a,b)=>(+b.at||0)-(+a.at||0)).slice(0,8);
+  if(hist.length)h+=`<details class="aph2"><summary>내가 처리한 결재 ${hist.length}</summary><div class="card apd">${hist.map(a=>{const g=a.kind==='goal'&&S.goals[a.gid];return`<div class="apmy"><span>${esc(mname(a.owner))} · ${a.kind==='day'?md(a.date)+' 하루':`목표 ‘${esc(g?g.title:'삭제된 목표')}’`}</span><b>${a.no?'반려':'+'+(a.xp|0)+' XP'}</b><span class="mu">${ago(+a.at||0)}</span></div>`}).join('')}</div></details>`;
+  return h;
 }
 /* 하루 요약 카드의 경험치 줄: 내 화면은 받을 XP·결재 상태·깎인 XP, 친구 화면은 결재(승인) 버튼 */
 function apWhen(d){const t=today();return d===t?'내일 오후 3시':d===add(t,-1)?'오늘 오후 3시':md(add(d,1))+' 오후 3시'}
@@ -1135,7 +1188,7 @@ function viewFriend(){
   h+=`<div class="seg">${FSUB.map(([k,l])=>`<button class="${S.fsub===k?'on':''}" data-act="fsub" data-v="${k}">${l}</button>`).join('')}</div>`;
   return h+VIEW[S.fsub](f.id,true);
 }
-const VIEW={home:viewHome,today:viewToday,sum:viewSum,journal:viewJournal,stats:viewStats};
+const VIEW={home:viewHome,today:viewToday,sum:viewSum,journal:viewJournal,ap:viewAp,stats:viewStats};
 
 /* ---------- 홈: 막대 인간과 성장 코스 ---------- */
 /* 지금 시각 → 하늘 (새벽·아침·낮·노을·저녁·밤), 지금 달 → 계절 */
@@ -1530,6 +1583,11 @@ function toggleStep(d,r,i){
 function approveDay(o,d){
   if(!canAct()||o===S.me)return;const C=dayCredit(o,d);if(!C.x)return;
   put('approvals/d_'+o+'_'+d,{kind:'day',owner:o,date:d,by:S.me,xp:C.x,at:Date.now()});toast(`${mname(o)} 님의 하루를 승인했어요. +${C.x} XP`);
+}
+function approveAll(){
+  if(!canAct())return;const L=apList().days;if(!L.length)return;let sum=0;
+  for(const x of L){const C=dayCredit(x.o,x.d);if(!C.x)continue;sum+=C.wait;put('approvals/d_'+x.o+'_'+x.d,{kind:'day',owner:x.o,date:x.d,by:S.me,xp:C.x,at:Date.now()})}
+  toast(`하루 기록 ${L.length}건을 모두 승인했어요. +${sum} XP`);
 }
 function setReward(gid,xp){
   const g=S.goals[gid];if(!g||g.owner===S.me||!canAct())return;xp=Math.max(10,Math.min(1000,Math.round(+xp||0)));if(!xp)return;
@@ -2002,6 +2060,8 @@ document.addEventListener('click',e=>{
     case'gRw':setReward(id,v);break;
     case'gJudge':judgeGoal(id,v==='1');break;
     case'apDay':approveDay(o,el.dataset.d);break;
+    case'apAll':approveAll();break;
+    case'apOpen':{const d=el.dataset.d;S.fid=o;S.fsub='today';const fv=vs(o);fv.sel=d;fv.month=d.slice(0,7);needWin();setTab('friend');break}
     case'stp':toggleStep(el.dataset.d,el.dataset.r,+el.dataset.i);break;
     case'xpHelp':xpHelp();break;
     case'gEdit':goalForm(id);break;
