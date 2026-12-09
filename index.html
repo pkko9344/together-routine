@@ -614,6 +614,11 @@ h2 .ttl{font-size:12px}b.ttl{margin-left:2px}
 .ttg button.eq{border-color:var(--pri);background:var(--tint)}.ttg em{position:absolute;top:6px;right:8px;font-style:normal;font-size:10.5px;font-weight:800;color:var(--pri)}
 .gquick .emj{font-size:22px}
 
+.shth{width:64px;height:48px;border-radius:10px;overflow:hidden;background:var(--chip);display:grid;place-items:center;flex:none}
+.shth svg{width:100%;height:100%}.shth .emj{font-size:28px}
+.shm{grid-template-columns:64px minmax(0,1fr)!important}
+.shi.lk .shth{opacity:.85}.shi.lk .shm em{color:var(--mu)}
+
 #fbgate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);padding:24px}
 #fbgate[hidden]{display:none}
 #fbgate .fbg{width:min(360px,100%);display:grid;justify-items:center;gap:10px;text-align:center}
@@ -714,23 +719,26 @@ const TRK=['car','home','fit','money','fam','trip'],EMO=['hat','pet','snack','ga
 const tierName=(o,k,i)=>{if(!i)return'';const n=TRACKS[k].t[i-1][0],m=(o&&S.members[o])||{};return n==='@partner'?(m.partner==='bf'?'남자친구':'여자친구'):n==='@kid'?(m.kid==='daughter'?'딸':'아들'):n};
 const growOf=o=>{const g=(S.members[o]||{}).grow||{};return{h:Array.isArray(g.h)?g.h.filter(k=>TRACKS[k]).slice(0,400):[],pin:TRACKS[g.pin]?g.pin:''}};
 /* 가격(만 원)과 살 수 있는 최소 레벨: 비쌀수록·높은 단계일수록 오래 걸려요 */
-const PRICE={car:[100,2000,8000,25000,60000,120000],home:[30,3000,15000,50000,90000,150000],fit:[5,30,150,600,2000,5000],money:[5,500,3000,10000,40000,150000],fam:[3,50,100,500,5000,10000],trip:[1,10,50,150,800,200000],
-  hat:[5,20,80,300,500,1500,8000,40000],pet:[3,30,100,400,1000,3000,8000,50000],snack:[1,2,5,15,25,150,400,1500],gadget:[5,15,30,80,150,400,1200,20000],hobby:[10,40,80,150,800,1500,4000,30000],ride:[20,30,60,300,3000,6000,30000,100000],deco:[2,8,20,60,400,1500,5000,20000],sky:[10,30,100,200,800,3000,10000,50000]};
+/* 가격(만 원): 레벨 제한은 없고, 비싼 물건일수록 오래 모아야 해요. 레벨이 오를수록 버는 돈이 늘어요 */
+const PRICE={car:[150,3000,9000,30000,80000,300000],home:[50,5000,30000,100000,200000,500000],fit:[10,50,300,1500,5000,20000],money:[10,1000,8000,30000,100000,400000],fam:[5,100,300,2000,20000,50000],trip:[3,30,200,800,5000,1000000],
+  hat:[5,30,150,500,1000,5000,30000,100000],pet:[3,50,200,800,2000,8000,30000,150000],snack:[1,2,8,20,40,300,1000,5000],gadget:[5,20,60,150,300,800,3000,50000],hobby:[10,60,150,300,2000,5000,15000,80000],ride:[30,50,100,500,5000,15000,80000,200000],deco:[2,10,30,100,800,5000,20000,50000],sky:[10,50,200,500,2000,10000,30000,100000]};
 const GATE={car:[1,3,8,15,23,31],home:[1,4,10,18,26,34],fit:[1,2,5,11,19,27],money:[1,3,7,14,22,30],fam:[1,2,4,8,15,23],trip:[1,2,5,11,19,37],
   hat:[1,2,4,7,9,12,20,32],pet:[1,2,4,7,11,16,22,30],snack:[1,1,2,3,5,9,14,20],gadget:[1,2,3,4,5,8,13,28],hobby:[1,3,5,6,11,15,19,33],ride:[1,2,3,6,14,18,26,35],deco:[1,1,2,4,7,12,18,25],sky:[1,2,4,5,10,16,24,34]};
 /* 조사: 받침 있으면 a(이·을), 없으면 b(가·를) */
 const jo=(w,a,b)=>{w=String(w);const ch=w.replace(/[’'"”)\]\s]+$/,'').slice(-1),c=ch.charCodeAt(0);let j=false;if(c>=0xAC00&&c<=0xD7A3)j=(c-0xAC00)%28>0;else if(/[LMNRlmnr013678]/.test(ch))j=true;return w+(j?a:b)};
+/* 경험치 1당 버는 돈(만 원): Lv.1 5만 원에서 레벨마다 0.5만 원씩 늘어요 */
+const wonRate=L=>5+0.5*(Math.max(1,L)-1);
 const XP_WON=5;/* 경험치 1 = 5만 원 (12/9 오후에 10만 원 → 5만 원으로 낮춤. 그 전에 산 물건은 반값으로 쳐서 잔액 비율이 그대로예요) */
 /* 레벨 칭호별 출석 용돈(만 원): 출석한 날 받아요 */
 const WAGES=[0,5,10,15,25,35,50,75,100,125,150,200,250,350,500];
 const wageOf=L=>{let w=0;RANKS.forEach(([a],i)=>{if(L>=a)w=WAGES[i]||0});return w};
-const won=n=>{n=Math.round(+n||0);const neg=n<0;n=Math.abs(n);const e=Math.floor(n/10000),m=n%10000;return(neg?'−':'')+(n===0?'0원':e?`${e.toLocaleString()}억${m?' '+m.toLocaleString()+'만':''} 원`:`${m.toLocaleString()}만 원`)};
+const won=n=>{n=+n||0;if(Math.abs(n)<100&&Math.round(n*10)%10)return`${n<0?'−':''}${Math.abs(n).toFixed(1)}만 원`;n=Math.round(n);const neg=n<0;n=Math.abs(n);const e=Math.floor(n/10000),m=n%10000;return(neg?'−':'')+(n===0?'0원':e?`${e.toLocaleString()}억${m?' '+m.toLocaleString()+'만':''} 원`:`${m.toLocaleString()}만 원`)};
 const shopOf=o=>{const s=(S.members[o]||{}).shop;return s&&typeof s==='object'?{own:s.own&&typeof s.own==='object'?s.own:{},eq:s.eq&&typeof s.eq==='object'?s.eq:{}}:null};
 const owns=(o,k,i)=>{const s=shopOf(o);return!!(s&&s.own[k+':'+i])};
 /* 장면에 보이는 것: 상점에서 장착한 물건 (상점 이전 기록은 예전 성장 코스 단계) */
 const tiers=o=>memo('tr'+o,()=>{const T={};for(const k of ALLK)T[k]=0;const s=shopOf(o);if(s){for(const k of ALLK){const i=+s.eq[k]|0;if(i>0&&i<=tmax(k)&&s.own[k+':'+i])T[k]=i}return T}const L=prof(o).L;for(const k of growOf(o).h.slice(0,L-1))if(T[k]<TRACKS[k].t.length)T[k]++;return T});
 const spentOf=o=>{const s=shopOf(o);let n=0;if(s)for(const v of Object.values(s.own)){const p=Math.max(0,+(v&&v.p)||0);n+=v&&v.v>=2?p:p/2}return Math.round(n)};
-const walletOf=o=>memo('wl'+o,()=>{const p=prof(o),sp=spentOf(o);return{earn:p.money,spent:sp,bal:p.money-sp,wage:wageOf(p.L)}});
+const walletOf=o=>memo('wl'+o,()=>{const p=prof(o),sp=spentOf(o);return{earn:Math.round(p.money),spent:sp,bal:Math.round(p.money)-sp,wage:wageOf(p.L),rate:wonRate(p.L)}});
 const ptsOf=o=>Math.max(0,prof(o).L-1-growOf(o).h.length);
 const tmax=k=>TRACKS[k].t.length;
 /* 레벨 칭호: 레벨에 따라 바뀌어요 */
@@ -886,10 +894,10 @@ function prof(o){return memo('pf'+o,()=>{const t=today(),f=firstDate();let xp=0,
   let wait=0,penT=0;
   for(const g of gOf(o)){if(Array.isArray(g.steps))for(const x of g.steps)if(x&&x.d)gadd(x.at,10);const G=gState(g);if(G.st==='done'){gdone++;gadd(+G.ap.okAt||+G.ap.at,G.xp)}}
   let money=0;
-  for(let d=f;d<=t;d=add(d,1)){const s=stat(o,d),C=dayCredit(o,d),P=dayPen(o,d);done+=s.done;xp+=C.got-P.pen+(gx[d]||0);money+=(C.got+(gx[d]>0?gx[d]:0))*XP_WON;wait+=C.wait;penT+=P.pen;if(s.n&&s.rate===1)pd_++;
-    const x=dayDoc(o,d);if(x&&x.att){const ax=ar%7===6?25:5;xp+=5;att++;ar++;if(ar%7===0)xp+=20;money+=ax*XP_WON+wageOf(lvOf(Math.max(0,xp)))}else if(d<t)ar=0;
+  for(let d=f;d<=t;d=add(d,1)){const s=stat(o,d),C=dayCredit(o,d),P=dayPen(o,d);done+=s.done;xp+=C.got-P.pen+(gx[d]||0);const rt_=wonRate(lvOf(Math.max(0,xp)));money+=(C.got+(gx[d]>0?gx[d]:0))*rt_;wait+=C.wait;penT+=P.pen;if(s.n&&s.rate===1)pd_++;
+    const x=dayDoc(o,d);if(x&&x.att){const ax=ar%7===6?25:5;xp+=5;att++;ar++;if(ar%7===0)xp+=20;money+=ax*rt_+wageOf(lvOf(Math.max(0,xp)))}else if(d<t)ar=0;
     if(x){if(x.c)for(const c of Object.values(x.c))if(c&&c.ph&&st(c)==='done')photos++;
-    fmin+=dayMin(x)}if((x&&(x.jw||jHas(x)))||(o===S.me&&jHas((S.pj||{})[d]))){jd++;xp+=15;money+=15*XP_WON}
+    fmin+=dayMin(x)}if((x&&(x.jw||jHas(x)))||(o===S.me&&jHas((S.pj||{})[d]))){jd++;xp+=15;money+=15*wonRate(lvOf(Math.max(0,xp)))}
     while(xp>=lvNeed(nl)){reach[nl]=d;nl++}}
   let ok=0;for(const[k,L]of Object.entries(S.cm))if(k.startsWith('chk:'+o+'_'))for(const c of L)if(c.stamp==='ok'&&c.owner!==o)ok++;
   let pw=0;for(let ws=wkStart(f);add(ws,6)<t;ws=add(ws,7)){const R=range(o,ws,add(ws,6));if(R.n&&R.rate===1)pw++}
@@ -1329,6 +1337,7 @@ function sceneSVG(o,opt){
   opt=opt||{};const p=prof(o),L=p.L,m=S.members[o]||{},t=today(),s=stat(o,t),W=skyNow(),dk=W.dark,uid=opt.id||'a',T={...tiers(o)};
   if(opt.pv&&T[opt.pv]<tmax(opt.pv))T[opt.pv]++;
   if(opt.tv&&TRACKS[opt.tv[0]])T[opt.tv[0]]=opt.tv[1];
+  if(opt.only){for(const x of ALLK)T[x]=0;T[opt.only[0]]=opt.only[1]}
   const V=opt.noVis?{poops:[],guests:[]}:visOf(o),dirt=V.poops.reduce((a,v)=>Math.max(a,poopAge(v)),0),dl=!V.poops.length?0:dirt>=5?4:dirt>=3?3:dirt>=2?2:dirt>=1?1:0;
   const pose=dl>=3?'sad':s.n&&s.rate===1?'cheer':s.n&&s.rate>=.5?'wave':'stand',wn=dk?' lit':'',car=T.car,home=T.home,mon=T.money,fam=T.fam,trip=T.trip;
   let g=`<defs><linearGradient id="sky-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SKY[W.tod][0]}"/><stop offset="1" stop-color="${SKY[W.tod][1]}"/></linearGradient></defs><rect y="0" width="360" height="200" fill="url(#sky-${uid})"/>`;
@@ -1397,7 +1406,7 @@ function sceneSVG(o,opt){
   {const E=(k,x,y,sz,cls)=>{const i=T[k];if(!i||!TRACKS[k].t[i-1])return'';return`<text class="emo${cls?' '+cls:''}" x="${x}" y="${y}" font-size="${sz}" text-anchor="middle">${TRACKS[k].t[i-1][2]}</text>`};
     if(T.sky){const e=TRACKS.sky.t[T.sky-1][2];g+=(T.sky>=6?[[118,52,22]]:[[118,50,18],[238,92,15],[30,150,14]]).map(([x,y,sz])=>`<text class="emo fly" x="${x}" y="${y}" font-size="${sz}" text-anchor="middle">${e}</text>`).join('')}
     g+=E('deco',46,252,19)+E('ride',330,252,21)+E('hobby',130,246,19)+E('pet',152,247,17,'pet')}
-  g+=stick(176,236,1,pose,{fit:T.fit,shoes:trip>=1,pic:picOf(o),cid:`hp-${uid}-m`});
+  if(!opt.noMe)g+=stick(176,236,1,opt.only?'stand':pose,{fit:T.fit,shoes:trip>=1,pic:opt.only?null:picOf(o),cid:`hp-${uid}-m`});
   {const E=(k,x,y,sz)=>{const i=T[k];if(!i||!TRACKS[k].t[i-1])return'';return`<text class="emo" x="${x}" y="${y}" font-size="${sz}" text-anchor="middle">${TRACKS[k].t[i-1][2]}</text>`};
     g+=E('hat',176,167,T.hat===8?15:19)+E('snack',195,218,13)+E('gadget',158,219,12)}
   if(pose==='cheer')g+=`<path class="spk" d="M150 146l3 6l6 3l-6 3l-3 6l-3-6l-6-3l6-3zM204 138l2 4l4 2l-4 2l-2 4l-2-4l-4-2l4-2z"/>`;
@@ -1417,7 +1426,7 @@ function sceneSVG(o,opt){
     g+=`<g class="bub vb"><path d="M${cx-w/2+9} ${top}h${w-18}a9 9 0 0 1 9 9v6a9 9 0 0 1-9 9H${104}l-4 6l-4-6H${cx-w/2+9}a9 9 0 0 1-9-9v-6a9 9 0 0 1 9-9z"/><text x="${cx}" y="${top+16}" text-anchor="middle">${esc(tx)}</text></g>`}
   /* 미리보기·새로 생긴 것 표시 */
   const hk=opt.pv||opt.hl||(opt.tv&&opt.tv[0]);if(hk&&T[hk]){const[hx,hy]=hlPos(hk,T[hk]),ty=Math.max(14,hy-40);g+=`<g class="hl"><circle cx="${hx}" cy="${hy}" r="24"/><rect x="${hx-18}" y="${ty}" width="36" height="14" rx="7"/><text x="${hx}" y="${ty+10.5}" text-anchor="middle">NEW</text></g>`}
-  return`<svg class="scn" viewBox="0 12 360 244" role="img" aria-label="${esc(mname(o))}의 캐릭터: Lv.${L} ${esc(rankOf(L))}, ${SSN[W.season]} ${TODN[W.tod]}">${g}</svg>`;
+  return`<svg class="scn${opt.crop?' thm':''}" viewBox="${opt.crop?opt.crop.join(' '):'0 12 360 244'}" role="img" aria-label="${esc(mname(o))}의 캐릭터: Lv.${L} ${esc(rankOf(L))}, ${SSN[W.season]} ${TODN[W.tod]}">${g}</svg>`;
 }
 /* ==== 화면 조각 ==== */
 function homeMsg(o){
@@ -1477,35 +1486,38 @@ function bellGo(i){
 }
 
 const TI={car:I.car,home:I.home,fit:I.shirt,money:I.won,fam:I.ppl,trip:I.plane};
+/* 상품 모양 미리보기: 그림 코스는 장면에서 그 물건만 잘라서, 소품은 이모지로 */
+const CROP={car:i=>i>=6?[180,40,110,70]:[222,134,112,64],home:i=>i>=4?[0,70,120,120]:i===3?[0,100,128,110]:[4,112,110,90],fit:()=>[136,140,80,104],money:i=>i>=6?[90,110,110,90]:[0,186,64,56],fam:i=>[[296,176,64,64],[40,194,64,52],[268,186,80,56],[188,150,70,100],[186,146,74,104],[196,146,96,104]][i-1]||[136,140,80,104],trip:i=>i===5?[240,84,100,92]:(p=>[p[0]-50,p[1]-40,100,70])([[178,250],[250,177],[206,152],[206,152],[290,132],[134,50]][i-1]||[176,200])};
+function itemThumb(o,k,i){if(EMO.includes(k))return`<span class="emj">${TRACKS[k].t[i-1][2]}</span>`;return sceneSVG(o,{id:'th'+k+i,only:[k,i],crop:CROP[k](i),still:1,noVis:1,noMe:k!=='fit'})}
 /* 홈·분석의 성장 카드: 레벨 칭호, 지갑, 코스별 장착한 물건, 모은 칭호 */
 const TIC=k=>TI[k]||`<span class="emj">${TRACKS[k].e}</span>`;
 const itemIc=(k,i)=>TRACKS[k].t[i-1]&&TRACKS[k].t[i-1][2]?`<span class="emj">${TRACKS[k].t[i-1][2]}</span>`:`<i>${i}</i>`;
-const nextBuy=o=>{const W=walletOf(o),L=prof(o).L;let best=null;for(const k of ALLK)for(let i=1;i<=tmax(k);i++){if(owns(o,k,i))continue;const pr=PRICE[k][i-1];if(GATE[k][i-1]<=L&&pr<=W.bal&&(!best||pr>best.pr))best={k,i,pr}}return best};
+const nextBuy=o=>{const W=walletOf(o);let best=null;for(const k of ALLK.filter(x=>x!=='fam'))for(let i=1;i<=tmax(k);i++){if(owns(o,k,i))continue;const pr=PRICE[k][i-1];if(pr<=W.bal&&(!best||pr>best.pr))best={k,i,pr}}return best};
 const ownCount=o=>{const s=shopOf(o);return s?Object.keys(s.own).length:0};
 function growCard(o){
   const p=prof(o),L=p.L,cur=lvNeed(L),nx=lvNeed(L+1),pr=(p.xp-cur)/(nx-cur),T=tiers(o),W=walletOf(o),mine=o===S.me&&S.canWrite,nb=mine?nextBuy(o):null,nr=nextRank(L),tl=titlesOf(o).length,tt=titleOf(o);
   let h=`<div class="stg"><div class="stgh"><span class="lvb">Lv.${L}</span><b>${esc(rankOf(L))}</b><span class="sp"></span><span class="mu">다음 레벨까지 ${(nx-p.xp).toLocaleString()} XP</span>${o===S.me?'<button class="qm" data-act="xpHelp" aria-label="경험치 얻는 법">?</button>':''}</div><span class="meter"><i style="width:${pctN(pr)}%"></i></span>`;
-  h+=`<button class="gcall${nb?' hot':''}" data-act="grow" data-o="${esc(o)}">${I.won}<span>${mine?'내 돈':'가진 돈'} <b class="${W.bal<0?'neg':''}">${won(W.bal)}</b> · 출석 용돈 ${won(W.wage)}${nb?`<br><em>${esc(jo(tierName(o,nb.k,nb.i),'을','를'))} 살 수 있어요!</em>`:nr?`<br><small>Lv.${nr[0]} ‘${esc(nr[1])}’ 되면 용돈 ${won(WAGES[RANKS.indexOf(nr)]||0)}</small>`:''}</span><i>${mine?'상점':'구경'} ›</i></button>`;
+  h+=`<button class="gcall${nb?' hot':''}" data-act="grow" data-o="${esc(o)}">${I.won}<span>${mine?'내 돈':'가진 돈'} <b class="${W.bal<0?'neg':''}">${won(W.bal)}</b> · 출석 용돈 ${won(W.wage)}${nb?`<br><em>${esc(jo(tierName(o,nb.k,nb.i),'을','를'))} 살 수 있어요!</em>`:`<br><small>경험치 1당 ${won(W.rate)} · 레벨이 오를수록 더 많이 벌어요</small>`}</span><i>${mine?'상점':'구경'} ›</i></button>`;
   h+=`<button class="gcall" data-act="titles" data-o="${esc(o)}">${I.medal}<span>칭호 ${tt?`<b class="ttl">${esc(tt)}</b>`:'<b>없음</b>'} · 모은 칭호 ${tl}/${BADGES.length}</span><i>›</i></button>`;
   h+=`<div class="gmini noswipe">${TRK.map(k=>`<button data-act="grow" data-v="${k}" data-o="${esc(o)}">${TI[k]}<b>${TRACKS[k].n}</b><small>${T[k]?esc(tierName(o,k,T[k])):'—'}</small><span class="gd">${Array.from({length:tmax(k)},(_,i)=>`<i class="${owns(o,k,i+1)||(!shopOf(o)&&i<T[k])?'on':''}"></i>`).join('')}</span></button>`).join('')}</div>`;
   h+=`<div class="gemo noswipe">${EMO.map(k=>`<button data-act="grow" data-v="${k}" data-o="${esc(o)}" aria-label="${TRACKS[k].n}"><span class="emj${T[k]?'':' off'}">${T[k]?TRACKS[k].t[T[k]-1][2]:TRACKS[k].e}</span><small>${TRACKS[k].n}</small></button>`).join('')}</div>`;
   return h+`<p class="gsum mu">모은 물건 ${ownCount(o)}/${ALLK.reduce((a,k)=>a+tmax(k),0)}개</p></div>`;
 }
-/* 꾸미기 상점: 코스를 고르면 단계별 물건과 가격·필요 레벨. 사면 바로 장착, 가진 물건은 바꿔 끼울 수 있어요 */
+/* 꾸미기 상점: 코스를 고르면 단계별 물건의 모양과 가격. 사면 바로 장착, 가진 물건은 바꿔 끼울 수 있어요 */
 function growSheet(sel,o,pv){
   o=o&&S.members[o]?o:S.me;const ro=o!==S.me||!S.canWrite,T=tiers(o),p=prof(o),L=p.L,W=walletOf(o),k=TRACKS[sel]&&ALLK.includes(sel)?sel:(S.shopK&&ALLK.includes(S.shopK)?S.shopK:'car');S.shopK=k;
   const pi=pv>=1&&pv<=tmax(k)?pv:0,nr=nextRank(L);
   let rows='';
-  for(let i=1;i<=tmax(k);i++){const pr=PRICE[k][i-1],g=GATE[k][i-1],own=owns(o,k,i)||(!shopOf(o)&&i<=T[k]),eq=T[k]===i,lock=L<g,short=pr-W.bal;
+  for(let i=1;i<=tmax(k);i++){const pr=PRICE[k][i-1],own=owns(o,k,i)||(!shopOf(o)&&i<=T[k]),eq=T[k]===i,short=pr-W.bal;
     let btn='';
-    if(!ro){if(eq)btn=`<button class="btn sm" data-act="shEq" data-v="${k}" data-i="0">해제</button>`;else if(own)btn=`<button class="btn sm" data-act="shEq" data-v="${k}" data-i="${i}">장착</button>`;else if(lock)btn=`<span class="shl">${I.lock}Lv.${g}부터</span>`;else if(short>0)btn=`<span class="shl">${won(short)} 부족</span>`;else btn=`<button class="btn pri sm" data-act="shBuy" data-v="${k}" data-i="${i}">구매</button>`}
+    if(!ro){if(eq)btn=`<button class="btn sm" data-act="shEq" data-v="${k}" data-i="0">해제</button>`;else if(own)btn=`<button class="btn sm" data-act="shEq" data-v="${k}" data-i="${i}">장착</button>`;else if(short>0)btn=`<span class="shl">${won(short)} 부족</span>`;else btn=`<button class="btn pri sm" data-act="shBuy" data-v="${k}" data-i="${i}">구매</button>`}
     else btn=eq?'<span class="tag ok">장착 중</span>':own?'<span class="tag">보유</span>':'';
-    rows+=`<div class="shi${own?' own':''}${eq?' eq':''}${lock&&!own?' lk':''}${pi===i?' pv':''}"><button class="shm" data-act="shPv" data-v="${k}" data-i="${i}" data-o="${esc(o)}">${itemIc(k,i)}<span><b>${esc(tierName(o,k,i))}</b><small>${esc(TRACKS[k].t[i-1][1])}</small><em>${own?(eq?'장착 중':'보유 중'):`${won(pr)}${g>1?` · Lv.${g} ‘${esc(rankOf(g))}’부터`:''}`}</em></span></button>${btn}</div>`}
+    rows+=`<div class="shi${own?' own':''}${eq?' eq':''}${!own&&short>0?' lk':''}${pi===i?' pv':''}"><button class="shm" data-act="shPv" data-v="${k}" data-i="${i}" data-o="${esc(o)}"><span class="shth">${itemThumb(o,k,i)}</span><span><b>${esc(tierName(o,k,i))}</b><small>${esc(TRACKS[k].t[i-1][1])}</small><em>${own?(eq?'장착 중':'보유 중'):won(pr)}</em></span></button>${btn}</div>`}
   const nOwn=Array.from({length:tmax(k)},(_,i)=>owns(o,k,i+1)).filter(Boolean).length;
   openSheet(`${shh(ro?`${esc(mname(o))} 님의 꾸미기`:'꾸미기 상점')}
 <div class="gsc">${sceneSVG(o,{id:'gs',tv:pi?[k,pi]:null,still:1,noVis:1})}${pi&&pi!==T[k]?`<span class="gnew">미리보기 · ${esc(tierName(o,k,pi))}</span>`:''}</div>
-<div class="shw"><div><small>${ro?'가진 돈':'내 돈'}</small><b class="${W.bal<0?'neg':''}">${won(W.bal)}</b></div><div><small>출석 용돈</small><b>${won(W.wage)}</b></div><div><small>Lv.${L}</small><b>${esc(rankOf(L))}</b></div></div>
-${!ro?`<p class="note" style="margin:0">경험치 1 = ${XP_WON}만 원. 출석하면 레벨 칭호만큼 용돈도 받아요.${nr?` Lv.${nr[0]} ‘${esc(nr[1])}’ 되면 용돈 ${won(WAGES[RANKS.indexOf(nr)]||0)}.`:''}</p>`:''}
+<div class="shw"><div><small>${ro?'가진 돈':'내 돈'}</small><b class="${W.bal<0?'neg':''}">${won(W.bal)}</b></div><div><small>경험치 1당</small><b>${won(W.rate)}</b></div><div><small>출석 용돈</small><b>${won(W.wage)}</b></div></div>
+${!ro?`<p class="note" style="margin:0">레벨이 오를수록 경험치 1당 버는 돈과 출석 용돈이 늘어요. 비싼 물건은 레벨을 올려야 금방 모여요.</p>`:''}
 <div class="shtabs noswipe">${ALLK.map(x=>`<button class="${x===k?'on':''}" data-act="gSel" data-v="${x}" data-o="${esc(o)}">${T[x]&&TRACKS[x].t[T[x]-1][2]?`<span class="emj">${TRACKS[x].t[T[x]-1][2]}</span>`:TIC(x)}<b>${TRACKS[x].n}</b></button>`).join('')}</div>
 <p class="lbl" style="margin:10px 2px 0">${TRACKS[k].n} · ${nOwn}/${tmax(k)}개 보유</p>
 <div class="shl2">${rows}</div>`);
@@ -1522,8 +1534,8 @@ function migrateShop(){
 }
 function shopBuy(k,i){
   const o=S.me,m=S.members[o];if(!m||!TRACKS[k]||!(i>=1&&i<=tmax(k))||!canAct())return;migrateShop();
-  if(owns(o,k,i))return toast('이미 가진 물건이에요.');const pr=PRICE[k][i-1],g=GATE[k][i-1],L=prof(o).L,W=walletOf(o);
-  if(L<g)return toast(`Lv.${g} ‘${rankOf(g)}’부터 살 수 있어요.`);if(W.bal<pr)return toast(`${won(pr-W.bal)}이 부족해요.`);
+  if(owns(o,k,i))return toast('이미 가진 물건이에요.');const pr=PRICE[k][i-1],W=walletOf(o);
+  if(W.bal<pr)return toast(`${won(pr-W.bal)}이 부족해요.`);
   confirmSheet(`${jo('‘'+tierName(o,k,i)+'’','을','를')} ${won(pr)}에 살까요? 사고 나면 ${won(W.bal-pr)} 남아요.`,'구매',()=>{const m2=S.members[o],sh=shopOf(o)||{own:{},eq:{}};put('members/'+o,{...m2,shop:{own:{...sh.own,[k+':'+i]:{p:pr,at:Date.now(),v:2}},eq:{...sh.eq,[k]:i}}});RC={};revealSheet(k,i)});
 }
 function shopEquip(k,i){
@@ -1535,7 +1547,7 @@ function titleSheet(o){
   o=o&&S.members[o]?o:S.me;const ro=o!==S.me||!S.canWrite,got=titlesOf(o),cur=(S.members[o]||{}).title,L=prof(o).L,p=tstat(o);
   openSheet(`${shh(ro?`${esc(mname(o))} 님의 칭호`:'칭호')}
 <p class="lbl" style="margin-top:6px">레벨 칭호 · 레벨이 오르면 자동으로 바뀌어요</p>
-<div class="rkl noswipe">${RANKS.map(([a,n])=>`<span class="${L>=a?'on':''}${rankOf(L)===n?' cur':''}"><small>Lv.${a}</small>${esc(n)}</span>`).join('')}</div>
+<div class="rkl noswipe">${RANKS.map(([a,n])=>`<span class="${L>=a?'on':''}${rankOf(L)===n?' cur':''}"><small>Lv.${a}</small>${L>=a?esc(n):'？？？'}</span>`).join('')}</div>
 <p class="lbl" style="margin-top:14px">모으는 칭호 ${got.length}/${BADGES.length}${ro?'':' · 하나를 골라 이름 옆에 달아요'}</p>
 <div class="ttg">${BADGES.map(b=>{const on=got.includes(b[0]),eq=cur===b[0]&&on;return`<button class="${on?'on':''}${eq?' eq':''}"${ro||!on?' disabled':''} data-act="ttlSet" data-v="${eq?'':b[0]}">${I.medal}<b>${esc(b[1])}</b><span>${esc(b[2])}</span>${eq?'<em>달고 있음</em>':''}</button>`}).join('')}</div>`);
 }
@@ -1550,9 +1562,9 @@ function maybeCelebrate(){
   const L=prof(S.me).L,k='lv.'+S.me,prev=+LS.get(k)||0;
   if(!prev||L<prev){if(prev&&L<prev)toast(`레벨이 Lv.${L}로 떨어졌어요. 못 지킨 약속이나 방치한 똥 때문에 경험치가 깎였어요!`);LS.set(k,String(L));return}
   if(L===prev)return;
-  LS.set(k,String(L));const promo=rankOf(L)!==rankOf(prev),un=[];for(const x of ALLK)for(let i=1;i<=tmax(x);i++){const g=GATE[x][i-1];if(g>prev&&g<=L)un.push([x,i])}
-  openSheet(`${shh(promo?'새 레벨 칭호!':`Lv.${L} 레벨 업!`)}<div class="cel"><div class="celsc">${sceneSVG(S.me,{id:'cel',still:1,noVis:1})}</div><p class="lvb">Lv.${L}${L-prev>1?` (+${L-prev})`:''}</p><h2>${promo?`‘${esc(rankOf(L))}’`:esc(rankOf(L))}</h2><p class="mu">${promo?`출석 용돈이 ${won(wageOf(prev))} → ${won(wageOf(L))}로 올랐어요.`:`내 돈 ${won(walletOf(S.me).bal)}`}</p></div>
-${un.length?`<p class="lbl" style="margin:10px 0 6px">새로 살 수 있게 된 물건 ${un.length}개</p><div class="gquick">${un.slice(0,6).map(([x,i])=>`<button data-act="grow" data-v="${x}">${TRACKS[x].t[i-1][2]?`<span class="emj">${TRACKS[x].t[i-1][2]}</span>`:TI[x]}<b>${esc(tierName(S.me,x,i))}</b><small>${won(PRICE[x][i-1])}</small></button>`).join('')}</div>`:''}
+  LS.set(k,String(L));const promo=rankOf(L)!==rankOf(prev),nb=nextBuy(S.me);
+  openSheet(`${shh(promo?'새 레벨 칭호!':`Lv.${L} 레벨 업!`)}<div class="cel"><div class="celsc">${sceneSVG(S.me,{id:'cel',still:1,noVis:1})}</div><p class="lvb">Lv.${L}${L-prev>1?` (+${L-prev})`:''}</p><h2>${promo?`‘${esc(rankOf(L))}’`:esc(rankOf(L))}</h2><p class="mu">경험치 1당 ${won(wonRate(prev))} → <b>${won(wonRate(L))}</b>${promo&&wageOf(L)>wageOf(prev)?` · 출석 용돈 ${won(wageOf(L))}`:''}</p></div>
+${nb?`<p class="lbl" style="margin:10px 0 6px">지금 살 수 있는 가장 비싼 물건</p><div class="gquick"><button data-act="grow" data-v="${nb.k}">${TRACKS[nb.k].t[nb.i-1][2]?`<span class="emj">${TRACKS[nb.k].t[nb.i-1][2]}</span>`:TI[nb.k]}<b>${esc(tierName(S.me,nb.k,nb.i))}</b><small>${won(nb.pr)}</small></button></div>`:''}
 <div class="acts end"><button class="btn" data-act="grow">상점 가기</button><button class="btn pri" data-act="x">좋아요</button></div>`);
 }
 /* ---------- 출석 체크 ---------- */
@@ -1907,7 +1919,7 @@ function goalUndo(id){
 }
 function xpHelp(){
   const p=prof(S.me),L=p.L,nx=lvNeed(L+1);
-  openSheet(`${shh('경험치(XP)는 이렇게 쌓여요')}<p class="note" style="margin-top:4px">경험치가 쌓이면 레벨이 오르고 <b>레벨 칭호</b>(지금 ‘${esc(rankOf(L))}’)가 바뀌어요. <b>경험치 1 = ${XP_WON}만 원</b>도 함께 벌고, 출석하면 레벨 칭호만큼 <b>출석 용돈</b>(지금 ${won(wageOf(L))})도 받아요. 돈으로 꾸미기 상점에서 차·집·옷부터 펫·간식·탈것·하늘까지 100개 물건을 사요. 비싼 물건은 필요한 레벨이 있어요.</p><p class="note"><b>약속 경험치는 친구가 결재(승인)해야 들어와요.</b> 친구가 승인하지 않아도 다음 날 오후 3시가 지나면 자동으로 들어와요. 친구가 ‘재인증 요청’한 약속은 다시 인증할 때까지 빠져요.</p><div class="xpt">${XPR.map(([n,v,k])=>`<div${typeof v==='number'&&v<0?' class="neg"':''}><span>${esc(n)}</span><b>${typeof v!=='number'?esc(v):k==='cap'?v:(v>0?'+':'')+v}</b></div>`).join('')}</div>${p.wait?`<p class="note">지금 결재 대기 중인 경험치 <b>+${p.wait} XP</b></p>`:''}${p.penT?`<p class="note">지금까지 못 지킨 약속으로 <b>−${p.penT} XP</b> 깎였어요.</p>`:''}${p.loss||p.pen?`<p class="note">방치한 똥 때문에 ${p.pen?`지금 명성 -${p.pen} 깎이는 중`:''}${p.pen&&p.loss?', ':''}${p.loss?`지금까지 -${p.loss} 날아갔어요`:''}.</p>`:''}<div class="xpn"><span class="lvb">Lv.${L}</span><span>지금 <b>${p.xp.toLocaleString()} XP</b> · 다음 단계까지 <b>${(nx-p.xp).toLocaleString()} XP</b></span></div><div class="acts end"><button class="btn" data-act="grow">꾸미기 상점</button><button class="btn pri" data-act="x">알겠어요</button></div>`);
+  openSheet(`${shh('경험치(XP)는 이렇게 쌓여요')}<p class="note" style="margin-top:4px">경험치가 쌓이면 레벨이 오르고 <b>레벨 칭호</b>(지금 ‘${esc(rankOf(L))}’)가 바뀌어요. 경험치를 받으면 <b>돈</b>도 함께 벌어요. 지금은 경험치 1당 <b>${won(wonRate(L))}</b>이고 레벨이 오를수록 늘어요. 출석하면 <b>출석 용돈</b>(지금 ${won(wageOf(L))})도 받아요. 돈으로 꾸미기 상점에서 차·집·옷부터 펫·간식·탈것·하늘까지 100개 물건을 사요.</p><p class="note"><b>약속 경험치는 친구가 결재(승인)해야 들어와요.</b> 친구가 승인하지 않아도 다음 날 오후 3시가 지나면 자동으로 들어와요. 친구가 ‘재인증 요청’한 약속은 다시 인증할 때까지 빠져요.</p><div class="xpt">${XPR.map(([n,v,k])=>`<div${typeof v==='number'&&v<0?' class="neg"':''}><span>${esc(n)}</span><b>${typeof v!=='number'?esc(v):k==='cap'?v:(v>0?'+':'')+v}</b></div>`).join('')}</div>${p.wait?`<p class="note">지금 결재 대기 중인 경험치 <b>+${p.wait} XP</b></p>`:''}${p.penT?`<p class="note">지금까지 못 지킨 약속으로 <b>−${p.penT} XP</b> 깎였어요.</p>`:''}${p.loss||p.pen?`<p class="note">방치한 똥 때문에 ${p.pen?`지금 명성 -${p.pen} 깎이는 중`:''}${p.pen&&p.loss?', ':''}${p.loss?`지금까지 -${p.loss} 날아갔어요`:''}.</p>`:''}<div class="xpn"><span class="lvb">Lv.${L}</span><span>지금 <b>${p.xp.toLocaleString()} XP</b> · 다음 단계까지 <b>${(nx-p.xp).toLocaleString()} XP</b></span></div><div class="acts end"><button class="btn" data-act="grow">꾸미기 상점</button><button class="btn pri" data-act="x">알겠어요</button></div>`);
 }
 function memberForm(first){
   const me=S.me&&S.members[S.me],used=Object.values(S.members).map(m=>m&&m.color);
