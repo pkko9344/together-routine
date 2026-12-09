@@ -1,7 +1,7 @@
 /* 함께 루틴 · Firebase 연결
    앱 본문은 Claude 아티팩트와 같은 코드를 쓰고, 여기서 window.claude.use('db'|'user') 를 Firebase 로 흉내 내요. */
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js';
-import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut} from 'https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js';
+import {initializeAuth,browserLocalPersistence,indexedDBLocalPersistence,browserPopupRedirectResolver,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut} from 'https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js';
 import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,query,where,orderBy,limit,onSnapshot,getDoc,getDocs,setDoc,deleteDoc} from 'https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js';
 
 const cfg={
@@ -14,7 +14,10 @@ const cfg={
 };
 const R=window.__fbResolve;
 R('sample',null);R('assets',null);
-const app=initializeApp(cfg),auth=getAuth(app);
+const app=initializeApp(cfg);
+/* 휴대폰에서는 구글 로그인 창이 새 탭으로 열려 이 화면이 '숨김' 상태가 되는데,
+   그때 IndexedDB 저장이 실패하는 경우가 있어 로그인 정보는 localStorage 에 먼저 저장해요. */
+const auth=initializeAuth(app,{persistence:[browserLocalPersistence,indexedDBLocalPersistence],popupRedirectResolver:browserPopupRedirectResolver});
 let fs;
 try{fs=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()}),ignoreUndefinedProperties:true})}
 catch(e){fs=initializeFirestore(app,{ignoreUndefinedProperties:true})}
@@ -70,7 +73,7 @@ addEventListener('error',ev=>{if(gateUp()&&ev.message)msg('오류: '+String(ev.m
 async function login(){
   msg('로그인 창을 여는 중…');const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   try{await signInWithPopup(auth,p)}
-  catch(e){const c=e&&e.code;if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){try{await signInWithRedirect(auth,p)}catch(e2){msg(errText(e2))}}else msg(errText(e))}
+  catch(e){if(auth.currentUser){msg('');return}const c=e&&e.code;if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){try{await signInWithRedirect(auth,p)}catch(e2){msg(errText(e2))}}else msg(errText(e))}
 }
 getRedirectResult(auth).catch(e=>{const t=errText(e);if(t)msg('(이전 로그인) '+t)});
 
