@@ -762,6 +762,15 @@ body[data-tab=home]{overflow:hidden;overscroll-behavior:none}body[data-tab=home]
 .chf{display:flex;gap:8px;margin-top:8px}.chf input{flex:1;min-width:0}
 /* 홈 바로가기 줄: 목표 버튼이 다른 화면의 .gl 규칙(가로 100%)에 늘어나지 않게 */
 .hrw .hpill.tdy{background:var(--pri);color:var(--prf);border-color:var(--pri)}
+/* 마당 목표 게시판 */
+.gbd{cursor:pointer}
+.gbd .hit{fill:transparent;stroke:none}
+.gbd text{stroke:none;font-family:Gaegu,Pretendard,sans-serif;font-weight:700}
+.gbd .gbh{font-size:10.5px;fill:light-dark(#fff8ea,#2a1d10)}
+.gbd .gbt{font-size:12.5px;fill:light-dark(#5a3d1e,#f3dfb8)}
+.gbd .gbp{font-size:10.5px;fill:var(--pri)}
+.gbd .gbb{fill:light-dark(#e3c99c,#4a3826);stroke:none}
+.gbd .gbf{fill:var(--pri);stroke:none}
 .hrw .hpill.gl{width:auto;display:inline-flex;border-radius:99px;gap:6px;text-align:left}
 
 
@@ -1600,9 +1609,10 @@ function sceneSVG(o,opt){
     g+=`<path class="ln thin grs" d="M380 204l3-7l2 7M430 214l3-8l3 8M520 200l2-6l3 6M600 216l3-7l3 7M670 204l2-6l3 6"/>`;
     g+=`<g class="ln"><path class="f-trunk" d="M424 182L426 146H434L436 182Z"/><path class="${lf}" d="M430 152c-22 2-30-14-20-26c-4-16 14-24 24-14c12-8 28 2 22 16c10 12-2 26-26 24z"/></g><g class="ln"><path class="f-trunk" d="M478 182L479 162H485L486 182Z"/><path class="${lf}" d="M482 166c-14 1-19-9-13-17c-3-10 9-15 15-9c8-5 18 1 14 10c6 8-1 17-16 16z"/></g>`;
     g+=`<g class="ln thin"><path class="f-seat" d="M532 196H578"/><path d="M536 196V208M574 196V208M532 188H578"/></g><g class="ln thin"><path d="M616 214V150M616 150Q616 142 624 142"/><circle class="f-lampb${dk?' on':''}" cx="626" cy="146" r="5"/></g>`;
-    g+=`<g class="ln thin"><path d="M656 214V196"/><rect class="f-mail" x="646" y="182" width="20" height="14" rx="6"/><path class="f-flag" d="M664 186V178H670V182Z"/></g>`;
-    if(o===S.me&&fr)g+=`<g class="ln thin"><path class="f-trunk" d="M690 236V204"/><path class="f-sign2" d="M668 190H708L714 197L708 204H668Z"/></g><text class="snm" x="689" y="200.5" text-anchor="middle">${esc(mname(fr).slice(0,3))}네 →</text>`;
-    if(o!==S.me)g+=`<g class="ln thin"><path class="f-trunk" d="M30 236V204"/><path class="f-sign2" d="M12 190H52V204H12L6 197Z"/></g><text class="snm" x="31" y="200.5" text-anchor="middle">← ${esc(mname(S.me).slice(0,3))}네</text>`;}
+    g+=`<g class="ln thin"><path d="M512 214V196"/><rect class="f-mail" x="502" y="182" width="20" height="14" rx="6"/><path class="f-flag" d="M520 186V178H526V182Z"/></g>`;
+    /* 옆집 가는 표지판: 이름 길이에 맞춰 판을 넓혀요 */
+    if(o===S.me&&fr){const nm=mname(fr).slice(0,3),sw=Math.max(56,nm.length*12+40),sl=712-sw,sc=(sl+712)/2;g+=`<g class="ln thin"><path class="f-trunk" d="M${sc} 236V204"/><path class="f-sign2" d="M${sl} 189H712L719 197L712 205H${sl}Z"/></g><text class="snm" x="${sc}" y="200.8" text-anchor="middle">${esc(nm)}네 →</text>`}
+    if(o!==S.me){const nm=mname(S.me).slice(0,3),sw=Math.max(56,nm.length*12+40),sc=(8+sw)/2+4;g+=`<g class="ln thin"><path class="f-trunk" d="M${sc} 236V204"/><path class="f-sign2" d="M8 189H${8+sw}V205H8L1 197Z"/></g><text class="snm" x="${sc}" y="200.8" text-anchor="middle">← ${esc(nm)}네</text>`}}
   const tree=L>=20?3:L>=10?2:L>=4?1:0;
   if(tree){const leaf=W.season==='autumn'?'f-leafA':W.season==='spring'?'f-leafS':W.season==='winter'?'f-leafW':'f-leaf';
     if(tree===1)g+=`<g class="ln"><path d="M340 182V160"/><path class="${leaf}" d="M340 166q-10-4-12-14q10 0 12 14zM340 162q8-6 16-4q-6 10-16 4z"/></g>`;
@@ -1664,7 +1674,7 @@ function sceneSVG(o,opt){
   if(TT){const FY=346,MX=180,K=1.75,EM=(k,x,y,sz,cls)=>{const i=T[k],e=i&&TRACKS[k].t[i-1]?TRACKS[k].t[i-1][2]:'';return e?`<text class="emo${cls?' '+cls:''}" x="${x}" y="${y}" font-size="${sz}" text-anchor="middle">${e}</text>`:''};
     /* 홈 월드: 서 있는 것들은 앞뒤(아래쪽일수록 앞) 순서로 겹치게 모아 그려요 */
     const Z=[],zp=(z,svg)=>{if(!svg)return;if(WD)Z.push([z,`<g data-z="${z}">${svg}</g>`]);else g+=svg};
-    g+=`<g class="ln thin"><path class="f-trunk" d="M127 230V206"/><rect class="f-sign2" x="104" y="192" width="46" height="15" rx="3"/></g><text class="snm" x="127" y="202.6" text-anchor="middle">${esc(mname(o).slice(0,4))}네</text>`;
+    {const nm=mname(o).slice(0,4),hw=Math.max(46,nm.length*12+20),hx=WD?96:127;g+=`<g class="ln thin"><path class="f-trunk" d="M${hx} 230V206"/><rect class="f-sign2" x="${hx-hw/2}" y="192" width="${hw}" height="15" rx="3"/></g><text class="snm" x="${hx}" y="202.6" text-anchor="middle">${esc(nm)}네</text>`}
     if(WD){zp(286,EM('deco',420,286,36));zp(278,EM('hobby',505,278,32));zp(292,EM('ride',612,292,44))}else g+=EM('deco',30,284,34)+EM('hobby',80,276,30)+EM('ride',312,290,42);
     V.poops.slice(-40).forEach((v,i)=>{const fx=Math.min(1,Math.max(0,+v.x||0)),x=v.wx!=null&&WD?Math.min(WW-12,Math.max(12,+v.wx)):24+fx*(WW-48),y=v.wy!=null&&WD?+v.wy:300+Math.round(fx*1000)%22,a=poopAge(v);
       g+=`<g${opt.clean?` class="ptap" data-act="vCleanOne" data-id="${esc(v.id)}" role="button" aria-label="똥 치우기"`:''}>${opt.clean?`<circle class="hit" cx="${x.toFixed(1)}" cy="${y-7}" r="16"/>`:''}<g transform="translate(${x.toFixed(1)} ${y}) scale(1.35) translate(${(-x).toFixed(1)} ${-y})">${poo(x,y,a>=1)}${a>=1?`<path class="stink" d="M${(x-5).toFixed(1)} ${y-19}q-3-4 0-8q3-4 0-8M${(x+5).toFixed(1)} ${y-19}q-3-4 0-8q3-4 0-8"/>`:''}</g></g>`;
@@ -1678,6 +1688,7 @@ function sceneSVG(o,opt){
     if(WD){
       /* 나는 내가 있는 맵에, 친구는 실시간 위치(앱을 꺼 두면 자기 집)에 */
       if(S.walk&&S.walk.map===o)Z.push([S.walk.y,walkerSVG(o)]);
+      Z.push([GBY,`<g data-z="${GBY}">${goalBoard(o)}</g>`]);
       const fw=fwalkerSVG(o,pose);if(fw)Z.push([FW.y,fw]);
       const BL=balloonsAt(o).slice().sort((a,b)=>wcl(a.pos.wy)-wcl(b.pos.wy));for(const B of BL)Z.push([wcl(B.pos.wy),balloonBase(B)]);
       g+=`<g id="wz">${Z.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')}</g>`;
@@ -1822,7 +1833,8 @@ function growSheet(sel,o,pv){
 function viewShop(){
   const o=S.me,seg=S.shopSeg||'shop';
   let h=`<div class="pgh"><button class="pgb" data-act="tab" data-tab="${esc(S.shopBack&&S.shopBack!=='shop'?S.shopBack:'home')}" aria-label="뒤로">‹</button><h2>꾸미기</h2><span class="sp"></span><span class="pgw">${I.won}${won(walletOf(o).bal)}</span></div>`;
-  h+=`<div class="seg">${[['shop','상점'],['inv','내 물건'],['title','칭호']].map(([k,l])=>`<button class="${seg===k?'on':''}" data-act="shSeg" data-v="${k}">${l}</button>`).join('')}</div>`;
+  const nOwn=Object.keys((shopOf(o)||{}).own||{}).length;
+  h+=`<div class="seg">${[['shop','상점'],['inv',`내 물건${nOwn?' '+nOwn:''}`],['title','칭호']].map(([k,l])=>`<button class="${seg===k?'on':''}" data-act="shSeg" data-v="${k}">${l}</button>`).join('')}</div>`;
   h+=`<section class="card pad shpg">${seg==='inv'?invHTML(o):seg==='title'?titleHTML(o):shopHTML(S.shopK,o,S.shopPv)}</section>`;
   return h;
 }
@@ -1916,14 +1928,13 @@ function viewHome(me0){
   const G=gOf(S.me).filter(g=>!gDone(g)),g0=G[0],ev=evOf(S.me).filter(e=>e.date>=t)[0],tt=titleOf(o),fs=atF?stat(o,t):null;
   let h=`<section class="hero${atF?' away':''}">${sceneSVG(o,{bubble:1,id:'me',clean:!atF,world:1})}`;
   /* 위: 이 집 주인과 날짜 */
-  h+=`<div class="hud hst"><div class="ht"><div class="hme">${atF?`<span class="hav">${av(o,'md')}</span>`:`<button class="hav" data-act="picSet" aria-label="프로필 사진 바꾸기">${av(o,'md')}</button>`}<button class="hnm" data-act="${atF?'tab':'xpHelp'}"${atF?' data-tab="friend"':''}><b>${atF?esc(mname(o))+'네 집':esc(mname(o))}${tt?`<span class="ttl">${esc(tt)}</span>`:''}</b><small><span class="lvb">Lv.${L}</span> ${esc(rankOf(L))}</small><span class="hxp"><i style="width:${pctN((p.xp-lvNeed(L))/(lvNeed(L+1)-lvNeed(L)))}%"></i></span></button></div>
+  h+=`<div class="hud hst"><div class="ht"><div class="hme">${atF?`<span class="hav">${av(o,'md')}</span>`:`<button class="hav" data-act="picSet" aria-label="프로필 사진 바꾸기">${av(o,'md')}</button>`}<button class="hnm" data-act="${atF?'tab':'titles'}"${atF?' data-tab="friend"':''} aria-label="${atF?'친구 수첩 보기':'칭호 보기'}"><b>${atF?esc(mname(o))+'네 집':esc(mname(o))}${tt?`<span class="ttl">${esc(tt)}</span>`:''}</b><small><span class="lvb">Lv.${L}</span> ${esc(rankOf(L))}</small><span class="hxp"><i style="width:${pctN((p.xp-lvNeed(L))/(lvNeed(L+1)-lvNeed(L)))}%"></i></span></button></div>
 <div class="hdt"><b>${pd(t).getMonth()+1}월 ${pd(t).getDate()}일 ${DOW[pd(t).getDay()]}요일</b><small>${SSN[W.season]} · ${TODN[W.tod]} · 루틴 ${days}일째</small>${atF?'':`<button class="hatt${did?' on':''}" data-act="attOpen">${I.stamp}${did?`${attStreak(S.me)}일 연속`:'출석하기'}</button>`}</div></div>`;
   /* 그 아래: 목표·일정·오늘·돈·물건·칭호를 한 줄로 */
   h+=`<div class="hrw noswipe">`;
   if(atF)h+=`<button class="hpill" data-act="tab" data-tab="friend"><b>${esc(mname(o))} 오늘 ${fs.n?`${fs.done}/${fs.n}`:'—'}</b>수첩 보기 ›</button>`;
-  h+=g0?`<button class="hpill gl" data-act="gOpen" data-id="${esc(g0.id)}">${I.goal}<span>${esc(g0.title)}</span><b>${pctN(gProg(g0))}%</b></button>`:`<button class="hpill gl" data-act="gNew">${I.goal}<span>목표 세우기</span></button>`;
   if(ev)h+=`<button class="hpill" data-act="evOpen" data-id="${esc(ev.id)}"><b style="color:${kc(ev.kind)}">${ddl(ev.date)}</b>${esc(ev.title)}</button>`;
-  h+=`<button class="hpill tdy" data-act="goToday"><b>오늘 ${s.n?`${s.done}/${s.n}`:'0'}</b>${s.n&&s.done<s.n?'하러 가기':s.n?'완료!':'약속 만들기'}</button>${(()=>{const L=tdFor(S.me,t),r=L.filter(x=>!x.done).length;return`<button class="hpill" data-act="goTodo"><span class="emj">📝</span>할 일 <b>${L.length?r:'+'}</b></button>`})()}<button class="hpill" data-act="grow">${I.won}<b>${won(Wl.bal)}</b></button><button class="hpill" data-act="inv"><span class="emj">🎒</span>내 물건</button><button class="hpill" data-act="titles">${I.medal}칭호</button>${G.length>1?`<button class="hpill" data-act="goGoals">${I.goal}목표 ${G.length}</button>`:''}</div>`;
+  h+=`<button class="hpill tdy" data-act="goToday"><b>오늘 ${s.n?`${s.done}/${s.n}`:'0'}</b>${s.n&&s.done<s.n?'하러 가기':s.n?'완료!':'약속 만들기'}</button>${(()=>{const L=tdFor(S.me,t),r=L.filter(x=>!x.done).length;return`<button class="hpill" data-act="goTodo"><span class="emj">📝</span>할 일 <b>${L.length?r:'+'}</b></button>`})()}<button class="hpill" data-act="grow"><span class="emj">🛍️</span>상점 <b>${won(Wl.bal)}</b></button></div>`;
   /* 알림: 콕 찌르기, 놀러 온 친구, 똥 */
   {const nd=atF?'':nudgeCard(),fp=fPres(),ub=balloonsAt(S.me).filter(b=>b.unread).length,N=[];
     if(!atF){if(V.guests.length)N.push(`<span>${esc(V.guests.map(x=>mname(x.from)).join(', '))} 님이 우리 집에 와 있어요</span>`);if(ub)N.push(`<span>🎈 새 말풍선 ${ub}개</span>`);if(V.poops.length)N.push(`<span class="warn">${I.poop}똥 ${V.poops.length}개 · 걸어가서 치워요</span>`)}
@@ -2434,7 +2445,7 @@ async function init(){
 const WWD=720,WY0=262,WY1=414,WSPD=140,WFY=346;
 const wsc=y=>1.3+(Math.min(WY1,Math.max(WY0,y))-WY0)/(WY1-WY0)*.72;
 const wcl=y=>Math.min(WY1,Math.max(WY0,+y||WFY));
-function walkInit(){const w=S.walk||(S.walk={map:S.me,x:180,y:352,mv:false,act:'',tg:null,stk:0});const f=fidNow();if(!w.map||(w.map!==S.me&&w.map!==f))w.map=S.me;return w}
+function walkInit(){const w=S.walk||(S.walk={map:S.me,x:196,y:352,mv:false,act:'',tg:null,stk:0});const f=fidNow();if(!w.map||(w.map!==S.me&&w.map!==f))w.map=S.me;return w}
 const camX=o=>{const w=S.walk;if(!w||w.map!==o)return 0;return Math.max(0,Math.min(WWD-360,w.x-180))};
 const poopXY=v=>{const fx=Math.min(1,Math.max(0,+v.x||0));return{x:v.wx!=null?Math.min(WWD-12,Math.max(12,+v.wx)):24+fx*(WWD-48),y:v.wy!=null?+v.wy:300+Math.round(fx*1000)%22}};
 /* 머리 위 말풍선(오늘 상태) */
@@ -2493,12 +2504,19 @@ function wObsOf(o){return memo('wob'+o,()=>{const T=tiers(o),L=[],has=k=>T[k]&&T
   if(fam>=4)L.push({x:256,y:WFY,rx:28,ry:13});
   if(fam>=6)L.push({x:302,y:WFY+2,rx:18,ry:10});
   if(VF.e)L.push({x:fam>=6?336:322,y:WFY+6,rx:20,ry:10});
+  L.push({x:GBX,y:GBY,rx:52,ry:8});
   if(has('deco'))L.push({x:420,y:284,rx:18,ry:9});if(has('hobby'))L.push({x:505,y:276,rx:16,ry:9});if(has('ride'))L.push({x:612,y:290,rx:26,ry:10});
   return L})}
 function wObs(map){const L=wObsOf(map).slice();if(FW.map===map&&document.getElementById('fwalker'))L.push({x:FW.x,y:FW.y,rx:30,ry:14});return L}
 const eD=(x,y,q)=>((x-q.x)/q.rx)**2+((y-q.y)/q.ry)**2;
 /* 장애물 안으로 더 들어가는 걸음만 막아요(겹쳐 있으면 빠져나가는 건 돼요) */
 function wHit(nx,ny,ob,ox,oy){for(const q of ob){const d=eD(nx,ny,q);if(d<1&&d<eD(ox,oy,q)-1e-9)return true}return false}
+/* 목표 게시판: 마당에 세워 두고, 누르면 목표 화면으로 */
+const GBX=300,GBY=290;
+function goalBoard(o){
+  const G=gOf(o).filter(g=>!gDone(g)),g0=G[0],W=118,H=56,x0=GBX-W/2,top=GBY-84,p=g0?Math.max(0,Math.min(1,gProg(g0))):0,t=g0?String(g0.title||''):'',tt=g0?(t.length>10?t.slice(0,9)+'…':t):(o===S.me?'목표를 세워 봐요':'아직 목표가 없어요'),bw=W-48;
+  return`<g class="gbd" data-act="goalBoard" data-o="${esc(o)}" role="button" aria-label="${esc(o===S.me?'내 목표 보기':mname(o)+' 님의 목표 보기')}"><rect class="hit" x="${x0-6}" y="${top-6}" width="${W+12}" height="${GBY-top+10}"/><g class="ln thin"><rect class="f-trunk" x="${GBX-38}" y="${top+H-4}" width="7" height="${GBY-top-H+4}" rx="2"/><rect class="f-trunk" x="${GBX+31}" y="${top+H-4}" width="7" height="${GBY-top-H+4}" rx="2"/><rect class="f-sign2" x="${x0}" y="${top}" width="${W}" height="${H}" rx="8"/><path class="f-trunk" d="M${x0} ${top+17}V${top+8}a8 8 0 0 1 8-8H${x0+W-8}a8 8 0 0 1 8 8V${top+17}Z"/></g><text class="gbh" x="${GBX}" y="${top+12.6}" text-anchor="middle">🎯 ${o===S.me?'내 목표':esc(mname(o).slice(0,4))+' 목표'}${G.length>1?` · ${G.length}개`:''}</text><text class="gbt" x="${GBX}" y="${top+33}" text-anchor="middle">${esc(tt)}</text>${g0?`<rect class="gbb" x="${x0+10}" y="${top+40}" width="${bw}" height="7" rx="3.5"/><rect class="gbf" x="${x0+10}" y="${top+40}" width="${(bw*p).toFixed(1)}" height="7" rx="3.5"/><text class="gbp" x="${x0+W-9}" y="${top+47}" text-anchor="end">${Math.round(p*100)}%</text>`:`<text class="gbp" x="${GBX}" y="${top+48}" text-anchor="middle">${o===S.me?'눌러서 세우기 ›':''}</text>`}</g>`;
+}
 /* 조이스틱(손가락)과 방향키(키보드) */
 const JOY={on:false,id:null,cx:0,cy:0,dx:0,dy:0},KEY={};
 document.addEventListener('pointerdown',e=>{const j=e.target.closest&&e.target.closest('#joy');if(!j)return;e.preventDefault();const r=j.getBoundingClientRect();Object.assign(JOY,{on:true,id:e.pointerId,cx:r.left+r.width/2,cy:r.top+r.height/2});try{j.setPointerCapture(e.pointerId)}catch(_){}joyMove(e);wStart()},{passive:false});
@@ -2717,6 +2735,7 @@ document.addEventListener('click',e=>{
     case'gNew':goalForm(null,v);break;
     case'gOpen':goalView(id);break;
     case'goGoals':vs(S.me).seg='goal';setTab('sum');break;
+    case'goalBoard':if(!o||o===S.me){vs(S.me).seg='goal';setTab('sum')}else{S.fid=o;S.fsub='goal';needWin();setTab('friend')}break;
     case'gtype':{S.fr.gt=v;for(const b of el.parentNode.children)b.classList.toggle('on',b===el);const hb=v==='habit';$('#gR').hidden=hb;$('#gH').hidden=!hb;$('#gRl').textContent=hb?'채울 약속 (하나 이상)':'이 목표를 위한 약속 (선택)';$('#gTitle').placeholder=hb?'예: 30일 동안 매일 운동':'예: 정보처리기사 필기 합격';break}
     case'gTarget':{S.fr.target=+v;for(const b of el.parentNode.querySelectorAll('[data-act=gTarget]'))b.classList.toggle('on',b===el);const n=$('#gTgIn');if(n)n.value='';break}
     case'gRt':{const L=S.fr.rids,k=L.indexOf(v);if(k<0)L.push(v);else L.splice(k,1);el.classList.toggle('on',k<0);break}
