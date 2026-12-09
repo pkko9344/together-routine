@@ -961,6 +961,9 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pri)!imp
 .scn .bf1{animation:fa .3s steps(1,end) infinite}.scn .bf0{animation:fb .3s steps(1,end) infinite}
 .scn .ffly{fill:#fff6a0;animation:ffly 2.4s steps(4,end) infinite}@keyframes ffly{0%{opacity:0;transform:translate(0,0)}50%{opacity:1;transform:translate(6px,-8px)}100%{opacity:0;transform:translate(12px,0)}}
 @media (prefers-reduced-motion:reduce){.scn .bfly,.scn .ffly,.scn .bf0,.scn .bf1{animation:none}}
+.scn .chf.chf-bl{display:inline;opacity:0;animation:blink 4.2s steps(1,end) infinite}
+.scn .wk.walk .chf-bl,.scn .wk.air .chf-bl,.scn .wk.squat .chf-bl,.scn .wk.sweep .chf-bl{display:none}
+@keyframes blink{0%{opacity:0}94%{opacity:1}98%{opacity:0}}
 /* 도트 날씨 */
 .scn .fx rect{transform:translateY(var(--y,0px));animation:fall linear infinite}.scn .fxT rect{animation-name:fallT}
 .scn .fx.snow rect{fill:#fff}.scn .fx.petal rect{fill:#ffb8cc}.scn .fx.leafF rect{fill:#f2a54a}
@@ -2053,6 +2056,7 @@ function pxChar(A,fr,night){const F=A.fo||null,k=A.kid?.72:1,W=Math.round(22*k),
     if(A.face){pC(x,cx,hy,hr,SKIN);pC(x,cx+1,hy+1,hr-1,SKIN);pR(x,cx+hr-3,hy-2,2,R(6),SKIND);pR(x,cx-hr+2,hy-hr+3,R(3),2,'#ffffff');
       const ey=hy+R(1),e1=cx-R(4),e2=cx+R(3);
       if(sad){pR(x,e1,ey,2,1,'#3a2a2a');pR(x,e2,ey,2,1,'#3a2a2a');pR(x,e2+2,ey+1,1,2,'#7cc0f0')}
+      else if(fr==='bl'){pR(x,e1,ey,2,1,'#2b2321');pR(x,e2,ey,2,1,'#2b2321')}
       else{pR(x,e1,ey-1,2,2,'#2b2321');pR(x,e2,ey-1,2,2,'#2b2321');pD(x,e1,ey-1,'#ffffff');pD(x,e2,ey-1,'#ffffff')}
       pR(x,e1-2,ey+R(2),2,1,'#ffb0b8');pR(x,e2+2,ey+R(2),2,1,'#ffb0b8');
       if(fr==='cheer'||fr==='air'){pR(x,cx-1,ey+R(3),3,1,'#6a3a3a');pD(x,cx,ey+R(3)+1,'#ff7a8a')}else if(!sad)pR(x,cx-1,ey+R(3),2,1,'#6a3a3a');else pR(x,cx-1,ey+R(4),2,1,'#6a3a3a');
@@ -2069,7 +2073,7 @@ function pxHeadAcc(F,kid,night){if(!F||!(F.cap||F.shades))return null;const k=ki
 const CHAR_FR=['st','w1','w2','air','sq','sw'];
 function pxCharSVG(o,opt){opt=opt||{};const night=!!opt.night,T=opt.T||tiers(o),fit=opt.fit!=null?opt.fit:T.fit,F=opt.fo!==undefined?opt.fo:(vis('fit',fit).f||FIT[fit|0]||null),pc=opt.pic,kid=!!opt.kid,k=kid?.72:1;
   const A={fo:F,shoes:opt.shoes,hair:opt.hair,pony:opt.pony,skirt:opt.skirt,veil:opt.veil,bow:opt.bow,kid,face:!(pc&&(pc.u||pc.dp))};
-  const frames=opt.frames||['st'];const W=Math.round(22*k)+2,H=Math.round(40*k)+2;
+  let frames=opt.frames||['st'];if(A.face&&frames.includes('st'))frames=[...frames,'bl'];const W=Math.round(22*k)+2,H=Math.round(40*k)+2;
   let g='';for(const fr of frames)g+=pxAt(pxChar(A,fr,night),0,0,'chf chf-'+fr);
   /* 사진 머리: 몸통 프레임과 같은 자리(쪼그리면 CSS로 내려가요) */
   if(!A.face){const hd=Math.round(16*k)*PX,hcx=0,hcy=-(H-1)*PX+(Math.round(9*k)+1)*PX,r=hd/2,cid=opt.cid||('pc'+o);
