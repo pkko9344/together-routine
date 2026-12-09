@@ -61,13 +61,18 @@ const errText=e=>{const c=e&&e.code||'';
   if(c==='auth/unauthorized-domain')return'이 앱 주소가 Firebase에 등록되지 않았어요. Authentication → 설정 → 승인된 도메인을 확인해 주세요.';
   if(c==='auth/network-request-failed')return'인터넷 연결을 확인해 주세요.';
   if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return'';
-  return'로그인하지 못했어요. 잠시 후 다시 해 주세요. ('+c+')'};
+  const m=String(e&&(e.message||e.name)||e||'').replace(/^Firebase:\s*/,'').slice(0,200);
+  return'로그인하지 못했어요. 이 화면을 캡처해서 보내 주세요.\n['+(c||m||'알 수 없는 오류')+']'};
+/* 로그인 화면에 있는 동안 생긴 오류는 화면에 보여 줘요 (원인 확인용) */
+const gateUp=()=>gate.isConnected&&!gate.hidden;
+addEventListener('unhandledrejection',ev=>{if(gateUp()){const r=ev.reason;msg('오류: '+String(r&&(r.code||r.message)||r).slice(0,200))}});
+addEventListener('error',ev=>{if(gateUp()&&ev.message)msg('오류: '+String(ev.message).slice(0,200))});
 async function login(){
   msg('로그인 창을 여는 중…');const p=new GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   try{await signInWithPopup(auth,p)}
   catch(e){const c=e&&e.code;if(c==='auth/popup-blocked'||c==='auth/operation-not-supported-in-this-environment'){try{await signInWithRedirect(auth,p)}catch(e2){msg(errText(e2))}}else msg(errText(e))}
 }
-getRedirectResult(auth).catch(e=>msg(errText(e)));
+getRedirectResult(auth).catch(e=>{const t=errText(e);if(t)msg('(이전 로그인) '+t)});
 
 /* ---------- 로그인 상태 → 앱 시작 ---------- */
 let started=false;

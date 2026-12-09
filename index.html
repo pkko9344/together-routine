@@ -540,7 +540,7 @@ button.gl{width:100%;text-align:left}.gl .glh{align-items:center}.gl .meter i{ba
 #fbgate .fbs{color:var(--mu);font-size:14px}
 #fbgate #fbin{margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border-radius:16px;border:1px solid var(--ln);background:var(--card);font-size:16px;font-weight:700;color:var(--ink)}
 #fbgate #fbin svg{width:22px;height:22px}
-#fbgate .fbm{min-height:20px;font-size:13px;color:var(--seal);line-height:1.5}
+#fbgate .fbm{white-space:pre-line;word-break:break-all;min-height:20px;font-size:13px;color:var(--seal);line-height:1.5}
 </style>
 <nav class="bnav" id="bnav"></nav>
 <button class="tmini" id="tmini" data-act="tmOpen" hidden></button>
@@ -555,6 +555,7 @@ window.__fb=true;window.claude={use:function(n){return P(n)}};window.__fbResolve
 if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});})();
 </script>
 <script>
+(function(){
 
 {
 const $=(s,r=document)=>r.querySelector(s);
@@ -1921,6 +1922,8 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 window.__app={toast,schedule,closeSheet,openSheet};
 init();
 }
+
+})();
 </script>
 <script type="module" src="fb.js"></script>
 </body>
