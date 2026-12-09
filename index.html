@@ -962,6 +962,22 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pri)!imp
 .scn .fx.snow rect{fill:#fff}.scn .fx.petal rect{fill:#ffb8cc}.scn .fx.leafF rect{fill:#f2a54a}
 @media (prefers-reduced-motion:reduce){.scn .fx rect{animation:none}}
 
+/* ===== 홈 HUD: 도트 게임 패널 ===== */
+.hero .hme,.hero .hdt,.hero .hrw .hpill,.hero .hn span,.hero .wbt,.hero .hedge,.hero .nud{border:2px solid #2a1838!important;border-radius:10px!important;box-shadow:0 3px 0 #2a1838!important;background:#fffaf0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#2a1838}
+.hero .hdt b,.hero .hnm b,.hero .hrw .hpill,.hero .wbt,.hero .hn span,.hero .hedge,.jbtn{font-family:Galmuri11,Pretendard,sans-serif;letter-spacing:0}
+.hero .hdt small,.hero .hnm small{color:#7a6a62}
+.hero .hrw .hpill.tdy{background:#ff6b5b!important;color:#fff!important}
+.hero .hrw .hpill:active,.hero .wbt:active{transform:translateY(2px);box-shadow:0 1px 0 #2a1838!important}
+.hero .wbt.hot{background:#ffd23f!important;color:#2a1838!important}
+.hero .hxp{height:8px;border:2px solid #2a1838;border-radius:2px;background:#e9e0cf;box-shadow:none}.hero .hxp i{border-radius:0;background:repeating-linear-gradient(90deg,#ff6b5b 0 4px,#ff8f80 4px 8px);box-shadow:none}
+.hero .hnm small .lvb{border-radius:4px;background:#2a1838;color:#ffd23f;box-shadow:none;font-family:Galmuri11,sans-serif}
+.hero .hav .av,.hero .hav img{border-radius:8px!important;box-shadow:0 0 0 2px #2a1838!important}
+.jbtn{border-radius:20px!important;border:3px solid #2a1838!important;background:#ff6b5b!important;box-shadow:0 6px 0 #2a1838!important;color:#fff!important;text-shadow:0 2px 0 #b8392b}
+.jbtn.on,.jbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #2a1838!important}
+.joy{border:3px solid #2a1838!important;box-shadow:0 5px 0 #2a1838!important;background:rgba(255,250,240,.55)!important}
+.joy::before{border:2px dashed rgba(42,24,56,.35)!important}
+.joy i{border:3px solid #2a1838;background:#ff6b5b!important;box-shadow:0 3px 0 #2a1838!important}
+
 #fbgate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);padding:24px}
 #fbgate[hidden]{display:none}
 #fbgate .fbg{width:min(360px,100%);display:grid;justify-items:center;gap:10px;text-align:center}
@@ -2006,7 +2022,7 @@ function pxCharSVG(o,opt){opt=opt||{};const night=!!opt.night,T=opt.T||tiers(o),
     g+=`<g class="phead">${pc.u?`<clipPath id="${cid}"><circle cx="${hcx}" cy="${hcy}" r="${r}"/></clipPath><image href="${esc(pc.u)}" x="${hcx-r}" y="${hcy-r}" width="${hd}" height="${hd}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${cid})"/>`:`<circle cx="${hcx}" cy="${hcy}" r="${r}" fill="${SKIN}"/><g data-p="${esc(pc.dp)}"></g>`}${pxAt(pxHeadRing(kid,night),hcx,hcy+r+PX)}${pxAt(pxHeadAcc(F,kid,night),0,-(H-1)*PX+Math.round(20*k)*PX+PX)}</g>`}
   /* 모자·전자기기(산 물건, 도트 이모지) */
   if(!opt.noEmo){const em=(kk,sz)=>{const i=T[kk],t=i&&TRACKS[kk].t[i-1];return t&&t[2]?pxEmoji(t[2],sz,night):null};
-    const hat=em('hat',12),gad=em('gadget',9);if(hat)g+=`<g class="phat">${pxAt(hat,0,-(H-1)*PX+Math.round(3*k)*PX+6)}</g>`;if(gad)g+=`<g class="pgad">${pxAt(gad,-Math.round(9*k)*PX,-Math.round(11*k)*PX)}</g>`}
+    const hat=em('hat',14),gad=em('gadget',10);if(hat)g+=`<g class="phat">${pxAt(hat,0,-(H-1)*PX+Math.round(3*k)*PX+6)}</g>`;if(gad)g+=`<g class="pgad">${pxAt(gad,-Math.round(9*k)*PX,-Math.round(11*k)*PX)}</g>`}
   return g}
 /* ---------- 똥·벌레(도트) ---------- */
 function pxPoo(old,night){return pxMake('poo:'+(old?1:0),12,11,(x)=>{const c='#8a5530',l='#b07a4a';pE(x,6,9,6,2.2,c);pE(x,6,6.5,4.6,2,c);pE(x,6,4,3.2,1.8,c);pR(x,5,0,2,2,c);pR(x,3,8,3,1,l);pR(x,4,5,2,1,l);pR(x,5,3,1,1,l);pR(x,3,6,2,2,'#ffffff');pR(x,7,6,2,2,'#ffffff');pD(x,4,7,'#2b2321');pD(x,8,7,'#2b2321');if(old)pR(x,5,9,3,1,'#5fbf55')},{night:night?2:0})}
