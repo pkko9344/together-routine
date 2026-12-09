@@ -964,6 +964,14 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pri)!imp
 .scn .chf.chf-bl{display:inline;opacity:0;animation:blink 4.2s steps(1,end) infinite}
 .scn .wk.walk .chf-bl,.scn .wk.air .chf-bl,.scn .wk.squat .chf-bl,.scn .wk.sweep .chf-bl{display:none}
 @keyframes blink{0%{opacity:0}94%{opacity:1}98%{opacity:0}}
+/* 할 일 게시판 */
+.scn .tdb{cursor:pointer}.scn .tdb .hit{fill:transparent;stroke:none}
+.scn .tdb .pxt.tdh{font-size:11px;fill:#4a2f1e}
+.scn .tdb .pxt.tdtx{font-size:11px;fill:#2a1838}.scn .tdb .pxt.tdgo{font-size:10px;fill:#c2412f}
+.scn .tdb .tdbx{fill:#fff;stroke:#2a1838;stroke-width:2;shape-rendering:crispEdges}
+.scn .tdb .tdck{fill:none;stroke:#2f9e5a;stroke-width:2.6;stroke-linecap:square}
+.scn .tdb .dn .pxt.tdtx{fill:#a89a8e}.scn .tdb .tdst{fill:#a89a8e;stroke:none}
+.scn .tdb .tdr:active .tdbx{fill:#ffd23f}
 /* 도트 날씨 */
 .scn .fx rect{transform:translateY(var(--y,0px));animation:fall linear infinite}.scn .fxT rect{animation-name:fallT}
 .scn .fx.snow rect{fill:#fff}.scn .fx.petal rect{fill:#ffb8cc}.scn .fx.leafF rect{fill:#f2a54a}
@@ -2174,7 +2182,7 @@ function sceneSVG(o,opt){
       if(VFm.e)zp(Pp.famE[1],pxShadow(Pp.famE[0],Pp.famE[1],14)+pxAt(pxEmoji(VFm.e,18,nt),Pp.famE[0],Pp.famE[1],'pet'));
       {const am=pxAmbient(W,WD,TT,nt);if(am)Z.push([268,am])}
       if(S.walk&&S.walk.map===o)Z.push([S.walk.y,walkerSVG(o)]);
-      Z.push([GBY,`<g data-z="${GBY}">${goalBoard(o)}</g>`]);
+      Z.push([GBY,`<g data-z="${GBY}">${goalBoard(o)}</g>`]);Z.push([TDY,`<g data-z="${TDY}">${todoBoard(o)}</g>`]);
       const fw=fwalkerSVG(o,pose);if(fw)Z.push([FW.y,fw]);
       const BL=balloonsAt(o).slice().sort((a,b)=>wcl(a.pos.wy)-wcl(b.pos.wy));for(const B of BL)Z.push([wcl(B.pos.wy),balloonBase(B)]);
       g+=`<g id="wz">${Z.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')}</g>`;
@@ -2782,6 +2790,8 @@ function tdAdd(f){
   if(!canAct())return;const inp=f.querySelector('input[name=t]'),tx=String(inp&&inp.value||'').trim().slice(0,60),d=isDate(f.dataset.d)?f.dataset.d:today();if(!tx)return toast('할 일을 적어 주세요.');
   put('todos/'+nid(),{owner:S.me,title:tx,date:d,done:false,doneDate:'',at:Date.now()});inp.value='';inp.focus();
 }
+/* 마당 게시판에서 바로 체크: 오늘 날짜로 완료 */
+function tdMapCk(id){const x=S.todos[id];if(!x||x.owner!==S.me||!canAct())return;const on=!x.done;put('todos/'+id,{...x,done:on,doneDate:on?today():'',doneAt:on?Date.now():0});toast(on?'완료! 하나 지웠어요.':'다시 할 일로 돌렸어요.')}
 function tdCk(id){const x=S.todos[id];if(!x||x.owner!==S.me||!canAct())return;const on=!x.done,sel=vs(S.me).sel,t=today();put('todos/'+id,{...x,done:on,doneDate:on?(sel<=t?sel:t):'',doneAt:on?Date.now():0});if(on)toast('완료! 하나 지웠어요.')}
 function tdMenu(id){const x=S.todos[id];if(!x||x.owner!==S.me)return;const t=today();
   openSheet(`${shh(esc(x.title))}<form id="tdrf" data-id="${esc(id)}"><label class="fld"><span>할 일</span><input type="text" name="t" maxlength="60" value="${esc(x.title)}"></label><div class="acts end"><button class="btn pri">이름 바꾸기</button></div></form>
@@ -3192,8 +3202,9 @@ const WWD=720,WY0=262,WY1=414,WSPD=140,WFY=346;
 const wsc=y=>1;
 const isNt=()=>{const t=skyNow().tod;return t==='evening'||t==='night'};
 const wcl=y=>Math.min(WY1,Math.max(WY0,+y||WFY));
-function walkInit(){const w=S.walk||(S.walk={map:S.me,x:196,y:352,mv:false,act:'',tg:null,stk:0});const f=fidNow();if(!w.map||(w.map!==S.me&&w.map!==f))w.map=S.me;return w}
-const camX=o=>{const w=S.walk;if(!w||w.map!==o)return 0;return Math.max(0,Math.min(WWD-360,w.x-180))};
+function walkInit(){const w=S.walk||(S.walk={map:S.me,x:216,y:350,mv:false,act:'',tg:null,stk:0});const f=fidNow();if(!w.map||(w.map!==S.me&&w.map!==f))w.map=S.me;return w}
+/* 카메라: 캐릭터가 화면 가운데 구역(130~230)을 벗어날 때만 따라가요 */
+const camX=o=>{const w=S.walk;if(!w||w.map!==o)return 0;let c=w.cam||0;const sx=w.x-c;if(sx>230)c=w.x-230;else if(sx<130)c=w.x-130;c=Math.max(0,Math.min(WWD-360,c));w.cam=c;return c};
 const poopXY=v=>{const fx=Math.min(1,Math.max(0,+v.x||0));return{x:v.wx!=null?Math.min(WWD-12,Math.max(12,+v.wx)):24+fx*(WWD-48),y:v.wy!=null?+v.wy:300+Math.round(fx*1000)%22}};
 /* 머리 위 말풍선(오늘 상태) */
 const wBub=txt=>pxBubble(txt,0,-114,'wbub');
@@ -3253,13 +3264,13 @@ setInterval(presCheck,15e3);
 document.addEventListener('visibilitychange',()=>{if(!S.me)return;if(document.visibilityState==='hidden')posSend(1,1);else{posSend(1);presCheck()}});
 /* ---------- 부딪힘: 사람·가족·펫·소품이 서 있는 자리는 못 지나가요 ---------- */
 /* 넓은 마당에 산 물건 자리(가로 720) */
-const WLAY={partner:[58,370],kid:[102,376],famE:[22,384],pet:[146,396],pic:[292,392],deco:[566,300],hobby:[500,370],ride:[652,340]};
+const WLAY={partner:[272,346],kid:[306,352],famE:[336,356],pet:[178,404],pic:[244,404],deco:[566,300],hobby:[500,370],ride:[652,340]};
 function wObsOf(o){return memo('wob'+o,()=>{const T=tiers(o),L=[],has=k=>T[k]&&TRACKS[k]&&TRACKS[k].t[T[k]-1],VF=vis('fam',T.fam),fam=VF.b||0,P=WLAY,at=(p,rx,ry,low)=>L.push({x:p[0],y:p[1],rx,ry,low:!!low});
   if(has('pet'))at(P.pet,18,9,1);if(fam>=4)at(P.partner,26,12);if(fam>=6)at(P.kid,16,9);if(VF.e)at(P.famE,18,9,1);
   if(has('snack'))at(P.pic,40,11,1);
   at([522,268],16,7);
   if(has('deco'))at(P.deco,T.deco>=5?30:16,T.deco>=5?11:8,T.deco<5);if(has('hobby'))at(P.hobby,16,8,1);if(has('ride'))at(P.ride,28,10);
-  L.push({x:GBX,y:GBY,rx:56,ry:8});
+  L.push({x:GBX,y:GBY,rx:56,ry:8});L.push({x:TDX,y:TDY,rx:66,ry:8});
   return L})}
 /* 간식은 돗자리 위에 */
 function picnicSVG(x,y,e){const nt=isNt();return pxAt(pxMat(nt),x,y+8)+pxAt(pxEmoji(e,13,nt),x-8,y+3)+pxAt(pxEmoji('🥤',8,nt),x+15,y+1)}
@@ -3277,6 +3288,18 @@ function goalBoard(o){
   const G=gOf(o).filter(g=>!gDone(g)),R=G.slice(0,3),n=Math.max(1,R.length),W=128,H=24+n*19+(R.length?2:16),x0=GBX-W/2,top=GBY-H-26,me=o===S.me,nt=isNt();
   const rows=R.length?R.map((g,i)=>{const p=Math.max(0,Math.min(1,gProg(g))),t=String(g.title||''),tt=t.length>8?t.slice(0,7)+'…':t,y=top+24+i*19;return`<text class="pxt gbt2" x="${x0+8}" y="${y+10}">${esc(tt)}</text><text class="pxt gbp2" x="${x0+W-7}" y="${y+10}" text-anchor="end">${Math.round(p*100)}%</text><rect class="gbb2" x="${x0+8}" y="${y+13}" width="${W-16}" height="4"/><rect class="gbf2" x="${x0+8}" y="${y+13}" width="${((W-16)*p).toFixed(1)}" height="4"/>`}).join(''):`<text class="pxt gbt2" x="${GBX}" y="${top+38}" text-anchor="middle">${me?'목표를 세워 봐요':'아직 목표가 없어요'}</text>${me?`<text class="pxt gbp2" x="${GBX}" y="${top+54}" text-anchor="middle">눌러서 세우기 ›</text>`:''}`;
   return`<g class="gbd" data-act="goalBoard" data-o="${esc(o)}" role="button" aria-label="${esc(me?'내 목표 보기':mname(o)+' 님의 목표 보기')}"><rect class="hit" x="${x0-6}" y="${top-6}" width="${W+12}" height="${GBY-top+10}"/>${pxShadow(GBX,GBY,56)}${pxXY(pxGoalBoard(H,nt),x0,top)}<text class="pxt gbh2" x="${GBX}" y="${top+13}" text-anchor="middle">${me?'내 목표':esc(mname(o).slice(0,4))+' 목표'}${G.length>3?` · ${G.length}개 중 3개`:''}</text>${rows}</g>`;
+}
+/* 할 일 게시판: 첫 화면 왼쪽 앞. 5개까지, 칸을 누르면 바로 체크 */
+const TDX=104,TDY=404;
+function pxTodoBoard(Hw,night){const W=76,H=Math.round(Hw/2);return pxMake('tdb:'+H,W,H+9,(x)=>{const fr='#a8703f',pp='#fffbea';
+  pR(x,8,H-2,4,11,'#8a5a32');pR(x,8,H-2,1,11,'#b07a46');pR(x,W-12,H-2,4,11,'#8a5a32');pR(x,W-12,H-2,1,11,'#b07a46');
+  pR(x,0,0,W,H,fr);pR(x,0,0,W,1,'#c98f5a');pR(x,3,3,W-6,H-6,pp);for(let y=13;y<H-4;y+=9)pR(x,4,y,W-8,1,'#e9e2c8');pR(x,9,3,1,H-6,'#ffc9c2');
+  pR(x,3,3,W-6,8,'#ffd23f');pR(x,3,10,W-6,1,'#e0b020');pC(x,W/2,2,2.4,'#ef5a4f');pD(x,W/2-1,1,'#ffb3a8')},{night:night?2:0})}
+function todoBoard(o){
+  const me=o===S.me,L=tdFor(o,today()),open=L.filter(x=>!x.done),R=[...open,...L.filter(x=>x.done)].slice(0,5),n=Math.max(1,R.length),W=152,RH=18,H=Math.round((26+n*RH+(R.length?6:22))/2)*2,x0=TDX-W/2,top=TDY-H-18;
+  const head=!L.length?'오늘 할 일':open.length?`할 일 ${open.length}개 남음`:'할 일 다 했어요!',more=L.length>5?` · 외 ${L.length-5}`:'';
+  const rows=R.length?R.map((t,i)=>{const y=top+24+i*RH,tt=String(t.title||''),tx=tt.length>11?tt.slice(0,10)+'…':tt;return`<g class="tdr${t.done?' dn':''}"${me&&S.canWrite?` data-act="tdMapCk" data-id="${esc(t.id)}" role="button" aria-label="${esc(tt)} ${t.done?'체크 해제':'완료'}"`:''}><rect class="hit" x="${x0+6}" y="${y}" width="${W-12}" height="${RH}"/><rect class="tdbx" x="${x0+12}" y="${y+4}" width="10" height="10"/>${t.done?`<path class="tdck" d="M${x0+14} ${y+9}l2 2l4-5"/>`:''}<text class="pxt tdtx" x="${x0+28}" y="${y+13}">${esc(tx)}</text>${t.done?`<rect class="tdst" x="${x0+27}" y="${y+8}" width="${Math.min(W-40,tx.length*10.5)}" height="1.5"/>`:''}</g>`}).join(''):`<text class="pxt tdtx" x="${TDX}" y="${top+44}" text-anchor="middle">${me?'아직 적은 게 없어요':'오늘 할 일이 없어요'}</text>${me?`<text class="pxt tdgo" x="${TDX}" y="${top+60}" text-anchor="middle">눌러서 적기 ›</text>`:''}`;
+  return`<g class="tdb" data-act="${me?'goTodo':'tdFriend'}" data-o="${esc(o)}" role="button" aria-label="${esc(me?'내 할 일 보기':mname(o)+' 님의 할 일')}"><rect class="hit" x="${x0-4}" y="${top-6}" width="${W+8}" height="${TDY-top+8}"/>${pxShadow(TDX,TDY,64)}${pxXY(pxTodoBoard(H,isNt()),x0,top)}<text class="pxt tdh" x="${TDX}" y="${top+16}" text-anchor="middle">${me?'':esc(mname(o).slice(0,4))+' · '}${head}${more}</text>${rows}</g>`;
 }
 /* 조이스틱(손가락)과 방향키(키보드) */
 const JOY={on:false,id:null,cx:0,cy:0,dx:0,dy:0},KEY={};
@@ -3382,7 +3405,7 @@ function balloonSVG(B){const G=balloonGeo(B),{w,h,by}=G,ky=by+h,x0=-Math.round(w
   return`<g class="${G.cls}" ${G.act} role="button" aria-label="말풍선: ${esc(G.t)}" transform="${G.tf}" shape-rendering="crispEdges"><g class="bfl" style="animation-delay:-${G.dl}s"><rect class="bhit" x="${x0-6}" y="${by-40}" width="${w+12}" height="${h+54}"/>${pxAt(pxBalloon(G.me,isNt()),0,by+1)}<path class="bbo" d="M${x0+4} ${by}h${w-8}v2h2v2h2v${h-8}h-2v2h-2v2H${x0+4}v-2h-2v-2h-2V${by+4}h2v-2h2Z"/><path class="bbd2" d="M${x0+4} ${by+2}h${w-8}v2h2v${h-8}h-2v2H${x0+4}v-2h-2V${by+4}h2Z"/><rect class="bgl2" x="${x0+5}" y="${by+4}" width="6" height="2"/><rect class="bgl2" x="${x0+4}" y="${by+6}" width="2" height="4"/><path class="bkn2" d="M-4 ${ky}h8v2h-2v2h-4v-2h-2Z"/><text class="pxt btx" x="0" y="${by+15}" text-anchor="middle">${esc(G.tx)}</text>${B.n>1?`<rect class="bcnt2" x="${w/2-10}" y="${by-6}" width="16" height="12"/><text class="pxt bcnt3" x="${w/2-2}" y="${by+3}" text-anchor="middle">${B.n}</text>`:''}${B.unread?`<rect class="bdot2" x="${x0-2}" y="${by-4}" width="8" height="8"/>`:''}</g></g>`;
 }
 /* 답장 풍선 자리: 그 집 마당의 빈 곳 */
-function bSpot(o){const taken=balloonsAt(o).map(b=>({x:+b.pos.wx||0,y:+b.pos.wy||0})),ob=[...wObsOf(o),{x:180,y:350,rx:46,ry:24}];let best=null;
+function bSpot(o){const taken=balloonsAt(o).map(b=>({x:+b.pos.wx||0,y:+b.pos.wy||0})),ob=[...wObsOf(o),{x:180,y:350,rx:46,ry:24},{x:TDX,y:330,rx:96,ry:80}];let best=null;
   for(let i=0;i<30;i++){const x=40+Math.random()*300,y=296+Math.random()*100;let d=taken.length?Math.min(...taken.map(p=>Math.hypot(p.x-x,(p.y-y)*1.6))):999;if(ob.some(q=>eD(x,y,q)<2.4))d=0;if(!best||d>best.d)best={x,y,d}}
   return{wx:Math.round(best.x),wy:Math.round(best.y)}}
 function talkSheet(fid){
@@ -3460,6 +3483,8 @@ document.addEventListener('click',e=>{
     case'vCleanOne':if(S.tab==='home'&&document.getElementById('wsvg'))wGoClean(id);else cleanPoop(id);break;
     case'wClean':wGoClean(id);break;
     case'tdCk':tdCk(id);break;
+    case'tdMapCk':tdMapCk(id);break;
+    case'tdFriend':if(o&&S.members[o]){S.fid=o;needWin();setTab('friend')}break;
     case'tdMenu':tdMenu(id);break;
     case'tdMove':tdMove(id,v);break;
     case'tdDel':tdDel(id);break;
