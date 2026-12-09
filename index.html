@@ -2168,7 +2168,7 @@ function sceneSVG(o,opt){
       if(fam>=4){const[px,py]=Pp.partner,bf=m.partner==='bf',wed=fam>=5;zp(py,pxShadow(px,py,15)+`<g class="idle" transform="translate(${px} ${py})">${pxCharSVG(o,{night:nt,fo:null,noEmo:1,frames:[pose==='cheer'?'cheer':'st'],hair:bf?'short':'long',skirt:!bf,veil:wed&&!bf,bow:wed&&bf,T:{}})}</g>`)}
       if(fam>=6){const[px,py]=Pp.kid,dau=m.kid==='daughter';zp(py,pxShadow(px,py,11)+`<g class="idle" transform="translate(${px} ${py})">${pxCharSVG(o,{night:nt,fo:null,noEmo:1,kid:1,frames:[pose==='stand'?'st':'wave'],hair:dau?'':'short',pony:dau,skirt:dau,T:{}})}</g>`)}
       if(VFm.e)zp(Pp.famE[1],pxShadow(Pp.famE[0],Pp.famE[1],14)+pxAt(pxEmoji(VFm.e,18,nt),Pp.famE[0],Pp.famE[1],'pet'));
-      {const am=pxAmbient(W,WD,TT,nt);if(am)Z.push([276,am])}
+      {const am=pxAmbient(W,WD,TT,nt);if(am)Z.push([268,am])}
       if(S.walk&&S.walk.map===o)Z.push([S.walk.y,walkerSVG(o)]);
       Z.push([GBY,`<g data-z="${GBY}">${goalBoard(o)}</g>`]);
       const fw=fwalkerSVG(o,pose);if(fw)Z.push([FW.y,fw]);
@@ -2196,8 +2196,12 @@ function pxBalloon(me,night){return pxMake('bal:'+(me?1:0),14,18,(x)=>{const c=m
 /* 마당의 작은 생명: 낮엔 나비, 여름·가을 밤엔 반딧불, 겨울엔 눈사람 */
 function pxButterfly(c,fr){return pxMake('bf:'+c+':'+fr,9,7,(x)=>{if(fr){pE(x,2.5,3,2.2,2.6,c);pE(x,6.5,3,2.2,2.6,c);pR(x,1,1,2,1,lt(c,.4))}else{pE(x,2.8,3.4,1.6,2.4,c);pE(x,6.2,3.4,1.6,2.4,c)}pR(x,4,1,1,5,'#3a2a3a');pD(x,3,0,'#3a2a3a');pD(x,5,0,'#3a2a3a')})}
 function pxSnowman(night){return pxMake('snowman',18,26,(x)=>{pC(x,9,19,7,'#ffffff');pC(x,9,9,5.2,'#ffffff');pR(x,12,15,4,8,'#dfe7f6');pR(x,11,5,2,8,'#e8eef9');pR(x,7,8,1,1,'#2b2321');pR(x,10,8,1,1,'#2b2321');pP(x,[[9,10],[13,11],[9,12]],'#ff8a3d');pR(x,4,13,10,2,'#ef5a4f');pR(x,11,14,2,4,'#ef5a4f');pR(x,5,0,8,4,'#3a3050');pR(x,3,4,12,1,'#3a3050');pD(x,9,17,'#2b2321');pD(x,9,20,'#2b2321');pL(x,2,15,-2,11,'#8a6a4a');pL(x,16,15,20,11,'#8a6a4a')},{night:night?2:0})}
+function pxSeasonProp(s,night){if(s==='winter')return pxSnowman(night);
+  if(s==='spring')return pxMake('sp:spring',24,14,(x)=>{const C=['#ff8fb1','#ffe27a','#ffffff','#b9a2ff','#ff9b6b'];pE(x,12,11,12,3,'#7a5a3a');pE(x,12,10,11,2.5,'#8fca6a');for(let k=0;k<7;k++){const a=2+k*3.2,b=4+(k%2)*2;pR(x,a+1,b+1,1,6-(k%2)*2,'#4f9a43');pR(x,a,b-2,3,3,C[k%5]);pD(x,a+1,b-1,'#ffb03a')}},{night:night?2:0});
+  if(s==='summer')return pxMake('sp:summer',18,30,(x)=>{for(const[a,h]of[[3,22],[9,27],[15,19]]){pR(x,a,30-h,1,h,'#4f9a43');pE(x,a+2,30-h*.5,2,1,'#5fbf55');pC(x,a,30-h,3.6,'#ffd23f');pC(x,a,30-h,1.6,'#8a5530')}},{night:night?2:0});
+  return pxMake('sp:autumn',28,16,(x)=>{pR(x,0,5,16,11,'#e8c25a');for(let y=7;y<16;y+=3)pR(x,0,y,16,1,'#c9a040');pR(x,0,5,16,1,'#f6dc8a');pE(x,21,12,6,4.2,'#f08a3c');pR(x,17,9,1,6,'#d9702c');pR(x,21,8,1,8,'#d9702c');pR(x,24,9,1,6,'#d9702c');pR(x,20,6,2,3,'#5aa848');pE(x,9,3,3,2,'#ef6a4f')},{night:night?2:0})}
 function pxAmbient(W,WD,TT,night){if(!TT)return'';const s=W.season;let g='';
-  if(s==='winter')g+=`<g data-z="276">${pxShadow(586,276,16)}${pxAt(pxSnowman(night),586,276)}</g>`;
+  g+=`<g data-z="268">${pxShadow(522,268,16)}${pxAt(pxSeasonProp(s,night),522,268)}</g>`;
   return g}
 function pxCritters(W,WD,TT){if(!TT)return'';const s=W.season,nt=W.tod==='evening'||W.tod==='night';let g='';
   if(!nt&&s!=='winter'){const C=['#ffd23f','#ff9fbf','#9fd3ff'];[[120,300],[260,350],[420,320],[560,360],[650,300]].slice(0,WD?5:2).forEach(([x,y],i)=>{const c=C[i%3];g+=`<g class="bfly" style="animation-delay:-${i*2.3}s;--dx:${i%2?-40:40}px"><g transform="translate(${x} ${y})">${pxAt(pxButterfly(c,0),0,0,'bf0')}${pxAt(pxButterfly(c,1),0,0,'bf1')}</g></g>`})}
@@ -3249,7 +3253,7 @@ const WLAY={partner:[58,370],kid:[102,376],famE:[22,384],pet:[146,396],pic:[292,
 function wObsOf(o){return memo('wob'+o,()=>{const T=tiers(o),L=[],has=k=>T[k]&&TRACKS[k]&&TRACKS[k].t[T[k]-1],VF=vis('fam',T.fam),fam=VF.b||0,P=WLAY,at=(p,rx,ry,low)=>L.push({x:p[0],y:p[1],rx,ry,low:!!low});
   if(has('pet'))at(P.pet,18,9,1);if(fam>=4)at(P.partner,26,12);if(fam>=6)at(P.kid,16,9);if(VF.e)at(P.famE,18,9,1);
   if(has('snack'))at(P.pic,40,11,1);
-  if(skyNow().season==='winter')at([586,276],14,7);
+  at([522,268],16,7);
   if(has('deco'))at(P.deco,T.deco>=5?30:16,T.deco>=5?11:8,T.deco<5);if(has('hobby'))at(P.hobby,16,8,1);if(has('ride'))at(P.ride,28,10);
   L.push({x:GBX,y:GBY,rx:56,ry:8});
   return L})}
