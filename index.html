@@ -982,6 +982,25 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pri)!imp
 .joy::before{border:2px dashed rgba(42,24,56,.35)!important}
 .joy i{border:3px solid #2a1838;background:#ff6b5b!important;box-shadow:0 3px 0 #2a1838!important}
 
+/* ===== 상점: 도트 게임 상점 ===== */
+body[data-tab=shop] .shi{border:2px solid #2a1838!important;border-radius:10px;background:#fffaf0;box-shadow:0 3px 0 #2a1838}
+body[data-tab=shop] .shi.eq{background:#effbe9;box-shadow:0 3px 0 #2a1838,0 0 0 3px #5fbf55}
+body[data-tab=shop] .shi.pv{background:#fff1ec}
+body[data-tab=shop] .shth{border:2px solid #2a1838;border-radius:8px;box-shadow:inset 0 0 0 2px var(--rc)}
+body[data-tab=shop] .ithe{background:var(--rb)}
+body[data-tab=shop] .ithe .ped{border-radius:2px;height:6px;bottom:6px;left:22%;right:22%;background:color-mix(in srgb,var(--rc) 70%,#2a1838);box-shadow:none}
+body[data-tab=shop] .shm b,body[data-tab=shop] .shm em,body[data-tab=shop] .shw b,body[data-tab=shop] .rtag,body[data-tab=shop] .shtabs b,body[data-tab=shop] .lbl{font-family:Galmuri11,Pretendard,sans-serif;letter-spacing:0}
+body[data-tab=shop] .shm b{font-size:14px}body[data-tab=shop] .shm em{font-size:12px}
+body[data-tab=shop] .rtag{border-radius:3px;border:1.5px solid #2a1838;padding:0 4px;font-size:10px}
+body[data-tab=shop] .shi .btn{border:2px solid #2a1838!important;border-radius:8px;box-shadow:0 3px 0 #2a1838!important;font-family:Galmuri11,Pretendard,sans-serif}
+body[data-tab=shop] .shi .btn.pri{background:#ff6b5b!important;color:#fff}
+body[data-tab=shop] .shi .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #2a1838!important}
+body[data-tab=shop] .shtabs button{border:2px solid #2a1838;border-radius:8px;background:#fffaf0;box-shadow:0 3px 0 #2a1838}
+body[data-tab=shop] .shtabs button.on{background:#ffd23f;border-color:#2a1838}
+body[data-tab=shop] .shw>div{border:2px solid #2a1838;border-radius:8px;background:#fffaf0;box-shadow:0 3px 0 #2a1838}
+body[data-tab=shop] .gsc{border:2px solid #2a1838;border-radius:12px;box-shadow:0 4px 0 #2a1838}
+body[data-tab=shop] .shl{font-family:Galmuri11,Pretendard,sans-serif;font-size:11px}
+
 #fbgate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);padding:24px}
 #fbgate[hidden]{display:none}
 #fbgate .fbg{width:min(360px,100%);display:grid;justify-items:center;gap:10px;text-align:center}
