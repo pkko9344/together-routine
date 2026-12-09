@@ -1013,7 +1013,7 @@ body{background:light-dark(#f3ecdf,#141218)}
 .seg button.on,.seg3 button.on{background:var(--pxy)!important;color:#2a1838!important;border-radius:6px!important;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)!important;font-family:Galmuri11,Pretendard,sans-serif}
 .chip{border:2px solid var(--pxb)!important;box-shadow:0 2px 0 var(--pxb)!important;background:var(--pxp)!important}.chip.on{background:#ff6b5b!important;color:#fff!important}
 .tch{border:2px solid var(--pxb)!important;box-shadow:0 2px 0 var(--pxb)!important;background:var(--pxp)!important;font-family:Galmuri11,Pretendard,sans-serif}
-.tch.fl{background:#ffe9c9!important}
+.tch.fl{background:#ffe9c9!important;color:#2a1838!important}
 .txp{border:1.5px solid var(--pxb);border-radius:2px;height:7px}.txp i{border-radius:0;background:repeating-linear-gradient(90deg,#ff6b5b 0 3px,#ff8f80 3px 6px)}
 .bnav{border-top:2px solid var(--pxb)!important;box-shadow:none;background:var(--pxp)}
 .bnav button{font-family:Galmuri11,Pretendard,sans-serif;font-size:10.5px}
@@ -1022,6 +1022,15 @@ body{background:light-dark(#f3ecdf,#141218)}
 .sh::before{background:var(--pxb);opacity:.35;border-radius:2px}
 .toast{border:2px solid #000;border-radius:10px;font-family:Galmuri11,Pretendard,sans-serif}
 .meter{border:1.5px solid var(--pxb);border-radius:3px!important;box-shadow:none}.meter i{border-radius:0!important}
+
+/* 칭호·내 물건: 도트 배지 */
+.ttg button{border:2px solid var(--pxb)!important;border-radius:10px!important;background:var(--pxp)!important;box-shadow:0 3px 0 var(--pxb)!important;opacity:.55}
+.ttg button.on{opacity:1;background:#fff6d6!important;color:#2a1838!important}.ttg button.on span{color:#6a5a52}.ttg button.eq{background:#ffd23f!important}
+.ttg button b{font-family:Galmuri11,Pretendard,sans-serif}.ttg button svg.i{color:#e0a12a}
+.ttg button:not(.on) svg.i{filter:grayscale(1)}
+.rkl span{border:2px solid var(--pxb);border-radius:8px;background:var(--pxp);box-shadow:0 2px 0 var(--pxb);font-family:Galmuri11,Pretendard,sans-serif}
+.rkl span.on{background:#fff6d6;color:#2a1838}.rkl span.cur{background:#ff6b5b!important;color:#fff!important}
+.ivg>*{border:2px solid var(--pxb)!important;border-radius:10px!important;box-shadow:0 3px 0 var(--pxb)!important;background:var(--pxp)!important}
 
 #fbgate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);padding:24px}
 #fbgate[hidden]{display:none}
