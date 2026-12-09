@@ -871,6 +871,59 @@ body[data-tab=home]{overflow:hidden;overscroll-behavior:none}body[data-tab=home]
 .hrw .hpill.gl{width:auto;display:inline-flex;border-radius:99px;gap:6px;text-align:left}
 
 
+/* ===== 3단계: 게임 UI ===== */
+:root{--gsh:color-mix(in srgb,var(--ink) 13%,transparent);--gpri:linear-gradient(180deg,color-mix(in srgb,var(--pri) 78%,#fff) 0,var(--pri) 55%,color-mix(in srgb,var(--pri) 88%,#000) 100%);--gprd:color-mix(in srgb,var(--pri) 58%,#000);--gcard:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 94%,var(--ink)))}
+/* 버튼: 누르면 쑥 들어가는 입체 버튼 */
+.btn{border-radius:14px;font-weight:700;background:var(--gcard);box-shadow:0 3px 0 var(--gsh),inset 0 1px 0 light-dark(rgba(255,255,255,.85),rgba(255,255,255,.06));transition:transform .06s,box-shadow .06s,filter .1s}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gsh),inset 0 1px 0 light-dark(rgba(255,255,255,.85),rgba(255,255,255,.06))}
+.btn.pri{background:var(--gpri);border-color:color-mix(in srgb,var(--pri) 82%,#000);box-shadow:0 3px 0 var(--gprd),inset 0 1px 0 rgba(255,255,255,.45);text-shadow:0 1px 0 rgba(0,0,0,.14)}
+.btn.pri:active{box-shadow:0 1px 0 var(--gprd),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn.ok,.btn.warn{background:var(--gcard)}
+.btn.wide{border-radius:18px;box-shadow:0 4px 0 var(--gsh),inset 0 1px 0 rgba(255,255,255,.8)}.btn.wide.pri{box-shadow:0 4px 0 var(--gprd),0 10px 18px -8px color-mix(in srgb,var(--pri) 60%,transparent),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn:disabled,.btn[disabled]{filter:grayscale(.6);opacity:.6;transform:none}
+/* 카드: 둥글고 살짝 떠 있게 */
+.card{border-radius:22px;background:var(--gcard);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 5%,transparent),0 10px 24px -16px color-mix(in srgb,var(--ink) 35%,transparent)}
+/* 탭 버튼(세그먼트): 고른 칸이 튀어나와요 */
+.seg3,.seg{border-radius:16px;padding:4px;gap:4px;box-shadow:inset 0 2px 4px color-mix(in srgb,var(--ink) 9%,transparent)}
+.seg3 button,.seg button{border-radius:12px;font-weight:600;transition:color .15s}
+.seg3 button.on,.seg button.on{background:var(--gcard);color:var(--pri);font-weight:800;box-shadow:0 2px 0 var(--gsh),0 4px 10px -4px color-mix(in srgb,var(--ink) 25%,transparent),inset 0 1px 0 rgba(255,255,255,.85)}
+/* 칩 */
+.chip{box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 8%,transparent);transition:transform .06s}.chip:active{transform:translateY(1px)}
+.chip.on{background:var(--gpri);border-color:color-mix(in srgb,var(--pri) 82%,#000);box-shadow:0 2px 0 var(--gprd),inset 0 1px 0 rgba(255,255,255,.4)}
+/* 위 바: 반짝이는 배지 + 레벨 경험치 막대 */
+.tch{background:var(--gcard);box-shadow:0 2px 0 var(--gsh),inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.06));font-weight:700}
+.tch.fl{background:light-dark(linear-gradient(180deg,#fff6ea,#ffe2c4),linear-gradient(180deg,#3a2a1e,#2c2018));border-color:light-dark(#ffcf9e,#5a3f28)}
+.tch.fl svg.i{filter:drop-shadow(0 0 4px rgba(255,140,60,.55))}
+.tch.lvc{gap:4px}.txp{display:block;width:30px;height:6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden;box-shadow:inset 0 1px 1px rgba(0,0,0,.15)}
+.txp i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffd36b,var(--pri));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.ic{transition:transform .1s}.ic:active{transform:scale(.88)}
+.bdot{box-shadow:0 0 0 2px var(--bg);animation:bdp 1.6s ease-in-out infinite}@keyframes bdp{50%{transform:scale(1.25)}}
+.avb .av,.avb img{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px color-mix(in srgb,var(--pri) 70%,transparent)}
+/* 아래 메뉴: 고른 탭에 말랑한 배경 */
+.bnav{border-top:0;box-shadow:0 -8px 24px -14px rgba(0,0,0,.3)}
+.bnav button{isolation:isolate;transition:color .15s}
+.bnav button::before{content:"";position:absolute;inset:5px 12%;border-radius:16px;background:color-mix(in srgb,var(--pri) 14%,transparent);z-index:-1;transform:scale(.6);opacity:0;transition:transform .18s,opacity .18s}
+.bnav button.on{color:var(--pri)}.bnav button.on::before{transform:none;opacity:1}
+.bnav button svg.i{transition:transform .15s}.bnav button.on svg.i{transform:translateY(-1px) scale(1.08)}.bnav button:active svg.i{transform:scale(.86)}
+.bnav .badge.num{background:linear-gradient(180deg,#ff7a6b,var(--seal));box-shadow:0 0 0 2px var(--card),0 2px 4px rgba(0,0,0,.2)}
+/* 시트: 손잡이와 둥근 위쪽 */
+.sh{border-radius:28px 28px 0 0;box-shadow:0 -12px 34px rgba(0,0,0,.2);padding-top:24px;position:relative}
+.sh::before{content:"";position:absolute;top:9px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:99px;background:color-mix(in srgb,var(--ink) 16%,transparent)}
+/* 홈 위 정보창: 유리 카드 + 그림자 */
+.hme,.hdt,.hrw .hpill,.hn span{box-shadow:0 3px 0 rgba(20,20,50,.12),0 10px 20px -10px rgba(20,20,50,.45);border-color:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.12))!important}
+.hrw .hpill{font-weight:700;transition:transform .06s}.hrw .hpill:active{transform:translateY(2px)}
+.hrw .hpill.tdy{background:var(--gpri)!important;box-shadow:0 3px 0 var(--gprd),0 10px 20px -10px rgba(20,20,50,.45)}
+.hxp{height:6px;box-shadow:inset 0 1px 1px rgba(0,0,0,.15)}.hxp i{background:linear-gradient(90deg,#ffd36b,var(--pri));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.hnm small .lvb{background:var(--gpri);color:#fff;border-color:transparent;box-shadow:0 1px 0 var(--gprd)}
+.hav .av,.hav img{box-shadow:0 0 0 2px #fff,0 3px 8px rgba(0,0,0,.2)}
+/* 진행 막대 */
+.meter{box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}.meter i{background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 60%)}
+/* 입력칸 */
+input[type=text],input[type=number],input:not([type]),textarea,select{border-radius:12px;box-shadow:inset 0 2px 3px color-mix(in srgb,var(--ink) 7%,transparent)}
+.sht h3{white-space:nowrap}.sec-h .add{white-space:nowrap;padding:0 6px}.sec-h{gap:4px}.sht{min-width:0;flex:none}
+.toast{border-radius:16px;box-shadow:0 12px 26px rgba(0,0,0,.28);font-weight:600}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pri)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 22%,transparent),inset 0 2px 3px color-mix(in srgb,var(--ink) 7%,transparent)}
+
 #fbgate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);padding:24px}
 #fbgate[hidden]{display:none}
 #fbgate .fbg{width:min(360px,100%);display:grid;justify-items:center;gap:10px;text-align:center}
@@ -1279,7 +1332,7 @@ function render0(){
 }
 function renderTop(){
   const f=S.me&&fidNow(),bu=S.me?bellUnseen():0;
-  setHTML($('#tl'),S.me?`${f?`<button class="tch fl" data-act="tab" data-tab="friend" aria-label="함께 연속 기록">${I.flame}<b>${duo(S.me,f).cur}</b></button>`:''}<button class="tch" data-act="xpHelp" aria-label="내 레벨과 경험치">Lv.<b>${prof(S.me).L}</b>${prof(S.me).wait?`<small class="pxp">+${prof(S.me).wait} 대기</small>`:''}</button>`:'<span class="brand">함께 루틴</span>');
+  setHTML($('#tl'),S.me?`${f?`<button class="tch fl" data-act="tab" data-tab="friend" aria-label="함께 연속 기록">${I.flame}<b>${duo(S.me,f).cur}</b></button>`:''}<button class="tch lvc" data-act="xpHelp" aria-label="내 레벨과 경험치">Lv.<b>${prof(S.me).L}</b>${(()=>{const p=prof(S.me),L=p.L,f=(p.xp-lvNeed(L))/Math.max(1,lvNeed(L+1)-lvNeed(L));return`<span class="txp"><i style="width:${Math.round(Math.max(0,Math.min(1,f))*100)}%"></i></span>`})()}${prof(S.me).wait?`<small class="pxp">+${prof(S.me).wait} 대기</small>`:''}</button>`:'<span class="brand">함께 루틴</span>');
   setHTML($('#who'),S.me?`<button class="ic${S.timer?' tmon':''}" data-act="tmOpen" aria-label="집중 타이머">${I.timer}</button>${f&&S.canWrite&&allowOf(f).nudge?`<button class="ic" data-act="nudge" data-id="${esc(f)}" aria-label="콕 찌르기">${I.poke}</button>`:''}<button class="ic" data-act="bell" aria-label="알림${bu?' '+bu+'개':''}">${I.bell}${bu?'<i class="bdot"></i>':''}</button><button class="avb" data-act="set" aria-label="내 설정">${av(S.me)}</button>`:'');
   const b=[];
   if(S.noDb)b.push('서버에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요.');
