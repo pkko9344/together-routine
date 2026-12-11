@@ -160,6 +160,32 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .lybar .lyt{display:grid;gap:2px}.lybar .lyt b{font-size:14px}.lybar .lyt small{font-size:11px;opacity:.7}
 .lybar .lybt{display:flex;gap:6px;justify-content:flex-end}
 .lybar .wbt{padding:7px 12px}
+
+/* 보상 도착 효과 */
+#rwfx{position:fixed;inset:0;z-index:90;display:grid;place-items:center;pointer-events:none}
+#rwfx.on{pointer-events:auto}
+#rwfx.off{display:none}
+#rwfx .rwbg{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(255,226,120,.55),rgba(42,24,56,.55) 70%);opacity:0;animation:rwbg .35s ease-out forwards}
+#rwfx .rwring{position:absolute;left:50%;top:46%;width:40px;height:40px;margin:-20px 0 0 -20px;border:6px solid #fff3b0;border-radius:50%;animation:rwring .7s ease-out forwards}
+#rwfx .rwp{position:absolute;left:50%;top:46%;width:0;height:0}
+#rwfx .rwp i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;background-size:100% 100%;image-rendering:pixelated;opacity:0;animation:rwpop 1.25s cubic-bezier(.2,.8,.3,1) var(--d) forwards}
+#rwfx .rwcard{position:relative;min-width:230px;max-width:84vw;padding:16px 18px 12px;border:3px solid #2a1838;border-radius:14px;background:#fffaf0;box-shadow:0 5px 0 #2a1838;color:#2a1838;text-align:center;font-family:Galmuri11,Pretendard,sans-serif;transform:scale(.4);opacity:0;animation:rwcard .45s cubic-bezier(.3,1.6,.5,1) .12s forwards}
+#rwfx .rwt{margin:0 0 6px;font-size:15px;font-weight:700;color:#e2483d}
+#rwfx .rwn{font-size:30px;font-weight:700;line-height:1.15;text-shadow:0 2px 0 #f3d38a}
+#rwfx .rwn small{display:inline;font-size:16px}
+#rwfx .rwn.won{font-size:20px;color:#3f8f4f;text-shadow:none;margin-top:2px}
+#rwfx .rwl{list-style:none;margin:10px 0 0;padding:8px 0 0;border-top:2px dashed #e4d6bd;display:grid;gap:5px;text-align:left}
+#rwfx .rwl li{display:grid;grid-template-columns:1fr auto;gap:0 8px;font-size:12px}
+#rwfx .rwl li b{color:#e2483d}
+#rwfx .rwl li small{grid-column:1/-1;font-size:10.5px;opacity:.6}
+#rwfx .rwh{margin:10px 0 0;font-size:10.5px;opacity:.5}
+@keyframes rwbg{to{opacity:1}}
+@keyframes rwring{0%{transform:scale(.2);opacity:1}100%{transform:scale(9);opacity:0}}
+@keyframes rwpop{0%{transform:translate(0,0) scale(.4) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 60px)) scale(1.1) rotate(var(--r));opacity:0}}
+@keyframes rwcard{to{transform:none;opacity:1}}
+.rwpulse{animation:rwpulse .5s ease-in-out 3}
+@keyframes rwpulse{50%{transform:scale(1.12);filter:brightness(1.15)}}
+@media (prefers-reduced-motion:reduce){#rwfx .rwp,#rwfx .rwring{display:none}#rwfx .rwcard{animation:none;transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -1112,6 +1138,7 @@ body{background:light-dark(#f3ecdf,#141218)}
 <button class="tmini" id="tmini" data-act="tmOpen" hidden></button>
 <div id="sheet"></div>
 <div class="toast" id="toast" role="status"></div>
+<div id="rwfx" class="off" aria-live="polite"></div>
 <input type="file" id="file" accept="image/*" hidden>
 
 <script>
@@ -3194,7 +3221,7 @@ function afterData(){
   if(S.ready.members){clearTimeout(S.slowT);S.slow=false;resolveMe()}
   if(S.me&&S.ready.routines&&!S.tmTried){S.tmTried=true;tmLoad()}
   if(S.me)migrateJ();
-  maybeQuote();schedule();
+  maybeQuote();schedule();rwSoon();
 }
 function sub(name,q,map){
   return q.onSnapshot(s=>{const o={};for(const d of s.docs)o[d.id]=d.data();S[map]=overlay(map,o);if(!s.metadata.fromCache)S.ready[name]=true;if(name==='members')needWin();afterData()},e=>{S.err=e&&e.code||'unavailable';clearTimeout(S.slowT);schedule()});
@@ -3756,6 +3783,41 @@ document.addEventListener('pointermove',e=>{const L=S.lay,D=L&&L.drag;if(!D||D.i
   L.draft[D.k]=[nx,ny];D.el.setAttribute('transform',`translate(${(nx-d[0]).toFixed(1)} ${(ny-d[1]).toFixed(1)})`);D.el.setAttribute('data-z',ny.toFixed(1))},{passive:false});
 const layUp=e=>{const L=S.lay,D=L&&L.drag;if(!D||D.id!==e.pointerId)return;L.drag=null;if(D.el)D.el.classList.remove('lydrag');if(D.k&&D.mv){wZ();RC={};schedule()}};
 document.addEventListener('pointerup',layUp);document.addEventListener('pointercancel',layUp);
+/* ========== 보상 도착: 경험치·돈이 확정되면 열었을 때 '팡!' 터지며 알려 줘요 ========== */
+const RWK='tr_rw_v1';let rwT=0,rwOpen=false;
+function rwReady(){return!!(S.me&&S.canWrite!==undefined&&['members','routines','goals','comments','visits','approvals'].every(k=>S.ready[k])&&WIN.base&&WIN.base.ready&&S.ready.pj)}
+function rwSnap(){const p=prof(S.me),w=walletOf(S.me),t=today(),D={},G={};
+  for(let i=0;i<21;i++){const d=add(t,-i),c=dayCredit(S.me,d);if(c.got)D[d]=c.got}
+  for(const g of gOf(S.me)){const s=gState(g);if(s.st==='done')G[g.id]=s.xp||0}
+  return{me:S.me,xp:Math.round(p.xp),earn:Math.round(w.earn),L:p.L,D,G,at:Date.now()}}
+const rwLoad=()=>{try{return JSON.parse(localStorage.getItem(RWK)||'null')}catch(e){return null}};
+const rwSave=v=>{try{localStorage.setItem(RWK,JSON.stringify(v))}catch(e){}};
+/* 데이터가 다 들어온 뒤 잠깐 기다렸다가 비교해요(불러오는 도중에 늘어난 걸로 착각하지 않게) */
+function rwSoon(ms){clearTimeout(rwT);rwT=setTimeout(rwCheck,ms||1600)}
+function rwCheck(){if(!rwReady()||document.hidden||rwOpen)return;const now=rwSnap(),old=rwLoad();
+  if(!old||old.me!==S.me){rwSave(now);return}
+  const dx=now.xp-old.xp,de=now.earn-old.earn,f=fidNow(),fn=f?mname(f):'친구';
+  if(dx<=0&&de<=0){if(dx<0||de<0||now.L!==old.L)rwSave(now);return}
+  const R=[];
+  for(const[d,g]of Object.entries(now.D)){const o=(old.D||{})[d]||0;if(g>o){const c=dayCredit(S.me,d);R.push({t:`${md(d)} 하루 기록`,v:g-o,by:c.ap&&!c.auto?`${fn} 님 결재`:'자동 확인'})}}
+  for(const[id,x]of Object.entries(now.G))if(!(id in(old.G||{}))){const g=(S.goals||{})[id];R.push({t:`목표 ‘${g&&g.title?String(g.title).slice(0,12):'목표'}’ 달성`,v:x,by:`${fn} 님 승인`})}
+  rwSave(now);rwShow({dx:Math.max(0,dx),de:Math.max(0,de),up:now.L>old.L?now.L:0,R})}
+function rwShow(r){const el=document.getElementById('rwfx');if(!el)return;rwOpen=true;
+  const coin=pxMake('rwcoin',9,9,x=>{pC(x,4.5,4.5,4.4,'#e8a317');pC(x,4.5,4.5,3.4,'#ffd23f');pR(x,3,2,1,5,'#fff1a8');pR(x,4,3,2,3,'#e8a317')},{}),
+    star=pxMake('rwstar',9,9,x=>{pP(x,[[4.5,0],[5.8,3.2],[9,3.4],[6.5,5.6],[7.4,9],[4.5,7],[1.6,9],[2.5,5.6],[0,3.4],[3.2,3.2]],'#ffe36b');pR(x,4,3,1,2,'#ffffff')},{});
+  let P='';for(let i=0;i<30;i++){const a=i/30*Math.PI*2+(i%3)*.2,dist=110+(i*37)%90,img=i%3?coin.u:star.u;
+    P+=`<i style="--dx:${(Math.cos(a)*dist).toFixed(0)}px;--dy:${(Math.sin(a)*dist-40).toFixed(0)}px;--r:${(i*47)%360}deg;--d:${(i%5)*40}ms;background-image:url(${img})"></i>`}
+  const rows=r.R.slice(0,4).map(x=>`<li><span>${esc(x.t)}</span><b>+${x.v} XP</b><small>${esc(x.by)}</small></li>`).join('')+(r.R.length>4?`<li class="more"><span>외 ${r.R.length-4}건</span></li>`:'');
+  const big=[r.dx?`<div class="rwn xp">+${r.dx}<small> XP</small></div>`:'',r.de?`<div class="rwn won">+${won(r.de)}</div>`:''].join('');
+  el.innerHTML=`<div class="rwbg"></div><div class="rwring"></div><div class="rwp">${P}</div><div class="rwcard" role="alertdialog" aria-label="보상 도착"><p class="rwt">${r.up?`레벨 업! Lv.${r.up}`:'보상 도착!'}</p>${big}${rows?`<ul class="rwl">${rows}</ul>`:''}<p class="rwh">탭해서 닫기</p></div>`;
+  el.classList.remove('off');void el.offsetWidth;el.classList.add('on');
+  try{if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate([30,40,60])}catch(e){}
+  clearTimeout(el._t);el._t=setTimeout(rwClose,r.R.length>1||r.up?7000:5000)}
+function rwClose(){const el=document.getElementById('rwfx');if(!el||!el.classList.contains('on'))return;clearTimeout(el._t);el.classList.remove('on');el.classList.add('off');rwOpen=false;
+  for(const s of document.querySelectorAll('.lvc,.hpill.grow'))s.classList.add('rwpulse');setTimeout(()=>{for(const s of document.querySelectorAll('.rwpulse'))s.classList.remove('rwpulse')},1600);setTimeout(()=>{if(!el.classList.contains('on'))el.innerHTML=''},400)}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#rwfx'))rwClose()},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rwSoon(1800)});
+setInterval(()=>rwSoon(200),60000);
 /* ---------- events ---------- */
 function setTab(v){if(!TABS.includes(v)&&v!=='shop')return;S.tab=v;try{if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}catch(e){}schedule();scrollTo(0,0)}
 addEventListener('hashchange',()=>{let v=location.hash.slice(1);if(v==='week'||v==='stats')v='sum';if((TABS.includes(v)||v==='shop')&&v!==S.tab){S.tab=v;schedule()}});
