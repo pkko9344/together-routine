@@ -3247,7 +3247,15 @@ const WWD=720,WY0=262,WY1=414,WSPD=140,WFY=346;
 const wsc=y=>1;
 const isNt=()=>{const t=skyNow().tod;return t==='evening'||t==='night'};
 const wcl=y=>Math.min(WY1,Math.max(WY0,+y||WFY));
-function walkInit(){const w=S.walk||(S.walk={map:S.me,zone:'',x:216,y:350,mv:false,act:'',tg:null,stk:0});const f=fidNow();if(!w.map||(w.map!==S.me&&w.map!==f)){w.map=S.me;w.zone=''}if(w.zone==='trip'&&!tripDest(w.map))w.zone='';return w}
+/* 화면을 껐다 켜도(새로 열려도) 마지막 자리에서 시작해요: 이 폰에 저장 → 없으면 서버의 내 위치 */
+const WSAVE_K='tr_walk_v1';
+function walkSave(){const w=S.walk;if(!w||!S.me||w.pend)return;try{localStorage.setItem(WSAVE_K,JSON.stringify({me:S.me,map:w.map,zone:w.zone||'',x:Math.round(w.x),y:Math.round(w.y),at:Date.now()}))}catch(e){}}
+function walkSaved(){let p=null;try{p=JSON.parse(localStorage.getItem(WSAVE_K)||'null')}catch(e){}if(p&&p.me===S.me)return p;
+  const q=S.pos&&S.pos[S.me];return q&&q.map?{me:S.me,map:q.map,zone:q.zn||'',x:+q.x,y:+q.y}:null}
+function walkInit(){let w=S.walk;if(!w)w=S.walk={map:S.me,zone:'',x:216,y:350,mv:false,act:'',tg:null,stk:0,pend:1};
+  if(w.pend&&S.me&&S.ready&&S.ready.members){const p=walkSaved(),f=fidNow();w.pend=0;
+    if(p&&w.x===216&&w.y===350&&(p.map===S.me||(f&&p.map===f))){w.map=p.map;w.zone=p.zone==='trip'?'trip':'';w.x=Math.min(WWD-10,Math.max(10,+p.x||216));w.y=wcl(+p.y||350);w.cam=0}}
+  const f=fidNow();if(!w.map||(w.map!==S.me&&w.map!==f)){w.map=S.me;w.zone=''}if(w.zone==='trip'&&!tripDest(w.map))w.zone='';return w}
 /* 카메라: 캐릭터가 화면 가운데 구역(130~230)을 벗어날 때만 따라가요 */
 const camX=o=>{if(S.lay&&S.lay.on&&o===S.me)return S.lay.cam||0;const w=S.walk;if(!w||w.map!==o)return 0;let c=w.cam||0;const sx=w.x-c;if(sx>230)c=w.x-230;else if(sx<130)c=w.x-130;c=Math.max(0,Math.min(WWD-360,c));w.cam=c;return c};
 const poopXY=v=>{const fx=Math.min(1,Math.max(0,+v.x||0));return{x:v.wx!=null?Math.min(WWD-12,Math.max(12,+v.wx)):24+fx*(WWD-48),y:v.wy!=null?+v.wy:300+Math.round(fx*1000)%22}};
@@ -3300,6 +3308,7 @@ function subPos(){if(!S.db||S.posUn)return;S.posUn=S.db.collection('pos').onSnap
 /* 내 위치 보내기: 걷는 동안 0.6초마다, 멈추면 바로, 켜 둔 동안 45초마다 */
 let posT=0,posK='',posTm=0;
 function posSend(force,off){
+  walkSave();if(S.walk&&S.walk.pend)return;
   if(!S.db||!S.me||!S.canWrite)return;const now=Date.now();
   if(!force&&now-posT<POS_EVERY){if(!posTm)posTm=setTimeout(()=>{posTm=0;posSend(1)},POS_EVERY-(now-posT));return}
   if(posTm){clearTimeout(posTm);posTm=0}
@@ -3309,7 +3318,8 @@ function posSend(force,off){
 }
 setInterval(()=>{if(document.visibilityState==='visible'&&S.me)posSend(1)},POS_BEAT);
 setInterval(presCheck,15e3);
-document.addEventListener('visibilitychange',()=>{if(!S.me)return;if(document.visibilityState==='hidden')posSend(1,1);else{posSend(1);presCheck()}});
+window.addEventListener('pagehide',()=>walkSave());
+document.addEventListener('visibilitychange',()=>{if(!S.me)return;if(document.visibilityState==='hidden'){walkSave();posSend(1,1)}else{posSend(1);presCheck()}});
 /* ---------- 부딪힘: 사람·가족·펫·소품이 서 있는 자리는 못 지나가요 ---------- */
 /* 넓은 마당에 산 물건 자리(가로 720) */
 const WLAY={partner:[272,346],kid:[306,352],famE:[336,356],pet:[178,404],pic:[244,404],deco:[566,300],hobby:[500,370],ride:[652,340]};
