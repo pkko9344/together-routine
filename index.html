@@ -2695,7 +2695,7 @@ function titleHTML(o){
 <div class="ttg">${BADGES.map(b=>{const on=got.includes(b[0]),eq=cur===b[0]&&on;return`<button class="${on?'on':''}${eq?' eq':''}"${ro||!on?' disabled':''} data-act="ttlSet" data-v="${eq?'':b[0]}">${I.medal}<b>${esc(b[1])}</b><span>${esc(b[2])}</span>${eq?'<em>달고 있음</em>':''}</button>`}).join('')}</div>`);
 }
 function titleSheet(o){if(myPage(o))return goShop('title');o=o&&S.members[o]?o:S.me;openSheet(`${shh(`${esc(mname(o))} 님의 칭호`)}${titleHTML(o)}`)}
-function setTitle(id){const m=S.members[S.me];if(!m||!canAct())return;const b=BADGES.find(x=>x[0]===id);put('members/'+S.me,{...m,title:b?id:''});RC={};toast(b?`칭호 ${jo('‘'+b[1]+'’','을','를')} 달았어요.`:'칭호를 뗐어요.');if(S.tab==='shop')schedule();else titleSheet(S.me)}
+function setTitle(id){const m=S.members[S.me];if(!m||!canAct())return;const b=BADGES.find(x=>x[0]===id);sfx(b?'ding2':'undo');put('members/'+S.me,{...m,title:b?id:''});RC={};toast(b?`칭호 ${jo('‘'+b[1]+'’','을','를')} 달았어요.`:'칭호를 뗐어요.');if(S.tab==='shop')schedule();else titleSheet(S.me)}
 function maybeCelebrate(){
   if(!S.me||!S.ready.routines||!S.ready.members||!WIN.base||!WIN.base.ready)return;
   migrateShop();if($('#sheet .ov'))return;
@@ -2787,7 +2787,7 @@ function loadPhotos(){
 function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{res(i);setTimeout(()=>URL.revokeObjectURL(u),3000)};i.onerror=()=>{URL.revokeObjectURL(u);rej({code:'img'})};i.src=u})}
 function drawC(img,max){const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*k));c.height=Math.max(1,Math.round(img.naturalHeight*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c}
 async function savePhoto(file,d,r){
-  const img=await loadImg(file);
+  const img=await loadImg(file);sfx('shutter');
   if(S.assets){try{const blob=await new Promise(res=>drawC(img,1280).toBlob(res,'image/jpeg',.8));if(blob){const a=await S.assets.upload(blob);if(a&&a.id)return{a:String(a.id)}}}catch(e){}}
   let max=900,q=.72,url='';
   for(let i=0;i<7;i++){url=drawC(img,max).toDataURL('image/jpeg',q);if(url.length<170000)break;max=Math.round(max*.8);q=Math.max(.42,q-.06)}
@@ -3140,14 +3140,14 @@ function setFocus(on){const m=S.members[S.me];if(!m||!S.canWrite||!S.db)return;i
 function audio(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}}
 function beep(n){try{audio();const t0=actx.currentTime;for(let i=0;i<n;i++){const o=actx.createOscillator(),g=actx.createGain(),a=t0+i*.38;o.frequency.value=i%2?660:880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.22,a+.02);g.gain.exponentialRampToValueAtTime(.0001,a+.28);o.start(a);o.stop(a+.3)}}catch(e){}try{navigator.vibrate&&navigator.vibrate([220,120,220])}catch(e){}}
 function tmStart(){
-  if(!canAct()||S.timer)return;const D=tmPref(),[w,b]=D.pomo.split('-').map(Number);audio();
+  if(!canAct()||S.timer)return;sfx('tick');const D=tmPref(),[w,b]=D.pomo.split('-').map(Number);audio();
   S.timer={owner:S.me,date:today(),mode:D.mode,rid:D.rid&&S.routines[D.rid]?D.rid:'',run:true,seg:Date.now(),acc:0,target:D.mode==='down'?D.min*60:0,work:w,brk:b};
   tLastPh=null;LS.set(TPK,JSON.stringify({mode:D.mode,min:D.min,pomo:D.pomo}));tmSave();setFocus(true);timerSheet();tickSync();schedule();
 }
 function tmPause(){const T=S.timer;if(!T||!T.run)return;T.acc=tmE(T);T.run=false;T.seg=0;tmSave();setFocus(false);timerSheet();tickSync();schedule()}
 function tmResume(){const T=S.timer;if(!T||T.run)return;audio();T.run=true;T.seg=Date.now();tmSave();setFocus(true);timerSheet();tickSync();schedule()}
 function tmMore(){const T=S.timer;if(!T)return;T.target=Math.max(+T.target||0,tmE(T))+300;tmResume();if(!T.run)timerSheet()}
-function tmFinish(){const T=S.timer;if(!T)return;if(T.run){T.acc=tmE(T);T.run=false;T.seg=0;tmSave()}setFocus(false);tickSync();schedule();recordSheet({min:Math.round(tmInfo(T).focus/60),rid:T.rid,date:T.date,fromTimer:true})}
+function tmFinish(){const T=S.timer;if(!T)return;sfx('ding');if(T.run){T.acc=tmE(T);T.run=false;T.seg=0;tmSave()}setFocus(false);tickSync();schedule();recordSheet({min:Math.round(tmInfo(T).focus/60),rid:T.rid,date:T.date,fromTimer:true})}
 function tmCancel(){S.timer=null;tmSave();setFocus(false);tickSync();closeSheet();toast('타이머를 껐어요. 시간은 기록하지 않았어요.');schedule()}
 function timerSheet(){
   const T=S.timer;if(!T)return tmSetup();
@@ -3211,10 +3211,10 @@ function nudgeSheet(fid){
   openSheet(`${shh(`${esc(mname(fid))} 님 콕 찌르기`)}<p class="note">친구가 앱을 열면 맨 위에 바로 떠요.</p><div class="chips" style="margin-top:12px">${NUDGES.map(t=>`<button type="button" class="chip" data-act="nudgeSend" data-id="${esc(fid)}" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div><form id="nf" class="cf2" data-id="${esc(fid)}" style="margin-top:14px"><input type="text" name="t" placeholder="직접 쓰기" maxlength="80"><button class="btn sm pri">보내기</button></form>`);
 }
 function sendNudge(fid,text){
-  text=String(text||'').trim().slice(0,80);if(!text||!canAct())return;if(!allowOf(fid).nudge)return toast(`${mname(fid)} 님이 콕 찌르기를 꺼 뒀어요.`);
+  text=String(text||'').trim().slice(0,80);if(!text||!canAct())return;if(!allowOf(fid).nudge){sfx('nope');return toast(`${mname(fid)} 님이 콕 찌르기를 꺼 뒀어요.`)}
   const last=+LS.get('nudge.'+fid)||0,wait=3*6e4-(Date.now()-last);
-  if(wait>0)return toast(`방금 찔렀어요. ${Math.ceil(wait/6e4)}분 뒤에 다시 찌를 수 있어요.`);
-  put('nudges/'+nid(),{from:S.me,to:fid,text,at:Date.now()});LS.set('nudge.'+fid,String(Date.now()));closeSheet();toast('콕 찔렀어요!');
+  if(wait>0){sfx('nope');return toast(`방금 찔렀어요. ${Math.ceil(wait/6e4)}분 뒤에 다시 찌를 수 있어요.`)}
+  put('nudges/'+nid(),{from:S.me,to:fid,text,at:Date.now()});LS.set('nudge.'+fid,String(Date.now()));closeSheet();sfx('poke');toast('콕 찔렀어요!');
 }
 
 /* ---------- identity & data ---------- */
@@ -3228,7 +3228,7 @@ function afterData(){
   if(S.ready.members){clearTimeout(S.slowT);S.slow=false;resolveMe()}
   if(S.me&&S.ready.routines&&!S.tmTried){S.tmTried=true;tmLoad()}
   if(S.me)migrateJ();
-  maybeQuote();schedule();rwSoon();
+  maybeQuote();schedule();rwSoon();try{sndWatch()}catch(e){}
 }
 function sub(name,q,map){
   return q.onSnapshot(s=>{const o={};for(const d of s.docs)o[d.id]=d.data();S[map]=overlay(map,o);if(!s.metadata.fromCache)S.ready[name]=true;if(name==='members')needWin();afterData()},e=>{S.err=e&&e.code||'unavailable';clearTimeout(S.slowT);schedule()});
@@ -3882,17 +3882,17 @@ const SFX={
     if(s==='snow'){for(const dt of[0,.017,.036])sN(c,o,t+dt,{dur:.018,f:2100*k,q:1.6,vol:.05,a:.002});sN(c,o,t,{dur:.07,f:800*k,q:1.2,vol:.05,a:.005})}
     else if(s==='sand')sN(c,o,t,{dur:.09,type:'lowpass',f:1100*k,q:.5,vol:.075,a:.012});
     else if(s==='stone'){sN(c,o,t,{dur:.022,f:3000*k,q:3,vol:.07,a:.001});sT(c,o,t,{f:240*k,f2:170*k,dur:.045,vol:.06,a:.001})}
-    else if(s==='moon'){sN(c,o,t,{dur:.11,type:'lowpass',f:320*k,vol:.09,a:.01});sT(c,o,t,{f:95*k,f2:60,dur:.09,vol:.07})}
+    else if(s==='moon'){sN(c,o,t,{dur:.11,type:'lowpass',f:320*k,vol:.05,a:.01});sT(c,o,t,{f:95*k,f2:60,dur:.09,vol:.04});sN(c,o,t,{dur:.08,f:620*k,q:1.1,vol:.11,a:.008})}
     else if(s==='wood'){sT(c,o,t,{f:340*k,f2:250*k,dur:.05,vol:.08,a:.001});sN(c,o,t,{dur:.03,f:1500*k,vol:.035})}
     else if(s==='leaf'){sN(c,o,t,{dur:.05,f:3000*k,q:1.2,vol:.06,a:.003});sN(c,o,t+.03,{dur:.05,f:2300*k,q:1.2,vol:.05,a:.003})}
     else{sN(c,o,t,{dur:.065,f:1100*k,q:1.1,vol:.065,a:.007});sN(c,o,t,{dur:.05,type:'lowpass',f:420*k,vol:.05,a:.005})}},
   /* 점프 · 착지 · 밟기 · 밟힘 */
   jump(c,o,t){sT(c,o,t,{f:260,f2:780,dur:.15,type:'square',vol:.09,lp:2600});sT(c,o,t,{f:520,f2:1560,dur:.13,vol:.07})},
-  land(c,o,t){sT(c,o,t,{f:160,f2:55,dur:.1,vol:.2,a:.002});sN(c,o,t,{dur:.05,type:'lowpass',f:420,vol:.08,a:.002})},
+  land(c,o,t){sT(c,o,t,{f:170,f2:70,dur:.09,vol:.12,a:.002});sT(c,o,t,{f:420,f2:260,dur:.06,type:'triangle',vol:.1,a:.002});sN(c,o,t,{dur:.05,f:1000,q:1,vol:.16,a:.002})},
   stomp(c,o,t){sT(c,o,t,{f:190,f2:80,dur:.13,vol:.26,a:.002});sN(c,o,t,{dur:.13,f:650,f2:240,q:1.5,vol:.1});sT(c,o,t+.05,{f:430,f2:250,dur:.32,vol:.12,vib:70,vibF:22})},
   stomped(c,o,t){sT(c,o,t,{f:150,f2:60,dur:.14,vol:.24,a:.002});sT(c,o,t+.04,{f:330,f2:190,dur:.34,vol:.11,vib:60,vibF:18})},
   /* 똥: 힘주기 · 뿌직 · 퐁당 */
-  strain(c,o,t){sT(c,o,t,{f:210,f2:175,dur:.32,type:'triangle',vol:.07,vib:5,vibF:9,a:.04})},
+  strain(c,o,t){sT(c,o,t,{f:210,f2:175,dur:.32,type:'sawtooth',vol:.07,lp:1100,vib:5,vibF:9,a:.04})},
   poop(c,o,t){sT(c,o,t,{f:92,f2:64,dur:.44,type:'sawtooth',vol:.3,lp:700,am:.8,amF:24,a:.015,hold:.1,vib:9,vibF:11});sN(c,o,t,{dur:.38,f:420,q:2,vol:.06,a:.02,hold:.1});
     sT(c,o,t+.45,{f:560,f2:150,dur:.1,vol:.12,a:.003});sN(c,o,t+.46,{dur:.04,f:1800,q:1,vol:.02})},
   /* 치우기: 쓱쓱쓱 → 반짝 */
@@ -3916,11 +3916,15 @@ const SFX={
   squeak(c,o,t){sT(c,o,t,{f:900,f2:1950,dur:.08,vol:.12});sT(c,o,t+.085,{f:1950,f2:1250,dur:.08,vol:.1})},
   stamp(c,o,t){sT(c,o,t,{f:115,f2:45,dur:.16,vol:.3,a:.002});sN(c,o,t,{dur:.07,type:'lowpass',f:900,vol:.14,a:.001});sN(c,o,t,{dur:.015,type:'highpass',f:3200,vol:.07,a:.001});SFX.ding2(c,o,t+.16)},
   nope(c,o,t){sT(c,o,t,{f:190,dur:.08,type:'square',vol:.06,lp:1200});sT(c,o,t+.11,{f:145,dur:.13,type:'square',vol:.06,lp:1200})},
+  /* 콕 찌르기 · 보내기(댓글·인사) · 사진 찰칵 */
+  poke(c,o,t){for(const dt of[0,.1]){sT(c,o,t+dt,{f:1250,f2:780,dur:.045,vol:.16,a:.001});sN(c,o,t+dt,{dur:.02,f:2600,q:2,vol:.08,a:.001})}sT(c,o,t+.2,{f:1568,dur:.12,type:'triangle',vol:.05})},
+  send(c,o,t){sT(c,o,t,{f:520,f2:1380,dur:.1,vol:.16,a:.003});sN(c,o,t+.02,{dur:.12,f:1500,f2:4000,q:.8,vol:.04,a:.02})},
+  shutter(c,o,t){sN(c,o,t,{dur:.025,f:3200,q:1.2,vol:.18,a:.001});sT(c,o,t,{f:900,f2:500,dur:.03,type:'square',vol:.04,lp:2500,a:.001});sN(c,o,t+.07,{dur:.04,f:2200,q:1.2,vol:.14,a:.001})},
   pick(c,o,t){sT(c,o,t,{f:520,f2:860,dur:.06,vol:.1})},
   drop(c,o,t){sT(c,o,t,{f:300,f2:150,dur:.08,vol:.15,a:.002});sN(c,o,t,{dur:.04,type:'lowpass',f:520,vol:.06,a:.001})},
 };
 /* 소리마다 크기 맞춤(오프라인으로 재서 목표 크기에 맞춘 배율) */
-const SFXG={"bubble":0.752,"tick":0.863,"pop":0.839,"ding":1.415,"ding2":1.561,"undo":1.511,"slip":1.434,"paper":3.113,"flip":3.493,"step_grass":2.522,"step_snow":3.381,"step_sand":3.005,"step_stone":1.084,"step_moon":1.087,"step_wood":0.986,"step_leaf":2.158,"jump":1.564,"land":0.948,"stomp":1.224,"stomped":1.207,"strain":1.811,"poop":1.317,"sweep":2.88,"sparkle":2.651,"shake":4.748,"portal":3.324,"portalOut":2.234,"travel":2.52,"bell":1.945,"coin":2.809,"reward":3.526,"levelup":2.707,"buy":2.573,"balloon":1.73,"popb":1.729,"pet":1.488,"squeak":1.9,"stamp":1.223,"nope":2.519,"pick":1.492,"drop":1.267};
+const SFXG={"bubble":0.76,"tick":0.863,"pop":0.839,"ding":1.415,"ding2":1.561,"undo":1.511,"slip":1.434,"paper":3.113,"flip":3.493,"step_grass":3.563,"step_snow":4.775,"step_sand":4.244,"step_stone":1.532,"step_moon":2.362,"step_wood":1.392,"step_leaf":3.048,"jump":1.564,"land":0.843,"stomp":1.224,"stomped":1.207,"strain":1.885,"poop":1.317,"sweep":2.88,"sparkle":2.651,"shake":4.748,"portal":3.324,"portalOut":2.234,"travel":2.52,"bell":1.945,"coin":2.809,"reward":3.526,"levelup":2.707,"buy":2.573,"balloon":1.73,"popb":1.729,"pet":1.488,"squeak":1.9,"stamp":1.223,"nope":2.519,"pick":1.492,"drop":1.267,"poke":1.832,"send":1.455,"shutter":1.949};
 /* 재생: 같은 소리가 겹치면 한 번만(40ms), 화면이 꺼져 있으면 안 내요 */
 function sfx(name,p){if(!SND.on||document.hidden||!SFX[name])return;const now=performance.now();if(name!=='step'&&now-(SND.last[name]||0)<40)return;SND.last[name]=now;
   const c=sndCtx();if(!c)return;if(c.state!=='running'){c.resume().catch(()=>{});if(c.state!=='running')return}
@@ -3930,11 +3934,12 @@ function stepSurf(w){if((w.jz||0)>1)return'wood';if(w.zone==='trip'){const d=tri
   const s=skyNow().season;return s==='winter'?'snow':s==='autumn'?'leaf':'grass'}
 
 /* 버튼 누를 때: 따로 소리가 있는 동작은 거기서, 나머지는 3가지 중 알맞은 것 */
-const SND_OWN=new Set(['sndOn','sndTry','ck','tdCk','tdMapCk','wJump','petPoke','chatPop','apDay','apAll','wShake','layEdit','laySave','tripGo','stp','gJudge','shBuy','wPoop','qSlip']);
+const SND_OWN=new Set(['ttlSet','tmGo','tmFinish','nudgeSend','sndOn','sndTry','ck','tdCk','tdMapCk','wJump','petPoke','chatPop','apDay','apAll','wShake','layEdit','laySave','tripGo','stp','gJudge','shBuy','wPoop','qSlip']);
 const SND_TICK=new Set(['tab','seg','fsub','wkPrev','wkNext','mPrev','mNext','day','pickDay']);
 document.addEventListener('click',e=>{if(!SND.on)return;const el=e.target.closest&&e.target.closest('button,[data-act],[role=button],summary,label.sw,.seg>*');if(!el||el.disabled)return;
   if(e.target.closest('#rwfx'))return;if(S.lay&&S.lay.on&&e.target.closest('#wsvg'))return;
   const a=el.dataset&&el.dataset.act||'';if(SND_OWN.has(a))return;
+  if(el.tagName==='BUTTON'&&el.type==='submit'&&el.form)return;
   if((a==='tab'&&el.dataset.tab==='journal')||a==='jopen'||(a==='fsub'&&el.dataset.v==='journal'))return sfx('paper');
   if(S.tab==='journal'&&(a==='day'||a==='pick'||a==='dayToday'))return sfx('flip');
   if(SND_TICK.has(a)||el.closest('nav,.seg,.tabs'))return sfx('tick');
@@ -3947,6 +3952,15 @@ function sndSetOn(on){SND.on=!!on;sndSave();if(on){sndCtx();sfx('ding2')}const g
 let sndTryI=0;function sndTry(){const L=['bubble','ding','jump','poop','portal','reward'],n=L[sndTryI++%L.length];sfx(n)}
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='sndVol'){sndVol(+e.target.value/100);const t=document.getElementById('sndVolT');if(t)t.textContent=e.target.value}});
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='sndVol')sfx('bubble')});
+
+/* 폼 보내기: 어떤 폼인지에 따라 */
+document.addEventListener('submit',e=>{const f=e.target,id=f.id||'';if(!SND.on)return;
+  if(f.classList.contains('cf')||id==='vf')return sfx('send');if(id==='chatf'||id==='nf')return;
+  if(['rf','ef','gf','mf','tf'].includes(id))return sfx('ding2');sfx('bubble')},true);
+/* 앱을 켜 둔 동안 친구가 콕 찌르거나 내 마당에 풍선을 띄우면 알려 줘요 */
+function sndWatch(){if(!S.me)return;let nA=0,cA=0;for(const n of Object.values(S.nudges||{}))if(n&&n.to===S.me&&+n.at>nA)nA=+n.at;for(const c of Object.values(S.chats||{}))if(c&&c.to===S.me&&c.from!==S.me&&+c.at>cA)cA=+c.at;
+  if(SND.wN==null){SND.wN=nA;SND.wC=cA;return}
+  if(nA>SND.wN&&Date.now()-nA<6e4)sfx('poke');else if(cA>SND.wC&&Date.now()-cA<6e4)sfx('balloon');SND.wN=Math.max(SND.wN,nA);SND.wC=Math.max(SND.wC,cA)}
 /* ---------- events ---------- */
 function setTab(v){if(!TABS.includes(v)&&v!=='shop')return;S.tab=v;try{if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)}catch(e){}schedule();scrollTo(0,0)}
 addEventListener('hashchange',()=>{let v=location.hash.slice(1);if(v==='week'||v==='stats')v='sum';if((TABS.includes(v)||v==='shop')&&v!==S.tab){S.tab=v;schedule()}});
