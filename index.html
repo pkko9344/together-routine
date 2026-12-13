@@ -3868,10 +3868,10 @@ const SFX={
   /* 버튼 3종: 방울(기본) · 똑(탭 이동) · 뽁(닫기·취소) */
   bubble(c,o,t){const k=rnd(.95,1.06);sT(c,o,t,{f:380*k,f2:1180*k,dur:.075,vol:.3,a:.003});sT(c,o,t,{f:760*k,f2:2300*k,dur:.05,vol:.05,a:.002})},
   tick(c,o,t){sT(c,o,t,{f:2100,dur:.03,type:'triangle',vol:.16,a:.001});sN(c,o,t,{dur:.014,type:'highpass',f:5200,vol:.05,a:.001})},
-  pop(c,o,t){sT(c,o,t,{f:880,f2:250,dur:.08,vol:.24,a:.002})},
+  pop(c,o,t){const k=rnd(.96,1.04);sT(c,o,t,{f:880*k,f2:250*k,dur:.08,vol:.24,a:.002})},
   /* 체크 완료 · 할 일 완료 · 체크 풀기 · 참기 실패 */
   ding(c,o,t){for(const[f,d,v,dt]of[[1318.5,.5,.2,0],[1975.5,.6,.18,.075],[3638,.25,.03,0],[5452,.2,.02,.075]])sT(c,o,t+dt,{f,dur:d,vol:v,a:.003})},
-  ding2(c,o,t){sT(c,o,t,{f:1568,dur:.3,vol:.16,a:.003});sT(c,o,t+.055,{f:2093,dur:.36,vol:.14,a:.003});sT(c,o,t+.055,{f:4186,dur:.12,vol:.02})},
+  ding2(c,o,t){const k=rnd(.985,1.015);sT(c,o,t,{f:1568*k,dur:.3,vol:.16,a:.003});sT(c,o,t+.055,{f:2093*k,dur:.36,vol:.14,a:.003});sT(c,o,t+.055,{f:4186*k,dur:.12,vol:.02})},
   undo(c,o,t){sT(c,o,t,{f:700,f2:520,dur:.08,type:'triangle',vol:.14});sT(c,o,t+.07,{f:470,f2:330,dur:.11,type:'triangle',vol:.13})},
   slip(c,o,t){sT(c,o,t,{f:330,f2:150,dur:.38,type:'triangle',vol:.16,vib:14,vibF:7})},
   /* 종이: 일기 열기 · 넘기기 */
