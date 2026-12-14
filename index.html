@@ -3471,7 +3471,7 @@ const ouPa=o=>{const i=o&&S.members[o]?fitOf(o):0;return i?ouOf(i).pa||'':''};
 const jumpF=o=>{const p=ouPa(o);return p==='hero'?1.15:p==='moon'?.6:1};
 /* 특수 동작 점프(친구 화면에서도 같이 뛰어요) */
 /* 공중에서는 한 번만 더(최대 2단 점프) — 계속 날아다니지 않게 */
-function oJump(c,f,always){const J=c.me?S.walk:(FW.f===c.o?FW:null);if(!J)return;if(J.air){if(!always||(J.nj||1)>=2)return;J.nj=2}else J.nj=1;J.air=true;J.jv=JUMP_V*f;if(c.me)J.bz=J.jz||0;J.jz=(J.jz||0)+.01;if(c.me)wStart()}
+function oJump(c,f,always){const J=c.me?S.walk:(FW.f===c.o?FW:null);if(!J)return;if(J.air){if(!always||(always!==2&&(J.nj||1)>=2))return;J.nj=(J.nj||1)+1}else J.nj=1;J.air=true;J.jv=JUMP_V*f;if(c.me)J.bz=J.jz||0;J.jz=(J.jz||0)+.01;if(c.me)wStart()}
 
 /* ========== 효과(내 캐릭터·친구 캐릭터 둘 다) ========== */
 function oCtx(o){const w=S.walk;if(!w||S.tab!=='home')return null;let x,y,f,el;
@@ -3520,11 +3520,11 @@ function outfitFx(k,c){if(!c)return;const w=S.walk;
     case'sword':sfx('o_sword');vAdd(c,.4,.75,`<g class="osword" transform="scale(${c.f} 1)"><rect x="0" y="-1" width="26" height="2" fill="#eef1f7" stroke="#2a1838" stroke-width=".6"/><rect x="-3" y="-4" width="2" height="8" fill="#ffd23f"/></g>`,1600);vSpark(c,.9,.75,8,'#ffffff',300);vTx(c,'충성을 맹세합니다',0,1.2,'',200);break;
     case'ninja':sfx('o_poof');vPuff(c,0,.4,12,'#c9ced8',0,{dx:0,dy:-14,r:6,gap:20,dur:900});if(c.me){const nx=Math.min(WWD-10,Math.max(10,w.x+(w.face||1)*90));vLater(250,()=>{w.x=nx;wPaint();posSend(1);const c2=oCtx(S.me);if(c2)vPuff(c2,0,.4,10,'#c9ced8',0,{dx:0,dy:-14,r:6,gap:20,dur:900})})}vTx(c,'닌닌!',0,1.15,'',100);break;
     case'idol':{sfx('v_party');const C=['#ff5a8a','#ffd23f','#5be0ff','#9f7bff'];for(let n=0;n<8;n++)vAdd(c,vR(-1.4,1.4),.2,`<g class="olight" style="animation-delay:${n*120}ms"><rect x="-1.5" y="-14" width="3" height="12" fill="${C[n%4]}"/></g>`,1800);vNotes(c,0,1,5);vTx(c,'꺄아아~ 사랑해요!',0,1.25,'',200,2000);break}
-    case'hop':{vEmo(c,.7,.5,['🥕'],0,{up:6,sz:10,ms:1800});if(c.me){const w=S.walk;w.tg={x:Math.min(WWD-12,Math.max(12,w.x+(w.face||1)*110)),y:w.y};w.stk=0;wStart()}let n=0;const go=()=>{oJump(c,.5,1);sfx('o_hop');vTx(c,'깡총!',0,1.05,'sm',0,600);if(++n<3)setTimeout(go,480)};go();vLater(1500,()=>vTx(c,'당근 냠냠 🥕',0,1.2,'',0,1500));break}
+    case'hop':{vEmo(c,.7,.5,['🥕'],0,{up:6,sz:10,ms:1800});if(c.me){const w=S.walk;w.tg={x:Math.min(WWD-12,Math.max(12,w.x+(w.face||1)*110)),y:w.y};w.stk=0;wStart()}let n=0;const go=()=>{oJump(c,.5,2);sfx('o_hop');vTx(c,'깡총!',0,1.05,'sm',0,600);if(++n<3)setTimeout(go,480)};go();vLater(1500,()=>vTx(c,'당근 냠냠 🥕',0,1.2,'',0,1500));break}
     case'hero':sfx('v_boost');oJump(c,1.3,1);vPuff(c,0,0,8,'#ffffff',0,{dy:6,r:5,gap:30});vTx(c,'출동!',0,1.15,'big',100);break;
     default:vTx(c,'✨',0,1.1)}}
 /* 누르면: 효과 + 친구 화면에도 */
-function outfitDo(){if(Date.now()<(S.oCd||0))return;const o=S.me,i=fitOf(o);if(!i){toast('옷을 사 입으면 특수 동작이 생겨요.');return}const k=ouOf(i).sp[1],c=oCtx(o);if(!c){toast(S.walk&&S.walk.ride?'차에서 내린 다음 해요.':'마당에서 할 수 있어요.');return}outfitFx(k,c);S.oCd=Date.now()+1400;
+function outfitDo(){if(Date.now()<(S.oCd||0))return;const o=S.me,i=fitOf(o);if(!i){toast('옷을 사 입으면 특수 동작이 생겨요.');return}const k=ouOf(i).sp[1],c=oCtx(o);if(!c){toast(S.walk&&S.walk.ride?'차에서 내린 다음 해요.':'마당에서 할 수 있어요.');return}outfitFx(k,c);S.oCd=k==='hop'?0:Date.now()+1400;
   if(S.canWrite){const w=S.walk;w.vk='o:'+k;w.vt=Date.now();posSend(1)}}
 function outfitRemote(fp){const k=String(fp.vk||'').slice(2),c=oCtx(fp.id);if(c)outfitFx(k,c)}
 /* 정보 카드: 크게 서 있는 모습 + 걷는 모습 */
