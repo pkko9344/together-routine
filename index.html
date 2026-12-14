@@ -205,8 +205,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .rbpf{fill:#4fae7d}
 .it .meta .q.ms{color:var(--seal)}
 /* 시드는 마당 */
-.wtint{fill:#6b5a3a;mix-blend-mode:multiply;pointer-events:none}
-.wtint.l2{opacity:.12}.wtint.l3{opacity:.2}
+.wtint{fill:#5a4a2e;pointer-events:none}
+.wtint.l2{opacity:.1}.wtint.l3{opacity:.16}
 .gloomc .gdrop rect{fill:#9fb3d9}
 @media (prefers-reduced-motion:no-preference){.scn .gloomc{animation:drift 30s linear infinite alternate}.scn .gdrop rect{animation:gdrop 1s linear infinite}}
 @keyframes gdrop{0%{transform:translateY(0);opacity:.9}100%{transform:translateY(60px);opacity:0}}
@@ -281,6 +281,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 
 /* 주먹·아픔 중엔 걷기·공중 프레임과 겹치지 않게 */
 .scn .wk.punch .chf.chf-air,.scn .wk.hurt .chf.chf-air,.scn .wk.punch .chf.chf-w1,.scn .wk.punch .chf.chf-w2,.scn .wk.hurt .chf.chf-w1,.scn .wk.hurt .chf.chf-w2,.scn .wk.punch .chf.chf-sq,.scn .wk.hurt .chf.chf-sq{display:none!important}
+
+/* 장소 바뀔 때 화면 전환 막 */
+#swapfx{position:fixed;z-index:60;pointer-events:none;background:#2a1838;opacity:0;border-radius:30px}
+#swapfx.on{animation:swapfx .6s ease forwards}
+@keyframes swapfx{0%{opacity:.94}40%{opacity:.94}100%{opacity:0}}
 </style>
 </head>
 <body>
@@ -1236,6 +1241,7 @@ body{background:light-dark(#f3ecdf,#141218)}
 <div id="sheet"></div>
 <div class="toast" id="toast" role="status"></div>
 <div id="rwfx" class="off" aria-live="polite"></div>
+<div id="swapfx"></div>
 <input type="file" id="file" accept="image/*" hidden>
 
 <script>
@@ -1595,6 +1601,8 @@ function patch(a,b){
     const y=bn[i],x=cur;
     if(!x){a.appendChild(y);continue}
     if(same(x,y)){cur=x.nextSibling;update(x,y);continue}
+    /* 아이디가 있는 노드는 뒤에 이미 있으면 새로 만들지 않고 그 노드를 앞으로 옮겨 써요(그림이 다시 그려지며 깜빡이지 않게) */
+    if(y.nodeType===1&&y.id){let ex=x.nextSibling;while(ex&&!(ex.nodeType===1&&ex.id===y.id&&ex.nodeName===y.nodeName))ex=ex.nextSibling;if(ex){a.insertBefore(ex,x);update(ex,y);continue}}
     const later=bn.slice(i+1);
     if(x.nodeType===1&&((x.id&&later.some(n=>n.nodeType===1&&n.id===x.id))||(holdsFocus(x)&&later.some(n=>same(x,n))))){a.insertBefore(y,x);continue}
     if(holdsFocus(x))document.activeElement.blur();
@@ -2068,6 +2076,9 @@ const pxShadow=(cx,by,rw)=>`<rect class="pshd" x="${(cx-rw).toFixed(1)}" y="${(b
 function pxSky(W,WW,TT){const S3=SKY3[W.tod],top=TT?-140:0,bot=186,n=TT?14:8,h=(bot-top)/n;let g='';
   for(let i=0;i<n;i++){const t=i/(n-1),c=t<.55?mix(S3[0],S3[1],t/.55):mix(S3[1],S3[2],(t-.55)/.45);g+=`<rect x="-10" y="${(top+i*h).toFixed(1)}" width="${WW+20}" height="${(h+1).toFixed(1)}" fill="${c}"/>`}
   return`<g shape-rendering="crispEdges">${g}</g>`}
+/* 장면 뒤 바탕색: 하늘 → 땅(혹시 그림이 늦게 그려져도 하얗게 번쩍이지 않게) */
+function heroBg(){const W=skyNow(),S3=SKY3[W.tod]||['#9fc4e8','#bcd6ef','#dbe8f5'],w=S.walk,trip=w&&w.zone==='trip'&&tripDest(w.map),sp=trip&&trip.k==='space',G=sp?['#bfbecf']:trip&&(trip.k==='sea'||trip.k==='island')?['#f4e0b0']:trip&&trip.k==='europe'?['#dccdb2']:GPAL[W.season]||GPAL.summer;
+  const n=W.tod==='evening'||W.tod==='night',g=n?mix(G[0],'#1c2047',.55):G[0];return`background:linear-gradient(${sp?'#0c0a2a':S3[0]} 0%,${sp?'#251a52':S3[2]} 40%,${g} 46%,${g} 100%)`}
 /* 해·달·구름 스프라이트 */
 function pxSun(warm){return pxMake('sun'+(warm?'w':''),20,20,(x)=>{const a=warm?'#ffb36b':'#ffd75e',b=warm?'#ffdca0':'#fff1a8';
   for(const[dx,dy]of[[0,-9],[0,9],[-9,0],[9,0],[-6.5,-6.5],[6.5,6.5],[-6.5,6.5],[6.5,-6.5]])pR(x,9+dx,9+dy,2,2,EMI(a));pC(x,10,10,6.2,EMI(a));pC(x,9.4,9.4,4.4,EMI(b));pR(x,7,7,2,1,EMI('#ffffff'))},{ol:0})}
@@ -2281,7 +2292,8 @@ function sceneSVG(o,opt){
   const V=opt.noVis?{poops:[],guests:[]}:visOf(o),dirt=V.poops.reduce((a,v)=>Math.max(a,poopAge(v)),0),dl=!V.poops.length?0:dirt>=5?4:dirt>=3?3:dirt>=2?2:dirt>=1?1:0;
   const pose=dl>=3?'sad':s.n&&s.rate===1?'cheer':s.n&&s.rate>=.5?'wave':'stand',VC=vis('car',T.car),VH=vis('home',T.home),VM=vis('money',T.money),VFm=vis('fam',T.fam),VT=vis('trip',T.trip),car=VC.b,home=VH.b,mon=VM.b,fam=VFm.b,trip=VT.b;
   const nt=W.tod==='evening'||W.tod==='night',P=bgPal(W);
-  const PXL=(pp,inner)=>WD?`<g class="plx" data-p="${pp}" transform="translate(${(camX(o)*pp).toFixed(1)} 0)">${inner}</g>`:inner;
+  const PXN={};
+  const PXL=(pp,inner)=>WD?`<g class="plx" id="plx${String(pp).replace('.','')}${(PXN[pp]=(PXN[pp]||0)+1)}" data-p="${pp}" transform="translate(${(camX(o)*pp).toFixed(1)} 0)">${inner}</g>`:inner;
   const EM=(k,sz)=>{const i=T[k],e=i&&TRACKS[k].t[i-1]?TRACKS[k].t[i-1][2]:'';return e?pxEmoji(e,sz,nt):null};
   let g=`<defs>${bgDefs(W,uid)}</defs>`+pxSky(W,WW,TT);
   /* 큰 마당에선 물건·표지판을 모아서 옮긴 자리에 그려요(꾸미기) */
@@ -2309,7 +2321,7 @@ function sceneSVG(o,opt){
   if(trip>=5)g+=pxAt(pxTrip(5,nt),290,184)}
   if(VT.e&&!WD)g+=pxAt(pxEmoji(VT.e,22,nt),232,186);
   /* 땅 + 뒤쪽 소품(한 장) + 뒤 나무 */
-  g+=pxXY(pxGround(W,WD,TT,o),0,96)+pxBackTrees(W,WD,o);
+  g+=(WD?`<g id="wgnd">${pxXY(pxGround(W,WD,TT,o),0,96)}</g>`:pxXY(pxGround(W,WD,TT,o),0,96))+pxBackTrees(W,WD,o);
   if(WD&&nt)g+=`<circle cx="626" cy="146" r="40" fill="url(#gx-lamp)"/><ellipse cx="618" cy="214" rx="40" ry="9" fill="url(#gx-lamp)"/>`;
   /* 간판 */
   {const nm=mname(o).slice(0,4),bw=Math.max(24,nm.length*6+10),hx0=TT&&WD?96:127;pl('name',(WD?pxAt(pxPost(nt),96,230):'')+pxAt(pxBoard(bw,nt),hx0,208)+pxSignTxt(hx0,203.5,nm+'네'))}
@@ -2857,7 +2869,7 @@ function picDel(){const m=S.members[S.me];if(!m||!canAct())return;const b={...m}
 function viewHome(me0){
   const w=walkInit(),o=w.map,atF=o!==S.me,me=S.members[o]||{},t=today(),days=Math.max(1,diff(ds(new Date(+(S.members[S.me]||{}).joinedAt||Date.now())),t)+1),W=skyNow(),V=visOf(S.me),did=attOf(S.me,t),p=prof(o),L=p.L,s=stat(S.me,t),Wl=walletOf(S.me);
   const G=gOf(S.me).filter(g=>!gDone(g)),g0=G[0],ev=evOf(S.me).filter(e=>e.date>=t)[0],tt=titleOf(o),fs=atF?stat(o,t):null;
-  let h=`<section class="hero${atF?' away':''}">${sceneSVG(o,{bubble:1,id:'me',clean:!atF,world:1})}`;
+  let h=`<section class="hero${atF?' away':''}" style="${heroBg()}">${sceneSVG(o,{bubble:1,id:'me',clean:!atF,world:1})}`;
   /* 위: 이 집 주인과 날짜 */
   h+=`<div class="hud hst"><div class="ht"><div class="hme">${atF?`<span class="hav">${av(o,'md')}</span>`:`<button class="hav" data-act="picSet" aria-label="프로필 사진 바꾸기">${av(o,'md')}</button>`}<button class="hnm" data-act="${atF?'tab':'titles'}"${atF?' data-tab="friend"':''} aria-label="${atF?'친구 수첩 보기':'칭호 보기'}"><b>${atF?esc(mname(o))+'네 집':esc(mname(o))}${tt?`<span class="ttl">${esc(tt)}</span>`:''}</b><small><span class="lvb">Lv.${L}</span> ${esc(rankOf(L))}</small><span class="hxp"><i style="width:${pctN((p.xp-lvNeed(L))/(lvNeed(L+1)-lvNeed(L)))}%"></i></span></button></div>
 <div class="hdt"><b>${pd(t).getMonth()+1}월 ${pd(t).getDate()}일 ${DOW[pd(t).getDay()]}요일</b><small>${SSN[W.season]} · ${TODN[W.tod]} · 루틴 ${days}일째</small>${atF?'':`<button class="hatt${did?' on':''}" data-act="attOpen">${I.stamp}${did?`${attStreak(S.me)}일 연속`:'출석하기'}</button>`}</div></div>`;
@@ -3590,7 +3602,7 @@ function wGo(map,x){
     const t=today(),been=Object.values(S.visits||{}).some(v=>v&&v.from===S.me&&v.to===map&&(v.kind==='visit'||v.kind==='talk')&&v.date===t);
     w.map=map;w.x=x;if(!been&&S.canWrite)visitAct('visit',map);else toast(`${mname(map)} 님 집에 왔어요.`)}
   else{w.map=S.me;w.x=x;toast('우리 집으로 돌아왔어요.')}
-  posSend(1);RC={};schedule();
+  sceneSwap();posSend(1);RC={};schedule();
 }
 function wArrive(tg){if(tg&&tg.then==='clean')wSweep(tg.id);else if(tg&&tg.then==='trip')tripEnter();else if(tg&&tg.then==='tripBack')tripLeave()}
 function wBlocked(tg){if(tg&&(tg.then==='trip'||tg.then==='tripBack')){const w=S.walk,b=tg.then==='tripBack';const pp=porXY(w.map);if(Math.hypot((b?TPX:pp[0])-w.x,(b?TPY:pp[1])-w.y)<70)return b?tripLeave():tripEnter()}if(tg&&tg.then==='clean'){const v=poopsOf(S.me).find(x=>x.id===tg.id),w=S.walk;if(v){const p=poopXY(v);if(Math.hypot(p.x-w.x,p.y-w.y)<64)return wSweep(tg.id)}}toast('앞이 막혀 있어요. 돌아서 가 봐요.')}
@@ -3860,8 +3872,8 @@ function tripSVG(o,opt){const d=tripDest(o),W=skyNow(),k=d.k,sp=k==='space',nt=!
   return`<svg class="scn pxs trip tr-${k}" viewBox="${cx.toFixed(1)} -120 360 640" id="wsvg" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${esc(d.nm)} 여행지">${g}</svg>`}
 
 /* ---------- 오가기 ---------- */
-function tripEnter(){const w=walkInit(),d=tripDest(w.map);if(!d||w.zone==='trip')return;sfx('portal');Object.assign(w,{zone:'trip',x:TPX+64,y:TPY+2,tg:null,mv:false,cam:0,jz:0,air:false,base:'',jv:0});FW.map='';posSend(1);RC={};schedule();setTimeout(wStart,80);toast(`${d.nm} 도착!`)}
-function tripLeave(){const w=walkInit();if(w.zone!=='trip')return;sfx('portalOut');const pp=porXY(w.map);Object.assign(w,{zone:'',x:Math.max(12,pp[0]-46),y:wcl(pp[1]-4),tg:null,mv:false,jz:0,air:false,base:'',jv:0});FW.map='';posSend(1);RC={};schedule();setTimeout(wStart,80);toast('마당으로 돌아왔어요.')}
+function tripEnter(){const w=walkInit(),d=tripDest(w.map);if(!d||w.zone==='trip')return;sfx('portal');sceneSwap();Object.assign(w,{zone:'trip',x:TPX+64,y:TPY+2,tg:null,mv:false,cam:0,jz:0,air:false,base:'',jv:0});FW.map='';posSend(1);RC={};schedule();setTimeout(wStart,80);toast(`${d.nm} 도착!`)}
+function tripLeave(){const w=walkInit();if(w.zone!=='trip')return;sfx('portalOut');sceneSwap();const pp=porXY(w.map);Object.assign(w,{zone:'',x:Math.max(12,pp[0]-46),y:wcl(pp[1]-4),tg:null,mv:false,jz:0,air:false,base:'',jv:0});FW.map='';posSend(1);RC={};schedule();setTimeout(wStart,80);toast('마당으로 돌아왔어요.')}
 function tripGo(){const w=walkInit(),back=w.zone==='trip',pp=porXY(w.map),px=back?TPX:pp[0],py=back?TPY:pp[1];if(!back&&!tripDest(w.map))return;
   if(Math.hypot(px-w.x,py-w.y)<56)return back?tripLeave():tripEnter();w.stk=0;w.tg={x:px,y:py,then:back?'tripBack':'trip'};wStart()}
 /* 걷다가 포탈 위에 서면 이동해요 */
@@ -3908,6 +3920,9 @@ function actsHTML(){const w=S.walk||{};return`<div class="acts" role="group" ari
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.abtn.pu');if(!b)return;e.preventDefault();b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),140);wPunch()},{passive:false});
 /* 누워 있으면 가끔 코 고는 소리 */
 setInterval(()=>{const w=S.walk;if(w&&w.act==='lie'&&S.tab==='home'&&!document.hidden&&performance.now()-(w.pose_t||0)>2600)sfx('snore')},3600);
+
+/* 장소가 바뀔 때: 화면을 순간 어둡게 덮었다가 새 장소가 그려지면 서서히 밝혀요(그림 바뀌는 순간 번쩍임 가리기) */
+function sceneSwap(){const h=document.querySelector('.hero'),c=document.getElementById('swapfx');if(!h||!c)return;const r=h.getBoundingClientRect();Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});c.classList.remove('on');void c.offsetWidth;c.classList.add('on');clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove('on'),700)}
 /* ========== 꾸미기: 마당의 산 물건·표지판을 손가락으로 끌어 옮겨요 ========== */
 const LAY_Y0=192;
 /* 처음(기본) 자리: 장면에서 원래 그리던 기준점 */
@@ -3922,7 +3937,7 @@ function LP(o,k){const d=ydef(o,k),L=layOn(o)?S.lay:null;let p=null;
   if(L&&L.draft[k])p=L.draft[k];else if(!(L&&L.reset)){const s=((S.members||{})[o]||{}).lay;if(s&&Array.isArray(s[k]))p=s[k]}
   if(!p||!isFinite(+p[0])||!isFinite(+p[1]))return d;return[Math.min(WWD-12,Math.max(12,+p[0])),Math.min(WY1,Math.max(LAY_Y0,+p[1]))]}
 /* 기본 자리에서 그린 그림을 옮긴 만큼 밀어서 겹침 순서(z)에 넣어요 */
-function lyWrap(o,k,svg){if(!svg)return null;const d=ydef(o,k),p=LP(o,k);return[p[1],`<g class="lyi" data-lk="${k}" data-z="${p[1].toFixed(1)}" transform="translate(${(p[0]-d[0]).toFixed(1)} ${(p[1]-d[1]).toFixed(1)})">${svg}</g>`]}
+function lyWrap(o,k,svg){if(!svg)return null;const d=ydef(o,k),p=LP(o,k);return[p[1],`<g class="lyi" id="ly-${k}" data-lk="${k}" data-z="${p[1].toFixed(1)}" transform="translate(${(p[0]-d[0]).toFixed(1)} ${(p[1]-d[1]).toFixed(1)})">${svg}</g>`]}
 function layEdit(){const w=walkInit();if(w.map!==S.me||w.zone==='trip'||!canAct())return;sfx('pick');S.lay={on:true,draft:{},reset:false,cam:camX(S.me),drag:null};JOY.on=false;RC={};schedule();toast('끌어서 옮겨요. 빈 곳을 끌면 화면이 움직여요.')}
 function layCancel(){S.lay=null;RC={};schedule()}
 function layReset(){if(!S.lay)return;S.lay.reset=true;S.lay.draft={};RC={};schedule();toast('기본 배치로 돌렸어요. 저장하면 적용돼요.')}
