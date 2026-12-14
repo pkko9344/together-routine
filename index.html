@@ -275,6 +275,12 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .abtn.on{background:#ffd23f}
 .abtn.pu{background:#ffe1dc}
 .abtn.hit,.abtn:active{transform:translateY(2px);box-shadow:0 1px 0 #2a1838}
+
+/* 멈춰 있는(접속 안 한) 친구 캐릭터도 맞으면 아파하는 모습으로(사라지지 않게) */
+.scn .wk.hurt .chf:first-child:not(.chf-hu){display:none}
+
+/* 주먹·아픔 중엔 걷기·공중 프레임과 겹치지 않게 */
+.scn .wk.punch .chf-air,.scn .wk.hurt .chf-air,.scn .wk.punch .chf-w1,.scn .wk.punch .chf-w2,.scn .wk.hurt .chf-w1,.scn .wk.hurt .chf-w2,.scn .wk.punch .chf-sq,.scn .wk.hurt .chf-sq{display:none}
 </style>
 </head>
 <body>
@@ -3423,7 +3429,7 @@ function fwalkerSVG(o,pose,zone){
   const f=fp.id;if(FW.map!==o||FW.f!==f||Math.hypot(fp.x-FW.x,fp.y-FW.y)>260){FW.x=fp.x;FW.y=fp.y}
   Object.assign(FW,{map:o,f,tx:fp.x,ty:fp.y,tz:fp.z||0,act:fp.act});if(!FW.air&&FW.jz==null)FW.jz=fp.z||0;
   const T=tiers(f),home=o===f,pf=pose==='stand'?'st':pose;
-  const b=pxCharSVG(f,{night:isNt(),T,shoes:vis('trip',T.trip).b>=1,pic:picOf(f),cid:'fw-pic',frames:home&&!fp.live?[pf]:CHAR_FR});
+  const b=pxCharSVG(f,{night:isNt(),T,shoes:vis('trip',T.trip).b>=1,pic:picOf(f),cid:'fw-pic',frames:home&&!fp.live?[pf,'hu']:CHAR_FR});
   const lb=home?(fp.live?`<text class="pxt vnm2 live" x="0" y="16" text-anchor="middle">● 접속 중</text>`:''):`<text class="pxt vnm2" x="0" y="16" text-anchor="middle">${esc(mname(f).slice(0,6))}</text>`;
   return`<g id="fwalker" class="${wCls(FW,'wk fw')}" transform="translate(${FW.x.toFixed(1)} ${FW.y.toFixed(1)})">${wShd(FW)}<g class="jmp"${FW.jz?` transform="translate(0 ${(-FW.jz).toFixed(1)})"`:''}><g class="figw">${b}${headPoops(f)}</g><text class="pxt kook" x="0" y="-98" text-anchor="middle">꾹!</text></g><g class="zzz"><text class="pxt">Z</text><text class="pxt">z</text><text class="pxt">z</text></g>${lb}</g>`;
 }
@@ -3883,18 +3889,18 @@ function wPunch(){const w=walkInit(),now=performance.now();if(S.tab!=='home'||no
   if(FW.map===w.map&&FW.f&&document.getElementById('fwalker')){const dx=(FW.x-w.x)*f,dy=Math.abs(FW.y-w.y),dz=Math.abs((FW.jz||0)-z);if(dx>2&&dx<54&&dy<22&&dz<46)hit='fw'}
   if(!hit&&PET.map===w.map&&document.getElementById('wpet')){const dx=(PET.x-w.x)*f,dy=Math.abs(PET.y-w.y);if(dx>0&&dx<48&&dy<22&&z<24)hit='pet'}
   let ob=null;if(!hit){const px=w.x+f*30;ob=wObs(w.map).filter(q=>q.k!=='fw').find(q=>eD(px,w.y,{x:q.x,y:q.y,rx:q.rx+6,ry:q.ry+10})<1&&z<q.h)}
-  if(hit==='fw'){w.pt=FW.f;FW.hu_t=now;FW.x+=f*12;sfx('hit');fxHit(w.x+f*34,w.y-46-z,1)}
+  if(hit==='fw'){w.pt=FW.f;FW.hu_t=now;FW.x=Math.min(WWD-8,Math.max(8,FW.x+f*22));if(!FW.air){FW.air=true;FW.jv=170;FW.jz=(FW.jz||0)+.01}sfx('hit');fxHit(w.x+f*34,w.y-46-z,1)}
   else if(hit==='pet'){sfx('hit');setTimeout(()=>sfx('squeak'),90);fxHit(PET.x,PET.y-18);PET.tx=Math.min(WWD-30,Math.max(30,PET.x+f*70));PET.ty=PET.y;PET.mode='walk';PET.dir=f;PET.say='아야! 왜 때려!';PET.sayT=now+1600;PET.lastSay=now;const b=document.getElementById('wpb');if(b)b.innerHTML=petBubble();petStart()}
   else if(ob){sfx('thud');fxThud(w.x+f*30,w.y-30-z);const el=document.querySelector(`.lyi[data-lk="${ob.k}"]`);if(el){el.classList.remove('lyhit');void el.getBBox;el.classList.add('lyhit');setTimeout(()=>el.classList.remove('lyhit'),420)}}
   else{sfx('punch');fxWhoosh(w.x+f*26,w.y-46-z,f)}
   wPaint();posSend(1);wStart();wActs(1)}
 /* 친구 주먹에 맞았을 때: 뒤로 밀리고, 아파하고, 별이 튀어요 */
-function beHit(d){const w=walkInit(),now=performance.now();if(POSE.has(w.act))w.act='';w.hu_t=now;w.kb={d:d||1,t:now,left:30};
+function beHit(d){const w=walkInit(),now=performance.now();if(POSE.has(w.act))w.act='';w.hu_t=now;w.kb={d:d<0?-1:1,t:now,left:34};if(!w.air){w.bz=w.jz||0;w.air=true;w.jv=170;w.jz=(w.jz||0)+.01;w.base=''}
   sfx('oof');fxHit(w.x,w.y-44-(w.jz||0),1);const f=fidNow();if(f&&Date.now()-(S.hitToast||0)>15000){S.hitToast=Date.now();toast(`${mname(f)} 님한테 한 대 맞았어요! 퍽!`)}
   try{if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate(60)}catch(e){}
   wPaint();posSend(1);wStart()}
 /* 밀려나기(0.2초): 걷기 틱에서 불러요 */
-function kbStep(w,dt,ob){if(!w.kb)return false;const sp=150*dt,mv=Math.min(sp,w.kb.left);w.kb.left-=mv;const nx=Math.min(WWD-8,Math.max(8,w.x+w.kb.d*mv));if(!wHit(nx,w.y,ob,w.x,w.y))w.x=nx;else w.kb.left=0;if(w.kb.left<=.1)w.kb=null;return true}
+function kbStep(w,dt,ob){if(!w.kb)return false;const sp=130*Math.min(dt,.034),mv=Math.min(sp,w.kb.left);w.kb.left-=mv;const nx=Math.min(WWD-8,Math.max(8,w.x+w.kb.d*mv));if(!wHit(nx,w.y,ob,w.x,w.y))w.x=nx;else w.kb.left=0;if(w.kb.left<=.1)w.kb=null;return true}
 /* 아래 버튼 상태(앉음·누움 켜짐 표시) */
 function actsSync(){const w=S.walk;for(const b of document.querySelectorAll('.abtn[data-pose]'))b.classList.toggle('on',!!(w&&w.act===b.dataset.pose))}
 function actsHTML(){const w=S.walk||{};return`<div class="acts" role="group" aria-label="행동"><button type="button" class="abtn${w.act==='sit'?' on':''}" data-act="wSit" data-pose="sit" aria-label="앉기"><span>🪑</span>앉기</button><button type="button" class="abtn${w.act==='lie'?' on':''}" data-act="wLie" data-pose="lie" aria-label="눕기"><span>🛌</span>눕기</button><button type="button" class="abtn pu" data-act="wPunch" aria-label="주먹질"><span>👊</span>주먹</button></div>`}
