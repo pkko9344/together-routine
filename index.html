@@ -469,6 +469,24 @@ input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and
 .tbeam{fill:#bfffb0;opacity:0;animation:tbeam 1.4s ease-in-out both}@keyframes tbeam{0%,100%{opacity:0}30%,70%{opacity:.55}}
 .tshoot{animation:tshoot 1.4s ease-in both}@keyframes tshoot{0%{transform:translate(0,0);opacity:0}20%{opacity:1}100%{transform:translate(90px,40px);opacity:0}}
 
+
+/* ========== 시트·팝업 움직임 ========== */
+.ov{background:rgba(12,18,15,calc(.45*var(--shd,1)));animation:ovIn .24s ease-out}
+.sh{animation:shUp .34s cubic-bezier(.2,.9,.3,1.04);will-change:transform;touch-action:pan-y}
+.sh.drag{transition:none!important;user-select:none;-webkit-user-select:none}
+.ov.pop{align-items:center;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sh.pop{width:min(420px,100%);max-height:84vh;border:3px solid var(--pxb,#2a1838);border-radius:16px;box-shadow:0 6px 0 var(--pxb,#2a1838),0 22px 60px rgba(0,0,0,.32);padding:24px 16px 16px;animation:popIn .46s cubic-bezier(.25,1.55,.45,1);transform-origin:50% 60%}
+.sh.pop::before{top:8px}
+#shgh{position:fixed;inset:0;z-index:61;pointer-events:none}
+#shgh .ov{position:absolute;pointer-events:none;animation:ovOut .3s ease-in forwards}
+#shgh .sh{animation:shDown .3s cubic-bezier(.4,0,.8,.4) forwards}
+#shgh .sh.pop{animation:popDown .32s cubic-bezier(.45,0,.75,.35) forwards}
+@keyframes ovIn{from{background:rgba(12,18,15,0)}}
+@keyframes ovOut{to{background:rgba(12,18,15,0)}}
+@keyframes shUp{from{transform:translateY(100%)}}
+@keyframes shDown{to{transform:translateY(105%)}}
+@keyframes popIn{0%{transform:translateY(26px) scale(.72);opacity:0}55%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes popDown{to{transform:translateY(70vh) scale(.94);opacity:0}}
 /* ========== 오늘의 질문 ========== */
 .card.qa{background:linear-gradient(#fffaf0,#fff);}
 .card.qa>.qbox{padding:0 14px 14px}.qbox small svg,.qbox .qlk svg{width:13px;height:13px;vertical-align:-2px;margin-right:2px}.qli .qbox{padding:0}
@@ -4465,8 +4483,43 @@ async function genQuote(force){
 }
 
 /* ---------- sheets ---------- */
-function openSheet(html,opt){opt=opt||{};$('#sheet').innerHTML=`<div class="ov"${opt.modal?'':' data-act="close"'}><div class="sh" role="dialog" aria-modal="true">${html}</div></div>`;S.sheetRefresh=opt.refresh||null;document.body.classList.add('sho');if(opt.refresh)opt.refresh();const f=$('#sheet [data-af]');if(f)f.focus()}
-function closeSheet(){$('#sheet').innerHTML='';S.sheetRefresh=null;S.fr=null;document.body.classList.remove('sho')}
+/* 시트·팝업: opt.pop이면 가운데 팝업(톡 튀어나와요), 아니면 아래 시트(스르륵 올라와요).
+   같은 모양이 이미 열려 있으면 내용만 바꿔서 다시 튀어나오지 않아요. 닫을 땐 아래로 미끄러져 내려가요. */
+function openSheet(html,opt){opt=opt||{};const box=$('#sheet'),cur=box.querySelector('.ov'),pop=!!opt.pop;
+  if(cur&&cur.classList.contains('pop')===pop){const sh=cur.querySelector('.sh'),h0=(sh.querySelector('.shh h3')||{}).textContent;sh.innerHTML=html;
+    if((sh.querySelector('.shh h3')||{}).textContent!==h0)sh.scrollTop=0;sh.classList.remove('drag');sh.style.transform='';sh.style.transition='';cur.style.removeProperty('--shd');
+    if(opt.modal)cur.removeAttribute('data-act');else cur.setAttribute('data-act','close')}
+  else box.innerHTML=`<div class="ov${pop?' pop':''}"${opt.modal?'':' data-act="close"'}><div class="sh${pop?' pop':''}" role="dialog" aria-modal="true">${html}</div></div>`;
+  S.sheetRefresh=opt.refresh||null;document.body.classList.add('sho');if(opt.refresh)opt.refresh();const f=$('#sheet [data-af]');if(f)f.focus()}
+function closeSheet(){const ov=$('#sheet .ov');
+  if(ov){/* 닫히는 모습만 잠깐 남겨서 아래로 미끄러지게(로직은 바로 닫힌 상태) */const g=$('#shgh')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'shgh'}));
+    ov.removeAttribute('data-act');for(const e of ov.querySelectorAll('[id]'))e.removeAttribute('id');const sh=ov.querySelector('.sh');if(sh){sh.style.transition='';sh.classList.remove('drag')}
+    ov.classList.add('out');g.appendChild(ov);setTimeout(()=>ov.remove(),420)}
+  $('#sheet').innerHTML='';S.sheetRefresh=null;S.fr=null;document.body.classList.remove('sho')}
+/* 끌어내려 닫기: 손잡이·제목 근처나, 내용이 맨 위일 때 아래로 끌면 따라 내려오고, 충분히 내리거나 빠르게 튕기면 닫혀요 */
+(()=>{let D=null,noClick=0;
+  const scrolled=(t,sh)=>{for(let e=t;e&&e!==sh;e=e.parentElement){if(e.scrollTop>0&&e.scrollHeight>e.clientHeight+2){const o=getComputedStyle(e).overflowY;if(o==='auto'||o==='scroll')return true}}return sh.scrollTop>0};
+  function start(t,x,y,id){const sh=t&&t.closest&&t.closest('#sheet .sh');if(!sh)return;const ov=sh.parentNode;if(!ov.hasAttribute('data-act'))return;
+    if(t.closest('input,textarea,select,[contenteditable],canvas,.nodrag'))return;const top=y-sh.getBoundingClientRect().top;
+    if(!(top<56||t.closest('.shh'))&&scrolled(t,sh))return;D={sh,ov,x0:x,y0:y,id,on:false,y:0,tr:[[performance.now(),y]]}}
+  function move(x,y,ev){if(!D)return false;const dy=y-D.y0,dx=x-D.x0;
+    if(!D.on){if(Math.abs(dy)<7&&Math.abs(dx)<7)return false;if(dy<=0||Math.abs(dx)>Math.abs(dy)*.9){D=null;return false}D.on=true;D.y0=y;D.sh.classList.add('drag')}
+    const d=y-D.y0,v=d<0?-Math.sqrt(-d)*2.4:d;D.y=v;const pop=D.sh.classList.contains('pop');
+    D.sh.style.transform=`translateY(${v.toFixed(1)}px)`+(pop&&v>0?` scale(${(1-Math.min(.05,v/5000)).toFixed(4)})`:'');
+    D.ov.style.setProperty('--shd',Math.max(.15,1-Math.max(0,v)/(pop?420:520)).toFixed(3));
+    D.tr.push([performance.now(),y]);if(D.tr.length>6)D.tr.shift();return true}
+  function end(){if(!D)return;const d=D;D=null;if(!d.on)return;noClick=Date.now()+350;
+    const a=d.tr[0],b=d.tr[d.tr.length-1],vel=(b[1]-a[1])/Math.max(16,b[0]-a[0]),h=d.sh.offsetHeight;
+    if(d.y>Math.min(130,h*.28)||(vel>.55&&d.y>18)){sfx&&sfx('slip');closeSheet()}
+    else{d.sh.classList.remove('drag');d.sh.style.transition='transform .42s cubic-bezier(.2,1.35,.4,1)';d.sh.style.transform='';d.ov.style.removeProperty('--shd');setTimeout(()=>{if(!d.sh.classList.contains('drag'))d.sh.style.transition=''},450)}}
+  const B=document.getElementById('sheet')||document;
+  B.addEventListener('touchstart',e=>{if(e.touches.length===1){const t=e.touches[0];start(e.target,t.clientX,t.clientY,'t')}else D=null},{passive:true});
+  B.addEventListener('touchmove',e=>{if(!D)return;const t=e.touches[0];if(move(t.clientX,t.clientY)&&e.cancelable)e.preventDefault()},{passive:false});
+  B.addEventListener('touchend',end);B.addEventListener('touchcancel',end);
+  B.addEventListener('mousedown',e=>{if(e.button===0)start(e.target,e.clientX,e.clientY,'m')});
+  addEventListener('mousemove',e=>{if(D&&D.id==='m')move(e.clientX,e.clientY)});addEventListener('mouseup',()=>{if(D&&D.id==='m')end()});
+  addEventListener('click',e=>{if(Date.now()<noClick){e.stopPropagation();e.preventDefault();noClick=0}},true);
+})();
 const shh=(t,noClose)=>`<div class="shh"><h3>${t}</h3>${noClose?'':'<button type="button" class="x" data-act="x" aria-label="닫기">✕</button>'}</div>`;
 function confirmSheet(msg,label,fn){openSheet(`${shh('확인')}<p style="margin-top:12px">${esc(msg)}</p><div class="acts end"><button class="btn" data-act="x">취소</button><button class="btn warn" id="cfm">${esc(label)}</button></div>`);$('#cfm').onclick=()=>{closeSheet();fn()}}
 function itemMenu(d,r){
@@ -4894,7 +4947,7 @@ function qPopCheck(){clearTimeout(qPopT);if(!qPopWant)return;
   qPopWant=false;qPopSheet();sfx('paper')}
 function qPopSoon(ms){clearTimeout(qPopT);qPopT=setTimeout(qPopCheck,ms||3400)}
 function qPopSheet(){const t=today(),q=qOf(t);if(!q)return;const done=!!qMine(q.i,q.r);
-  openSheet(`${shh('💬 오늘의 질문')}<div class="qpop"><p class="note" style="margin:2px 0 6px">${md(t)} · ${done?'답해 줘서 고마워요!':'하루 한 질문, 짧게 적어도 좋아요'}</p>${qBox(S.me,t,false)}<div class="acts end" style="margin-top:12px"><button type="button" class="btn sm" data-act="x">${done?'닫기':'나중에 할게요'}</button></div></div>`)}
+  openSheet(`${shh('💬 오늘의 질문')}<div class="qpop"><p class="note" style="margin:2px 0 6px">${md(t)} · ${done?'답해 줘서 고마워요!':'하루 한 질문, 짧게 적어도 좋아요'}</p>${qBox(S.me,t,false)}<div class="acts end" style="margin-top:12px"><button type="button" class="btn sm" data-act="x">${done?'닫기':'나중에 할게요'}</button></div></div>`,{pop:true})}
 /* 저장·고치기 뒤 지금 열린 화면 다시 그리기 */
 function qRe(){if(document.querySelector('#sheet .qpop'))qPopSheet();else if(document.querySelector('#sheet .qll'))qListSheet();else schedule()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){qHidAt=Date.now();return}
