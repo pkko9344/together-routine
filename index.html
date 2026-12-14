@@ -4716,7 +4716,7 @@ function afterData(){
   if(S.ready.members){clearTimeout(S.slowT);S.slow=false;resolveMe()}
   if(S.me&&S.ready.routines&&!S.tmTried){S.tmTried=true;tmLoad()}
   if(S.me)migrateJ();
-  maybeQuote();schedule();rwSoon();wrapSoon();try{sndWatch()}catch(e){}
+  maybeQuote();schedule();rwSoon();wrapSoon();if(qPopWant)qPopSoon();try{sndWatch()}catch(e){}
   if(S.ready.members&&S.me)ehSync();
 }
 function sub(name,q,map){
@@ -4862,7 +4862,7 @@ function qSave(el){const box=el.closest('.qbox');if(!box||!canAct())return;const
   const a=String(ta&&ta.value||'').trim().slice(0,1000);if(!a){toast('한 줄이라도 적어 주세요.');ta&&ta.focus();return}const pub=!pb||pb.checked,k=qKey(q.i,q.r),now=Date.now();
   const doc={i:q.i,r:q.r,d,a,pub,upd:now};if(PJ())put(PJ()+'q_'+k,doc);
   if(pub||!PJ())put('qa/'+S.me+'_'+k,{owner:S.me,i:q.i,r:q.r,d,a:pub?a:'',hid:!pub,upd:now});else if((S.qa||{})[S.me+'_'+k])put('qa/'+S.me+'_'+k,null);
-  S.qEdit='';sfx('ding2');toast(pub?'답했어요! 친구 답도 열렸어요.':'나만 보기로 저장했어요.');if(document.querySelector('#sheet .qbox'))qListSheet();else schedule()}
+  S.qEdit='';sfx('ding2');toast(pub?'답했어요! 친구 답도 열렸어요.':'나만 보기로 저장했어요.');qRe()}
 /* 카드: 질문 → 내 답(또는 쓰기) → 친구 답 */
 function qBox(o,d,ro,compact){const q=qOf(d);if(!q)return'';const mine=o===S.me,k=qKey(q.i,q.r),me=qMine(q.i,q.r),ed=mine&&(S.qEdit===d||(!me&&!compact));let h='';
   h+=`<p class="qt"><span class="qno">Q.${q.no}${q.r>1?` · ${q.r}번째`:''}</span>${esc(q.t)}</p>`;
@@ -4884,6 +4884,21 @@ function qListSheet(){const t=today(),q0=qOf(t);if(!q0)return;const L=[];for(let
 const qTodo=()=>{const q=qOf(today());return!!(q&&S.me&&!qMine(q.i,q.r))};
 /* 알림: 친구가 오늘 질문에 답함 */
 function qBell(){const t=today(),q=qOf(t),out=[];if(!q)return out;for(const a of Object.values(S.qa||{})){if(!a||a.owner===S.me||a.hid||a.i!==q.i||a.r!==q.r||!seeU(a.owner))continue;out.push({at:+a.upd||0,from:a.owner,text:`오늘의 질문에 답했어요 · Q.${q.no}${qMine(q.i,q.r)?'':' (나도 답하면 보여요)'}`,go:{t:'journal'}})}return out}
+/* ---------- 앱을 열 때마다: 오늘 질문에 아직 안 답했으면 홈에서 팝업 ---------- */
+let qPopT=0,qPopWant=true,qHidAt=0;
+function qPopReady(){return!!(S.me&&S.canWrite&&S.ready.members&&S.ready.qa&&(S.ready.pj||!PJ()))}
+function qPopCheck(){clearTimeout(qPopT);if(!qPopWant)return;
+  if(qPopReady()&&!qTodo()){qPopWant=false;return}
+  const busy=document.hidden||!qPopReady()||S.tab!=='home'||document.body.classList.contains('sho')||(typeof rwOpen!=='undefined'&&rwOpen)||(S.lay&&S.lay.on);
+  if(busy){qPopT=setTimeout(qPopCheck,1500);return}
+  qPopWant=false;qPopSheet();sfx('paper')}
+function qPopSoon(ms){clearTimeout(qPopT);qPopT=setTimeout(qPopCheck,ms||3400)}
+function qPopSheet(){const t=today(),q=qOf(t);if(!q)return;const done=!!qMine(q.i,q.r);
+  openSheet(`${shh('💬 오늘의 질문')}<div class="qpop"><p class="note" style="margin:2px 0 6px">${md(t)} · ${done?'답해 줘서 고마워요!':'하루 한 질문, 짧게 적어도 좋아요'}</p>${qBox(S.me,t,false)}<div class="acts end" style="margin-top:12px"><button type="button" class="btn sm" data-act="x">${done?'닫기':'나중에 할게요'}</button></div></div>`)}
+/* 저장·고치기 뒤 지금 열린 화면 다시 그리기 */
+function qRe(){if(document.querySelector('#sheet .qpop'))qPopSheet();else if(document.querySelector('#sheet .qll'))qListSheet();else schedule()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){qHidAt=Date.now();return}
+  if(qHidAt&&Date.now()-qHidAt>3*60e3){qPopWant=true;qPopSoon(2400)}});
 /* ---------- 홈 월드: 조이스틱으로 걸어 다니기 · 오른쪽 끝으로 가면 친구 집 · 서로의 실시간 위치 · 부딪힘 · 말풍선 ---------- */
 const WWD=720,WY0=262,WY1=414,WSPD=140,WFY=346;
 const wsc=y=>1;
@@ -6562,7 +6577,7 @@ document.addEventListener('click',e=>{
     case'wShake':wShake();break;
     case'petPoke':petPoke();break;
     case'qSave':qSave(el);break;
-    case'qEdit':S.qEdit=el.dataset.d;if(document.querySelector('#sheet .qbox'))qListSheet();else schedule();break;
+    case'qEdit':S.qEdit=el.dataset.d;qRe();break;
     case'qList':qListSheet();break;
     case'qGo':{const v=vs(S.me);v.jopen=false;v.month=today().slice(0,7);setTab('journal');break}
     case'petName':petRename();break;
