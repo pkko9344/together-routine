@@ -468,6 +468,23 @@ input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and
 .tring{fill:none;stroke:#ffd23f;stroke-width:1.2;opacity:0;animation:tring .9s ease-out both}@keyframes tring{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
 .tbeam{fill:#bfffb0;opacity:0;animation:tbeam 1.4s ease-in-out both}@keyframes tbeam{0%,100%{opacity:0}30%,70%{opacity:.55}}
 .tshoot{animation:tshoot 1.4s ease-in both}@keyframes tshoot{0%{transform:translate(0,0);opacity:0}20%{opacity:1}100%{transform:translate(90px,40px);opacity:0}}
+
+/* ========== 오늘의 질문 ========== */
+.card.qa{background:linear-gradient(#fffaf0,#fff);}
+.card.qa>.qbox{padding:0 14px 14px}.qbox small svg,.qbox .qlk svg{width:13px;height:13px;vertical-align:-2px;margin-right:2px}.qli .qbox{padding:0}
+.qbox .qt{font-size:15.5px;font-weight:700;line-height:1.5;margin:4px 0 10px;word-break:keep-all}
+.qbox .qno{display:inline-block;font-size:11px;font-weight:800;color:#c0532e;background:#ffe9d6;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:2px}
+.qbox .qin{width:100%;box-sizing:border-box;min-height:74px;resize:vertical}
+.qbox .qrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.qbox .qpub{display:flex;align-items:center;gap:5px;font-size:12.5px;color:#6f6559}
+.qbox .qme,.qbox .qprev{background:#fff;border:2px solid #f1e6d4;border-radius:12px;padding:8px 10px;margin-top:6px}
+.qbox .qme p,.qbox .qprev p{margin:3px 0;white-space:pre-wrap;word-break:keep-all;line-height:1.5}
+.qbox .qme small{color:#8a7f72;font-size:11.5px}.qbox .qme .lnk{background:none;border:0;padding:0;color:#c0532e;font:inherit;text-decoration:underline;cursor:pointer}
+.qbox .qprev{background:#f6f9ff;border-color:#dfe8f6}
+.qbox .qfr{margin-top:10px;display:grid;gap:8px}.qbox .qf{display:flex;gap:8px;align-items:flex-start}.qbox .qf p{margin:2px 0 0;white-space:pre-wrap;line-height:1.45}
+.qbox .qlk{color:#8a7f72;font-size:12.5px;margin:2px 0}
+.qll{display:grid;gap:10px}.qopen{margin-top:2px}.qli{border-bottom:1px dashed #eadfcd;padding-bottom:8px}.qli .qt{font-size:14px}
+.hnq{background:#fff3c4;border:0;border-radius:8px;padding:3px 8px;font:inherit;font-weight:700;color:#2a1838;cursor:pointer}
 /* ========== 옷 ========== */
 #walker,#fwalker{cursor:pointer}
 .wk.aura .figw{filter:drop-shadow(0 0 2px #ffd23f) drop-shadow(0 0 4px #fff3b0)}
@@ -1661,7 +1678,7 @@ const TABL={home:['홈',I.home],today:['하루',I.check2],sum:['정리',I.cal],j
 const FSUB=[['today','하루'],['goal','목표'],['sum','정리'],['journal','일기']];
 
 const S={db:null,user:null,sample:null,assets:null,me:null,pid:null,canWrite:true,noDb:false,slow:false,err:'',
-  members:{},routines:{},goals:{},events:{},days:{},comments:{},approvals:{},todos:{},chats:{},pos:{},quotes:{},weeks:{},nudges:{},visits:{},pj:{},journal:{},timer:null,tmTried:false,ready:{},cm:{},
+  members:{},routines:{},goals:{},events:{},days:{},comments:{},approvals:{},todos:{},chats:{},pos:{},quotes:{},weeks:{},nudges:{},visits:{},pj:{},pq:{},qa:{},journal:{},timer:null,tmTried:false,ready:{},cm:{},
   tab:(h=>h==='week'||h==='stats'?'sum':TABS.includes(h)||h==='shop'?h:'home')(location.hash.slice(1)),fsub:'today',fid:null,V:{},
   open:{},drafts:{},photo:{},photoLd:{},busy:{},asked:false,qTried:false,qBusy:false,sheetRefresh:null,fr:null};
 const vs=o=>S.V[o]||(S.V[o]={sel:today(),month:today().slice(0,7),cat:'all',seg:'week',jopen:false});
@@ -2129,6 +2146,7 @@ function viewJournal(o,ro){
   const t=today(),[y,m]=v.month.split('-').map(Number),dim=new Date(y,m,0).getDate(),days=[];
   for(let i=dim;i>=1;i--){const d=v.month+'-'+p2(i);if(d>t)continue;if(recorded(o,d)||(!ro&&d===t))days.push(d)}
   let h=dnav(o,'m');
+  h+=qCard(o,ro);
   if(!ro)h+=sec('j-quote','명언 꺼내 보기',quoteBody());
   h+=`<section class="card"><div class="sec-h"><h3>${m}월의 일기</h3><span class="cnt">${days.filter(d=>recorded(o,d)).length}</span><span class="sp"></span>${ro?'':`<button class="add" data-act="jopen" data-o="${esc(o)}" data-d="${t}"><b>+</b>오늘 쓰기</button>`}</div><div class="jl">${days.length?days.map(d=>jrow(o,d)).join(''):`<p class="empty">${ro?'이 달에 쓴 일기가 없어요.':'이 달에 쓴 일기가 없어요.'}</p>`}</div></section>`;
   return h;
@@ -4033,6 +4051,7 @@ function bellItems(){
     for(const c of L)if(c.owner!==me&&seeU(c.owner)){const rid=k.startsWith('chk:')?k.split('_').pop():'';const rt=rid&&S.routines[rid]?S.routines[rid].title:'';out.push({at:+c.at||0,from:c.owner,text:c.stamp==='ok'?`${rt?`‘${rt}’에 `:''}인정 도장을 찍었어요`:c.stamp?`${rt?`‘${rt}’에 `:''}재인증을 요청했어요`:`${rt?`‘${rt}’에 `:''}댓글: ${c.text}`,go})}}
   const al=allowOf(me),hd=blkIds(),t=today();
   out.push(...frBell());
+  out.push(...qBell());
   /* 결재: 친구 하루 기록·목표 인증 승인 요청, 내 결재 결과 */
   for(const p of others())for(const d of[add(t,-1),t]){const C=dayCredit(p.id,d);if(C.wait&&!C.auto){const x=dayDoc(p.id,d);out.push({at:Math.max(+(x&&x.upd)||0,+(C.ap&&C.ap.at)||0)||autoAt(add(d,-1)),from:p.id,text:`${d===t?'오늘':'어제'} 하루 결재를 기다려요 · +${C.wait} XP`,go:{t:'friend',o:p.id,d}})}}
   for(const a of Object.values(S.approvals||{})){if(!a||hd.includes(a.by))continue;
@@ -4234,7 +4253,7 @@ function viewHome(me0){
   h+=`<button class="hpill tdy" data-act="goToday"><b>오늘 ${s.n?`${s.done}/${s.n}`:'0'}</b>${s.n&&s.done<s.n?'하러 가기':s.n?'완료!':'약속 만들기'}</button><button class="hpill" data-act="grow"><span class="emj">🛍️</span>상점${atF?'':` <b>${won(Wl.bal)}</b>`}</button></div>`;
   /* 알림: 콕 찌르기, 놀러 온 친구, 똥 */
   {const nd=atF?'':nudgeCard(),fp=fPres(),ub=balloonsAt(S.me).filter(b=>b.unread).length,N=[];
-    if(!atF){if(V.guests.length)N.push(`<span>${esc(V.guests.map(x=>mname(x.from)).join(', '))} 님이 우리 집에 와 있어요</span>`);if(ub)N.push(`<span>🎈 새 말풍선 ${ub}개</span>`);if(V.poops.length)N.push(`<span class="warn">${I.poop}똥 ${V.poops.length}개 · 걸어가서 치워요</span>`)}
+    if(!atF){if(V.guests.length)N.push(`<span>${esc(V.guests.map(x=>mname(x.from)).join(', '))} 님이 우리 집에 와 있어요</span>`);if(ub)N.push(`<span>🎈 새 말풍선 ${ub}개</span>`);if(V.poops.length)N.push(`<span class="warn">${I.poop}똥 ${V.poops.length}개 · 걸어가서 치워요</span>`);if(qTodo())N.push(`<button type="button" class="hnq" data-act="qGo">💬 오늘의 질문이 도착했어요 ›</button>`)}
     else if(fp&&fp.live&&fp.map===S.me)N.push(`<span>${esc(mname(o))} 님은 지금 우리 집에 가 있어요</span>`);
     else if(fp&&fp.away&&fp.id===o)N.push(`<span>${esc(mname(o))} 님은 지금 외출 중이에요</span>`);
     const nt=N.length?`<div class="hn">${N.join('')}</div>`:'';if(nd||nt)h+=`<div class="hmid">${nd}${nt}</div>`}
@@ -4291,7 +4310,7 @@ function canAct(){if(!S.db||!S.me||!S.canWrite){toast('지금은 기록할 수 �
 const PW={};
 function put(path,body){
   const i=path.indexOf('/'),col=path.slice(0,i),id=path.slice(i+1);
-  if(col==='data'){const k=path.slice(path.lastIndexOf('/')+1);if(PJ()&&path.startsWith(PJ())&&k.startsWith('j_')){if(body===null)delete S.pj[k.slice(2)];else S.pj[k.slice(2)]=body}}
+  if(col==='data'){const k=path.slice(path.lastIndexOf('/')+1);if(PJ()&&path.startsWith(PJ())&&k.startsWith('j_')){if(body===null)delete S.pj[k.slice(2)];else S.pj[k.slice(2)]=body}if(PJ()&&path.startsWith(PJ())&&k.startsWith('q_')){S.pq=S.pq||{};if(body===null)delete S.pq[k.slice(2)];else S.pq[k.slice(2)]=body}}
   else if(S[col]&&typeof S[col]==='object'){if(body===null)delete S[col][id];else S[col][id]=body}
   const w=PW[path]||(PW[path]={busy:false,dirty:false,p:null});
   w.body=body;w.dirty=true;schedule();
@@ -4395,7 +4414,7 @@ function syncJ(d,cur){
 }
 function subPJ(){
   if(!S.db||!S.pid||S.pjUn)return;
-  S.pjUn=S.db.collection('data/users/'+S.pid).onSnapshot(s=>{const o={};for(const d of s.docs){if(d.id.startsWith('j_'))o[d.id.slice(2)]=d.data()}
+  S.pjUn=S.db.collection('data/users/'+S.pid).onSnapshot(s=>{const o={},oq={};for(const d of s.docs){if(d.id.startsWith('j_'))o[d.id.slice(2)]=d.data();else if(d.id.startsWith('q_'))oq[d.id.slice(2)]=d.data()}S.pq=oq;
     const pre='data/users/'+S.pid+'/j_';for(const p in PW)if(p.startsWith(pre)){const k=p.slice(pre.length),b=PW[p].body;if(b===null)delete o[k];else o[k]=b}
     S.pj=o;if(!s.metadata.fromCache)S.ready.pj=true;afterData()},e=>{S.ready.pj=true;schedule()});
 }
@@ -4742,6 +4761,7 @@ async function init(){
   sub('chats',db.collection('chats').orderBy('at','desc').limit(300),'chats');
   subPos();
   sub('journal',db.collection('journal'),'journal');
+  sub('qa',db.collection('qa').orderBy('upd','desc').limit(800),'qa');
   subPJ();
   needWin();
 }
@@ -4808,6 +4828,62 @@ function nbChips(f){const s=nbSide(f),n=nbMine(),on=d=>n[d]===f;return`<span cla
 function nbMapHTML(){const n=nbMine(),nm=x=>x?esc(mname(x)):'빈 땅';return`<div class="nbm"><span class="${n.l?'':'mu'}">${nm(n.l)}</span><i>◀</i><b>${esc(mname(S.me))}</b><i>▶</i><span class="${n.r?'':'mu'}">${nm(n.r)}</span></div>`}
 function nbSheet(){const fl=others();if(!fl.length)return toast('아직 친구가 없어요.');
   openSheet(`${shh('이웃 자리 정하기')}<p class="note" style="margin-top:2px">마당 끝까지 걸어가면 옆집으로 가요. 내가 정하면 친구 화면에서도 같은 방향이에요.</p>${nbMapHTML()}<div class="frl">${fl.map(p=>`<div class="fri">${av(p.id)}<div><b>${esc(p.nick)}</b><small>${nbMine().l===p.id?'왼쪽 이웃':nbMine().r===p.id?'오른쪽 이웃':'아직 자리 없음'}</small></div>${nbChips(p.id)}</div>`).join('')}</div>`)}
+/* ========== 매일 하나, 인생·가치관 질문 ========== */
+/* 모두 같은 날 같은 질문(2026-12-15 = Q.1). 질문이 끝나면 처음부터 다시 묻고 '지난번 내 답'을 같이 보여 줘요.
+   질문 추가: QS 끝에 이어 붙이면 지난 날짜의 질문 번호는 그대로예요(100일째 전에 추가). */
+const Q_EPOCH='2026-12-15';
+const QS=['요즘 나를 가장 웃게 하는 건 뭐예요?','어릴 때 꿈은 뭐였고, 지금의 나와 얼마나 닮았나요?','10년 뒤 오늘, 나는 어디서 뭘 하고 있을 것 같아요?','내가 생각하는 ‘좋은 사람’의 조건 세 가지는?','돈이 충분하다면 당장 그만두고 싶은 일과 계속하고 싶은 일은?',
+ '최근에 나를 칭찬해 주고 싶었던 순간은?','인생에서 가장 잘한 선택 하나를 꼽는다면?','되돌릴 수 있다면 다시 하고 싶은 결정이 있나요?','나를 가장 잘 설명하는 단어 세 개는?','지금 가장 무서운 건 뭐예요?',
+ '누군가에게 꼭 전하고 싶은 고마운 말이 있다면?','나만의 스트레스 푸는 방법은?','‘성공했다’고 느끼려면 무엇이 있어야 할까요?','지금 하는 일을 처음 선택한 진짜 이유는?','친구가 나를 한 문장으로 소개한다면 뭐라고 할까요?',
+ '혼자 있는 시간과 함께 있는 시간, 어느 쪽에서 더 충전돼요?','요즘 가장 많이 하는 생각은?','내 인생 영화나 책이 있다면? 왜 좋아요?','한 달 동안 아무 일도 안 해도 된다면 뭘 할래요?','부모님께 아직 못 한 말이 있나요?',
+ '나에게 ‘집’이란 어떤 의미예요?','가장 최근에 울었던 때는 언제였어요?','다른 사람의 어떤 모습에 가장 쉽게 마음이 열려요?','절대 포기 못 하는 나만의 고집은?','실패했던 경험 중 결국 도움이 된 건?',
+ '지금 나이에 꼭 해 보고 싶은 것 하나는?','가장 행복한 하루를 시간표로 짜 본다면?','가장 존경하는 사람은 누구고, 어떤 점 때문이에요?','돈과 시간 중 하나만 더 가질 수 있다면?','나를 가장 화나게 하는 상황은?',
+ '요즘 배우고 싶은 게 있다면?','어릴 적 가장 행복했던 기억 하나는?','나이가 들어도 변하지 않았으면 하는 내 모습은?','사랑한다는 건 어떤 거라고 생각해요?','고치고 싶은 습관 하나와, 고칠 방법은?',
+ '오늘 하루를 한 단어로 표현하면?','1년 전의 나에게 해 주고 싶은 말은?','내가 생각하는 ‘어른’은 어떤 사람이에요?','기분이 안 좋을 때 듣고 싶은 말은?','가장 아끼는 물건과 그 이유는?',
+ '세상에서 딱 하나를 바꿀 수 있다면?','지금까지 받은 선물 중 최고는?','남들은 모르는 나의 의외의 모습은?','일할 때 가장 중요하게 생각하는 것은?','내가 꿈꾸는 노후의 하루는?',
+ '가장 용기를 냈던 순간은?','요즘 감사한 것 세 가지는?','정말 싫어하는 말이나 행동은?','마음이 편해지는 장소는 어디예요?','지금의 나를 만든 결정적인 사건은?',
+ '다시 태어난다면 어떤 삶을 살아 보고 싶어요?','친구 관계에서 가장 중요하게 여기는 건?','나에게 휴식이란?','거절을 잘하는 편인가요? 어렵다면 왜일까요?','최근에 새로 알게 된 나의 모습은?',
+ '내가 남기고 싶은 흔적은 어떤 거예요?','평생 한 가지 음식만 먹어야 한다면?','질투를 느꼈던 순간과, 그때 배운 것은?','돈을 쓸 때 가장 아깝지 않은 곳은?','내 인생의 배경음악을 하나 고른다면?',
+ '요즘 나를 지치게 하는 것은?','누군가를 용서했던 경험이 있나요?','혼자 여행을 간다면 어디로, 왜?','들었던 칭찬 중 가장 기억에 남는 말은?','내 장점 중 가장 자랑하고 싶은 건?',
+ '‘시간 낭비’라고 생각하는 것과, 남들은 그렇다지만 나는 아니라고 생각하는 것은?','첫 월급(또는 첫 용돈)으로 뭘 했었어요?','지금 가장 보고 싶은 사람은?','하루 루틴 중 절대 빼먹지 않는 건?','인생에서 운이 좋았다고 느낀 순간은?',
+ '반대로, 정말 운이 없었던 날은?','가족에게 물려받은 좋은 습관은?','다른 사람에게 배우고 싶은 능력은?','내 성격의 단점이 장점이 된 적이 있나요?','‘나답다’고 느끼는 순간은 언제예요?',
+ '마지막으로 크게 웃은 일은?','하루 중 가장 좋아하는 시간대는?','나는 계획형? 즉흥형? 그 이유는?','내가 생각하는 이상적인 사랑·우정의 모습은?','꼭 지키고 싶은 약속 하나는?',
+ '10억이 생긴다면 가장 먼저 할 일은?','지금 내 공간에서 제일 좋아하는 구석은?','자주 미루는 일은? 왜일까요?','위로가 필요할 때 찾는 사람은?','요즘 나를 설레게 하는 건?',
+ '‘이것만은 잘한다’ 싶은 나의 특기는?','어른이 돼서야 이해하게 된 것은?','지금 쓰는 시간 중 줄이고 싶은 건?','요즘 고민 중인 결정이 있다면?','1년 뒤 바라는 나의 모습 세 가지는?',
+ '사람들에게 기억되고 싶은 나의 모습은?','가장 좋아하는 계절과 그 이유는?','자존감이 올라가는 순간은?','‘그때 그 말을 할걸’ 했던 순간이 있나요?','나에게 꼭 필요한 사람은 어떤 사람이에요?',
+ '가장 오래 간직한 꿈은?','내 삶에서 ‘충분하다’의 기준은?','오늘 나에게 해 주고 싶은 말은?','지금 이 순간 가장 소중한 것은?','100일 동안 답하면서 나에 대해 새로 알게 된 건?'];
+const qOf=d=>{if(!isDate(d))return null;const n=Math.round((pd(d)-pd(Q_EPOCH))/864e5);if(n<0)return null;const i=n%QS.length;return{n,i,no:i+1,r:Math.floor(n/QS.length)+1,t:QS[i],d}};
+const qKey=(i,r)=>i+'_'+r;
+/* 내 답: 나만 보는 저장소(q_) 먼저, 없으면 공개본 */
+function qMine(i,r){const k=qKey(i,r);return(S.pq||{})[k]||(S.qa||{})[S.me+'_'+k]||null}
+/* 친구 답: 공개한 것만 */
+function qOther(o,i,r){const a=(S.qa||{})[o+'_'+qKey(i,r)];return a&&!a.hid&&a.a?a:null}
+function qSave(el){const box=el.closest('.qbox');if(!box||!canAct())return;const d=box.dataset.d,q=qOf(d);if(!q)return;const ta=box.querySelector('textarea'),pb=box.querySelector('input[type=checkbox]');
+  const a=String(ta&&ta.value||'').trim().slice(0,1000);if(!a){toast('한 줄이라도 적어 주세요.');ta&&ta.focus();return}const pub=!pb||pb.checked,k=qKey(q.i,q.r),now=Date.now();
+  const doc={i:q.i,r:q.r,d,a,pub,upd:now};if(PJ())put(PJ()+'q_'+k,doc);
+  if(pub||!PJ())put('qa/'+S.me+'_'+k,{owner:S.me,i:q.i,r:q.r,d,a:pub?a:'',hid:!pub,upd:now});else if((S.qa||{})[S.me+'_'+k])put('qa/'+S.me+'_'+k,null);
+  S.qEdit='';sfx('ding2');toast(pub?'답했어요! 친구 답도 열렸어요.':'나만 보기로 저장했어요.');if(document.querySelector('#sheet .qbox'))qListSheet();else schedule()}
+/* 카드: 질문 → 내 답(또는 쓰기) → 친구 답 */
+function qBox(o,d,ro,compact){const q=qOf(d);if(!q)return'';const mine=o===S.me,k=qKey(q.i,q.r),me=qMine(q.i,q.r),ed=mine&&(S.qEdit===d||(!me&&!compact));let h='';
+  h+=`<p class="qt"><span class="qno">Q.${q.no}${q.r>1?` · ${q.r}번째`:''}</span>${esc(q.t)}</p>`;
+  if(mine){if(ed)h+=`<textarea class="qin" rows="3" maxlength="1000" placeholder="생각나는 대로 짧게 적어도 좋아요">${esc(me&&me.a||'')}</textarea><div class="qrow"><label class="qpub"><input type="checkbox"${me&&me.pub===false?'':' checked'}> 친구에게도 보여 주기</label><button type="button" class="btn sm pri" data-act="qSave">답하기</button></div>`;
+    else if(!me)h+=`<button type="button" class="btn sm qopen" data-act="qEdit" data-d="${d}">✍️ 답하기</button>`;
+    else h+=`<div class="qme"><b>내 답</b><p>${esc(me.a)}</p><small>${me.pub===false||me.hid?`${I.lock}나만 보기`:'친구 공개'} · <button type="button" class="lnk" data-act="qEdit" data-d="${d}">고치기</button></small></div>`;
+    if(q.r>1){const prev=qMine(q.i,q.r-1);if(prev)h+=`<div class="qprev"><b>🕰️ 지난번 내 답 (${md(prev.d)})</b><p>${esc(prev.a)}</p></div>`}
+    if(!compact){const fl=others().filter(p=>seeU(p.id));if(fl.length)h+=`<div class="qfr">${fl.map(p=>{const a=qOther(p.id,q.i,q.r),hid=(S.qa||{})[p.id+'_'+k];
+      return`<div class="qf">${av(p.id)}<div><b>${esc(p.nick)}</b>${a?(me?`<p>${esc(a.a)}</p>`:`<p class="qlk">${I.lock} 답했어요 · 내가 답하면 보여요</p>`):hid?'<p class="mu">나만 보기로 답했어요</p>':'<p class="mu">아직 답하지 않았어요</p>'}</div></div>`}).join('')}</div>`}}
+  else{const a=qOther(o,q.i,q.r),hid=(S.qa||{})[o+'_'+k];h+=a?(qMine(q.i,q.r)?`<div class="qme"><b>${esc(mname(o))} 님의 답</b><p>${esc(a.a)}</p></div>`:`<p class="qlk">${I.lock} ${esc(mname(o))} 님이 답했어요 · 내 일기 탭에서 나도 답하면 보여요</p>`):`<p class="mu">${hid?'나만 보기로 답했어요.':'아직 답하지 않았어요.'}</p>`}
+  return`<div class="qbox" data-d="${d}">${h}</div>`}
+function qCard(o,ro){const t=today(),q=qOf(t);if(!q)return'';
+  return`<section class="card qa"><div class="sec-h"><h3>💬 오늘의 질문</h3><span class="cnt">${q.no}/${QS.length}</span><span class="sp"></span>${ro?'':`<button class="add" data-act="qList">지난 질문</button>`}</div>${qBox(o,t,ro)}</section>`}
+/* 지난 질문 모아 보기(빠뜨린 날도 여기서 답해요) */
+function qListSheet(){const t=today(),q0=qOf(t);if(!q0)return;const L=[];for(let n=q0.n;n>=0&&L.length<60;n--){const d=add(Q_EPOCH,n);L.push(d)}
+  const done=L.filter(d=>{const q=qOf(d);return qMine(q.i,q.r)}).length;
+  openSheet(`${shh('지난 질문')}<p class="note" style="margin-top:2px">${done}/${L.length}개 답했어요 · 빠뜨린 날도 지금 답할 수 있어요</p><div class="qll">${L.map(d=>`<div class="qli"><small class="mu">${md(d)}</small>${qBox(S.me,d,false,true)}</div>`).join('')}</div>`)}
+/* 오늘 아직 안 답했는지 */
+const qTodo=()=>{const q=qOf(today());return!!(q&&S.me&&!qMine(q.i,q.r))};
+/* 알림: 친구가 오늘 질문에 답함 */
+function qBell(){const t=today(),q=qOf(t),out=[];if(!q)return out;for(const a of Object.values(S.qa||{})){if(!a||a.owner===S.me||a.hid||a.i!==q.i||a.r!==q.r||!seeU(a.owner))continue;out.push({at:+a.upd||0,from:a.owner,text:`오늘의 질문에 답했어요 · Q.${q.no}${qMine(q.i,q.r)?'':' (나도 답하면 보여요)'}`,go:{t:'journal'}})}return out}
 /* ---------- 홈 월드: 조이스틱으로 걸어 다니기 · 오른쪽 끝으로 가면 친구 집 · 서로의 실시간 위치 · 부딪힘 · 말풍선 ---------- */
 const WWD=720,WY0=262,WY1=414,WSPD=140,WFY=346;
 const wsc=y=>1;
@@ -6485,6 +6561,10 @@ document.addEventListener('click',e=>{
     case'wPoop':wPoop();break;
     case'wShake':wShake();break;
     case'petPoke':petPoke();break;
+    case'qSave':qSave(el);break;
+    case'qEdit':S.qEdit=el.dataset.d;if(document.querySelector('#sheet .qbox'))qListSheet();else schedule();break;
+    case'qList':qListSheet();break;
+    case'qGo':{const v=vs(S.me);v.jopen=false;v.month=today().slice(0,7);setTab('journal');break}
     case'petName':petRename();break;
     case'petSheetGo':{const w=walkInit();PET.map=PET.map||S.me;if(!PET.map||PET.map!==S.me)PET.map=S.me;petSheet();break}
     case'qSlip':closeSheet();onCheck(S.me,el.dataset.d,el.dataset.r);break;
