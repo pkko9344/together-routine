@@ -268,6 +268,106 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 @keyframes fxw{0%{transform:translateX(0);opacity:.95}100%{transform:translateX(14px);opacity:0}}
 .lyi.lyhit>*{animation:lyhit .4s ease-in-out}
 @keyframes lyhit{20%{transform:translateX(-3px)}45%{transform:translateX(3px)}70%{transform:translateX(-2px)}100%{transform:none}}
+
+/* ========== 차: 세워 둔 차·하늘 탈것·타기·효과 ========== */
+.vehp,.vehs{cursor:pointer}
+.vehp .vf1,.rdg .vf1{opacity:0}
+.vblink .vf1{animation:vfb .5s steps(1) infinite}
+.wk.ride.walk .vf0{animation:vfa .2s steps(1) infinite}.wk.ride.walk .vf1{animation:vfb .2s steps(1) infinite}
+.wk.ride.rv19 .vf1,.wk.ride .rv19 .vf1,.wk.ride .rv20 .vf1{animation:vfb .5s steps(1) infinite}
+@keyframes vfa{0%{opacity:1}50%{opacity:0}}@keyframes vfb{0%{opacity:0}50%{opacity:1}}
+.voil{fill:#2a2230;opacity:.45}
+.vsmk circle{fill:#4a4a52;opacity:0;animation:vsmk 2.6s ease-out infinite}
+@keyframes vsmk{0%{transform:translate(0,0) scale(.5);opacity:.75}70%{opacity:.25}100%{transform:translate(-12px,-20px) scale(1.8);opacity:0}}
+.vcab{fill:none;stroke:#2b2b33;stroke-width:1.6;stroke-linecap:round}.vled{fill:#7dff8a;animation:vled 1.4s steps(1) infinite}@keyframes vled{50%{fill:#1f6b2e}}
+.vstm path{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;opacity:0;animation:vstm 1.8s ease-out infinite}
+@keyframes vstm{0%{transform:translateY(0);opacity:0}30%{opacity:.85}100%{transform:translateY(-10px);opacity:0}}
+.vfire{animation:vfire .35s steps(2) infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes vfire{50%{transform:scaleY(.86) scaleX(1.06)}}
+.vehs{animation:vdrift 9s ease-in-out infinite}.vehs.vs40{animation:vbob 4s ease-in-out infinite}
+.vehs.pat{transform-box:fill-box;transform-origin:50% 50%;animation:vpat 34s linear infinite}.vehs.pat.vs25{animation-duration:26s}.vehs.pat.vs29{animation-duration:20s}
+.vehs.pat.vs40{animation:vpatb 46s ease-in-out infinite alternate}
+@keyframes vpat{0%{transform:translateX(-210px)}48%{transform:translateX(210px)}50%{transform:translateX(210px) scaleX(-1)}98%{transform:translateX(-210px) scaleX(-1)}100%{transform:translateX(-210px)}}
+@keyframes vpatb{0%{transform:translate(-170px,0)}25%{transform:translate(-85px,-10px)}50%{transform:translate(0,0)}75%{transform:translate(85px,-10px)}100%{transform:translate(170px,0)}}
+@keyframes vdrift{0%,100%{transform:translate(0,0)}50%{transform:translate(-16px,-6px)}}@keyframes vbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.wk.rfly .rdg{animation:vbob2 2.4s ease-in-out infinite}@keyframes vbob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+/* 효과 글씨·입자 */
+.vtx{font-size:13px;fill:#2a1838;stroke:#fff;stroke-width:3.5px;paint-order:stroke;font-weight:700;animation:vtx 1.5s ease-out both}
+.vtx.hn{font-size:17px;fill:#e2483d}.vtx.sad{fill:#6a7896}.vtx.big{font-size:26px;fill:#e2483d}.vtx.sm{font-size:10px;fill:#2f5bea}
+@keyframes vtx{0%{transform:translateY(6px) scale(.6);opacity:0}14%{transform:translateY(-2px) scale(1.08);opacity:1}80%{opacity:1}100%{transform:translateY(-16px);opacity:0}}
+.vpf{opacity:0;transform-box:fill-box;transform-origin:center;animation:vpf .9s ease-out both}
+@keyframes vpf{0%{transform:translate(0,0) scale(.4);opacity:.9}100%{transform:translate(var(--dx),var(--dy)) scale(1.7);opacity:0}}
+.vsp{stroke-width:2.6;stroke-linecap:round;opacity:0;animation:vsp .8s ease-out both}
+@keyframes vsp{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+.vem{opacity:0;animation:vem 1.3s ease-out both}
+@keyframes vem{0%{transform:translate(0,4px);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.vhz circle{fill:#ffb02e;stroke:#fff3b0;stroke-width:1.2}.vhz .h{fill:#ffd23f;stroke:none;opacity:.45}
+.vsir circle{opacity:.12}.vsir .r,circle.vsir.r{fill:#ff3b3b}.vsir .b{fill:#3b7bff}.vsir.rr .r,.vsir.bb .b{opacity:.55;animation:vsir .19s ease-out both}.vsir.rr .r.c,.vsir.bb .b.c{opacity:1}circle.vsir.r{opacity:.9;animation:vsir .26s ease-out both}
+@keyframes vsir{0%{transform:scale(.7)}100%{transform:scale(1.25)}}
+.vsir circle{transform-box:fill-box;transform-origin:center}
+.vfl2{fill:#ff8a2a;stroke:#ffd23f;stroke-width:1.2;transform-box:fill-box;transform-origin:50% 100%;opacity:0;animation:vfl2 .5s ease-out both}
+.vfls{transform-box:fill-box}.vfls .vfl2{transform:rotate(-90deg)}
+@keyframes vfl2u{0%{transform:scale(.3);opacity:1}60%{transform:scale(1.15);opacity:1}100%{transform:scale(.6) translateY(-6px);opacity:0}}
+.vfls.up .vfl2{transform:none;animation-name:vfl2u}
+@keyframes vfl2{0%{transform:rotate(-90deg) scale(.3);opacity:1}60%{transform:rotate(-90deg) scale(1.1);opacity:1}100%{transform:rotate(-90deg) scale(.6);opacity:0}}
+.vdoor{transform-box:view-box;animation:vdoor 1.6s ease-in-out both}
+@keyframes vdoor{0%{transform:rotate(0);opacity:1}25%,75%{transform:rotate(var(--rot));opacity:1}100%{transform:rotate(0);opacity:0}}
+.vlid{fill:#2a1838}
+.vbat rect{fill:#fff;stroke:#2a1838;stroke-width:1.4}.vbat .vbl{fill:#7dff8a;stroke:none;transform-box:fill-box;transform-origin:0 50%;animation:vbl 1.6s ease-in both}
+@keyframes vbl{0%{transform:scaleX(.08);fill:#ff5a4f}50%{fill:#ffd23f}100%{transform:scaleX(1);fill:#7dff8a}}
+.vring{animation:vring 1.3s ease-out both}.vring circle{fill:none;stroke:#2a1838;stroke-width:4}.vring .i{stroke:#eef1f7;stroke-width:2}@keyframes vring{0%{transform:translateY(0) scale(.5);opacity:1}100%{transform:translateY(-34px) scale(1.3);opacity:0}}
+.vbag{fill:#fff;stroke:#2a1838;stroke-width:1.6;transform-box:fill-box;transform-origin:center;animation:vbag 1.4s ease-out both}@keyframes vbag{0%{transform:scale(.1)}12%{transform:scale(1.15)}22%,70%{transform:scale(1)}100%{transform:scale(.2);opacity:0}}
+.vskid{fill:#2a2230;opacity:.5;animation:vfade 3s ease-in both}@keyframes vfade{0%,60%{opacity:.5}100%{opacity:0}}
+.vawn path{fill:#e07a4f;stroke:#2a1838;stroke-width:1.2}.vawn .s{fill:none;stroke:#fff3e0;stroke-width:3}.vawn .p{fill:none;stroke:#8a90a3;stroke-width:1.6}.vawn{transform-box:fill-box;transform-origin:0 0;animation:vawn 4s ease-out both}
+@keyframes vawn{0%{transform:scaleX(.05)}12%,85%{transform:scaleX(1)}100%{transform:scaleX(.05);opacity:0}}
+.vfire2{animation:vfire2 4s linear both}@keyframes vfire2{0%{opacity:0}8%,88%{opacity:1}100%{opacity:0}}
+.vpax{animation:vpax 1.1s ease-in both}@keyframes vpax{0%{transform:translate(0,0);opacity:0}20%{opacity:1}50%{transform:translate(calc(var(--dx)*.5),-10px)}100%{transform:translate(var(--dx),0);opacity:0}}
+.vdrop{fill:#7fc8ff;stroke:#2f6fd0;stroke-width:1.2;opacity:0;animation:vdrop .9s ease-in both}
+@keyframes vdrop{0%{transform:translate(0,0);opacity:1}40%{transform:translate(calc(var(--dx)*.45),-26px)}100%{transform:translate(var(--dx),60px);opacity:.2}}
+.vlines path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;animation:vlines .6s ease-out both}.vlines.w path{stroke:#dff4ff}.vlines.s path{stroke-width:1.6;opacity:.8}
+@keyframes vlines{0%{transform:translateX(16px);opacity:0}30%{opacity:1}100%{transform:translateX(-18px);opacity:0}}
+.vcarp{fill:#c8102e;stroke:#ffd23f;stroke-width:1;transform-box:fill-box;transform-origin:0 50%;animation:vcarp 3.2s ease-out both}@keyframes vcarp{0%{transform:scaleX(0)}25%,85%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+.vgold{fill:#ffd23f;stroke:#b8862b;stroke-width:.6;opacity:0;animation:vgold 1.4s ease-in both}@keyframes vgold{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),110px) rotate(180deg);opacity:0}}
+.vball circle{fill:#fff;stroke:#2a1838;stroke-width:1}.vball{animation:vball 1.3s ease-out both}
+@keyframes vball{0%{transform:translate(0,0)}50%{transform:translate(calc(var(--dx)*.5),-70px)}100%{transform:translate(var(--dx),0);opacity:0}}
+.vstop{animation:vstop 2.4s ease-in-out both}@keyframes vstop{0%{transform:rotate(var(--rot));opacity:0}12%{opacity:1}30%,75%{transform:rotate(0);opacity:1}100%{transform:rotate(var(--rot));opacity:0}}
+.vcrack path{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;animation:vfade 2.6s ease-in both}
+.vthrow{animation:vthrow .62s ease-in both}@keyframes vthrow{0%{transform:translate(0,0)}100%{transform:translate(var(--dx),var(--dy))}}
+.vbeam{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:vbeam .5s ease-out both;mix-blend-mode:normal}@keyframes vbeam{0%{transform:rotate(0);opacity:.0}30%{opacity:.55}100%{transform:rotate(var(--rot));opacity:0}}
+.vnote{font-size:15px;stroke:#fff;stroke-width:3px;paint-order:stroke;font-weight:700;opacity:0;animation:vem 1.4s ease-out both}
+.vdisco circle{fill:#d9dbe3;stroke:#2a1838;stroke-width:1.2}.vdisco path{stroke:#8a90a3;stroke-width:.8}.vdisco{animation:vdisco 2.6s linear both}@keyframes vdisco{0%{opacity:0}10%,90%{opacity:1}100%{opacity:0}}
+/* 차 움직임 */
+.vehp,.vehi,.rdg{transform-box:fill-box;transform-origin:50% 100%}
+.vx-shake{animation:vxsh .09s linear infinite!important}@keyframes vxsh{0%{transform:translate(0,0)}25%{transform:translate(-1.5px,-1px)}50%{transform:translate(1px,0)}75%{transform:translate(1.5px,-1px)}}
+.vx-hn{animation:vxhn .26s ease-out!important}@keyframes vxhn{40%{transform:scale(1.04,.96)}}
+.vx-hop{animation:vxhop .6s ease-out!important}@keyframes vxhop{30%{transform:translateY(-14px)}60%{transform:translateY(0) scale(1.06,.92)}100%{transform:none}}
+.vx-bounce{animation:vxhop .3s ease-out 3!important}
+.vx-takeoff{animation:vxto 2.2s ease-in-out!important}@keyframes vxto{0%{transform:none}45%{transform:translate(160px,-90px) rotate(-12deg);opacity:0}55%{transform:translate(-160px,-60px);opacity:0}100%{transform:none;opacity:1}}
+.vx-inch{animation:vxin .4s ease-in-out 4!important}@keyframes vxin{50%{transform:translateX(3px)}}
+.vx-glow{animation:vxgl 1.5s ease-in-out!important}@keyframes vxgl{30%,70%{filter:brightness(1.35) drop-shadow(0 0 4px #ffd23f)}}
+.vx-zoom{animation:vxzm 1.5s cubic-bezier(.55,0,.4,1)!important}.vx-zoom.vfl{animation-name:vxzmL!important}
+@keyframes vxzm{0%{transform:none}40%{transform:translateX(420px);opacity:1}41%{transform:translateX(-420px);opacity:0}45%{opacity:1}100%{transform:none}}
+@keyframes vxzmL{0%{transform:none}40%{transform:translateX(-420px);opacity:1}41%{transform:translateX(420px);opacity:0}45%{opacity:1}100%{transform:none}}
+.vx-loop{transform-origin:50% 50%!important;animation:vxlp 1.8s ease-in-out!important}@keyframes vxlp{0%{transform:none}20%{transform:translate(30px,-30px) rotate(-60deg)}50%{transform:translate(0,-70px) rotate(-180deg)}80%{transform:translate(-30px,-30px) rotate(-300deg)}100%{transform:rotate(-360deg)}}
+.vx-launch{animation:vxla 2.6s ease-in!important}@keyframes vxla{0%{transform:none}10%{transform:translateY(2px)}55%{transform:translateY(-420px);opacity:1}56%{opacity:0;transform:translateY(-420px)}70%{transform:translateY(-120px);opacity:0}100%{transform:none;opacity:1}}
+.vx-bump{animation:vxbp .6s ease-out!important}@keyframes vxbp{15%{transform:translateX(10px) rotate(-4deg)}35%{transform:translateX(-6px) rotate(3deg)}60%{transform:translateX(3px)}100%{transform:none}}
+.vx-flip{transform-origin:50% 50%!important;animation:vxfl 1.2s ease-in-out!important}@keyframes vxfl{0%{transform:none}15%{transform:translateY(4px) scale(1.05,.9)}55%{transform:translateY(-90px) rotate(-180deg)}90%{transform:translateY(0) rotate(-360deg)}100%{transform:rotate(-360deg)}}
+.vx-rise{animation:vxri 2.2s ease-in-out!important}@keyframes vxri{50%{transform:translateY(-40px)}}
+/* 운전 버튼 */
+.acts.ride .abtn{background:#e8f4ff}.acts.ride .abtn.sp{background:#fff1b8;width:auto;min-width:40px;padding:0 6px}
+/* 차 정보 카드 */
+.vcard{border:2px solid var(--ln);border-radius:16px;padding:12px;margin-top:10px;background:var(--card);display:grid;gap:10px}
+.vcard.r1{border-color:#7fb7f0}.vcard.r2{border-color:#b28cf0}.vcard.r3{border-color:#f2c94c;background:linear-gradient(180deg,#fffaf0,var(--card))}
+.vimg{display:grid;place-items:center;min-height:96px;border-radius:12px;background:linear-gradient(180deg,#d8efff 0,#eaf6ff 62%,#cfe6c6 62%,#b9dbab 100%)}
+.vimg img{image-rendering:pixelated;max-width:100%;height:auto;margin-top:6px}
+.vst{display:grid;gap:4px}.vstr{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700}.vstr span{width:30px;color:var(--mu)}
+.vbar{display:flex;gap:3px;font-style:normal}.vbar b{width:18px;height:10px;border-radius:2px;background:var(--ln)}.vbar.bs b.on{background:#ff7a59}.vbar.be b.on{background:#3fb36a}.vbar.bc b.on{background:#b28cf0}
+.vfacts{display:flex;flex-wrap:wrap;gap:6px;margin:0;font-size:12px}.vfacts span{background:var(--bg);border-radius:999px;padding:3px 9px}
+.vspl{margin:0;font-size:13px}.vspl b{color:#c2410c}
+.vbts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.vbts .btn{flex:1 1 30%}
+/* 상점 줄: 능력치 미니 막대 */
+.shi .vmini{display:flex;gap:6px;margin-top:3px;font-size:10.5px;color:var(--mu);font-style:normal}.shi .vmini i{font-style:normal}
+.shi .vmini b{display:inline-block;width:5px;height:6px;margin-left:1px;border-radius:1px;background:var(--ln)}.shi .vmini b.on{background:#ff7a59}.shi .vmini .e b.on{background:#3fb36a}.shi .vmini .c b.on{background:#b28cf0}
+.shi .vspx{display:block;font-size:11px;color:#c2410c;font-style:normal;margin-top:2px}
 /* 행동 버튼(조이스틱과 점프 사이) */
 .hb2 .acts{display:flex;flex-wrap:nowrap;gap:5px;align-self:flex-end;margin-bottom:6px;flex:none}
 .abtn{width:40px;height:46px;border-radius:12px;border:2px solid #2a1838;background:#fffaf0;box-shadow:0 3px 0 #2a1838;display:grid;place-items:center;align-content:center;gap:1px;font:700 9.5px Galmuri11,Pretendard,sans-serif;color:#2a1838;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -1309,12 +1409,14 @@ I.medal=sv('<circle cx="12" cy="14.6" r="5.6"/><path d="M8.4 3.4l2.1 6M15.6 3.4l
    모양: 0 = 원래 그림, '이모지' = 이모지로 등장, {b:그림 번호, c:색, lb:글자, f:옷} = 원래 그림을 색·글자만 바꿔서
    앞쪽 물건 순서는 절대 바꾸지 않아요(이미 산 물건 번호가 그대로 유지되도록). 새 물건은 뒤에 붙여요 */
 const CAT={
-car:[['똥차','덜덜거려도 굴러는 가요',150,0],['횬다이','국민 세단 출고!',3000,0],['BWM','독일 감성 수입 세단',9000,0],['폴쉐','빨간 스포츠카',30000,0],['람보르긔니','문이 위로 열려요',80000,0],['개인 전용기','이제 하늘로 출근',300000,0],
-  ['중고 마티쯔','언덕에선 내려서 밀어요',300,{b:1,c:'#9cc8a2'}],['기야 모닝콜','아침마다 깨워 주는 경차',800,{b:2,c:'#f4a3b5'}],['개인택시','총알처럼 모십니다',1500,'🚕'],['봉고 트럭','이사 도와줄게',2500,'🛻'],['민트 소형차','귀여움이 무기',2000,{b:2,c:'#8fe0cf'}],
-  ['테술라','충전은 회사에서',6000,{b:3,c:'#f4f4f4',lb:'테술라'}],['아우뒤','링이 네 개',7000,{b:3,c:'#a7afb8',lb:'OOOO'}],['벤쯔','사장님 차',8500,{b:3,c:'#2b2b2b',lb:'벤쯔'}],['볼보오','안전 제일 북유럽 감성',9500,{b:3,c:'#5b84c4',lb:'볼보오'}],
-  ['머스땡','미국 감성 머슬카',12000,{b:4,c:'#f2b445'}],['캠핑카','주말마다 차박',15000,'🚐'],['시내버스','내 버스 내가 몰아요',18000,'🚌'],['경찰차','삐뽀삐뽀 (장난감 아님)',20000,'🚓'],['소방차','불 끄러 출동!',25000,'🚒'],
-  ['페라뤼','빨간 말 엠블럼',60000,{b:4,c:'#d7263d'}],['맥라렌드','문짝이 날개',100000,{b:5,c:'#ff8a2a'}],['롤스로이쓰','회장님 전용',120000,{b:3,c:'#1c1c1c',lb:'R·R'}],['부가띠','제로백 2초',150000,{b:5,c:'#2f5bea'}],
-  ['경비행기','주말 비행 클럽',150000,'🛩️'],['F1 머신','서킷 전용',200000,'🏎️'],['황금 전용기','기내식은 한우',800000,{b:6,c:'#f2c94c'}],['증기기관차','통째로 샀어요',500000,'🚂'],['우주왕복선','출근길이 대기권 밖',2000000,'🚀']],
+car:[['똥차','시동 걸 때마다 기도해요. 짝짝이 문에 테이프 칭칭',150,0],['횬다이','무난함이 무기인 국민 세단',3000,0],['BWM','콩팥 그릴 독일 세단',9000,0],['폴쉐','엉덩이에 엔진 단 빨간 스포츠카',30000,0],['람보르긔니','문이 위로 열리는 노란 쐐기',80000,0],['개인 전용기','이제 하늘로 출근',300000,0],
+  ['중고 마티쯔','언덕에선 내려서 밀어요',300,{v:1}],['기야 모닝콜','지붕 위 알람시계가 깨워 줘요',800,{v:1}],['개인택시','빈차 등 켜고 총알처럼',1500,{v:1}],['봉고 트럭','이사·배달 다 됩니다',2500,{v:1}],['민트 소형차','헤드라이트가 눈처럼 깜빡',2000,{v:1}],
+  ['테술라','충전은 회사에서',6000,{v:1}],['아우뒤','링이 네 개',7000,{v:1}],['벤쯔','보닛 위 별, 사장님 차',8500,{v:1}],['볼보오','에어백이 아홉 개',9500,{v:1}],
+  ['머스땡','검은 줄무늬 머슬카, 번아웃 가능',12000,{v:1}],['캠핑카','어닝 펴고 불멍',15000,{v:1}],['시내버스','153번, 내 버스 내가 몰아요',18000,{v:1}],['경찰차','삐뽀삐뽀 (장난감 아님)',20000,{v:1}],['소방차','물대포 장착',25000,{v:1}],
+  ['페라뤼','빨간 말 엠블럼',60000,{v:1}],['맥라렌드','문짝이 날개처럼',100000,{v:1}],['롤스로이쓰','내리면 레드카펫이 깔려요',120000,{v:1}],['부가띠','제로백 2초',150000,{v:1}],
+  ['경비행기','주말 비행 클럽',150000,{v:1}],['F1 머신','피트스톱 2초',200000,{v:1}],['황금 전용기','기내식은 한우, 금가루 뿌림',800000,{v:1}],['증기기관차','칙칙폭폭 통째로 샀어요',500000,{v:1}],['우주왕복선','출근길이 대기권 밖',2000000,{v:1}],
+  ['범퍼카','놀이공원에서 데려왔어요',120,{v:1}],['미니 골프카트','필드 감성, 뒤에 골프백',600,{v:1}],['아이스크림 트럭','음악 나오면 다 모여요',4000,{v:1}],['떡볶이 푸드트럭','1인분 삼천 원',5000,{v:1}],['빈티지 비틀','꽃 스티커 덕지덕지',7500,{v:1}],
+  ['노란 스쿨버스','정지 표지판이 펼쳐져요',11000,{v:1}],['하늘색 오픈카','머리카락 휘날리며',14000,{v:1}],['사이버 트럭','세모난 방탄 픽업',40000,{v:1}],['몬스터 트럭','바퀴가 내 키만 해요',45000,{v:1}],['화이트 리무진','안에서 파티 중',90000,{v:1}],['무지개 열기구','불 붙이면 둥실',250000,{v:1}]],
 home:[['텐트','일단 비는 피해요',50,0],['원룸','내 방 한 칸',5000,0],['투룸 빌라','방이 두 개!',30000,0],['흰래미안 아파트','드디어 아파트 입성',100000,0],['마당 있는 집','주말엔 잔디 깎기',200000,0],['한강뷰 펜트하우스','옥상에 헬기장',500000,0],
   ['움막','자연인 체험',200,'🛖'],['고시원 한 칸','책상 = 침대 = 식탁',800,'🛏️'],['반지하 원룸','비 오면 긴장',1500,{b:2,c:{'f-wall':'#c9c3b5','f-roof':'#8d8577'}}],['빨간 지붕 오두막','동화 속 그 집',7000,{b:2,c:{'f-roof':'#e0605a'}}],['초록 지붕 집','빨강 머리 앤이 살 것 같은',9000,{b:2,c:{'f-roof':'#6fbf73'}}],
   ['오피스텔','출퇴근 5분',25000,'🏢'],['파란 지붕 이층집','동네에서 제일 예쁜 집',40000,{b:3,c:{'f-roof':'#5b84c4'}}],['보라 지붕 이층집','취향 확실한 집주인',45000,{b:3,c:{'f-roof':'#9b7ad8','f-wall':'#f5eefc'}}],
@@ -1375,7 +1477,7 @@ const TRACKS={},PRICE={};
 for(const k of Object.keys(CAT)){TRACKS[k]={n:CATN[k][0],e:CATN[k][1],t:CAT[k].map(x=>[x[0],x[1],typeof x[3]==='string'?x[3]:'',x[3]&&typeof x[3]==='object'?x[3]:null])};PRICE[k]=CAT[k].map(x=>x[2])}
 /* 원래 그림이 있는 코스는 앞 6개가 그림, 그 뒤는 색만 바꾼 그림이거나 이모지 */
 const NB={car:6,home:6,fit:6,money:6,fam:6,trip:6};
-const vis=(k,i)=>{const t=TRACKS[k]&&TRACKS[k].t[i-1];if(!t)return{b:0,e:''};if(NB[k]&&i<=NB[k])return{b:i,e:''};const o=t[3]||{};return{b:o.b||0,c:o.c||null,lb:o.lb||'',f:o.f||null,e:t[2]||''}};
+const vis=(k,i)=>{const t=TRACKS[k]&&TRACKS[k].t[i-1];if(!t)return{b:0,e:''};if(k==='car'||NB[k]&&i<=NB[k])return{b:i,e:''};const o=t[3]||{};return{b:o.b||0,c:o.c||null,lb:o.lb||'',f:o.f||null,e:t[2]||''}};
 
 const TRK=['car','home','fit','money','fam','trip'],EMO=['hat','pet','snack','gadget','hobby','ride','deco','sky'],ALLK=[...TRK,...EMO];
 const tierName=(o,k,i)=>{if(!i)return'';const n=TRACKS[k].t[i-1][0],m=(o&&S.members[o])||{};return n==='@partner'?(m.partner==='bf'?'남자친구':'여자친구'):n==='@kid'?(m.kid==='daughter'?'딸':'아들'):n};
@@ -1614,7 +1716,9 @@ function update(x,y){
   if(x.nodeType!==1){if(x.nodeValue!==y.nodeValue)x.nodeValue=y.nodeValue;return}
   if(x.id==='wfx')return;/* 효과 칸은 잠깐 붙은 효과가 지워지지 않게 그대로 */
   for(const at of Array.from(x.attributes))if(!y.hasAttribute(at.name)&&!(at.name==='open'&&x.tagName==='DETAILS'))x.removeAttribute(at.name);
-  for(const at of Array.from(y.attributes))if(x.getAttribute(at.name)!==at.value)x.setAttribute(at.name,at.value);
+  for(const at of Array.from(y.attributes)){let v=at.value;/* 차 효과(vx-…)가 도는 중이면 다시 그려도 그 표시는 남겨요 */
+    if(at.name==='class'&&x._vx){const keep=String(x.getAttribute('class')||'').split(' ').filter(c=>c.startsWith('vx-')||c==='vfl');if(keep.length)v=v+' '+keep.join(' ')}
+    if(x.getAttribute(at.name)!==v)x.setAttribute(at.name,v)}
   if(x.tagName==='INPUT'||x.tagName==='TEXTAREA'){if(x!==document.activeElement){const v=x.tagName==='TEXTAREA'?y.textContent:(y.getAttribute('value')||'');if(x.value!==v)x.value=v}if(x.tagName==='TEXTAREA')return}
   if(x.tagName==='SELECT'){patch(x,y);if(x!==document.activeElement){const o=y.querySelector('option[selected]');if(o&&x.value!==o.value)x.value=o.value}return}
   patch(x,y);
@@ -2313,7 +2417,7 @@ function sceneSVG(o,opt){
   /* 여행: 지평선 풍경, 하늘 소품 */
   if(TT)g+=witherSky(o,nt);
   if(trip>=6&&!WD)g+=pxXY(pxTrip(6,nt),120,22);
-  if(car>=6)g+=pxAt(pxCar(6,VC,nt),262,72,'fly2');
+  if(car&&vehOf(car).fly&&!(WD&&vehRiding(o)))g+=vehSky(o,car,nt,WD);
   /* 큰 마당(홈)에선 여행지를 포탈로 따로 가요 */
   if(!WD){if(trip>=2)g+=pxXY(pxTrip(2,nt),136,166);
   if(trip===3)g+=pxAt(pxTrip(3,nt),206,182);
@@ -2336,10 +2440,7 @@ function sceneSVG(o,opt){
   {let s='';if(mon>=6){s+=sh(140,184,24)+pxAt(pxMoney(6,VM,nt),140,184)+pxSignTxt(140,158,'임대문의','tiny')}
   if(mon&&mon<6){s+=sh(28,242,20)+pxAt(pxMoney(mon,VM,nt),mon===3?27:26,242)}
   if(VM.e)s+=pxAt(pxEmoji(VM.e,14,nt),mon>=6?140:26,mon>=6?184:242);pl('money',s)}
-  {let s='';if((car&&car<6)||VC.e)s+=sh(277,188,50);
-  if(car&&car<6)s+=pxAt(pxCar(car,VC,nt),277,188);
-  if(VC.e)s+=pxAt(pxEmoji(VC.e,22,nt),277,188);
-  if(car===3)s+=pxSignTxt(277,182.5,VC.lb||'BWM','plate');pl('car',s)}
+  if(car&&!vehOf(car).fly&&!(WD&&vehRiding(o)))pl('car',vehPark(o,car,nt,WD));
   if(VFm.e&&!TT)g+=pxAt(pxEmoji(VFm.e,14,nt),334,242,'pet');
   if(fam>=2)pl('fam2',sh(72,239,9)+pxAt(pxFam(2,0,nt),72,239));
   if(trip>=2&&!WD)g+=sh(103,240,13)+pxAt(pxTrip(1,nt),103,240);
@@ -2408,6 +2509,418 @@ function pxCritters(W,WD,TT){return'';const s=W.season,nt=W.tod==='evening'||W.t
   if(!nt&&s!=='winter'){const C=['#ffd23f','#ff9fbf','#9fd3ff'];[[120,300],[260,350],[420,320],[560,360],[650,300]].slice(0,WD?5:2).forEach(([x,y],i)=>{const c=C[i%3];g+=`<g class="bfly" style="animation-delay:-${i*2.3}s;--dx:${i%2?-40:40}px"><g transform="translate(${x} ${y})">${pxAt(pxButterfly(c,0),0,0,'bf0')}${pxAt(pxButterfly(c,1),0,0,'bf1')}</g></g>`})}
   if(nt&&(s==='summer'||s==='autumn'))[[80,330],[180,290],[300,360],[420,300],[520,340],[640,310],[700,370],[240,400]].slice(0,WD?8:4).forEach(([x,y],i)=>{g+=`<rect class="ffly" x="${x}" y="${y}" width="3" height="3" style="animation-delay:-${(i*.9).toFixed(1)}s"/>`});
   return g}
+/* ========== 탈것: 차마다 전용 도트 그림 · 능력치 · 경적 · 특수 기능 ========== */
+/* 능력치 st=[속도,연비,멋] 1~5 · hn=경적 · sp=[특수 기능 이름, 효과] · fly=하늘을 남 · eng=엔진 소리 */
+const VEH={
+  1:{st:[1,2,1],hn:'old',sp:['시동 걸기','start'],eng:'old'},
+  2:{st:[2,4,2],hn:'beep',sp:['비상깜빡이','hazard'],eng:'gas'},
+  3:{st:[3,3,4],hn:'beep',sp:['그릴 광내기','shine'],eng:'gas'},
+  4:{st:[5,2,5],hn:'sport',sp:['배기음 팡팡','flame'],eng:'sport'},
+  5:{st:[5,1,5],hn:'sport',sp:['문 열기','scissor'],eng:'sport'},
+  6:{st:[5,1,5],hn:'jet',sp:['이륙 준비','lift'],eng:'jet',fly:1},
+  7:{st:[1,5,1],hn:'tiny',sp:['밀어서 출발','push'],eng:'old'},
+  8:{st:[2,5,2],hn:'tiny',sp:['모닝콜','alarm'],eng:'gas'},
+  9:{st:[3,3,2],hn:'beep',sp:['빈차 등','taxi'],eng:'gas'},
+  10:{st:[2,3,2],hn:'truck',sp:['짐 싣기','boxes'],eng:'diesel'},
+  11:{st:[2,5,3],hn:'tiny',sp:['윙크','wink'],eng:'gas'},
+  12:{st:[4,5,4],hn:'ev',sp:['충전하기','charge'],eng:'ev'},
+  13:{st:[3,3,4],hn:'beep',sp:['링 반짝','rings'],eng:'gas'},
+  14:{st:[3,2,5],hn:'lux',sp:['사장님 모드','boss'],eng:'gas'},
+  15:{st:[3,3,3],hn:'beep',sp:['에어백 테스트','airbag'],eng:'gas'},
+  16:{st:[4,1,4],hn:'sport',sp:['번아웃','burnout'],eng:'v8'},
+  17:{st:[2,2,4],hn:'truck',sp:['캠핑 모드','camp'],eng:'diesel'},
+  18:{st:[2,4,2],hn:'bus',sp:['승객 태우기','bus'],eng:'diesel'},
+  19:{st:[4,2,4],hn:'siren',sp:['사이렌','siren'],eng:'gas'},
+  20:{st:[3,1,4],hn:'fire',sp:['물대포','water'],eng:'diesel'},
+  21:{st:[5,1,5],hn:'sport',sp:['레드 플래시','speed'],eng:'sport'},
+  22:{st:[5,1,5],hn:'sport',sp:['날개 문','butterfly'],eng:'sport'},
+  23:{st:[3,1,5],hn:'lux',sp:['레드카펫','carpet'],eng:'v8'},
+  24:{st:[5,1,5],hn:'sport',sp:['부스트','boost'],eng:'sport'},
+  25:{st:[4,2,4],hn:'prop',sp:['프로펠러','prop'],eng:'prop',fly:1},
+  26:{st:[5,1,5],hn:'sport',sp:['피트스톱','pit'],eng:'f1'},
+  27:{st:[5,1,5],hn:'jet',sp:['금가루','gold'],eng:'jet',fly:1},
+  28:{st:[2,1,5],hn:'train',sp:['칙칙폭폭','steam'],eng:'train'},
+  29:{st:[5,1,5],hn:'rocket',sp:['발사 카운트다운','launch'],eng:'rocket',fly:1},
+  30:{st:[1,4,3],hn:'tiny',sp:['쾅 박기','bump'],eng:'kick'},
+  31:{st:[1,5,3],hn:'tiny',sp:['나이스 샷','golf'],eng:'ev'},
+  32:{st:[2,3,3],hn:'ice',sp:['아이스크림 송','icecream'],eng:'gas'},
+  33:{st:[2,3,3],hn:'beep',sp:['영업 시작','food'],eng:'diesel'},
+  34:{st:[2,3,4],hn:'classic',sp:['꽃 스티커','flowers'],eng:'old'},
+  35:{st:[2,3,3],hn:'bus',sp:['정지 표지판','stop'],eng:'diesel'},
+  36:{st:[4,3,4],hn:'beep',sp:['바람 맞기','wind'],eng:'gas'},
+  37:{st:[4,4,4],hn:'ev',sp:['방탄 유리','cyber'],eng:'ev'},
+  38:{st:[3,1,5],hn:'truck',sp:['점프 쇼','monster'],eng:'v8'},
+  39:{st:[3,1,5],hn:'lux',sp:['파티 조명','disco'],eng:'v8'},
+  40:{st:[1,3,5],hn:'burner',sp:['불 붙이기','burner'],eng:'burner',fly:1},
+};
+const vehOf=i=>VEH[i]||VEH[1];
+
+/* --- 그리기 도구 --- */
+function vKit(x,n){const G=n?'#5b6ea8':'#a9dcf5',GL=n?'#7d8fc4':'#e2f5ff';return{
+  B:(pts,c)=>pP(x,pts,c),R:(X,Y,w,h,c)=>pR(x,X,Y,w,h,c),D:(X,Y,c)=>pD(x,X,Y,c),L:(a,b,c2,d,c)=>pL(x,a,b,c2,d,c),E:(cx,cy,rx,ry,c)=>pE(x,cx,cy,rx,ry,c),C:(cx,cy,r,c)=>pC(x,cx,cy,r,c),
+  W:(pts,c)=>{pP(x,pts,c||G);const a=pts[0],b=pts[1];pL(x,Math.round(a[0]+1),Math.round(a[1]),Math.round(a[0]+3),Math.round(a[1]+2),GL);pD(x,Math.round(b[0]+2),Math.round(b[1]+1),GL)},
+  T:(cx,cy,r,st,fr)=>{pC(x,cx,cy,r,'#24242c');pC(x,cx,cy,r-.9,'#383842');if(st==='ww'){pC(x,cx,cy,r-1.3,'#f2f2f2');pC(x,cx,cy,r-2.1,'#383842')}
+    const rr=Math.max(1.4,r*.52),rim={gold:'#f2c94c',white:'#ffffff',black:'#5a5a66',red:'#e2483d',chrome:'#eef1f7',blue:'#5b84c4'}[st]||'#c3c8d2';pC(x,cx,cy,rr,rim);const d=dk(rim,.35);
+    if(fr){pD(x,cx-1,cy-1,d);pD(x,cx+1,cy+1,d);pD(x,cx+1,cy-1,d);pD(x,cx-1,cy+1,d)}else{pD(x,cx,cy-1,d);pD(x,cx,cy+1,d);pD(x,cx-1,cy,d);pD(x,cx+1,cy,d)}pD(x,cx,cy,lt(rim,.5))},
+  HL:(X,Y,w,h)=>pR(x,X,Y,w,h,EMI(n?'#fff3b0':'#fffbe0')),TL:(X,Y,w,h)=>pR(x,X,Y,w,h,n?EMI('#ff5a4f'):'#e2483d'),
+  ARCH:(cx,cy,r,c)=>pC(x,cx,cy,r+1.2,c),G,GL}}
+/* 세단·쿠페·해치백 공통 뼈대: 차체 + 지붕 + 창문 + 바퀴 + 불빛 */
+function vCar(x,o,fr,n){const K=vKit(x,n),c=o.c,d=dk(c,.2),l=lt(c,.32),H=o.H,g=H-1,r=o.r,cy=g-r,yb=cy+1+(o.lift||0),bl=o.belt;
+  /* 바퀴 집(어두운 반원) */
+  const body=[[1,bl+1],[2,bl],[o.cab[0],bl],[o.cab[1],o.roof],[o.cab[2],o.roof],[o.cab[3],bl],[o.L-4,o.hood],[o.L-2,o.hood+1],[o.L-1,o.hood+2],[o.L-1,yb-1],[o.L-2,yb],[2,yb],[1,yb-1]];
+  if(o.tail)body.splice(1,1,[1,o.tail],[3,o.tail-1]);
+  K.B(body,c);if(o.roofC)K.B([[o.cab[0]+1,bl],[o.cab[1],o.roof],[o.cab[2],o.roof],[o.cab[3]-1,bl]],o.roofC);
+  /* 아래 어둡게·허리선 밝게 */
+  K.R(2,yb-2,o.L-3,2,d);K.R(2,bl+1,o.L-4,1,l);K.R(o.cab[1]+1,o.roof,o.cab[2]-o.cab[1]-1,1,lt(o.roofC||c,.4));
+  /* 창문(가운데 기둥) */
+  const wy=o.roof+1,wb=bl,a=o.cab[0]+2,b=o.cab[1]+1,e=o.cab[2]-1,f=o.cab[3]-2,mid=Math.round((b+e)/2);
+  if(!o.noWin){K.W([[b,wy],[mid-1,wy],[mid-1,wb],[a,wb]],o.glass);K.W([[mid+1,wy],[e,wy],[f,wb],[mid+1,wb]],o.glass)}
+  /* 문 선·손잡이 */
+  if(!o.noDoor){const dx=o.door||mid;K.R(dx,bl+1,1,yb-bl-3,d);K.R(dx+3,bl+3,2,1,lt(c,.55));if(o.door2)K.R(o.door2,bl+1,1,yb-bl-3,d)}
+  /* 바퀴 */
+  for(const[wx,st]of o.wh){K.ARCH(wx,cy,r,dk(c,.45));K.T(wx,cy,r,st||o.rim,fr)}
+  /* 불빛 */
+  K.HL(o.L-3,o.hood+2,2,2);K.TL(1,bl+2,2,2);
+  return K}
+
+function vJet(x,fr,n,c,st){const K=vKit(x,n);K.B([[2,12],[8,8],[56,7],[64,9],[66,11],[64,13],[8,14]],c);K.R(9,13,52,1,dk(c,.14));K.R(10,8,46,1,lt(c,.35));K.B([[6,8],[1,1],[6,1],[13,8]],c);K.B([[2,3],[8,3],[9,5],[3,5]],st);
+    K.B([[26,12],[40,12],[30,19],[24,19]],dk(c,.08));K.B([[14,7],[24,4],[28,4],[24,8]],dk(c,.08));for(let k=0;k<8;k++)K.R(18+k*5,9,2,2,n?EMI('#ffe08a'):'#7fb7f0');K.B([[60,8],[64,9],[62,11],[58,10]],K.G);
+    K.R(10,10,48,1,st);K.R(12,15,6,2,'#8a90a3');K.D(16,18,'#24242c');K.D(46,15,'#24242c')}
+/* --- 그림 하나씩 --- */
+const VDRAW={
+  /* 1 똥차: 녹슨 갈색 + 짝짝이 문 + 찌그러진 범퍼 + 테이프 */
+  1:(x,fr,n)=>{const K=vCar(x,{L:46,H:21,r:4,c:'#a07a52',belt:11,roof:4,cab:[8,12,29,35],hood:11,wh:[[10],[36]],rim:'black',door:21},fr,n);
+    K.R(22,12,8,6,'#6f8f62');K.R(22,12,8,1,'#8fb07f');K.R(21,12,1,6,dk('#6f8f62',.3));
+    for(const[a,b]of[[5,14],[14,16],[33,13],[40,15],[16,13]])K.R(a,b,2,1,'#7a4e2a');K.D(41,14,'#c98a4f');
+    K.L(13,6,17,9,'#f2f2f2');K.L(13,9,17,6,'#f2f2f2');K.R(42,17,4,1,'#6b6b75');K.D(45,18,'#6b6b75');K.R(0,15,2,1,'#55555f')},
+  /* 2 횬다이: 깔끔한 흰색 국민 세단 */
+  2:(x,fr,n)=>{const K=vCar(x,{L:52,H:19,r:4,c:'#f4f5f8',belt:9,roof:3,cab:[14,18,33,39],hood:10,wh:[[11],[41]],rim:'silver'},fr,n);K.R(47,11,3,1,'#9aa3b5');K.R(46,12,4,1,'#c9ced8');K.R(4,12,1,1,'#9aa3b5')},
+  /* 3 BWM: 남색 세단 + 콩팥 그릴 + 동그란 엠블럼 */
+  3:(x,fr,n)=>{const K=vCar(x,{L:54,H:19,r:4,c:'#1f3d7a',belt:9,roof:3,cab:[15,19,33,40],hood:10,wh:[[12],[43,'chrome']],rim:'chrome'},fr,n);K.R(50,11,1,3,'#c9ced8');K.R(52,11,1,3,'#c9ced8');K.C(45,10.5,1.4,'#eef1f7');K.D(45,10,'#5b84c4');K.R(3,15,6,1,'#c9ced8')},
+  /* 4 폴쉐: 빨간 둥근 스포츠카(엉덩이 엔진 그릴) */
+  4:(x,fr,n)=>{const K=vKit(x,n),c='#e0302e',d=dk(c,.22),H=17,g=H-1,r=4,cy=g-r;
+    K.B([[1,11],[2,8],[7,5],[15,2],[26,2],[35,6],[47,8],[52,9],[53,11],[53,cy+1],[2,cy+1],[1,cy]],c);K.R(2,cy-1,51,2,d);K.R(3,9,48,1,lt(c,.35));K.R(16,2,9,1,lt(c,.4));
+    K.W([[16,3],[21,3],[21,7],[10,7]]);K.W([[23,3],[26,3],[33,7],[23,7]]);K.R(22,8,1,4,d);K.R(26,10,2,1,lt(c,.55));
+    for(let k=0;k<3;k++)K.R(4+k*2,6,1,2,'#8a1d1b');K.E(49,8.5,1.6,1.2,'#fffbe0');K.R(1,10,3,1,n?EMI('#ff5a4f'):'#ff7a6b');
+    for(const wx of[11,43]){K.ARCH(wx,cy,r,dk(c,.5));K.T(wx,cy,r,'chrome',fr)}},
+  /* 5 람보르긔니: 노란 쐐기 + 각진 공기 구멍 */
+  5:(x,fr,n)=>{const K=vKit(x,n),c='#ffcc1f',d=dk(c,.22),H=15,g=H-1,r=4,cy=g-r;
+    K.B([[1,6],[14,5],[22,2],[32,2],[42,6],[57,9],[57,12],[55,cy+1],[2,cy+1],[1,10]],c);K.R(2,cy-1,55,2,d);K.R(3,6,40,1,lt(c,.4));
+    K.W([[23,3],[31,3],[38,6],[18,6]]);K.B([[24,8],[32,8],[29,11],[20,11]],dk(c,.35));K.R(3,7,5,1,'#2b2b33');K.R(45,9,8,1,'#2b2b33');
+    for(const wx of[12,46]){K.ARCH(wx,cy,r,dk(c,.5));K.T(wx,cy,r,'black',fr)}K.HL(51,8,4,1);K.TL(1,7,3,1)},
+  /* 6 개인 전용기 */
+  6:(x,fr,n)=>vJet(x,fr,n,'#f4f6fb','#5b84c4'),
+  27:(x,fr,n)=>vJet(x,fr,n,'#f2c94c','#b8862b'),
+  99:(x,fr,n)=>{const K=vKit(x,n),c='#f4f6fb';K.B([[2,12],[8,8],[56,7],[64,9],[66,11],[64,13],[8,14]],c);K.R(9,13,52,1,dk(c,.12));K.B([[6,8],[1,1],[6,1],[13,8]],c);K.B([[2,3],[8,3],[9,5],[3,5]],'#5b84c4');
+    K.B([[26,12],[40,12],[30,19],[24,19]],dk(c,.06));K.B([[14,7],[24,4],[28,4],[24,8]],dk(c,.06));for(let k=0;k<8;k++)K.R(18+k*5,9,2,2,n?EMI('#ffe08a'):'#7fb7f0');K.B([[60,8],[64,9],[62,11],[58,10]],K.G);
+    K.R(10,10,48,1,'#5b84c4');K.R(12,15,6,2,'#8a90a3');K.D(16,18,'#24242c');K.D(46,15,'#24242c')},
+  /* 7 중고 마티쯔: 아주 작은 민트 해치 + 찌그러짐 */
+  7:(x,fr,n)=>{const K=vCar(x,{L:38,H:20,r:3.5,c:'#9cc8a2',belt:10,roof:3,cab:[3,6,24,29],hood:11,wh:[[8],[30]],rim:'black',door:16,tail:7},fr,n);K.R(26,13,3,2,dk('#9cc8a2',.35));K.D(27,12,dk('#9cc8a2',.25));K.R(4,13,3,1,'#c98a4f')},
+  /* 8 기야 모닝콜: 분홍 경차 + 지붕 위 알람시계 */
+  8:(x,fr,n)=>{const K=vCar(x,{L:42,H:23,r:3.5,c:'#f4a3b5',belt:13,roof:6,cab:[3,7,26,32],hood:14,wh:[[9],[33]],rim:'white',tail:10},fr,n);
+    K.C(17,3,3,'#ef5a4f');K.C(17,3,2,'#ffffff');K.D(17,2,'#2b2b33');K.D(18,3,'#2b2b33');K.C(14,1,1.2,'#ffd23f');K.C(20,1,1.2,'#ffd23f');K.R(16,6,2,1,'#8a90a3')},
+  /* 9 개인택시: 주황 세단 + 지붕 표시등 + 체크무늬 */
+  9:(x,fr,n)=>{const K=vCar(x,{L:52,H:22,r:4,c:'#ffb02e',belt:12,roof:6,cab:[14,18,33,39],hood:13,wh:[[11],[41]],rim:'silver'},fr,n);
+    K.R(21,2,10,4,'#ffffff');K.R(21,2,10,1,'#e2e5ee');K.R(23,3,6,2,n?EMI('#ff5a4f'):'#2b2b33');for(let k=0;k<12;k++)K.R(8+k*3,15+(k%2),1,1,'#2b2b33')},
+  /* 10 봉고 트럭: 파란 앞머리 + 짐칸 상자 */
+  10:(x,fr,n)=>{const K=vKit(x,n),c='#4f7fd8',d=dk(c,.22),H=24,g=H-1,r=4,cy=g-r;
+    K.B([[40,cy+1],[40,4],[50,4],[56,10],[57,cy+1]],c);K.W([[42,6],[49,6],[54,11],[42,11]]);K.R(41,cy-1,16,2,d);K.R(41,5,9,1,lt(c,.4));
+    K.B([[1,13],[39,13],[39,cy+1],[1,cy+1]],'#c9ced8');K.R(1,13,38,1,'#eef1f7');K.R(1,cy-1,38,2,'#9aa3b5');
+    for(const[a,b,w,h,cc]of[[3,6,10,7,'#c98f5a'],[14,8,9,5,'#d9a06a'],[24,5,11,8,'#c98f5a'],[8,1,8,5,'#e0b07a']]){K.R(a,b,w,h,cc);K.R(a,b,w,1,lt(cc,.3));K.R(a+w/2-.5|0,b,1,h,dk(cc,.25))}
+    for(const wx of[9,47]){K.ARCH(wx,cy,r,'#3a3f5a');K.T(wx,cy,r,'silver',fr)}K.HL(55,14,2,2);K.TL(1,14,2,2)},
+  /* 11 민트 소형차: 둥글둥글 + 눈 같은 헤드라이트 */
+  11:(x,fr,n)=>{const K=vKit(x,n),c='#8fe0cf',d=dk(c,.2),H=22,g=H-1,r=4,cy=g-r;
+    K.E(21,11,19,9,c);K.R(2,11,38,cy-10,c);K.R(2,cy-1,38,2,d);K.E(20,6,10,4,lt(c,.15));K.W([[14,4],[26,4],[30,9],[10,9]]);K.R(20,4,1,5,c);
+    K.C(37,12,2.4,'#ffffff');K.C(37.5,12,1.2,'#2b2b33');K.D(37,11,'#ffffff');K.R(34,16,4,1,'#ff8fa0');for(const wx of[9,32]){K.ARCH(wx,cy,r,dk(c,.45));K.T(wx,cy,r,'white',fr)}K.TL(1,12,2,2)},
+  /* 12 테술라: 흰색 매끈 전기차(그릴 없음) + 충전구 */
+  12:(x,fr,n)=>{const K=vCar(x,{L:54,H:18,r:4,c:'#f2f3f6',belt:8,roof:2,cab:[12,17,32,40],hood:9,wh:[[12,'black'],[43,'black']],roofC:'#2b2f3a',noWin:1},fr,n);K.W([[17,3],[32,3],[38,8],[13,8]],'#2b2f3a');K.L(20,4,24,7,'#4a5163');K.R(4,10,2,2,n?EMI('#7fd3ff'):'#5b84c4');K.R(50,10,3,1,EMI('#e8f4ff'))},
+  /* 13 아우뒤: 회색 세단 + 링 네 개 */
+  13:(x,fr,n)=>{const K=vCar(x,{L:54,H:19,r:4,c:'#a7afb8',belt:9,roof:3,cab:[15,19,33,40],hood:10,wh:[[12],[43]],rim:'chrome'},fr,n);for(let k=0;k<4;k++){K.C(29+k*2.2,12.5,1.2,'#eef1f7');K.D(29+k*2.2,12.5,'#8a93a0')}K.R(51,11,2,3,'#2b2b33')},
+  /* 14 벤쯔: 검은 세단 + 보닛 별 장식 */
+  14:(x,fr,n)=>{const K=vCar(x,{L:56,H:20,r:4,c:'#1f1f24',belt:10,roof:3,cab:[15,19,35,42],hood:10,wh:[[12,'chrome'],[45,'chrome']],rim:'chrome'},fr,n);K.R(52,10,1,1,'#eef1f7');K.R(51,9,3,1,'#eef1f7');K.R(52,8,1,1,'#eef1f7');K.R(50,12,4,3,'#c9ced8');K.R(4,16,50,1,'#55555f')},
+  /* 15 볼보오: 네모난 파란 왜건 */
+  15:(x,fr,n)=>{const K=vCar(x,{L:54,H:22,r:4,c:'#5b84c4',belt:12,roof:3,cab:[2,4,37,43],hood:12,wh:[[11],[43]],rim:'silver',door:23,door2:14,tail:4},fr,n);K.R(10,2,26,1,'#2b2b33');K.R(48,13,4,3,'#c9ced8');K.R(49,14,2,1,'#2b2b33')},
+  /* 16 머스땡: 주황 머슬카 + 검은 줄무늬 2줄 */
+  16:(x,fr,n)=>{const K=vCar(x,{L:56,H:18,r:4,c:'#f2a33a',belt:9,roof:3,cab:[14,21,30,38],hood:9,wh:[[12,'black'],[44,'black']],tail:7},fr,n);K.R(1,11,54,1,'#2b2b33');K.R(1,13,54,1,'#2b2b33');K.R(44,7,6,2,'#2b2b33');K.R(0,6,5,1,'#2b2b33');K.R(1,7,1,3,'#2b2b33');K.R(3,15,4,1,'#8a90a3')},
+  /* 17 캠핑카: 크림색 밴 + 지붕 자전거 + 줄무늬 */
+  17:(x,fr,n)=>{const K=vKit(x,n),c='#f3ead6',d=dk(c,.18),H=28,g=H-1,r=4.5,cy=g-r;
+    K.B([[1,8],[3,6],[50,6],[56,12],[61,15],[61,cy+1],[1,cy+1]],c);K.R(1,cy-1,60,2,d);K.R(1,17,60,2,'#e07a4f');K.R(1,19,60,1,'#f2b445');
+    K.W([[50,8],[55,13],[50,13]]);K.W([[8,9],[20,9],[20,14],[8,14]]);K.W([[24,9],[34,9],[34,14],[24,14]]);K.R(38,9,6,13,dk(c,.1));K.D(42,15,'#8a90a3');
+    K.C(14,3,2.4,'#3a3f5a');K.C(24,3,2.4,'#3a3f5a');K.L(14,3,19,0,'#e2483d');K.L(19,0,24,3,'#e2483d');K.R(6,5,24,1,'#8a90a3');
+    for(const wx of[12,50]){K.ARCH(wx,cy,r,'#9a8f7a');K.T(wx,cy,r,'silver',fr)}K.HL(59,17,2,2);K.TL(1,15,2,2)},
+  /* 18 시내버스: 초록 버스 153번 + 창문 줄 */
+  18:(x,fr,n)=>{const K=vKit(x,n),c='#3fb36a',d=dk(c,.22),H=32,g=H-1,r=5,cy=g-r;
+    K.B([[1,4],[3,2],[84,2],[86,4],[86,cy+1],[1,cy+1]],c);K.R(1,cy-1,85,2,d);K.R(1,20,85,2,'#ffffff');K.R(2,3,82,1,lt(c,.4));
+    for(let k=0;k<6;k++)K.W([[4+k*12,6],[13+k*12,6],[13+k*12,16],[4+k*12,16]]);K.W([[77,6],[84,6],[85,18],[77,18]]);K.R(76,8,1,17,dk(c,.3));
+    K.R(64,8,2,1,'#2b2b33');K.R(78,3,7,3,'#2b2b33');K.R(79,4,5,1,EMI(n?'#ffd23f':'#ffe08a'));
+    for(const wx of[14,72]){K.ARCH(wx,cy,r,dk(c,.45));K.T(wx,cy,r,'silver',fr)}K.HL(83,22,2,2);K.TL(1,22,2,2)},
+  /* 19 경찰차: 흑백 + 경광등 */
+  19:(x,fr,n)=>{const K=vCar(x,{L:54,H:22,r:4,c:'#f4f5f8',belt:12,roof:6,cab:[15,19,34,41],hood:13,wh:[[12],[43]],rim:'chrome'},fr,n);
+    K.R(2,15,51,4,'#1f1f24');K.R(15,12,26,2,'#1f1f24');K.R(21,3,13,3,'#2b2b33');K.R(22,3,5,2,EMI(fr?'#ff5a4f':'#8a1d1b'));K.R(28,3,5,2,EMI(fr?'#2f5bea':'#7fb7ff'));K.R(8,16,10,1,'#ffd23f')},
+  /* 20 소방차: 빨간 차 + 사다리 */
+  20:(x,fr,n)=>{const K=vKit(x,n),c='#e2302e',d=dk(c,.22),H=30,g=H-1,r=5,cy=g-r;
+    K.B([[1,10],[3,8],[60,8],[60,4],[72,4],[80,11],[81,14],[81,cy+1],[1,cy+1]],c);K.R(1,cy-1,80,2,d);K.W([[62,6],[71,6],[77,12],[62,12]]);
+    K.R(4,18,54,2,'#c9ced8');for(let k=0;k<6;k++)K.R(6+k*9,12,6,5,'#b8261f');K.R(1,20,80,1,'#ffd23f');
+    K.R(6,4,50,1,'#c9ced8');K.R(6,7,50,1,'#c9ced8');for(let k=0;k<11;k++)K.R(7+k*5,5,1,2,'#c9ced8');K.R(64,2,6,2,EMI(fr?'#2f5bea':'#ff5a4f'));
+    for(const wx of[14,46,68]){K.ARCH(wx,cy,r,dk(c,.45));K.T(wx,cy,r,'silver',fr)}K.HL(79,15,2,2);K.TL(1,15,2,2)},
+  /* 21 페라뤼: 빨간 쐐기 + 노란 엠블럼 */
+  21:(x,fr,n)=>{const K=vKit(x,n),c='#d7263d',d=dk(c,.22),H=15,g=H-1,r=4,cy=g-r;
+    K.B([[1,7],[10,6],[18,3],[30,2],[40,6],[56,9],[57,12],[56,cy+1],[2,cy+1],[1,10]],c);K.R(2,cy-1,55,2,d);K.R(3,7,38,1,lt(c,.35));K.W([[19,3],[30,3],[37,6],[15,6]]);
+    K.R(26,8,2,3,'#ffd23f');K.D(27,9,'#2b2b33');K.B([[30,8],[38,8],[34,11],[28,11]],dk(c,.35));for(const wx of[12,46]){K.ARCH(wx,cy,r,dk(c,.5));K.T(wx,cy,r,'chrome',fr)}K.HL(52,8,4,1);K.TL(1,7,3,1)},
+  /* 22 맥라렌드: 주황 + 큰 옆 흡기구 */
+  22:(x,fr,n)=>{const K=vKit(x,n),c='#ff8a2a',d=dk(c,.22),H=16,g=H-1,r=4,cy=g-r;
+    K.B([[1,8],[12,5],[20,2],[31,2],[41,6],[56,9],[57,12],[56,cy+1],[2,cy+1],[1,11]],c);K.R(2,cy-1,55,2,d);K.R(3,8,38,1,lt(c,.35));K.W([[21,3],[31,3],[38,6],[17,6]]);
+    K.B([[14,8],[24,8],[22,12],[12,12]],'#2b2b33');K.R(1,6,6,1,'#2b2b33');K.R(2,4,1,2,'#2b2b33');for(const wx of[12,46]){K.ARCH(wx,cy,r,dk(c,.5));K.T(wx,cy,r,'black',fr)}K.HL(52,9,4,1);K.TL(1,9,3,1)},
+  /* 23 롤스로이쓰: 길고 큰 투톤(은색 위·검정 아래) + 큰 그릴 + 보닛 장식 */
+  23:(x,fr,n)=>{const K=vCar(x,{L:62,H:22,r:4.5,c:'#1c1c22',belt:11,roof:3,cab:[17,21,38,45],hood:11,wh:[[13,'chrome'],[49,'chrome']],roofC:'#c9ced8',rim:'chrome'},fr,n);
+    K.R(57,10,4,6,'#eef1f7');for(let k=0;k<3;k++)K.R(57,11+k*2,4,1,'#9aa3b5');K.R(59,7,1,3,'#eef1f7');K.D(58,7,'#eef1f7');K.R(4,13,52,1,'#c9ced8')},
+  /* 24 부가띠: 파랑 투톤 + 말굽 그릴 */
+  24:(x,fr,n)=>{const K=vKit(x,n),c='#2f5bea',c2='#1a2a6b',d=dk(c,.22),H=16,g=H-1,r=4,cy=g-r;
+    K.B([[1,8],[12,5],[20,2],[32,2],[42,6],[56,9],[57,12],[56,cy+1],[2,cy+1],[1,11]],c);K.B([[12,5],[20,2],[24,2],[24,cy],[14,cy]],c2);K.R(2,cy-1,55,2,d);K.W([[21,3],[32,3],[39,6],[18,6]]);
+    K.E(55,10,1.6,2,'#eef1f7');K.D(55,10,'#2b2b33');K.R(25,9,10,1,lt(c,.4));for(const wx of[12,46]){K.ARCH(wx,cy,r,dk(c,.5));K.T(wx,cy,r,'blue',fr)}K.HL(50,9,4,1);K.TL(1,9,4,1)},
+  /* 25 경비행기: 하얀 프로펠러기 */
+  25:(x,fr,n)=>{const K=vKit(x,n),c='#f4f6fb';K.B([[2,10],[8,8],[44,8],[50,10],[44,13],[8,12]],c);K.B([[4,8],[1,2],[5,2],[10,8]],'#e2483d');K.B([[20,10],[34,10],[34,12],[20,12]],dk(c,.08));K.B([[22,10],[30,10],[28,2],[24,2]],dk(c,.06));
+    K.W([[38,7],[43,8],[43,10],[38,10]]);K.R(10,10,32,1,'#e2483d');K.R(50,6,1,9,fr?'#55555f':'#c9ced8');K.R(50,10,2,1,'#2b2b33');K.R(26,14,1,3,'#55555f');K.C(26,17,1.5,'#24242c')},
+  /* 26 F1 머신: 빨강 + 앞뒤 날개 + 헬멧 */
+  26:(x,fr,n)=>{const K=vKit(x,n),c='#e2302e',H=16,g=H-1,r=4.5,cy=g-r;
+    K.B([[6,9],[20,7],[34,7],[48,9],[58,11],[58,12],[6,12]],c);K.R(1,3,6,2,'#2b2b33');K.R(3,5,1,4,'#2b2b33');K.R(54,12,6,1,'#2b2b33');K.R(20,10,16,1,'#ffffff');
+    if(!vRID){K.C(30,6,2.6,'#ffd23f');K.R(30,5,3,1,'#2b2b33')}K.R(26,6,10,1,'#2b2b33');for(const wx of[11,50]){K.T(wx,cy,r,'red',fr)}K.R(40,8,6,1,'#ffffff')},
+  /* 27 황금 전용기 */
+  /* 28 증기기관차: 검정 + 빨간 바퀴 + 굴뚝 */
+  28:(x,fr,n)=>{const K=vKit(x,n),c='#2b2b33',H=30,g=H-1,cy=g-5;
+    K.R(4,6,18,18,'#7a1d1b');K.R(4,6,18,1,'#a8302d');K.W([[7,9],[13,9],[13,15],[7,15]]);K.R(2,4,22,2,'#1f1f24');
+    K.R(22,10,38,14,c);K.E(41,10,19,3,c);K.R(60,12,4,12,'#55555f');K.R(50,1,5,9,c);K.R(49,0,7,2,'#55555f');K.C(37,8,2.5,'#c9a24a');K.R(22,16,38,1,'#c9a24a');
+    K.B([[60,24],[66,28],[60,28]],'#8a90a3');for(const[wx,r]of[[12,4],[30,5],[44,5]]){K.C(wx,g-r,r,'#e2302e');K.C(wx,g-r,r-1.5,'#2b2b33');K.D(wx,g-r,'#e2302e')}K.R(26,g-5,22,1,'#c9ced8');K.HL(62,14,2,2)},
+  /* 29 우주왕복선 */
+  29:(x,fr,n)=>{const K=vKit(x,n),c='#f4f6fb';K.B([[2,12],[6,8],[48,8],[58,10],[62,12],[58,14],[6,16],[2,16]],c);K.B([[60,10],[62,12],[60,14],[56,12]],'#2b2b33');K.B([[18,16],[42,16],[30,23],[12,23]],'#2b2b33');
+    K.B([[4,8],[1,1],[7,1],[14,8]],c);K.R(1,10,3,5,'#55555f');K.R(0,11,1,3,'#8a90a3');K.W([[50,9],[55,10],[55,11],[50,11]]);K.R(8,12,46,1,'#d9dbe3');K.R(20,10,3,2,'#2f5bea');K.R(23,10,3,2,'#e2302e')},
+  /* 30 범퍼카: 고무 범퍼 + 뒤 기둥(천장 전선에서 찌릿) */
+  30:(x,fr,n)=>{const K=vKit(x,n),c='#ff5a6e',H=24;K.R(6,1,1,12,'#8a90a3');K.R(4,0,5,1,'#c9ced8');K.D(5,0,fr?EMI('#9fe8ff'):'#ffd23f');
+    K.E(19,17,18,6,'#2b2b33');K.E(19,16,16,5,'#3a3f5a');K.B([[5,15],[8,9],[28,9],[33,13],[34,16],[5,16]],c);K.R(6,10,26,1,lt(c,.35));K.E(19,15,14,1.4,dk(c,.2));
+    K.C(15,12,2.6,'#ffffff');K.R(14,11,2,3,'#2b2b33');K.R(30,12,3,2,'#ffd23f');K.D(3,17,'#55555f');K.D(35,17,'#55555f');K.R(8,21,4,1,'#24242c');K.R(26,21,4,1,'#24242c')},
+  /* 31 미니 골프카트: 하얀 카트 + 지붕 + 뒤에 골프백 */
+  31:(x,fr,n)=>{const K=vKit(x,n),c='#f4f6fb',d=dk(c,.14),H=26,g=H-1,r=3.5,cy=g-r;
+    if(!vRID){K.R(8,1,30,2,'#3fb36a');K.R(8,1,30,1,lt('#3fb36a',.3))}K.R(10,vRID?8:3,1,vRID?6:11,'#8a90a3');K.R(34,vRID?8:3,1,vRID?4:9,'#8a90a3');K.B([[34,4],[38,4],[40,12],[35,12]],K.G);
+    K.B([[4,13],[38,13],[43,15],[43,cy+1],[4,cy+1]],c);K.R(4,cy-1,39,2,d);K.R(12,10,12,3,'#3fb36a');K.R(12,13,12,2,'#2f8f52');
+    K.R(1,8,5,10,'#e2483d');K.R(1,8,5,1,lt('#e2483d',.3));for(const[a,b]of[[1,4],[3,3],[5,5]]){K.R(a,b,1,4,'#c9ced8');K.D(a,b-1,'#55555f')}K.C(25,16,1,'#ffffff');
+    for(const wx of[9,37]){K.T(wx,cy,r,'white',fr)}K.HL(41,15,2,1);K.TL(4,15,1,1)},
+  /* 32 아이스크림 트럭: 하늘색 밴 + 지붕 콘 + 판매창 */
+  32:(x,fr,n)=>{const K=vKit(x,n),c='#bfe6ff',d=dk(c,.18),H=30,g=H-1,r=4.5,cy=g-r;
+    K.B([[1,10],[3,8],[48,8],[54,14],[59,17],[59,cy+1],[1,cy+1]],c);K.R(1,cy-1,58,2,d);K.R(1,19,58,2,'#ff8fb5');K.R(1,21,58,1,'#ffffff');
+    K.W([[49,10],[53,15],[49,15]]);K.R(8,11,30,7,'#fffaf0');K.R(8,11,30,1,'#e2e5ee');for(let k=0;k<6;k++)K.R(8+k*5,10,5,1,k%2?'#ff8fb5':'#ffffff');
+    K.B([[20,7],[24,7],[22,0]],'#e0b07a');K.C(22,6,3,'#ff8fb5');K.C(22,4,2.2,'#fff3f6');K.D(21,3,'#e2483d');
+    for(const wx of[12,48]){K.ARCH(wx,cy,r,'#8fb0c8');K.T(wx,cy,r,'white',fr)}K.HL(57,19,2,2);K.TL(1,16,2,2)},
+  /* 33 떡볶이 푸드트럭: 노랑 + 빨간 차양 + 냄비 */
+  33:(x,fr,n)=>{const K=vKit(x,n),c='#ffd23f',d=dk(c,.18),H=30,g=H-1,r=4.5,cy=g-r;
+    K.B([[1,10],[3,8],[48,8],[54,14],[59,17],[59,cy+1],[1,cy+1]],c);K.R(1,cy-1,58,2,d);K.W([[49,10],[53,15],[49,15]]);
+    K.R(7,12,32,8,'#3a3f5a');K.R(9,16,10,3,'#b8261f');K.E(14,16,5,1.5,'#e2302e');K.R(24,15,12,4,'#c98f5a');
+    for(let k=0;k<7;k++)K.B([[5+k*5,8],[10+k*5,8],[9+k*5,11],[6+k*5,11]],k%2?'#ffffff':'#e2302e');K.R(1,21,58,1,'#e2302e');
+    for(const wx of[12,48]){K.ARCH(wx,cy,r,dk(c,.4));K.T(wx,cy,r,'silver',fr)}K.HL(57,19,2,2);K.TL(1,16,2,2)},
+  /* 34 빈티지 비틀: 둥근 딱정벌레 + 흰 테 바퀴 */
+  34:(x,fr,n)=>{const K=vKit(x,n),c='#7fc4d8',d=dk(c,.22),H=21,g=H-1,r=4,cy=g-r;
+    K.E(23,12,21,8,c);K.E(23,8,12,6,c);K.R(2,12,42,cy-11,c);K.R(2,cy-1,42,2,d);K.E(23,5,9,2,lt(c,.3));K.W([[16,4],[22,4],[22,9],[13,9]]);K.W([[24,4],[30,4],[33,9],[24,9]]);
+    K.E(41,10,2,2,'#fffbe0');K.R(2,13,40,1,lt(c,.35));for(const[a,b]of[[8,12],[33,14]]){K.C(a,b,1.6,'#ff8fb5');K.D(a,b,'#ffd23f')}for(const wx of[10,36]){K.ARCH(wx,cy,r,dk(c,.45));K.T(wx,cy,r,'ww',fr)}K.TL(1,12,2,2)},
+  /* 35 노란 스쿨버스: 앞에 보닛 있는 노란 버스 */
+  35:(x,fr,n)=>{const K=vKit(x,n),c='#ffc21f',d=dk(c,.22),H=30,g=H-1,r=5,cy=g-r;
+    K.B([[1,4],[3,2],[66,2],[68,4],[68,12],[78,13],[80,15],[80,cy+1],[1,cy+1]],c);K.R(1,cy-1,79,2,d);K.R(1,16,67,1,'#2b2b33');K.R(1,19,67,1,'#2b2b33');
+    for(let k=0;k<5;k++)K.W([[4+k*12,5],[13+k*12,5],[13+k*12,12],[4+k*12,12]]);K.W([[61,5],[67,5],[67,12],[61,12]]);K.R(67,3,1,9,dk(c,.3));
+    K.R(70,14,8,4,'#2b2b33');for(let k=0;k<3;k++)K.R(71,15+k,6,1,'#55555f');K.R(57,8,3,3,'#e2302e');
+    for(const wx of[14,68]){K.ARCH(wx,cy,r,'#2b2b33');K.T(wx,cy,r,'black',fr)}K.HL(78,16,2,2);K.TL(1,18,2,2)},
+  /* 36 하늘색 오픈카: 지붕 없는 컨버터블 + 앞유리 */
+  36:(x,fr,n)=>{const K=vKit(x,n),c='#7fc8f0',d=dk(c,.22),H=18,g=H-1,r=4,cy=g-r;
+    K.B([[1,8],[3,7],[50,7],[54,9],[55,11],[55,cy+1],[2,cy+1],[1,11]],c);K.R(2,cy-1,53,2,d);K.R(2,8,52,1,lt(c,.35));K.L(36,7,39,2,'#c9ced8');K.B([[37,6],[39,2],[40,2],[39,6]],K.G);
+    K.R(14,6,16,2,'#e07a4f');K.R(30,5,2,3,'#55555f');K.R(25,9,1,5,d);K.R(28,11,2,1,lt(c,.55));for(const wx of[12,44]){K.ARCH(wx,cy,r,dk(c,.45));K.T(wx,cy,r,'chrome',fr)}K.HL(52,10,2,2);K.TL(1,9,2,2)},
+  /* 37 사이버 트럭: 각진 은색 세모 */
+  37:(x,fr,n)=>{const K=vKit(x,n),c='#c9ced8',d=dk(c,.25),H=21,g=H-1,r=4.5,cy=g-r;
+    K.B([[1,8],[30,1],[58,9],[58,cy+1],[1,cy+1]],c);K.B([[30,1],[58,9],[30,6]],lt(c,.2));K.B([[22,4],[30,2],[41,5],[22,7]],'#2b2f3a');K.R(1,cy-1,58,2,d);K.R(53,10,5,1,EMI('#e8f4ff'));K.R(1,10,4,1,n?EMI('#ff5a4f'):'#e2483d');K.R(28,9,1,6,d);
+    for(const wx of[12,47]){K.B([[wx-7,cy+1],[wx-5,cy-5],[wx+5,cy-5],[wx+7,cy+1]],d);K.T(wx,cy,r,'black',fr)}},
+  /* 38 몬스터 트럭: 엄청 큰 바퀴 */
+  38:(x,fr,n)=>{const K=vKit(x,n),c='#6fbf3a',d=dk(c,.22),H=32,r=9,g=H-1,cy=g-r;
+    K.B([[4,10],[24,10],[28,4],[40,4],[46,10],[56,11],[56,18],[4,18]],c);K.W([[29,5],[39,5],[43,10],[27,10]]);K.R(4,16,52,2,d);K.R(5,11,48,1,lt(c,.35));for(let k=0;k<4;k++)K.L(8+k*9,13,12+k*9,17,'#2b2b33');
+    K.R(10,18,4,4,'#55555f');K.R(44,18,4,4,'#55555f');K.R(12,20,34,1,'#55555f');for(const wx of[12,46])K.T(wx,cy,r,'black',fr);K.HL(54,12,2,2);K.TL(4,12,2,2)},
+  /* 39 화이트 리무진: 아주 긴 흰 차 + 창문 여러 개 */
+  39:(x,fr,n)=>{const K=vCar(x,{L:86,H:19,r:4,c:'#f4f5f8',belt:9,roof:3,cab:[14,18,64,71],hood:10,wh:[[12,'chrome'],[74,'chrome']],rim:'chrome',noWin:1,noDoor:1},fr,n);
+    for(let k=0;k<5;k++)K.W([[19+k*9,4],[26+k*9,4],[26+k*9,9],[19+k*9,9]],'#2b2f3a');K.W([[65,4],[64,4],[69,9],[64,9]]);K.R(4,13,78,1,'#c9ced8');for(const k of[33,51])K.R(k,10,1,6,'#d9dbe3')},
+  /* 40 무지개 열기구 */
+  40:(x,fr,n)=>{const K=vKit(x,n),C=['#e2483d','#f2a33a','#ffd23f','#3fb36a','#5b84c4','#8f6ae0'];
+    if(vRID!==2){K.E(18,14,17,15,C[0]);for(let k=1;k<6;k++)K.E(18,14,17-k*3,15,C[k]);K.E(12,8,3,5,'#ffffff');K.L(8,26,13,35,'#8a6a52');K.L(28,26,23,35,'#8a6a52');if(fr)K.B([[16,34],[18,30],[20,34]],EMI('#ffb347'))}
+    if(vRID!==1){K.R(12,35,12,7,'#c98f5a');K.R(12,35,12,1,'#e0b07a');for(let k=0;k<3;k++)K.R(13+k*4,37,2,4,'#a8703f')}},
+};
+/* 크기(px): 그림마다 넓이·높이 */
+const VSZ={1:[46,21],2:[52,19],3:[54,19],4:[54,17],5:[58,15],6:[68,20],7:[38,20],8:[42,23],9:[52,22],10:[58,24],11:[42,22],12:[54,18],13:[54,19],14:[56,20],15:[54,22],16:[56,18],17:[62,28],18:[88,32],19:[54,22],20:[82,30],21:[58,15],22:[58,16],23:[62,22],24:[58,16],25:[52,19],26:[60,16],27:[68,20],28:[66,30],29:[64,24],30:[38,24],31:[44,26],32:[60,30],33:[60,30],34:[46,21],35:[81,30],36:[56,18],37:[59,21],38:[58,32],39:[86,19],40:[36,42]};
+let vRID=0;
+function pxVeh(i,fr,night,rid){i=VDRAW[i]?i:1;const sz=VSZ[i]||[52,20];return pxMake('veh:'+i+':'+(fr?1:0)+':'+(night?1:0)+(rid?':r'+rid:''),sz[0],sz[1],(x)=>{vRID=rid||0;try{VDRAW[i](x,fr?1:0,!!night)}finally{vRID=0}},{night:night?2:0})}
+
+/* ========== 차 정보: 경적 소리글 · 좌석 · 하늘 자리 ========== */
+const VHN={old:'뿌웅~',beep:'빵빵!',sport:'빠앙!',tiny:'삑삑!',truck:'빠아앙!',lux:'빠밤~',siren:'삐뽀삐뽀',fire:'뿌아아앙!',bus:'빠아앙~',jet:'딩동~',prop:'부르릉',train:'뿌우우~',rocket:'삐빅!',ice:'딩동댕~',classic:'아우가!',ev:'삐리링~',burner:'화르륵'};
+/* 좌석 [가운데에서 앞쪽으로 몇 칸, 지붕 높이, 몸이 가려지는 줄] (그림 칸 기준) */
+const VSEAT={1:[3,4,16],2:[3,3,14],3:[3,3,14],4:[-6,2,12],5:[-2,2,10],6:[24,7,12],7:[-2,3,15],8:[4,6,18],9:[7,6,17],10:[17,5,19],11:[1,3,17],12:[1,2,13],13:[3,3,14],14:[3,3,15],15:[3,3,17],16:[-1,3,13],
+  17:[19,7,22],18:[34,3,26],19:[10,6,17],20:[26,5,24],21:[-5,2,10],22:[-3,2,11],23:[2,3,16],24:[-3,2,11],25:[14,7,11],26:[0,8,11],27:[24,7,12],28:[-20,5,22],29:[18,8,14],30:[0,9,16],31:[-1,10,19],32:[20,9,25],33:[20,9,25],
+  34:[1,3,16],35:[23,3,24],36:[-4,7,12],37:[1,3,16],38:[5,4,18],39:[-6,3,14],40:[0,35,40]};
+const VFLYZ={6:70,25:58,27:70,29:84,40:46};
+const VSKY={6:[360,98],25:[360,112],27:[360,94],29:[360,90],40:[360,138]};
+const vehMul=i=>[.85,1.15,1.45,1.8,2.2][(vehOf(i).st[0]||2)-1];
+const vehKmh=i=>({6:900,27:950,25:280,29:28000,40:20,18:80,28:120,26:350}[i]||[40,110,180,260,340][vehOf(i).st[0]-1]);
+const vehKpl=i=>[3,7,12,16,22][vehOf(i).st[1]-1];
+const vehName=(o,i)=>tierName(o,'car',i);
+/* 지금 타고 있나: 나는 걷기 상태, 친구는 받은 위치(rd) */
+function vehRiding(o){if(o===S.me)return!!(S.walk&&S.walk.ride);const p=(S.pos||{})[o];return!!(p&&p.rd&&!p.off&&Date.now()-(+p.at||0)<POS_STALE)}
+/* 마당에 세워 둔 차 */
+function vehPark(o,car,nt,WD){const z=VSZ[car]||[52,20],[X,Y]=WD?ydef(o,'car'):[277,188],act=WD?` data-act="veh" data-o="${esc(o)}" role="button" aria-label="${esc(vehName(o,car))} 보기"`:'';
+  let s=pxShadow(X,Y,Math.min(92,z[0]*.95));
+  if(car===1)s+=`<ellipse class="voil" cx="${X-14}" cy="${Y+1}" rx="9" ry="2"/>`;
+  s+=`<g class="vehp vp${car}${car===19||car===20?' vblink':''}"${act}>${pxAt(pxVeh(car,0,nt),X,Y,'vf0')}${car===19||car===20?pxAt(pxVeh(car,1,nt),X,Y,'vf1'):''}`;
+  if(car===1)s+=`<g class="vsmk" transform="translate(${X-z[0]-2} ${Y-10})"><circle r="3"/><circle r="2.4" style="animation-delay:1.3s"/></g>`;
+  if(car===12)s+=`<path class="vcab" d="M${X-z[0]+6} ${Y-14}q-14 4 -18 16"/><circle class="vled" cx="${X-z[0]+6}" cy="${Y-14}" r="1.6"/>`;
+  if(car===33)s+=`<g class="vstm" transform="translate(${X-12} ${Y-36})"><path d="M0 0q-3 -5 0 -9q3 -4 0 -8"/><path d="M8 0q-3 -5 0 -9q3 -4 0 -8" style="animation-delay:.6s"/></g>`;
+  s+='</g>';
+  if(car===17&&nt)s+=pxAt(pxFire(),X+z[0]+16,Y+4,'vfire');
+  return s}
+/* 하늘을 나는 탈것은 하늘에 떠 있어요 */
+function vehSky(o,car,nt,WD){const p=WD?VSKY[car]||[360,40]:[250,car===40?110:80];
+  return`<g class="vehs vs${car}${WD?' pat':''}"${WD?` data-act="veh" data-o="${esc(o)}" role="button" aria-label="${esc(vehName(o,car))} 보기"`:''}><g class="vehi">${pxAt(pxVeh(car,0,nt),p[0],p[1])}</g></g>`}
+/* 화면 위 그림 → 마당 좌표(하늘을 오가는 탈것의 지금 자리) */
+function vScr2W(el){const sv=document.getElementById('wsvg');if(!el||!sv)return null;const r=el.getBoundingClientRect(),m=sv.getScreenCTM();if(!m||!r.width)return null;const p=sv.createSVGPoint();p.x=r.left+r.width/2;p.y=r.bottom;const q=p.matrixTransform(m.inverse());
+  let f=1;try{const t=getComputedStyle(el.parentNode).transform;const mm=/matrix\(([-\d.e]+)/.exec(t||'');if(mm&&+mm[1]<0)f=-1}catch(e){}return{x:q.x,y:q.y-2,f}}
+/* 캠핑카 옆 모닥불 */
+function pxFire(){return pxMake('vfire',12,12,(x)=>{pR(x,1,9,10,2,'#8a5a3a');pR(x,2,8,8,1,'#6b4228');pP(x,[[2,9],[6,0],[10,9]],'#ff8a2a');pP(x,[[4,9],[6,3],[8,9]],'#ffd23f');pD(x,6,7,'#fff3b0')},{})}
+/* 탈 때 모습: 몸은 차 뒤에(아래는 가려지고), 차는 바라보는 쪽으로 */
+function vehRideSVG(i,b,f,nt,cid,extra){const z=VSZ[i]||[52,20],q=VSEAT[i]||[0,4,z[1]-4],H=z[1],tx=f*2*q[0],ty=2*(q[1]+18-H),cy=2*(q[2]-H),two=i===40,
+    V=r=>`${pxAt(pxVeh(i,0,nt,r),0,0,'vf0')}${pxAt(pxVeh(i,1,nt,r),0,0,'vf1')}`;
+  return`<g class="rdg rv${i}">${two?`<g class="rdb" transform="scale(${f} 1)">${V(1)}</g>`:''}<clipPath id="${cid}"><rect x="-400" y="-500" width="800" height="${500+cy}"/></clipPath><g clip-path="url(#${cid})"><g class="rdt" transform="translate(${tx} ${ty})">${b}${extra||''}</g></g><g class="rdv" transform="scale(${f} 1)">${V(two?2:1)}</g></g>`}
+/* ========== 차 효과: 경적 · 특수 기능 (세워 둔 차, 타고 있는 차, 친구 차 모두) ========== */
+/* 효과 위치: x·y(차 아래 가운데), w·h(차 크기), f(앞쪽 방향), el(움직일 그림) */
+function vehCtx(o){const w=S.walk;if(!w||S.tab!=='home')return null;
+  if(o===S.me&&w.ride){const i=w.ride,z=VSZ[i]||[52,20];return{o,i,x:w.x,y:w.y-(w.jz||0),w:z[0]*2,h:z[1]*2,f:w.face||1,el:document.querySelector('#walker .rdg'),ride:1}}
+  if(o!==S.me&&FW.map===w.map&&FW.f===o&&vehRiding(o)){const p=(S.pos||{})[o],i=+p.rd,z=VSZ[i]||[52,20];return{o,i,x:FW.x,y:FW.y-(FW.jz||0),w:z[0]*2,h:z[1]*2,f:FW.face||1,el:document.querySelector('#fwalker .rdg'),ride:1}}
+  if(w.map!==o||w.zone==='trip')return null;const i=tiers(o).car;if(!i||vehRiding(o))return null;const z=VSZ[i]||[52,20];
+  if(vehOf(i).fly){const el=document.querySelector('#wsvg .vehs .vehi'),q=vScr2W(el),p=VSKY[i]||[360,40];return{o,i,x:q?q.x:p[0],y:q?q.y:p[1],w:z[0]*2,h:z[1]*2,f:q?q.f:1,el,sky:1}}
+  const p=LP(o,'car');return{o,i,x:p[0],y:p[1],w:z[0]*2,h:z[1]*2,f:1,el:document.querySelector('#wsvg .lyi[data-lk="car"] .vehp')}}
+const vP=(c,u,v)=>[c.x+c.f*u*c.w/2,c.y-v*c.h];
+const vR=(a,b)=>a+Math.random()*(b-a);
+function vAdd(c,u,v,html,ms,dl){const go=()=>{const[x,y]=vP(c,u,v);fxAdd(html,x,y,ms)};dl?setTimeout(go,dl):go()}
+/* 떠오르는 글씨 */
+function vTx(c,t,u,v,cls,dl,ms){vAdd(c,u,v,`<text class="pxt vtx ${cls||''}" text-anchor="middle">${esc(t)}</text>`,ms||1500,dl)}
+/* 연기·김·먼지 뭉게뭉게 */
+function vPuff(c,u,v,n,col,dl,o){o=o||{};let h='';for(let k=0;k<n;k++){const dx=(o.dx!=null?o.dx:-c.f*vR(14,34))+vR(-8,8),dy=(o.dy!=null?o.dy:-vR(10,26))+vR(-5,5);h+=`<circle class="vpf" r="${((o.r||4)*1.45*vR(.8,1.25)).toFixed(1)}" style="fill:${col};--dx:${dx.toFixed(1)}px;--dy:${dy.toFixed(1)}px;animation-delay:${k*(o.gap||70)}ms;animation-duration:${o.dur||900}ms"/>`}
+  vAdd(c,u,v,`<g class="vpfs">${h}</g>`,(o.dur||900)+n*(o.gap||70)+80,dl)}
+/* 반짝이 */
+function vSpark(c,u,v,n,col,dl,R){let h='';for(let k=0;k<n;k++){const a=k/n*6.283+vR(-.3,.3),r=(R||26)*vR(.6,1.2);h+=`<path class="vsp" d="M0 -5v10M-5 0h10" style="stroke:${col};--dx:${(Math.cos(a)*r).toFixed(1)}px;--dy:${(Math.sin(a)*r).toFixed(1)}px;animation-delay:${k*25}ms"/>`}vAdd(c,u,v,`<g>${h}</g>`,900,dl)}
+/* 도트 이모지가 톡톡 튀어 올라요 */
+function vEmo(c,u,v,E,dl,o){o=o||{};let h='';E.forEach((e,k)=>{const s=pxEmoji(e,o.sz||14,isNt());h+=`<g class="vem" style="--dx:${(o.spread?vR(-o.spread,o.spread):(k-(E.length-1)/2)*14).toFixed(1)}px;--dy:${(-(o.up||34)*1.3*vR(.8,1.2)).toFixed(1)}px;animation-delay:${k*(o.gap||110)}ms">${pxAt(s,0,0,'',' ',1.9)}</g>`});vAdd(c,u,v,`<g>${h}</g>`,(o.ms||1300)+E.length*(o.gap||110),dl)}
+/* 음표 ♪ 둥실둥실 */
+function vNotes(c,u,v,n,dl){let h='';const C=['#e2483d','#2f5bea','#3fb36a','#b25bd6','#f2a33a'];for(let k=0;k<n;k++)h+=`<text class="pxt vnote" text-anchor="middle" style="fill:${C[k%5]};--dx:${vR(-34,34).toFixed(1)}px;--dy:${(-vR(30,52)).toFixed(1)}px;animation-delay:${k*150}ms">${k%3?'♪':'♫'}</text>`;vAdd(c,u,v,`<g>${h}</g>`,1400+n*150,dl)}
+/* 도트 아이스크림 콘 */
+function pxCone(k){return pxMake('cone'+k,8,13,(x)=>{const S=['#ff8fb5','#fff3d6','#8a5a3a','#9fe0c0'][k%4];pE(x,4,3.5,3.6,3,S);pD(x,3,2,lt(S,.5));pP(x,[[1,6],[7,6],[4,12]],'#e0a35a');pL(x,2,7,5,10,'#b8783a');pL(x,6,7,4,10,'#b8783a')},{})}
+/* 차 그림을 잠깐 움직여요(흔들기·점프·날아갔다 오기 …) */
+function vMove(c,cls,ms){const el=c&&c.el;if(!el)return;el.classList.remove(cls);void el.getBoundingClientRect();el.classList.add(cls);if(c.f<0)el.classList.add('vfl');el._vx=(el._vx||0)+1;clearTimeout(el['_t'+cls]);
+  el['_t'+cls]=setTimeout(()=>{el._vx=Math.max(0,(el._vx||1)-1);el.classList.remove(cls);if(!el._vx)el.classList.remove('vfl')},ms)}
+const vLater=(ms,f)=>setTimeout(()=>{if(S.tab==='home')f()},ms);
+/* 경적 */
+function vehHornFx(c){if(!c)return;const V=vehOf(c.i);sfx('hn_'+V.hn);vTx(c,VHN[V.hn]||'빵빵!',.7,1.15,'hn');vMove(c,'vx-hn',260);
+  if(V.hn==='siren')vSiren(c,1400);if(V.hn==='ice')vNotes(c,.2,1.1,3);if(V.hn==='train')vPuff(c,.75,1.05,4,'#ffffff',0,{dx:0,dy:-24,r:5,gap:120});if(V.hn==='burner')vFlame(c,0,.72,2,0,1)}
+function vSiren(c,ms){const n=Math.round(ms/180);for(let k=0;k<n;k++)vAdd(c,.05,1.02,`<g class="vsir ${k%2?'bb':'rr'}"><circle class="r" cx="-7" r="11"/><circle class="b" cx="7" r="11"/><circle class="r c" cx="-7" r="4"/><circle class="b c" cx="7" r="4"/></g>`,190,k*180)}
+function vFlame(c,u,v,n,dl,up){let h='';for(let k=0;k<n;k++)h+=`<path class="vfl2" d="M-7 0q7 -22 7 -30q7 10 7 30z" style="animation-delay:${k*120}ms"/>`;vAdd(c,u,v,`<g class="vfls${up?' up':''}" transform="scale(${c.f} 1)">${h}</g>`,600+n*120,dl)}
+function vDoor(c,u,v,col,len,ms){const[x,y]=vP(c,u,v),L=(len||22)*c.f,G=isNt()?'#5b6ea8':'#a9dcf5';fxAdd(`<g class="vdoor" style="--rot:${72*c.f}deg"><path d="M0 0V-9L${-L*.3} -15H${-L*.95}L${-L} 0Z" fill="${col}" stroke="#2a1838" stroke-width="1.3"/><path d="M${-L*.12} -9L${-L*.34} -13H${-L*.85}L${-L*.88} -8Z" fill="${G}"/></g>`,x,y,ms||1600)}
+/* 특수 기능 */
+function vehFx(k,c){if(!c)return;const V=vehOf(c.i),nm=mname(c.o).slice(0,4),now=new Date();
+  switch(k){
+    case'start':sfx('v_crank');vMove(c,'vx-shake',1000);vPuff(c,-1,.18,5,'#3a3a40',300,{r:5});if(Math.random()<.35){vLater(900,()=>{sfx('nope');vTx(c,'푸드득… 시동 꺼짐 😵',0,1.25,'sad')})}else vTx(c,'부르릉! 걸렸다!',0,1.25,'',800);break;
+    case'hazard':for(let n=0;n<6;n++){vAdd(c,.92,.48,'<g class="vhz"><circle r="10" class="h"/><circle r="4.5"/></g>',260,n*420);vAdd(c,-.92,.5,'<g class="vhz"><circle r="10" class="h"/><circle r="4.5"/></g>',260,n*420);setTimeout(()=>sfx('tick'),n*420);setTimeout(()=>sfx('tick'),n*420+210)}vTx(c,'(감사합니다 깜빡깜빡)',0,1.3,'',200,2400);break;
+    case'shine':sfx('sparkle');vSpark(c,.92,.4,10,'#fff6a8');vSpark(c,.3,.8,8,'#ffffff',300);vTx(c,'번쩍✨ 광택 MAX',0,1.25);break;
+    case'flame':sfx('v_rev');vMove(c,'vx-shake',600);vLater(450,()=>{sfx('v_pop');vFlame(c,-1.02,.32,3)});vTx(c,'부아앙! 팡팡!',0,1.3,'',300);break;
+    case'scissor':sfx('v_hiss');vDoor(c,.1,.3,'#ffcc1f',26,1800);vTx(c,'슈웅~ 문이 위로!',0,1.5);break;
+    case'butterfly':sfx('v_hiss');vDoor(c,.12,.3,'#ff8a2a',24,1800);vDoor(c,.02,.28,'#e07a1f',20,1800);vMove(c,'vx-hop',700);vTx(c,'펄럭펄럭!',0,1.5);break;
+    case'lift':sfx('v_boost');vMove(c,'vx-takeoff',2200);vPuff(c,-1,.5,6,'#ffffff',200,{dx:-c.f*30,dy:4,r:5});vTx(c,'이륙합니다 ✈️',0,1.2);break;
+    case'push':sfx('strain');vMove(c,'vx-inch',1600);vTx(c,'영차! 영차!',-1.1,1.2);vEmo(c,-1.25,.6,['💦'],300,{up:12});vLater(1200,()=>vTx(c,'…안 움직여',0,1.25,'sad'));break;
+    case'alarm':sfx('v_alarm');vMove(c,'vx-shake',900);vNotes(c,-.3,1.1,4);vTx(c,`따르르릉! 지금 ${now.getHours()%12||12}시 ${now.getMinutes()}분이야!`,0,1.75,'',300,2000);break;
+    case'taxi':{sfx('v_meter');const L=['어디로 모실까요?','기본요금 4,800원','따블! 따블!','손님, 다 왔습니다'];vTx(c,'🚕 빈차',.1,1.45);vTx(c,L[Math.floor(Math.random()*L.length)],0,1.15,'',500,2000);break}
+    case'boxes':sfx('pick');vMove(c,'vx-bounce',900);vEmo(c,-.45,.9,['📦','📦','📦'],0,{up:30,gap:160,spread:40,sz:11});vLater(800,()=>{sfx('thud');vTx(c,'이삿짐 도착! 쿵',-.3,1.25)});break;
+    case'wink':sfx('v_wink');vAdd(c,.8,.5,'<rect class="vlid" x="-3" y="-3" width="6" height="5" rx="1"/>',420);vEmo(c,1.15,.55,['💗','💕'],150,{up:22,sz:10});vTx(c,'찡긋♡',0,1.4);break;
+    case'charge':{sfx('v_charge');vAdd(c,0,1.35,`<g class="vbat"><rect x="-22" y="-7" width="44" height="14" rx="2"/><rect class="vbl" x="-20" y="-5" width="40" height="10"/><rect x="22" y="-3" width="3" height="6"/></g>`,2000);vSpark(c,-.9,.5,6,'#7fd3ff',300);vLater(1600,()=>{sfx('ding2');vTx(c,'⚡ 완충! 100%',0,1.7)});break}
+    case'rings':sfx('v_chime4');for(let n=0;n<4;n++)vAdd(c,.2+n*.2,.9,'<g class="vring"><circle r="7"/><circle class="i" r="7"/></g>',1300,n*160);vTx(c,'링링링링~',0,1.3,'',500);break;
+    case'boss':sfx('v_fanfare');vMove(c,'vx-glow',1500);vEmo(c,0,1,['💵','💵','💵','💵'],0,{spread:30,up:30,gap:90});vTx(c,'사장님 출근하십니다!',0,1.4,'',200,2000);break;
+    case'airbag':sfx('v_airbag');vAdd(c,.2,.62,'<circle class="vbag" r="16"/>',1400);vTx(c,'퐁! 에어백 정상 작동',0,1.45,'',200);break;
+    case'burnout':sfx('v_screech');vMove(c,'vx-shake',1300);vPuff(c,-.55,.08,10,'#c9ced8',0,{dx:-c.f*24,dy:-10,r:6,gap:90,dur:1100});vAdd(c,-.6,-.02,'<rect class="vskid" x="-30" y="-1" width="60" height="2"/>',3000,200);vTx(c,'끼이이익!',0,1.3);break;
+    case'camp':sfx('v_camp');vAdd(c,-.75,.86,`<g class="vawn" transform="scale(${c.f} 1)"><path d="M0 0h${c.w*.62}v6h-${c.w*.62}z"/><path class="s" d="${Array.from({length:8},(_,k)=>`M${4+k*c.w*.62/8} 0v6`).join('')}"/><path class="p" d="M2 6v${c.h*.8}M${c.w*.62-2} 6v${c.h*.8}"/></g>`,4000);vAdd(c,-.2,-.12,`<g class="vfire2">${pxAt(pxFire(),0,0)}</g>`,4000,300);vTx(c,'불멍 중… 🔥',.8,1.3,'',600,2800);break;
+    case'bus':sfx('v_busdoor');for(let n=0;n<3;n++)vAdd(c,.98,-.05,`<g class="vpax" style="--dx:${-c.f*46}px">${pxAt(pxEmoji(['🧑','👧','👴'][n],12,isNt()),0,0,'','',2)}</g>`,1200,300+n*380);vTx(c,`이번 정류장은 ${nm}네 집입니다`,0,1.2,'',0,2400);break;
+    case'siren':{sfx('hn_siren');vSiren(c,2200);vTx(c,'삐뽀삐뽀! 거기 서!',0,1.45);const fw=c.o===S.me&&FW.f&&FW.map===S.walk.map&&document.getElementById('fwalker');if(fw&&Math.abs(FW.x-c.x)<220)vLater(700,()=>fxAdd('<text class="pxt vtx" text-anchor="middle">🙌 손 들어!</text>',FW.x,FW.y-100,1500));break}
+    case'water':{sfx('v_water');let h='';for(let n=0;n<24;n++)h+=`<circle class="vdrop" r="${vR(3,4.5).toFixed(1)}" style="--dx:${(c.f*vR(80,170)).toFixed(1)}px;animation-delay:${n*55}ms"/>`;vAdd(c,.85,1.05,`<g>${h}</g>`,2000);vTx(c,'물대포 발사! 💦',0,1.4);
+      if(c.o===S.me&&S.canWrite&&S.walk.map===S.me){const P=poopsOf(S.me).filter(v=>v.on!=='head').filter(v=>{const p=poopXY(v);return(p.x-c.x)*c.f>0&&Math.abs(p.x-c.x)<240&&Math.abs(p.y-c.y)<120});if(P.length)vLater(1300,()=>{cleanPoop(P.map(v=>v.id))})}break}
+    case'speed':sfx('v_rev');vLater(250,()=>sfx('v_whoosh'));vMove(c,'vx-zoom',1500);vAdd(c,0,.4,`<g class="vlines" transform="scale(${c.f} 1)"><path d="M-40 -6h30M-50 2h36M-36 10h22"/></g>`,700,200);vTx(c,'부아아앙~',0,1.3);break;
+    case'carpet':sfx('v_fanfare');vAdd(c,.05,-.02,`<g transform="scale(${c.f} 1)"><rect class="vcarp" x="0" y="-3" width="90" height="6"/></g>`,3200);vSpark(c,1.4,.2,10,'#ffd23f',500,26);vTx(c,'회장님 하차하십니다',.6,1.3,'',300,2400);break;
+    case'boost':sfx('v_boost');vMove(c,'vx-shake',900);vFlame(c,-1.02,.35,4);vFlame(c,-1.02,.55,3,150);{let n=0;const T=['0','60','100 km/h!'];T.forEach((t,j)=>vLater(j*330,()=>{sfx('tick');vTx(c,t,0,1.2+j*.08,'sm',0,600)}))}vLater(1100,()=>vTx(c,'제로백 2.0초',0,1.5));break;
+    case'prop':sfx('hn_prop');vMove(c,'vx-loop',1800);vTx(c,'공중제비~',0,1.1,'',900);break;
+    case'pit':{vTx(c,'피트스톱!',0,1.45);for(let n=0;n<4;n++)vLater(n*240,()=>{sfx('v_pit');vSpark(c,n%2?.65:-.65,.15,5,'#ffd23f')});vMove(c,'vx-hop',600);vLater(1100,()=>{sfx('ding2');vTx(c,'2.0초! 🏁',0,1.6)});break}
+    case'gold':sfx('v_coins');{let h='';for(let n=0;n<16;n++)h+=`<rect class="vgold" x="-1.5" y="-1.5" width="3" height="3" style="--dx:${vR(-60,60).toFixed(1)}px;animation-delay:${n*60}ms"/>`;vAdd(c,0,.3,`<g>${h}</g>`,2200)}vTx(c,'금가루 휘리릭✨',0,1.2);break;
+    case'steam':sfx('hn_train');for(let n=0;n<6;n++){vPuff(c,.66,1.02,2,'#f4f6fb',n*260,{dx:-c.f*vR(6,20),dy:-vR(18,30),r:6})}vLater(300,()=>sfx('v_steam'));vTx(c,'칙칙폭폭!',0,1.5,'',400);break;
+    case'launch':{['3','2','1'].forEach((t,j)=>vLater(j*700,()=>{sfx('v_count');vTx(c,t,0,1.5,'big',0,650)}));vLater(2100,()=>{sfx('v_rocket');vTx(c,'발사! 🚀',0,1.5,'big');vFlame(c,-1.02,.5,4);vPuff(c,-1,.4,8,'#ffffff',0,{dx:-c.f*20,dy:10,r:7,gap:60});vMove(c,'vx-launch',2600)});break}
+    case'bump':sfx('v_bumper');vMove(c,'vx-bump',600);vSpark(c,-.68,1.02,6,'#9fe8ff');vTx(c,'쾅! 범퍼카는 박아야 제맛',0,1.5,'',100,1800);break;
+    case'golf':{sfx('v_golf');vAdd(c,1.05,.4,`<g class="vball" style="--dx:${c.f*180}px"><circle r="4"/></g>`,1400);vLater(1100,()=>vTx(c,'나이스 샷! ⛳',0,1.4));break}
+    case'icecream':{sfx('v_jingle');vNotes(c,0,1.05,6);let h='';for(let k=0;k<4;k++)h+=`<g class="vem" style="--dx:${((k-1.5)*22).toFixed(0)}px;--dy:${(-vR(34,50)).toFixed(0)}px;animation-delay:${200+k*180}ms">${pxAt(pxCone(k),0,0,'','',2)}</g>`;vAdd(c,.2,1.02,`<g>${h}</g>`,2200);vTx(c,'아이스크림 왔어요~',0,1.7,'',600,2200);break}
+    case'food':sfx('v_sizzle');vPuff(c,-.35,.7,8,'#ffffff',0,{dx:0,dy:-22,r:4,gap:120,dur:1200});vTx(c,'떡볶이 1인분 3,000원!',0,1.4);vLater(1500,()=>vTx(c,'어서 오세요~ 🌶️',0,1.85));break;
+    case'flowers':sfx('sparkle');vEmo(c,0,.6,['🌼','🌸','🌻','🌷','🌼','🌸'],0,{spread:50,up:26,gap:70,sz:11});vTx(c,'꽃 스티커 뿌리기~ ☮',0,1.75,'',300);break;
+    case'stop':sfx('v_stop');vAdd(c,-.2,.55,`<g class="vstop" style="--rot:${-90*c.f}deg"><rect x="-1" y="-1" width="12" height="2" fill="#8a90a3"/><g transform="translate(16 0)"><path d="M-5 -7h10l5 5v6l-5 5h-10l-5 -5v-6z" fill="#e2302e" stroke="#fff" stroke-width="1.2"/><text class="pxt" x="0" y="2.6" text-anchor="middle" style="font-size:6px;fill:#fff">STOP</text></g></g>`,2400);for(let n=0;n<4;n++)vAdd(c,.98,.9,'<circle class="vsir r" r="5"/>',260,n*500);vTx(c,'정지! 어린이 타는 중',0,1.35,'',200,2200);break;
+    case'wind':sfx('v_wind');vAdd(c,0,.8,`<g class="vlines w" transform="scale(${c.f} 1)"><path d="M-60 -10q20 -6 40 0M-70 0q24 -6 48 0M-56 10q18 -6 36 0"/></g>`,1300);vEmo(c,.4,.9,['🍃','🍂','🍃'],0,{spread:30,up:16});vTx(c,'바람 시원하다~',0,1.35,'',300);break;
+    case'cyber':sfx('v_whoosh');vAdd(c,1.6,1.4,`<g class="vthrow" style="--dx:${-c.f*70}px;--dy:30px"><circle r="3" fill="#8a90a3" stroke="#2a1838"/></g>`,700);vLater(600,()=>{sfx('v_crack');vAdd(c,.25,.62,'<g class="vcrack"><path d="M0 0l-6 -5M0 0l7 -4M0 0l-3 7M0 0l6 6M-6 -5l-3 -1M7 -4l2 -4"/></g>',2600);vTx(c,'쩍! …방탄 맞죠?',0,1.4)});break;
+    case'monster':sfx('v_rev');vMove(c,'vx-flip',1300);vLater(1150,()=>{sfx('thud');fxDust({x:c.x,y:c.y,jz:0},4);sfx('v_crowd');vTx(c,'우와아아아!',0,1.3)});break;
+    case'disco':{sfx('v_party');const C=['#ff5a8a','#ffd23f','#5be0ff','#9f7bff','#7dff8a'];for(let n=0;n<10;n++)vAdd(c,vR(-.6,.6),1,`<path class="vbeam" d="M0 0l-12 -60h24z" style="fill:${C[n%5]};--rot:${vR(-40,40).toFixed(0)}deg"/>`,500,n*240);vNotes(c,0,1.1,8);vAdd(c,0,1.45,'<g class="vdisco"><line y1="-14" y2="-6" stroke="#8a90a3"/><circle r="7"/><path d="M-7 0h14M0 -7v14M-5 -5l10 10M5 -5l-10 10"/></g>',2600);vTx(c,'파티 타임! 🎉',0,1.7,'',300,2400);break}
+    case'burner':sfx('v_flame');vFlame(c,0,.72,3,0,1);vMove(c,'vx-rise',2200);vTx(c,'화르르륵~ 둥실',0,1.15,'',200);break;
+    default:vehHornFx(c)}}
+/* 누르면: 효과 + 친구 화면에도 보이게 알려요 */
+function vehDo(o,k){const c=vehCtx(o);if(!c){if(k==='hn')sfx('hn_'+vehOf(tiers(o).car||1).hn);return}if(k==='hn')vehHornFx(c);else vehFx(k,c);
+  if(o===S.me&&S.canWrite){const w=S.walk;w.vk=k;w.vt=Date.now();posSend(1)}}
+/* 친구가 경적·특수 기능을 썼어요(내가 그 자리에 있으면 같이 보여요) */
+function vehRemote(fp){const w=S.walk;if(!w||S.tab!=='home'||document.hidden)return;const c=vehCtx(fp.id);if(!c)return;if(fp.vk==='hn')vehHornFx(c);else vehFx(fp.vk,c)}
+/* 세워 둔 차를 주먹으로 치면 도난 경보! */
+function vehAlarm(o){const c=vehCtx(o);if(!c||c.ride)return;sfx('hn_'+vehOf(c.i).hn);setTimeout(()=>sfx('hn_'+vehOf(c.i).hn),380);vMove(c,'vx-shake',900);for(let n=0;n<4;n++){vAdd(c,.92,.48,'<g class="vhz"><circle r="10" class="h"/><circle r="4.5"/></g>',240,n*360);vAdd(c,-.92,.5,'<g class="vhz"><circle r="10" class="h"/><circle r="4.5"/></g>',240,n*360)}vTx(c,'삐용삐용 도난 경보!',0,1.4)}
+/* 달리는 동안 뒤로 나오는 배기 · 김 · 불꽃 · 바람 */
+function vehTrail(w){const i=w.ride,V=vehOf(i),z=VSZ[i]||[52,20],c={i,x:w.x,y:w.y-(w.jz||0),w:z[0]*2,h:z[1]*2,f:w.face||1};const e=V.eng;
+  if(e==='ev'||e==='kick')return vAdd(c,-1.05,.25,`<g class="vlines s" transform="scale(${c.f} 1)"><path d="M-14 -3h10M-18 3h12"/></g>`,320);
+  if(e==='jet'||e==='prop')return vPuff(c,-1.02,.5,1,'#ffffff',0,{dx:-c.f*24,dy:0,r:4,dur:700});
+  if(e==='rocket')return vFlame(c,-1.02,.5,1);
+  if(e==='train')return vPuff(c,.66,1.02,1,'#f4f6fb',0,{dx:-c.f*16,dy:-20,r:6});
+  if(e==='burner')return;
+  vPuff(c,-1.04,.16,1,e==='old'?'#3a3a40':e==='diesel'?'#8a90a3':'#d9dbe3',0,{dx:-c.f*14,dy:-6,r:3.4,dur:700})}
+
+/* ========== 타기 · 내리기 ========== */
+function vehCanRide(say){const w=walkInit(),i=tiers(S.me).car,bad=S.tab!=='home'?'마당에서 탈 수 있어요.':w.map!==S.me?'우리 집 마당에서 탈 수 있어요.':w.zone==='trip'?'여행지에선 못 타요.':!i?'차가 없어요. 상점에서 사 보세요.':S.lay&&S.lay.on?'꾸미기를 마친 다음 타요.':'';if(bad&&say)toast(bad);return!bad&&canAct()}
+function vehEnter(){const w=walkInit(),i=tiers(S.me).car;if(w.ride||!vehCanRide(1))return;closeSheet();
+  if(POSE.has(w.act)||w.act)w.act='';const V=vehOf(i);
+  if(!V.fly){const p=LP(S.me,'car');w.x=Math.min(WWD-10,Math.max(10,p[0]));w.y=wcl(p[1])}
+  Object.assign(w,{ride:i,face:1,tg:null,air:false,jv:0,jz:V.fly?(w.jz||0):0,base:'',ex:0});
+  sfx('v_door');setTimeout(()=>sfx(V.fly?'v_boost':'v_start'),200);engStart(V.eng);
+  RC={};schedule();posSend(1);wStart();toast(`${vehName(S.me,i)} 출발! 조이스틱으로 운전해요.`);
+  setTimeout(()=>{const c=vehCtx(S.me);if(c){vPuff(c,-1,.15,4,'#c9ced8');vMove(c,'vx-hop',500)}},250)}
+function vehExit(quiet,noPark){const w=S.walk;if(!w||!w.ride)return;const i=w.ride,V=vehOf(i),z=VSZ[i]||[52,20];let park=false;
+  if(!noPark&&!V.fly&&w.map===S.me&&w.zone!=='trip'&&S.canWrite&&S.db){const m=S.members[S.me];if(m){put('members/'+S.me,{...m,lay:{...(m.lay||{}),car:[Math.round(w.x),Math.round(w.y)]}});park=true}}
+  w.ride=0;engStop();
+  if(park){const off=z[0]+14;let nx=w.x-(w.face||1)*off;if(nx<10||nx>WWD-10)nx=w.x+(w.face||1)*off;w.x=Math.min(WWD-10,Math.max(10,nx))}
+  if(V.fly&&(w.jz||0)>1){w.air=true;w.jv=60;w.bz=w.jz;w.base=''}else w.jz=0;
+  if(!quiet){sfx('v_door');toast(park?'여기 세워 뒀어요.':V.fly?'하늘 주차장으로 돌아갔어요.':'차는 우리 집 마당으로 돌아갔어요.')}
+  RC={};schedule();posSend(1);wStart()}
+/* 타는 동안 아래 버튼: 내리기 · 경적 · 특수 기능 */
+function rideActsHTML(){const w=S.walk,V=vehOf(w.ride);return`<div class="acts ride" role="group" aria-label="운전"><button type="button" class="abtn" data-act="vOut" aria-label="내리기"><span>🚪</span>내리기</button><button type="button" class="abtn" data-act="vHorn" data-o="${esc(S.me)}" aria-label="경적"><span>📯</span>${esc(VHN[V.hn].replace(/[!~]+$/,''))}</button><button type="button" class="abtn sp" data-act="vSp" data-o="${esc(S.me)}" aria-label="${esc(V.sp[0])}"><span>✨</span>${esc(V.sp[0].length>5?V.sp[0].slice(0,5):V.sp[0])}</button></div>`}
+
+/* ========== 차 정보 시트 ========== */
+const statBar=(lb,v,cls)=>`<div class="vstr"><span>${lb}</span><i class="vbar ${cls}">${[1,2,3,4,5].map(n=>`<b class="${n<=v?'on':''}"></b>`).join('')}</i></div>`;
+function vehSpecHTML(o,i,big){const V=vehOf(i),rr=rarOf('car',i),s=pxVeh(i,0,0),sc=Math.max(2,Math.min(big?5:4,Math.floor((big?250:200)/s.w)));
+  return`<div class="vcard r${rr}"><div class="vimg"><img src="${s.u}" alt="" width="${s.w*sc}" height="${s.h*sc}"></div>
+<div class="vst">${statBar('속도',V.st[0],'bs')}${statBar('연비',V.st[1],'be')}${statBar('멋',V.st[2],'bc')}</div>
+<p class="vfacts"><span>🏁 최고 ${vehKmh(i).toLocaleString()}km/h</span><span>⛽ ${V.eng==='ev'?'전기':V.eng==='burner'?'가스':V.fly&&V.eng!=='burner'?'항공유':vehKpl(i)+'km/L'}</span><span>📯 ${esc(VHN[V.hn])}</span></p>
+<p class="vspl">✨ 특수 기능 <b>${esc(V.sp[0])}</b>${V.fly?' · 하늘을 날아요':''}</p></div>`}
+function vehSheet(o){o=o&&S.members[o]?o:S.me;const i=tiers(o).car;if(!i)return;const mine=o===S.me,w=walkInit(),can=mine&&S.canWrite&&w.map===S.me&&w.zone!=='trip',riding=mine&&w.ride;
+  openSheet(`${shh(`${riding?'운전 중 · ':''}${esc(vehName(o,i))}`)}<p class="note" style="margin-top:2px">${esc(TRACKS.car.t[i-1][1])}${mine?'':` · ${esc(mname(o))} 님의 차`}</p>${vehSpecHTML(o,i,1)}
+<div class="vbts">${can?(riding?'<button class="btn" data-act="vOut">🚪 내리기</button>':'<button class="btn pri" data-act="vRide">🚗 타기</button>'):''}<button class="btn" data-act="vHorn" data-o="${esc(o)}">📯 경적</button><button class="btn" data-act="vSp" data-o="${esc(o)}">✨ ${esc(vehOf(i).sp[0])}</button></div>
+${mine?'':`<p class="note">친구 차도 경적·특수 기능은 눌러 볼 수 있어요(내 화면에서만).</p>`}`)}
+/* 시트에서 누르면: 닫고 마당에서 바로 보여 줘요 */
+function vehAct(a,o){o=o||S.me;if(a==='vRide')return vehEnter();if(a==='vOut'){closeSheet();return vehExit()}
+  const i=tiers(o).car;if(!i)return;closeSheet();const k=a==='vHorn'?'hn':vehOf(i).sp[1];
+  if(o!==S.me){const c=vehCtx(o);if(c){if(k==='hn')vehHornFx(c);else vehFx(k,c)}return}vehDo(o,k)}
+
+/* 상점 줄: 능력치 미니 막대 + 특수 기능 */
+const vMiniBar=(lb,v,c)=>`<i class="${c}">${lb}${[1,2,3,4,5].map(n=>`<b class="${n<=v?'on':''}"></b>`).join('')}</i>`;
+function vehShopLine(i){const V=vehOf(i);return`<i class="vmini">${vMiniBar('속도',V.st[0],'s')}${vMiniBar('연비',V.st[1],'e')}${vMiniBar('멋',V.st[2],'c')}</i><i class="vspx">✨ ${esc(V.sp[0])}${V.fly?' · 비행':''} · 📯 ${esc(VHN[V.hn])}</i>`}
 /* ---------- 홈: 막대 인간과 성장 코스 ---------- */
 /* 지금 시각 → 하늘 (새벽·아침·낮·노을·저녁·밤), 지금 달 → 계절 */
 function skyNow(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,m=d.getMonth()+1;
@@ -2479,7 +2992,7 @@ const SLOT={car:[277,166],home:[60,150],money:[26,226],fam:[334,226],trip:[232,1
 function hlPos(k,i){
   if(EPOS[k])return EPOS[k];
   if(NB[k]&&i>NB[k]){const V=vis(k,i);if(V.e)return SLOT[k];i=V.b||i}
-  if(k==='car')return i>=6?[231,70]:[276,166];
+  if(k==='car')return vehOf(i).fly?[262,60]:[276,166];
   if(k==='home')return i>=6?[52,112]:i>=4?[55,132]:[56,156];
   if(k==='fit')return[176,198];
   if(k==='money')return i>=6?[140,166]:[26,222];
@@ -2717,7 +3230,7 @@ const CROP={car:i=>i>=6?[180,40,110,70]:[222,134,112,64],home:i=>i>=4?[0,70,120,
 function itemThumb(o,k,i){const V=vis(k,i),b=V.b||0;let sp=null;
   /* 상점 썸네일 = 도트 스프라이트 그대로 */
   if(V.e)sp=pxEmoji(V.e,16);
-  else if(k==='home')sp=pxHome(b||1,V,0);else if(k==='car')sp=pxCar(b||1,V,0);else if(k==='money')sp=pxMoney(b||1,V,0);
+  else if(k==='home')sp=pxHome(b||1,V,0);else if(k==='car')sp=pxVeh(b||i||1,0,0);else if(k==='money')sp=pxMoney(b||1,V,0);
   else if(k==='fam')sp=b<=3?pxFam(Math.max(1,b),0,0):pxChar({fo:null,face:1,hair:'long',skirt:1,veil:b>=5,kid:b>=6},b>=6?'wave':'cheer',0);
   else if(k==='trip')sp=b<=1?pxTrip(1,0):pxTrip(b,0);
   else if(k==='fit')sp=pxChar({fo:V.f||FIT[b]||null,face:1,shoes:1},'st',0);
@@ -2755,9 +3268,9 @@ function shopHTML(sel,o,pv){
     let btn='';
     if(!ro){if(eq)btn=`<button class="btn sm" data-act="shEq" data-v="${k}" data-i="0">해제</button>`;else if(own)btn=`<button class="btn sm" data-act="shEq" data-v="${k}" data-i="${i}">장착</button>`;else if(short>0)btn=`<span class="shl">${won(short)} 부족</span>`;else btn=`<button class="btn pri sm" data-act="shBuy" data-v="${k}" data-i="${i}">구매</button>`}
     else btn=eq?'<span class="tag ok">장착 중</span>':own?'<span class="tag">보유</span>':'';
-    const rr=rarOf(k,i);rows+=`<div class="shi r${rr}${own?' own':''}${eq?' eq':''}${!own&&short>0?' lk':''}${pi===i?' pv':''}"><button class="shm" data-act="shPv" data-v="${k}" data-i="${i}" data-o="${esc(o)}"><span class="shth">${itemThumb(o,k,i)}</span><span><b><i class="rtag">${RAR[rr]}</i>${esc(tierName(o,k,i))}</b><small>${esc(TRACKS[k].t[i-1][1])}</small><em>${own?(eq?'장착 중':'보유 중'):won(pr)}</em></span></button>${btn}</div>`}
+    const rr=rarOf(k,i);rows+=`<div class="shi r${rr}${own?' own':''}${eq?' eq':''}${!own&&short>0?' lk':''}${pi===i?' pv':''}"><button class="shm" data-act="shPv" data-v="${k}" data-i="${i}" data-o="${esc(o)}"><span class="shth">${itemThumb(o,k,i)}</span><span><b><i class="rtag">${RAR[rr]}</i>${esc(tierName(o,k,i))}</b><small>${esc(TRACKS[k].t[i-1][1])}</small>${k==='car'?vehShopLine(i):''}<em>${own?(eq?'장착 중':'보유 중'):won(pr)}</em></span></button>${btn}</div>`}
   const nOwn=Array.from({length:tmax(k)},(_,i)=>owns(o,k,i+1)).filter(Boolean).length;
-  return(`<div class="gsc">${sceneSVG(o,{id:'gs',tv:pi?[k,pi]:null,still:1,noVis:1})}${pi&&pi!==T[k]?`<span class="gnew">미리보기 · ${esc(tierName(o,k,pi))}</span>`:''}</div>
+  return(`<div class="gsc">${sceneSVG(o,{id:'gs',tv:pi?[k,pi]:null,still:1,noVis:1})}${pi&&pi!==T[k]?`<span class="gnew">미리보기 · ${esc(tierName(o,k,pi))}</span>`:''}</div>${k==='car'&&(pi||T.car)?`${vehSpecHTML(o,pi||T.car)}<div class="vbts"><button class="btn sm" data-act="vHornTry" data-i="${pi||T.car}">📯 경적 들어 보기</button>${!ro&&T.car&&(pi||T.car)===T.car?'<button class="btn sm pri" data-act="vGoRide">🚗 마당에서 타기</button>':''}</div>`:''}
 <div class="shw"><div><small>${ro?'가진 돈':'내 돈'}</small><b class="${W.bal<0?'neg':''}">${won(W.bal)}</b></div><div><small>경험치 1당</small><b>${won(W.rate)}</b></div><div><small>출석 용돈</small><b>${won(W.wage)}</b></div></div>
 ${!ro?`<p class="note" style="margin:0">레벨이 오를수록 경험치 1당 버는 돈과 출석 용돈이 늘어요. 비싼 물건은 레벨을 올려야 금방 모여요.</p>`:''}
 <div class="shtabs noswipe">${ALLK.map(x=>`<button class="${x===k?'on':''}" data-act="gSel" data-v="${x}" data-o="${esc(o)}">${T[x]&&TRACKS[x].t[T[x]-1][2]?`<span class="emj">${TRACKS[x].t[T[x]-1][2]}</span>`:TIC(x)}<b>${TRACKS[x].n}</b></button>`).join('')}</div>
@@ -2782,7 +3295,7 @@ function viewShop(){
   return h;
 }
 function revealSheet(k,i){
-  openSheet(`${shh('새로 샀어요!')}<div class="cel"><div class="celsc">${sceneSVG(S.me,{id:'cel',hl:k,still:1,noVis:1})}</div><p class="lvb">${TRACKS[k].n} ${i}/${tmax(k)}</p><h2>${TRACKS[k].t[i-1][2]?TRACKS[k].t[i-1][2]+' ':''}${esc(tierName(S.me,k,i))}</h2><p class="mu">${esc(TRACKS[k].t[i-1][1])} · 남은 돈 ${won(walletOf(S.me).bal)}</p></div><div class="acts end"><button class="btn" data-act="grow" data-v="${k}">상점 보기</button><button class="btn pri" data-act="x">좋아요</button></div>`);
+  openSheet(`${shh('새로 샀어요!')}<div class="cel"><div class="celsc">${sceneSVG(S.me,{id:'cel',hl:k,still:1,noVis:1})}</div><p class="lvb">${TRACKS[k].n} ${i}/${tmax(k)}</p><h2>${TRACKS[k].t[i-1][2]?TRACKS[k].t[i-1][2]+' ':''}${esc(tierName(S.me,k,i))}</h2><p class="mu">${esc(TRACKS[k].t[i-1][1])} · 남은 돈 ${won(walletOf(S.me).bal)}</p></div>${k==='car'?vehSpecHTML(S.me,i):''}<div class="acts end"><button class="btn" data-act="grow" data-v="${k}">상점 보기</button>${k==='car'?'<button class="btn pri" data-act="vGoRide">🚗 바로 타기</button>':'<button class="btn pri" data-act="x">좋아요</button>'}</div>`);
 }
 /* 처음 상점을 열 때: 예전 성장 코스에서 얻은 단계는 무료로 내 물건이 돼요 */
 function migrateShop(){
@@ -3397,12 +3910,13 @@ const isNt=()=>{const t=skyNow().tod;return t==='evening'||t==='night'};
 const wcl=y=>Math.min(WY1,Math.max(WY0,+y||WFY));
 /* 화면을 껐다 켜도(새로 열려도) 마지막 자리에서 시작해요: 이 폰에 저장 → 없으면 서버의 내 위치 */
 const WSAVE_K='tr_walk_v1';
-function walkSave(){const w=S.walk;if(!w||!S.me||w.pend)return;try{localStorage.setItem(WSAVE_K,JSON.stringify({me:S.me,map:w.map,zone:w.zone||'',x:Math.round(w.x),y:Math.round(w.y),at:Date.now()}))}catch(e){}}
+function walkSave(){const w=S.walk;if(!w||!S.me||w.pend)return;try{localStorage.setItem(WSAVE_K,JSON.stringify({me:S.me,map:w.map,zone:w.zone||'',x:Math.round(w.x),y:Math.round(w.y),rd:w.ride||0,at:Date.now()}))}catch(e){}}
 function walkSaved(){let p=null;try{p=JSON.parse(localStorage.getItem(WSAVE_K)||'null')}catch(e){}if(p&&p.me===S.me)return p;
   const q=S.pos&&S.pos[S.me];return q&&q.map?{me:S.me,map:q.map,zone:q.zn||'',x:+q.x,y:+q.y}:null}
 function walkInit(){let w=S.walk;if(!w)w=S.walk={map:S.me,zone:'',x:216,y:350,mv:false,act:'',tg:null,stk:0,pend:1};
   if(w.pend&&S.me&&S.ready&&S.ready.members){const p=walkSaved(),f=fidNow();w.pend=0;
-    if(p&&w.x===216&&w.y===350&&(p.map===S.me||(f&&p.map===f))){w.map=p.map;w.zone=p.zone==='trip'?'trip':'';w.x=Math.min(WWD-10,Math.max(10,+p.x||216));w.y=wcl(+p.y||350);w.cam=0}}
+    if(p&&w.x===216&&w.y===350&&(p.map===S.me||(f&&p.map===f))){w.map=p.map;w.zone=p.zone==='trip'?'trip':'';w.x=Math.min(WWD-10,Math.max(10,+p.x||216));w.y=wcl(+p.y||350);w.cam=0;
+      if(+p.rd&&w.zone!=='trip'&&tiers(S.me).car===+p.rd){w.ride=+p.rd;if(vehOf(w.ride).fly)w.jz=VFLYZ[w.ride]||60}}}
   const f=fidNow();if(!w.map||(w.map!==S.me&&w.map!==f)){w.map=S.me;w.zone=''}if(w.zone==='trip'&&!tripDest(w.map))w.zone='';return w}
 /* 카메라: 캐릭터가 화면 가운데 구역(130~230)을 벗어날 때만 따라가요 */
 const camX=o=>{if(S.lay&&S.lay.on&&o===S.me)return S.lay.cam||0;const w=S.walk;if(!w||w.map!==o)return 0;let c=w.cam||0;const sx=w.x-c;if(sx>230)c=w.x-230;else if(sx<130)c=w.x-130;c=Math.max(0,Math.min(WWD-360,c));w.cam=c;return c};
@@ -3414,13 +3928,16 @@ const wEM=(T,k,x,y,sz)=>{const i=T[k],e=i&&TRACKS[k].t[i-1]?TRACKS[k].t[i-1][2]:
 const BROOM='';
 function walkerSVG(o){
   const w=S.walk,T=tiers(S.me);
+  if(w.ride&&(T.car!==w.ride||w.zone==='trip'))w.ride=0;
   const b=pxCharSVG(S.me,{night:isNt(),T,shoes:vis('trip',T.trip).b>=1,pic:picOf(S.me),cid:'wk-pic',frames:CHAR_FR});
-  return`<g id="walker" class="${wCls(w)}" transform="translate(${w.x.toFixed(1)} ${w.y.toFixed(1)})">${wShd(w)}<g class="jmp"${w.jz?` transform="translate(0 ${(-w.jz).toFixed(1)})"`:''}><g class="figw">${b}${headPoops(S.me)}</g><text class="pxt kook" x="0" y="-98" text-anchor="middle">꾹!</text></g><g class="zzz"><text class="pxt">Z</text><text class="pxt">z</text><text class="pxt">z</text></g>${o!==S.me?`<text class="pxt vnm2" x="0" y="16" text-anchor="middle">${esc(mname(S.me).slice(0,6))}</text>`:''}</g>`;
+  const fig=w.ride?vehRideSVG(w.ride,b,w.face||1,isNt(),'rdcM',headPoops(S.me)):b+headPoops(S.me);
+  return`<g id="walker" class="${wCls(w)}" transform="translate(${w.x.toFixed(1)} ${w.y.toFixed(1)})">${wShd(w)}<g class="jmp"${w.jz?` transform="translate(0 ${(-w.jz).toFixed(1)})"`:''}><g class="figw">${fig}</g><text class="pxt kook" x="0" y="-98" text-anchor="middle">꾹!</text></g><g class="zzz"><text class="pxt">Z</text><text class="pxt">z</text><text class="pxt">z</text></g>${o!==S.me?`<text class="pxt vnm2" x="0" y="16" text-anchor="middle">${esc(mname(S.me).slice(0,6))}</text>`:''}</g>`;
 }
 /* ---------- 점프: 위로 뛰었다가 중력으로 내려와요. 그림자는 땅에 남아 작아져요 ---------- */
 const JUMP_V=440,GRAV=980;
-const wCls=(w,base)=>{const n=performance.now();return`${base||'wk'}${w.mv&&!w.air?' walk':''}${w.act?' '+w.act:''}${w.act==='lie'?((w.face||1)<0?' ll':' lr'):''}${w.pu_t&&n-w.pu_t<280?' punch'+((w.pdir||1)<0?' pl':' pr'):''}${w.hu_t&&n-w.hu_t<480?' hurt':''}${w.air?' air':''}${w.land&&performance.now()-w.land<220?' land':''}${w.stp_t&&performance.now()-w.stp_t<420?' stomped':''}`};
-const wShd=w=>{const q=Math.max(.45,1-(w.jz||0)/110);return`<ellipse class="wshd" cx="0" cy="1.2" rx="${(15*q).toFixed(2)}" ry="${(3.8*q).toFixed(2)}" opacity="${(.5+.5*q).toFixed(2)}"/><g class="dust"><ellipse cx="-11" cy="-1" rx="5" ry="2.6"/><ellipse cx="11" cy="-1" rx="5" ry="2.6"/><ellipse cx="0" cy="1" rx="4" ry="2"/></g>`};
+const wCls=(w,base)=>{const n=performance.now();return`${base||'wk'}${w.ride?' ride'+(vehOf(w.ride).fly?' rfly':''):''}${w.mv&&(!w.air||w.ride)?' walk':''}${w.act?' '+w.act:''}${w.act==='lie'?((w.face||1)<0?' ll':' lr'):''}${w.pu_t&&n-w.pu_t<280?' punch'+((w.pdir||1)<0?' pl':' pr'):''}${w.hu_t&&n-w.hu_t<480?' hurt':''}${w.air?' air':''}${w.land&&performance.now()-w.land<220?' land':''}${w.stp_t&&performance.now()-w.stp_t<420?' stomped':''}`};
+const wShR=w=>w.ride?Math.min(84,(VSZ[w.ride]||[30])[0]*.92):15;
+const wShd=w=>{const q=Math.max(.45,1-(w.jz||0)/(w.ride&&vehOf(w.ride).fly?220:110)),R=wShR(w);return`<ellipse class="wshd" cx="0" cy="1.2" rx="${(R*q).toFixed(2)}" ry="${(3.8*q*(w.ride?1.3:1)).toFixed(2)}" opacity="${(.5+.5*q).toFixed(2)}"/><g class="dust"><ellipse cx="-11" cy="-1" rx="5" ry="2.6"/><ellipse cx="11" cy="-1" rx="5" ry="2.6"/><ellipse cx="0" cy="1" rx="4" ry="2"/></g>`};
 function wJump(){const w=walkInit();if((w.act&&!POSE.has(w.act))||w.air||S.tab!=='home'||!document.getElementById('walker'))return;if(POSE.has(w.act)){w.act='';actsSync()}sfx('jump');w.bz=w.jz||0;w.air=true;w.jv=JUMP_V;w.jz=(w.jz||0)+.01;w.base='';w.jat=Date.now();posSend(1);wStart()}
 /* 점프 몸 상태 한 칸 진행: 땅에 닿으면 착지 표시 */
 function jStep(j,dt,now){if(!j.air)return false;j.jv-=GRAV*dt;j.jz=Math.max(0,(j.jz||0)+j.jv*dt);if(j.jz<=0&&j.jv<0){j.air=false;j.jz=0;j.jv=0;j.land=now}return true}
@@ -3429,26 +3946,28 @@ const POS_STALE=150e3,POS_EVERY=600,POS_BEAT=45e3;
 /* 친구가 지금 있는 곳: 앱을 켜 두면 실시간, 꺼져 있으면 자기 집(마지막 자리) */
 function fPres(){
   const f=fidNow();if(!f)return null;const p=(S.pos||{})[f],fresh=p&&!p.off&&Date.now()-(+p.at||0)<POS_STALE;
-  if(fresh&&(p.map===f||(p.map===S.me&&allowOf(S.me).visit)))return{id:f,map:p.map,x:Math.min(WWD-10,Math.max(10,+p.x||180)),y:wcl(p.y),z:Math.max(0,Math.min(200,+p.z||0)),zn:p.zn==='trip'?'trip':'',act:['squat','sweep','shake','sit','lie'].includes(p.act)?p.act:'',jp:+p.jp||0,stp:+p.stp||0,pu:+p.pu||0,pd:+p.pd<0?-1:1,pt:p.pt||'',pf:+p.pf<0?-1:1,live:true};
+  if(fresh&&(p.map===f||(p.map===S.me&&allowOf(S.me).visit)))return{id:f,map:p.map,x:Math.min(WWD-10,Math.max(10,+p.x||180)),y:wcl(p.y),z:Math.max(0,Math.min(200,+p.z||0)),zn:p.zn==='trip'?'trip':'',act:['squat','sweep','shake','sit','lie'].includes(p.act)?p.act:'',jp:+p.jp||0,stp:+p.stp||0,pu:+p.pu||0,pd:+p.pd<0?-1:1,pt:p.pt||'',pf:+p.pf<0?-1:1,rd:VSZ[+p.rd]?+p.rd:0,vk:String(p.vk||''),vt:+p.vt||0,live:true};
   const home=p&&p.map===f;return{id:f,map:f,zn:'',x:home?Math.min(WWD-10,Math.max(10,+p.x||180)):180,y:home?wcl(p.y):WFY,act:'',live:false};
 }
-const presKey=()=>{const p=fPres();return p?p.map+'|'+p.live+'|'+(p.zn||''):''};
+const presKey=()=>{const p=fPres();return p?p.map+'|'+p.live+'|'+(p.zn||'')+'|'+(p.rd||0):''};
 function presCheck(){const k=presKey();if(k!==S.presK){const p=fPres(),w=S.walk,here=!!(p&&p.live&&w&&p.map===w.map&&(p.zn||'')===(w.zone||''));if(S.presK!=null&&here&&!S.presHere)sfx('bell');S.presHere=here;S.presK=k;if(S.tab==='home'||S.tab==='friend'){RC={};schedule()}}}
 /* 화면에 그려지는 친구(받은 위치를 향해 부드럽게 걸어가요) */
 const FW={map:'',f:'',x:0,y:0,tx:0,ty:0,mv:false,act:''};
 function fwalkerSVG(o,pose,zone){
   const fp=fPres();if(!fp||fp.map!==o||(fp.zn||'')!==(zone||'')){if(FW.map===o)FW.map='';return''}
   const f=fp.id;if(FW.map!==o||FW.f!==f||Math.hypot(fp.x-FW.x,fp.y-FW.y)>260){FW.x=fp.x;FW.y=fp.y}
-  Object.assign(FW,{map:o,f,tx:fp.x,ty:fp.y,tz:fp.z||0,act:fp.act});if(!FW.air&&FW.jz==null)FW.jz=fp.z||0;
+  Object.assign(FW,{map:o,f,tx:fp.x,ty:fp.y,tz:fp.z||0,act:fp.act,ride:fp.live?fp.rd||0:0});if(FW.face==null)FW.face=fp.pf||1;if(!FW.air&&FW.jz==null)FW.jz=fp.z||0;
   const T=tiers(f),home=o===f,pf=pose==='stand'?'st':pose;
   const b=pxCharSVG(f,{night:isNt(),T,shoes:vis('trip',T.trip).b>=1,pic:picOf(f),cid:'fw-pic',frames:home&&!fp.live?[pf,'hu']:CHAR_FR});
   const lb=home?(fp.live?`<text class="pxt vnm2 live" x="0" y="16" text-anchor="middle">● 접속 중</text>`:''):`<text class="pxt vnm2" x="0" y="16" text-anchor="middle">${esc(mname(f).slice(0,6))}</text>`;
-  return`<g id="fwalker" class="${wCls(FW,'wk fw')}" transform="translate(${FW.x.toFixed(1)} ${FW.y.toFixed(1)})">${wShd(FW)}<g class="jmp"${FW.jz?` transform="translate(0 ${(-FW.jz).toFixed(1)})"`:''}><g class="figw">${b}${headPoops(f)}</g><text class="pxt kook" x="0" y="-98" text-anchor="middle">꾹!</text></g><g class="zzz"><text class="pxt">Z</text><text class="pxt">z</text><text class="pxt">z</text></g>${lb}</g>`;
+  const fig=FW.ride?vehRideSVG(FW.ride,b,FW.face||1,isNt(),'rdcF',headPoops(f)):b+headPoops(f);
+  return`<g id="fwalker" class="${wCls(FW,'wk fw')}" transform="translate(${FW.x.toFixed(1)} ${FW.y.toFixed(1)})">${wShd(FW)}<g class="jmp"${FW.jz?` transform="translate(0 ${(-FW.jz).toFixed(1)})"`:''}><g class="figw">${fig}</g><text class="pxt kook" x="0" y="-98" text-anchor="middle">꾹!</text></g><g class="zzz"><text class="pxt">Z</text><text class="pxt">z</text><text class="pxt">z</text></g>${lb}</g>`;
 }
 /* 머리 위 말풍선은 맨 위 층에 따로(풍선·다른 사람에 가리지 않게), 위치는 캐릭터를 따라가요 */
 const bTf=(x,y,dz)=>`translate(${x.toFixed(1)} ${(y-(dz||0)).toFixed(1)}) scale(${wsc(y).toFixed(3)})`;
 function wBubLayer(o){let h='';if(S.walk&&S.walk.map===o&&o===S.me)h+=`<g id="wbM" transform="${bTf(S.walk.x,S.walk.y)}">${wBub(stTxt(S.me))}</g>`;if(FW.map===o&&FW.f===o)h+=`<g id="wbF" transform="${bTf(FW.x,FW.y)}">${wBub(stTxt(o))}</g>`;return h}
-function fwSync(){const fp=fPres();if(!fp||fp.map!==FW.map||FW.f!==fp.id||(fp.zn||'')!==((S.walk&&S.walk.zone)||''))return;FW.tx=fp.x;FW.ty=fp.y;FW.tz=fp.z||0;FW.act=fp.act;FW.face=fp.pf||1;
+function fwSync(){const fp=fPres();if(fp&&fp.live){if(FW.vt0==null)FW.vt0=fp.vt||0;else if(fp.vt&&fp.vt!==FW.vt0){FW.vt0=fp.vt;if(Date.now()-fp.vt<4000)setTimeout(()=>vehRemote(fp),30)}}
+  if(!fp||fp.map!==FW.map||FW.f!==fp.id||(fp.zn||'')!==((S.walk&&S.walk.zone)||''))return;FW.tx=fp.x;FW.ty=fp.y;FW.tz=fp.z||0;FW.act=fp.act;FW.face=fp.pf||1;if((FW.ride||0)!==(fp.rd||0)){FW.ride=fp.rd||0;RC={};schedule()}
   /* 친구가 주먹을 휘둘렀어요(나를 맞혔으면 내가 밀려나요) */
   if(FW.pu0==null)FW.pu0=fp.pu||0;else if(fp.pu&&fp.pu!==FW.pu0){FW.pu0=fp.pu;if(Date.now()-fp.pu<3000){FW.pu_t=performance.now();FW.pdir=fp.pd||1;if(fp.pt===S.me)beHit(fp.pd||1);else sfx('punch')}}if(fp.jp&&fp.jp!==FW.jp0){FW.jp0=fp.jp;if(Date.now()-fp.jp<2500&&!FW.air){FW.air=true;FW.jv=JUMP_V;FW.jz=(FW.jz||0)+.01}}
   /* 친구가 내 머리를 밟았어요 */
@@ -3462,7 +3981,7 @@ function posSend(force,off){
   if(!S.db||!S.me||!S.canWrite)return;const now=Date.now();
   if(!force&&now-posT<POS_EVERY){if(!posTm)posTm=setTimeout(()=>{posTm=0;posSend(1)},POS_EVERY-(now-posT));return}
   if(posTm){clearTimeout(posTm);posTm=0}
-  const w=walkInit(),b={map:w.map,x:Math.round(w.x),y:Math.round(w.y),z:Math.round(w.air?(w.bz||0):(w.jz||0)),zn:w.zone||'',mv:!!w.mv,act:w.act||'',jp:w.jat||0,stp:w.stomp||0,pu:w.pu||0,pd:w.pdir||1,pt:w.pt||'',pf:w.face||1,at:now,off:!!off},k=[b.map,b.zn,b.x,b.y,b.z,b.mv,b.act,b.jp,b.stp,b.pu,b.pf,b.off].join();
+  const w=walkInit(),b={map:w.map,x:Math.round(w.x),y:Math.round(w.y),z:Math.round(w.air?(w.bz||0):(w.jz||0)),zn:w.zone||'',mv:!!w.mv,act:w.act||'',jp:w.jat||0,stp:w.stomp||0,pu:w.pu||0,pd:w.pdir||1,pt:w.pt||'',pf:w.face||1,rd:w.ride||0,vk:w.vk||'',vt:w.vt||0,at:now,off:!!off},k=[b.map,b.zn,b.x,b.y,b.z,b.mv,b.act,b.jp,b.stp,b.pu,b.pf,b.off,b.rd,b.vt].join();
   if(!force&&k===posK)return;posK=k;posT=now;
   try{Promise.resolve(S.db.doc('pos/'+S.me).set(b)).catch(()=>{})}catch(e){}
 }
@@ -3478,7 +3997,7 @@ const HEADH=78;
 function wObsOf(o){return memo('wob'+o,()=>{const T=tiers(o),L=[],has=k=>T[k]&&TRACKS[k]&&TRACKS[k].t[T[k]-1],VF=vis('fam',T.fam),fam=VF.b||0,VH=vis('home',T.home),VC=vis('car',T.car),VM=vis('money',T.money),car=VC.b,mon=VM.b,
     at=(k,rx,ry,h)=>{const p=LP(o,k);L.push({x:p[0],y:p[1],rx,ry,h,k})};
   /* 뒤쪽 물건도 앞마당으로 옮기면 부딪혀요(차 지붕엔 올라갈 수 있어요) */
-  if(VH.b||VH.e)at('home',44,12,999);if(mon||VM.e)at('money',mon>=6?26:14,mon>=6?10:6,mon>=6?999:20);if((car&&car<6)||VC.e)at('car',42,10,40);
+  if(VH.b||VH.e)at('home',44,12,999);if(mon||VM.e)at('money',mon>=6?26:14,mon>=6?10:6,mon>=6?999:20);if(car&&!vehOf(car).fly&&!vehRiding(o)){const z=VSZ[car]||[50,20];at('car',Math.round(z[0]*.92),Math.min(12,Math.round(z[1]*.45)),Math.round(z[1]*1.7))}
   if(fam>=1)at('fam1',10,5,22);if(fam>=2)at('fam2',10,5,22);if(fam>=3)at('fam3',14,6,26);if(prof(o).L>=6)at('bed',28,5,6);
   at('name',6,3,999);if(o!==S.me||fidNow())at('arw',6,3,999);
   if(fam>=4)at('partner',26,12,HEADH);if(fam>=6)at('kid',16,9,56);if(VF.e)at('famE',18,9,20);
@@ -3538,7 +4057,7 @@ addEventListener('blur',()=>{for(const k in KEY)delete KEY[k];JOY.on=false;JOY.d
 let wRaf=0,wLast=0;
 function wStart(){if(!wRaf){wLast=0;wRaf=requestAnimationFrame(wTick)}}
 function wTick(ts){
-  wRaf=0;if(S.tab!=='home'||!document.getElementById('walker')){S.walk&&(S.walk.mv=false);return}
+  wRaf=0;if(S.tab!=='home'||!document.getElementById('walker')){S.walk&&(S.walk.mv=false);engSet(false,1);return}
   const w=walkInit(),dt=wLast?Math.min(.05,(ts-wLast)/1000):0;wLast=ts;
   let dx=JOY.dx+((KEY.ArrowRight?1:0)-(KEY.ArrowLeft?1:0)),dy=JOY.dy+((KEY.ArrowDown?1:0)-(KEY.ArrowUp?1:0));
   if(dx||dy)w.tg=null;
@@ -3554,19 +4073,22 @@ function wTick(ts){
   if(FW.air){FW.jv-=GRAV*gm*dt;FW.jz=(FW.jz||0)+FW.jv*dt;if(FW.jv<0&&FW.jz<=(FW.tz||0)){FW.jz=FW.tz||0;FW.air=false;FW.jv=0;FW.land=ts}fj=true}
   else if(Math.abs((FW.jz||0)-(FW.tz||0))>.5){FW.jz=(FW.jz||0)+((FW.tz||0)-(FW.jz||0))*Math.min(1,dt*10);fj=true}
   /* 나: 점프 → 내려오다 발밑에 올라설 곳(친구 머리·가족·물건)이 있으면 그 위에 서요 */
-  const ob0=wObs(w.map);let jumping=false;
-  if(w.air){const pz=w.jz||0;w.jv-=GRAV*gm*dt;let nz=pz+w.jv*dt;
+  const ob0=wObs(w.map);let jumping=false;const fly=!!(w.ride&&vehOf(w.ride).fly),FZ=fly?(VFLYZ[w.ride]||60):0;
+  if(fly&&!w.air){const d=FZ-(w.jz||0);if(Math.abs(d)>.4){w.jz=(w.jz||0)+d*Math.min(1,dt*2.6);jumping=true}else w.jz=FZ}
+  else if(w.air&&fly){w.jv-=GRAV*gm*dt;let nz=(w.jz||0)+w.jv*dt;if(w.jv<0&&nz<=FZ){nz=FZ;w.air=false;w.jv=0}w.jz=nz;jumping=true}
+  else if(w.air){const pz=w.jz||0;w.jv-=GRAV*gm*dt;let nz=pz+w.jv*dt;
     if(w.jv<0){let top=0,base=null;for(const q of ob0){if(q.h>=999||q.h>pz+.5||!onTop(w,q))continue;if(q.h>top){top=q.h;base=q}}
       if(nz<=top){nz=top;w.air=false;w.jv=0;w.land=ts;w.base=base?base.k:'';if(base&&base.k==='fw'){w.stomp=Date.now();FW.stp_t=performance.now();sfx('stomp')}else sfx('land');posSend(1)}}
     w.jz=Math.max(0,nz);jumping=true}
   else if((w.jz||0)>0){const q=ob0.find(q=>q.k===w.base)||ob0.find(q=>q.h<999&&Math.abs(q.h-w.jz)<3&&onTop(w,q));
     if(q&&onTop(w,q,1.18)){if(q.k==='fw'){w.x=Math.min(WWD-8,Math.max(8,w.x+FW.x-FW.px));w.y=wcl(w.y+FW.y-FW.py)}w.jz=q.h;w.base=q.k}
     else{w.bz=w.jz;w.air=true;w.jv=0;w.base='';jumping=true}}
-  if(m>.15&&!w.act&&dt){const ob=ob0.filter(q=>(w.jz||0)<q.h-3);let nx=w.x+dx*WSPD*dt,ny=wcl(w.y+dy*WSPD*.72*dt);
+  if(m>.15&&!w.act&&dt){const ob=fly?[]:ob0.filter(q=>(w.jz||0)<q.h-3),SP=WSPD*(w.ride?vehMul(w.ride):1);let nx=w.x+dx*SP*dt,ny=wcl(w.y+dy*SP*.72*dt);
     if(wHit(nx,ny,ob,w.x,w.y)){if(!wHit(nx,w.y,ob,w.x,w.y))ny=w.y;else if(!wHit(w.x,ny,ob,w.x,w.y))nx=w.x;else{nx=w.x;ny=w.y}}
     const md=Math.hypot(nx-w.x,ny-w.y);moving=md>.01;w.x=nx;w.y=ny;
     /* 자박자박: 땅(또는 물건 위)을 걸을 때 일정 거리마다 발소리 */
-    if(moving&&!w.air){w.sd=(w.sd||0)+md;if(w.sd>=34){w.sd=0;sfx('step',{s:stepSurf(w)})}}
+    if(moving&&w.ride){w.ex=(w.ex||0)+md;if(w.ex>=(fly?46:38)){w.ex=0;vehTrail(w)}}
+    else if(moving&&!w.air){w.sd=(w.sd||0)+md;if(w.sd>=34){w.sd=0;sfx('step',{s:stepSurf(w)})}}
     if(w.tg){w.stk=moving?0:(w.stk||0)+dt;if(w.stk>.35){const tg=w.tg;w.tg=null;w.stk=0;wBlocked(tg)}}
     if(w.zone==='trip')w.x=Math.min(WWD-8,Math.max(8,w.x));
     else{if(w.x>WWD-8){const f=fidNow();if(w.map===S.me&&f){wGo(f,24);return}w.x=WWD-8}
@@ -3574,23 +4096,26 @@ function wTick(ts){
     if(moving&&tripCheck(w))return}
   /* 맞아서 밀려나는 중 */
   if(w.kb&&dt){kbStep(w,dt,ob0.filter(q=>(w.jz||0)<q.h-3));if(!w.kb)posSend(1)}
-  const was=w.mv;w.mv=moving;
+  const was=w.mv;w.mv=moving;if(w.ride)engSet(moving);
   wPaint();
   if(moving)posSend(0);else if(was)posSend(1);
   const landing=(w.land&&ts-w.land<240)||(FW.land&&ts-FW.land<240)||(w.stp_t&&ts-w.stp_t<460)||(FW.stp_t&&ts-FW.stp_t<460)||(w.pu_t&&ts-w.pu_t<320)||(w.hu_t&&ts-w.hu_t<520)||(FW.pu_t&&ts-FW.pu_t<320)||(FW.hu_t&&ts-FW.hu_t<520)||!!w.kb;
   if(moving||w.tg||JOY.on||Object.keys(KEY).length||fm||jumping||fj||landing)wRaf=requestAnimationFrame(wTick);
 }
 /* 점프 높이만큼 몸을 띄우고 그림자는 작게 */
-function jPaint(el,j,sc){const b=el.querySelector('.jmp');if(b)b.setAttribute('transform',`translate(0 ${(-(j.jz||0)/sc).toFixed(1)})`);const s=el.querySelector('.wshd');if(s){const q=Math.max(.45,1-(j.jz||0)/110);s.setAttribute('rx',(15*q).toFixed(2));s.setAttribute('ry',(3.8*q).toFixed(2));s.setAttribute('opacity',(.5+.5*q).toFixed(2))}}
+function jPaint(el,j,sc){const b=el.querySelector('.jmp');if(b)b.setAttribute('transform',`translate(0 ${(-(j.jz||0)/sc).toFixed(1)})`);const s=el.querySelector('.wshd');if(s){const q=Math.max(.45,1-(j.jz||0)/(j.ride&&vehOf(j.ride).fly?220:110)),R=wShR(j);s.setAttribute('rx',(R*q).toFixed(2));s.setAttribute('ry',(3.8*q*(j.ride?1.3:1)).toFixed(2));s.setAttribute('opacity',(.5+.5*q).toFixed(2))}}
+/* 타고 있을 때 바라보는 쪽: 차는 좌우로 뒤집고, 앉은 자리도 따라 옮겨요 */
+function rideFace(el,j){if(!j.ride)return;const f=j.face||1;if(el._rf===f+':'+j.ride)return;el._rf=f+':'+j.ride;const q=VSEAT[j.ride]||[0],t=el.querySelector('.rdt');
+  for(const v of el.querySelectorAll('.rdv,.rdb'))v.setAttribute('transform',`scale(${f} 1)`);if(t){const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(t.getAttribute('transform')||'');if(m)t.setAttribute('transform',`translate(${f*2*q[0]} ${m[2]})`)}}
 /* 겹친 순서: 앞(아래쪽)에 선 사람이 뒤에 선 사람을 가려요 */
 function wZ(){const L=document.getElementById('wz');if(!L)return;const ch=Array.from(L.children),z=n=>n.id==='walker'?S.walk.y+(S.walk.jz||0)*2:n.id==='fwalker'?FW.y+(FW.jz||0)*2:+n.getAttribute('data-z')||0;
   for(let i=1;i<ch.length;i++)if(z(ch[i-1])>z(ch[i])){ch.sort((a,b)=>z(a)-z(b));for(const n of ch)L.appendChild(n);return}}
 function wPaint(){
   const w=S.walk,el=document.getElementById('walker'),sv=document.getElementById('wsvg');if(!el||!sv)return;
   const sc=wsc(w.y);el.setAttribute('transform',`translate(${w.x.toFixed(1)} ${w.y.toFixed(1)}) scale(${sc.toFixed(3)})`);
-  el.setAttribute('class',wCls(w));jPaint(el,w,sc);
+  el.setAttribute('class',wCls(w));jPaint(el,w,sc);rideFace(el,w);
   const bm=document.getElementById('wbM');if(bm)bm.setAttribute('transform',bTf(w.x,w.y,w.jz));const bf=document.getElementById('wbF');if(bf)bf.setAttribute('transform',bTf(FW.x,FW.y,FW.jz));
-  const fe=document.getElementById('fwalker');if(fe){const fs=wsc(FW.y);fe.setAttribute('transform',`translate(${FW.x.toFixed(1)} ${FW.y.toFixed(1)}) scale(${fs.toFixed(3)})`);fe.setAttribute('class',wCls(FW,'wk fw'));jPaint(fe,FW,fs)}
+  const fe=document.getElementById('fwalker');if(fe){const fs=wsc(FW.y);fe.setAttribute('transform',`translate(${FW.x.toFixed(1)} ${FW.y.toFixed(1)}) scale(${fs.toFixed(3)})`);fe.setAttribute('class',wCls(FW,'wk fw'));jPaint(fe,FW,fs);rideFace(fe,FW)}
   const cx=camX(w.map);sv.setAttribute('viewBox',`${cx.toFixed(1)} -120 360 640`);
   for(const p of sv.querySelectorAll('.plx'))p.setAttribute('transform',`translate(${(cx*(+p.dataset.p||0)).toFixed(1)} 0)`);
   wZ();wActs();
@@ -3628,6 +4153,8 @@ function wActHTML(){
   if(hp)h+=B('wShake','🫨','머리 털기',`머리 위 똥 ${hp}개`,'hot');
   if(fOn&&allowOf(FW.f).poop)h+=B('wPoop','💩','머리에 똥',qs,n?'':'off');
   if(w.zone==='trip'){const d=tripDest(w.map);h+=B('tripGo','🌀','마당으로',d?d.nm:'');return h}
+  if(w.ride){h='';const V=vehOf(w.ride);h+=B('veh','🚗',fitTxt(vehName(S.me,w.ride),60,11),`${V.fly?'비행':'운전'} 중`);if(w.map!==S.me)h+=B('wHome','🏠','집으로');return h}
+  if(w.map===S.me){const ci=tiers(S.me).car;if(ci&&!vehOf(ci).fly){const p=LP(S.me,'car'),z=VSZ[ci]||[50];if(Math.abs(p[0]-w.x)<z[0]+40&&Math.abs(wcl(p[1])-w.y)<46)h+=B('vRide','🚗','타기',fitTxt(vehName(S.me,ci),60,10),'hot')}else if(ci)h+=B('vRide',ci===40?'🎈':ci===29?'🚀':'✈️','타기',fitTxt(vehName(S.me,ci),60,10))}
   if(w.map===S.me&&canAct())h+=B('layEdit','🛠','꾸미기','위치 옮기기');
   if(w.map===S.me){const P=poopsOf(S.me).filter(v=>v.on!=='head').map(v=>({v,p:poopXY(v)})).map(x=>({...x,d:Math.hypot(x.p.x-w.x,x.p.y-w.y)})).sort((a,b)=>a.d-b.d)[0];
     if(P&&P.d<34)h+=B('wClean','🧹','치우기','','hot',P.v.id);
@@ -3872,7 +4399,7 @@ function tripSVG(o,opt){const d=tripDest(o),W=skyNow(),k=d.k,sp=k==='space',nt=!
   return`<svg class="scn pxs trip tr-${k}" viewBox="${cx.toFixed(1)} -120 360 640" id="wsvg" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${esc(d.nm)} 여행지">${g}</svg>`}
 
 /* ---------- 오가기 ---------- */
-function tripEnter(){const w=walkInit(),d=tripDest(w.map);if(!d||w.zone==='trip')return;sfx('portal');sceneSwap();Object.assign(w,{zone:'trip',x:TPX+64,y:TPY+2,tg:null,mv:false,cam:0,jz:0,air:false,base:'',jv:0});FW.map='';posSend(1);RC={};schedule();setTimeout(wStart,80);toast(`${d.nm} 도착!`)}
+function tripEnter(){const w=walkInit(),d=tripDest(w.map);if(!d||w.zone==='trip')return;if(w.ride){vehExit(1,1);toast('차는 마당에 두고 포탈로 들어가요.')}sfx('portal');sceneSwap();Object.assign(w,{zone:'trip',x:TPX+64,y:TPY+2,tg:null,mv:false,cam:0,jz:0,air:false,base:'',jv:0});FW.map='';posSend(1);RC={};schedule();setTimeout(wStart,80);toast(`${d.nm} 도착!`)}
 function tripLeave(){const w=walkInit();if(w.zone!=='trip')return;sfx('portalOut');sceneSwap();const pp=porXY(w.map);Object.assign(w,{zone:'',x:Math.max(12,pp[0]-46),y:wcl(pp[1]-4),tg:null,mv:false,jz:0,air:false,base:'',jv:0});FW.map='';posSend(1);RC={};schedule();setTimeout(wStart,80);toast('마당으로 돌아왔어요.')}
 function tripGo(){const w=walkInit(),back=w.zone==='trip',pp=porXY(w.map),px=back?TPX:pp[0],py=back?TPY:pp[1];if(!back&&!tripDest(w.map))return;
   if(Math.hypot(px-w.x,py-w.y)<56)return back?tripLeave():tripEnter();w.stk=0;w.tg={x:px,y:py,then:back?'tripBack':'trip'};wStart()}
@@ -3891,11 +4418,11 @@ function fxThud(x,y){fxAdd(`<g class="fxthud"><path d="M-8 0h-6M8 0h6M-6 -6l-4 -
 function fxDust(w,n){const y=w.y-(w.jz||0);fxAdd(`<g class="fxdust">${[-14,-4,6,15].slice(0,n||4).map((a,i)=>`<rect x="${a-3}" y="-5" width="6" height="5" rx="2" style="--dx:${a*.9}px;animation-delay:${i*30}ms"/>`).join('')}</g>`,w.x,y,600)}
 function fxWhoosh(x,y,d){fxAdd(`<g class="fxwh" transform="scale(${d} 1)"><path d="M0 -6h14M2 0h18M0 6h12"/></g>`,x,y,260)}
 /* 앉기·눕기: 한 번 더 누르거나 움직이면 일어나요 */
-function wPose(p){const w=walkInit();if(S.tab!=='home'||w.air||['squat','sweep','shake'].includes(w.act))return;
+function wPose(p){const w=walkInit();if(S.tab!=='home'||w.air||w.ride||['squat','sweep','shake'].includes(w.act))return;
   if(w.act===p){w.act='';sfx('getup')}else{w.act=p;w.mv=false;w.tg=null;sfx(p);fxDust(w,p==='lie'?4:3);w.pose_t=performance.now()}
   wPaint();posSend(1);wStart();wActs(1)}
 /* 바라보는 쪽(마지막으로 움직인 쪽)으로 주먹 */
-function wPunch(){const w=walkInit(),now=performance.now();if(S.tab!=='home'||now-(w.pu_t||0)<320||['squat','sweep','shake'].includes(w.act))return;
+function wPunch(){const w=walkInit(),now=performance.now();if(S.tab!=='home'||w.ride||now-(w.pu_t||0)<320||['squat','sweep','shake'].includes(w.act))return;
   if(POSE.has(w.act)){w.act=''}const f=w.face||1,z=w.jz||0;w.pu_t=now;w.pdir=f;w.pu=Date.now();w.pt='';
   let hit='';
   if(FW.map===w.map&&FW.f&&document.getElementById('fwalker')){const dx=(FW.x-w.x)*f,dy=Math.abs(FW.y-w.y),dz=Math.abs((FW.jz||0)-z);if(dx>2&&dx<54&&dy<22&&dz<46)hit='fw'}
@@ -3903,7 +4430,7 @@ function wPunch(){const w=walkInit(),now=performance.now();if(S.tab!=='home'||no
   let ob=null;if(!hit){const px=w.x+f*30;ob=wObs(w.map).filter(q=>q.k!=='fw').find(q=>eD(px,w.y,{x:q.x,y:q.y,rx:q.rx+6,ry:q.ry+10})<1&&z<q.h)}
   if(hit==='fw'){w.pt=FW.f;FW.hu_t=now;FW.x=Math.min(WWD-8,Math.max(8,FW.x+f*22));if(!FW.air){FW.air=true;FW.jv=170;FW.jz=(FW.jz||0)+.01}sfx('hit');fxHit(w.x+f*34,w.y-46-z,1)}
   else if(hit==='pet'){sfx('hit');setTimeout(()=>sfx('squeak'),90);fxHit(PET.x,PET.y-18);PET.tx=Math.min(WWD-30,Math.max(30,PET.x+f*70));PET.ty=PET.y;PET.mode='walk';PET.dir=f;PET.say='아야! 왜 때려!';PET.sayT=now+1600;PET.lastSay=now;const b=document.getElementById('wpb');if(b)b.innerHTML=petBubble();petStart()}
-  else if(ob){sfx('thud');fxThud(w.x+f*30,w.y-30-z);const el=document.querySelector(`.lyi[data-lk="${ob.k}"]`);if(el){el.classList.remove('lyhit');void el.getBBox;el.classList.add('lyhit');setTimeout(()=>el.classList.remove('lyhit'),420)}}
+  else if(ob){sfx('thud');fxThud(w.x+f*30,w.y-30-z);if(ob.k==='car')setTimeout(()=>vehAlarm(w.map),180);const el=document.querySelector(`.lyi[data-lk="${ob.k}"]`);if(el){el.classList.remove('lyhit');void el.getBBox;el.classList.add('lyhit');setTimeout(()=>el.classList.remove('lyhit'),420)}}
   else{sfx('punch');fxWhoosh(w.x+f*26,w.y-46-z,f)}
   wPaint();posSend(1);wStart();wActs(1)}
 /* 친구 주먹에 맞았을 때: 뒤로 밀리고, 아파하고, 별이 튀어요 */
@@ -3915,7 +4442,7 @@ function beHit(d){const w=walkInit(),now=performance.now();if(POSE.has(w.act))w.
 function kbStep(w,dt,ob){if(!w.kb)return false;const sp=130*Math.min(dt,.034),mv=Math.min(sp,w.kb.left);w.kb.left-=mv;const nx=Math.min(WWD-8,Math.max(8,w.x+w.kb.d*mv));if(!wHit(nx,w.y,ob,w.x,w.y))w.x=nx;else w.kb.left=0;if(w.kb.left<=.1)w.kb=null;return true}
 /* 아래 버튼 상태(앉음·누움 켜짐 표시) */
 function actsSync(){const w=S.walk;for(const b of document.querySelectorAll('.abtn[data-pose]'))b.classList.toggle('on',!!(w&&w.act===b.dataset.pose))}
-function actsHTML(){const w=S.walk||{};return`<div class="acts" role="group" aria-label="행동"><button type="button" class="abtn${w.act==='sit'?' on':''}" data-act="wSit" data-pose="sit" aria-label="앉기"><span>🪑</span>앉기</button><button type="button" class="abtn${w.act==='lie'?' on':''}" data-act="wLie" data-pose="lie" aria-label="눕기"><span>🛌</span>눕기</button><button type="button" class="abtn pu" data-act="wPunch" aria-label="주먹질"><span>👊</span>주먹</button></div>`}
+function actsHTML(){const w=S.walk||{};if(w.ride)return rideActsHTML();return`<div class="acts" role="group" aria-label="행동"><button type="button" class="abtn${w.act==='sit'?' on':''}" data-act="wSit" data-pose="sit" aria-label="앉기"><span>🪑</span>앉기</button><button type="button" class="abtn${w.act==='lie'?' on':''}" data-act="wLie" data-pose="lie" aria-label="눕기"><span>🛌</span>눕기</button><button type="button" class="abtn pu" data-act="wPunch" aria-label="주먹질"><span>👊</span>주먹</button></div>`}
 /* 주먹은 누르는 순간 바로(점프처럼) */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.abtn.pu');if(!b)return;e.preventDefault();b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),140);wPunch()},{passive:false});
 /* 누워 있으면 가끔 코 고는 소리 */
@@ -3928,7 +4455,7 @@ const LAY_Y0=192;
 /* 처음(기본) 자리: 장면에서 원래 그리던 기준점 */
 function ydef(o,k){const T=tiers(o),home=vis('home',T.home).b,mon=vis('money',T.money).b;
   switch(k){case'home':return[{1:46,2:61,3:65,4:55,5:66,6:53}[Math.min(6,home||3)],184];
-    case'money':return mon>=6?[140,184]:[28,242];case'car':return[277,188];case'fam1':return[336,240];case'fam2':return[72,239];case'fam3':return[304,239];case'bed':return[36,256];
+    case'money':return mon>=6?[140,184]:[28,242];case'car':return[570,236];case'fam1':return[336,240];case'fam2':return[72,239];case'fam3':return[304,239];case'bed':return[36,256];
     case'name':return[96,230];case'arw':return o===S.me?[679,236]:[42,236];case'portal':return[PORX,PORY];case'gb':return[GBX,GBY];case'td':return[TDX,TDY];case'rb':return[RBX,RBY];
     default:return WLAY[k]?WLAY[k].slice():[360,340]}}
 const layOn=o=>!!(S.lay&&S.lay.on&&(o==null||o===S.me));
@@ -4164,7 +4691,7 @@ const SFX={
   drop(c,o,t){sT(c,o,t,{f:300,f2:150,dur:.08,vol:.15,a:.002});sN(c,o,t,{dur:.04,type:'lowpass',f:520,vol:.06,a:.001})},
 };
 /* 소리마다 크기 맞춤(오프라인으로 재서 목표 크기에 맞춘 배율) */
-const SFXG={"bubble":0.765,"tick":0.863,"pop":0.837,"ding":1.415,"ding2":1.595,"undo":1.511,"slip":1.434,"paper":3.113,"flip":3.493,"step_grass":3.563,"step_snow":4.775,"step_sand":4.244,"step_stone":1.532,"step_moon":2.362,"step_wood":1.392,"step_leaf":3.048,"jump":1.564,"land":0.843,"stomp":1.224,"stomped":1.207,"strain":1.885,"poop":1.317,"sweep":2.88,"sparkle":2.651,"shake":4.748,"portal":3.324,"portalOut":2.234,"travel":2.52,"bell":1.945,"coin":2.809,"reward":3.526,"levelup":2.707,"buy":2.573,"balloon":1.73,"popb":1.729,"pet":1.488,"squeak":1.9,"stamp":1.223,"nope":2.519,"pick":1.492,"drop":1.267,"poke":1.832,"send":1.455,"shutter":1.949,"sit":1.352,"lie":1.445,"getup":1.95,"snore":1.522,"punch":6.317,"hit":1.202,"oof":1.202,"thud":1.371};
+const SFXG={"bubble":0.765,"tick":0.863,"pop":0.839,"ding":1.415,"ding2":1.568,"undo":1.511,"slip":1.434,"paper":3.113,"flip":3.493,"step_grass":3.563,"step_snow":4.775,"step_sand":4.244,"step_stone":1.532,"step_moon":2.362,"step_wood":1.392,"step_leaf":3.048,"jump":1.564,"land":0.843,"stomp":1.224,"stomped":1.207,"strain":1.885,"poop":1.317,"sweep":2.88,"sparkle":2.651,"shake":4.748,"portal":3.324,"portalOut":2.234,"travel":2.52,"bell":1.945,"coin":2.809,"reward":3.526,"levelup":2.707,"buy":2.573,"balloon":1.73,"popb":1.729,"pet":1.488,"squeak":1.9,"stamp":1.223,"nope":2.519,"pick":1.492,"drop":1.267,"poke":1.832,"send":1.455,"shutter":1.949,"sit":1.352,"lie":1.445,"getup":1.95,"snore":1.522,"punch":6.317,"hit":1.202,"oof":1.202,"thud":1.371,"hn_old":0.852,"hn_beep":0.917,"hn_sport":1.117,"hn_tiny":0.946,"hn_truck":0.865,"hn_lux":0.817,"hn_siren":2.372,"hn_fire":0.852,"hn_bus":0.87,"hn_jet":1.214,"hn_prop":1.174,"hn_train":1.003,"hn_rocket":1.56,"hn_ice":1.633,"hn_classic":1.816,"hn_ev":1.883,"hn_burner":2.324,"v_crank":1.462,"v_rev":1.721,"v_pop":1.574,"v_hiss":0.941,"v_alarm":2.519,"v_meter":1.574,"v_wink":1.399,"v_charge":1.989,"v_chime4":1.72,"v_fanfare":2.773,"v_airbag":0.81,"v_screech":2.522,"v_camp":1.229,"v_busdoor":1.522,"v_water":1.737,"v_whoosh":3.667,"v_boost":2.025,"v_pit":1.313,"v_coins":2.605,"v_steam":2.577,"v_count":1.256,"v_rocket":1.349,"v_bumper":1.214,"v_golf":0.707,"v_jingle":1.732,"v_sizzle":0.928,"v_stop":1.309,"v_wind":3.021,"v_crack":0.627,"v_crowd":1.714,"v_party":0.399,"v_flame":2.523,"v_door":1.272,"v_start":1.398};
 /* 재생: 같은 소리가 겹치면 한 번만(40ms), 화면이 꺼져 있으면 안 내요 */
 const SND_DUCK={reward:1.4,levelup:1.6,portal:1,portalOut:.7,buy:.6,stamp:.6,poop:.7,bell:.8};
 function sfx(name,p){if(!SND.on||document.hidden||!SFX[name])return;const now=performance.now();if(name!=='step'&&now-(SND.last[name]||0)<40)return;SND.last[name]=now;if(SND_DUCK[name]&&typeof bgmDuck==='function')bgmDuck(SND_DUCK[name]);
@@ -4175,7 +4702,7 @@ function stepSurf(w){if((w.jz||0)>1)return'wood';if(w.zone==='trip'){const d=tri
   const s=skyNow().season;return s==='winter'?'snow':s==='autumn'?'leaf':'grass'}
 
 /* 버튼 누를 때: 따로 소리가 있는 동작은 거기서, 나머지는 3가지 중 알맞은 것 */
-const SND_OWN=new Set(['wSit','wLie','wPunch','rbCk','wrapPk','wrapDone','bgmOn','bgmMode','bgmFix','ttlSet','tmGo','tmFinish','nudgeSend','sndOn','sndTry','ck','tdCk','tdMapCk','wJump','petPoke','chatPop','apDay','apAll','wShake','layEdit','laySave','tripGo','stp','gJudge','shBuy','wPoop','qSlip']);
+const SND_OWN=new Set(['vHornTry','vRide','vOut','vHorn','vSp','wSit','wLie','wPunch','rbCk','wrapPk','wrapDone','bgmOn','bgmMode','bgmFix','ttlSet','tmGo','tmFinish','nudgeSend','sndOn','sndTry','ck','tdCk','tdMapCk','wJump','petPoke','chatPop','apDay','apAll','wShake','layEdit','laySave','tripGo','stp','gJudge','shBuy','wPoop','qSlip']);
 const SND_TICK=new Set(['tab','seg','fsub','wkPrev','wkNext','mPrev','mNext','day','pickDay']);
 document.addEventListener('click',e=>{if(!SND.on)return;const el=e.target.closest&&e.target.closest('button,[data-act],[role=button],summary,label.sw,.seg>*');if(!el||el.disabled)return;
   if(e.target.closest('#rwfx'))return;if(S.lay&&S.lay.on&&e.target.closest('#wsvg'))return;
@@ -4202,6 +4729,79 @@ document.addEventListener('submit',e=>{const f=e.target,id=f.id||'';if(!SND.on)r
 function sndWatch(){if(!S.me)return;let nA=0,cA=0;for(const n of Object.values(S.nudges||{}))if(n&&n.to===S.me&&+n.at>nA)nA=+n.at;for(const c of Object.values(S.chats||{}))if(c&&c.to===S.me&&c.from!==S.me&&+c.at>cA)cA=+c.at;
   if(SND.wN==null){SND.wN=nA;SND.wC=cA;return}
   if(nA>SND.wN&&Date.now()-nA<6e4)sfx('poke');else if(cA>SND.wC&&Date.now()-cA<6e4)sfx('balloon');SND.wN=Math.max(SND.wN,nA);SND.wC=Math.max(SND.wC,cA)}
+/* ========== 차 소리: 경적 19가지 · 특수 기능 소리 · 달리는 엔진 ========== */
+Object.assign(SFX,{
+  hn_old(c,o,t){sT(c,o,t,{f:300,f2:270,dur:.3,hold:.16,type:'square',lp:1100,vol:.16,vib:9,vibF:9});sT(c,o,t,{f:318,f2:286,dur:.3,hold:.16,type:'square',lp:1100,vol:.12});sT(c,o,t+.36,{f:280,f2:240,dur:.2,type:'square',lp:900,vol:.1,vib:12,vibF:7})},
+  hn_beep(c,o,t){for(const d of[0,.2]){sT(c,o,t+d,{f:415,dur:.15,hold:.09,type:'square',lp:2200,vol:.13});sT(c,o,t+d,{f:523,dur:.15,hold:.09,type:'square',lp:2200,vol:.13})}},
+  hn_sport(c,o,t){sT(c,o,t,{f:523,f2:560,dur:.38,hold:.26,type:'sawtooth',lp:3200,vol:.12});sT(c,o,t,{f:659,f2:700,dur:.38,hold:.26,type:'sawtooth',lp:3200,vol:.12})},
+  hn_tiny(c,o,t){for(const d of[0,.13]){sT(c,o,t+d,{f:1046,dur:.08,hold:.04,type:'square',lp:4000,vol:.11});sT(c,o,t+d,{f:1318,dur:.08,hold:.04,type:'square',lp:4000,vol:.09})}},
+  hn_truck(c,o,t){sT(c,o,t,{f:196,dur:.65,hold:.48,type:'sawtooth',lp:1400,vol:.18});sT(c,o,t,{f:247,dur:.65,hold:.48,type:'sawtooth',lp:1400,vol:.16});sN(c,o,t,{dur:.6,hold:.4,type:'lowpass',f:500,vol:.05})},
+  hn_lux(c,o,t){for(const[f,d]of[[392,0],[494,.02],[587,.04],[784,.06]])sT(c,o,t+d,{f,dur:.8,hold:.25,type:'triangle',a:.02,vol:.11})},
+  hn_siren(c,o,t){for(let n=0;n<4;n++)sT(c,o,t+n*.36,{f:n%2?770:960,dur:.34,hold:.28,type:'square',lp:2600,vol:.1})},
+  hn_fire(c,o,t){sT(c,o,t,{f:150,dur:.95,hold:.7,type:'sawtooth',lp:1200,vol:.18});sT(c,o,t,{f:189,dur:.95,hold:.7,type:'sawtooth',lp:1200,vol:.16});sN(c,o,t,{dur:.9,hold:.6,type:'bandpass',f:500,vol:.06})},
+  hn_bus(c,o,t){sT(c,o,t,{f:185,dur:.6,hold:.42,type:'sawtooth',lp:1300,vol:.18});sT(c,o,t,{f:233,dur:.6,hold:.42,type:'sawtooth',lp:1300,vol:.16})},
+  hn_jet(c,o,t){sT(c,o,t,{f:784,dur:1,vol:.2,a:.005});sT(c,o,t,{f:1568,dur:.5,vol:.03});sT(c,o,t+.36,{f:622,dur:1.3,vol:.2,a:.005});sT(c,o,t+.36,{f:1244,dur:.6,vol:.03})},
+  hn_prop(c,o,t){sT(c,o,t,{f:70,f2:150,dur:.8,hold:.3,type:'sawtooth',lp:900,vol:.2,am:.8,amF:26});sN(c,o,t,{dur:.8,hold:.3,type:'bandpass',f:500,vol:.05})},
+  hn_train(c,o,t){for(const f of[523,659,784])sT(c,o,t,{f,f2:f*1.03,dur:1.15,hold:.75,a:.08,vol:.1,vib:4,vibF:5});sN(c,o,t,{dur:1.15,hold:.75,a:.08,type:'bandpass',f:1800,q:2,vol:.05})},
+  hn_rocket(c,o,t){sT(c,o,t,{f:1500,dur:.07,hold:.03,type:'square',lp:5000,vol:.09});sT(c,o,t+.11,{f:1800,dur:.09,hold:.04,type:'square',lp:5000,vol:.09});sN(c,o,t,{dur:.3,type:'highpass',f:3000,vol:.03})},
+  hn_ice(c,o,t){[1047,1319,1568].forEach((f,i)=>sT(c,o,t+i*.14,{f,dur:.55,type:'triangle',vol:.14}))},
+  hn_classic(c,o,t){sT(c,o,t,{f:170,f2:430,dur:.3,hold:.12,type:'sawtooth',lp:1300,vol:.16});sT(c,o,t+.3,{f:430,f2:240,dur:.4,hold:.14,type:'sawtooth',lp:1000,vol:.15,vib:10,vibF:16})},
+  hn_ev(c,o,t){sT(c,o,t,{f:1047,dur:.25,vol:.13});sT(c,o,t+.12,{f:1397,dur:.4,vol:.13,vib:10,vibF:7})},
+  hn_burner(c,o,t){sN(c,o,t,{dur:.85,hold:.5,a:.05,type:'bandpass',f:350,f2:520,q:.8,vol:.32});sN(c,o,t,{dur:.85,hold:.5,type:'lowpass',f:200,vol:.16})},
+  v_crank(c,o,t){for(let n=0;n<6;n++){sN(c,o,t+n*.13,{dur:.1,type:'bandpass',f:600,q:1.5,vol:.13});sT(c,o,t+n*.13,{f:55,f2:45,dur:.1,type:'square',lp:400,vol:.1})}sT(c,o,t+.85,{f:40,f2:95,dur:.55,hold:.15,type:'sawtooth',lp:650,vol:.18,am:.5,amF:16});sN(c,o,t+.85,{dur:.45,type:'lowpass',f:320,vol:.12})},
+  v_rev(c,o,t){sT(c,o,t,{f:60,f2:240,dur:.85,hold:.25,type:'sawtooth',lp:1600,vol:.16,am:.4,amF:30});sN(c,o,t,{dur:.85,type:'lowpass',f:400,f2:1600,vol:.07})},
+  v_pop(c,o,t){for(const d of[0,.13,.24]){sN(c,o,t+d,{dur:.07,type:'lowpass',f:900,vol:.3,a:.001});sT(c,o,t+d,{f:120,f2:50,dur:.06,vol:.2,a:.001})}},
+  v_hiss(c,o,t){sN(c,o,t,{dur:.75,a:.03,type:'highpass',f:3000,f2:1400,vol:.14})},
+  v_alarm(c,o,t){for(let n=0;n<3;n++)sT(c,o,t+n*.32,{f:2093,dur:.24,hold:.18,type:'square',lp:5000,vol:.08,am:1,amF:28,amT:'square'})},
+  v_meter(c,o,t){sN(c,o,t,{dur:.02,type:'highpass',f:4000,vol:.12,a:.001});sN(c,o,t+.1,{dur:.02,type:'highpass',f:4000,vol:.1,a:.001});sT(c,o,t+.14,{f:1760,dur:.4,type:'triangle',vol:.15})},
+  v_wink(c,o,t){sT(c,o,t,{f:600,f2:1500,dur:.14,vol:.18});sT(c,o,t+.12,{f:1975,dur:.28,vol:.08})},
+  v_charge(c,o,t){sT(c,o,t,{f:180,f2:1600,dur:1.4,hold:.2,vol:.1,vib:20,vibF:9});sN(c,o,t,{dur:1.4,type:'bandpass',f:3000,q:3,vol:.03});for(const d of[.3,.7,1.1])sN(c,o,t+d,{dur:.04,type:'bandpass',f:4000,q:2,vol:.05,a:.002})},
+  v_chime4(c,o,t){[1047,1319,1568,2093].forEach((f,i)=>sT(c,o,t+i*.16,{f,dur:.55,type:'triangle',vol:.14}))},
+  v_fanfare(c,o,t){[[523,0,.13],[659,.13,.13],[784,.26,.15],[1047,.42,.6]].forEach(([f,d,l])=>{sT(c,o,t+d,{f,dur:l,hold:l*.6,type:'sawtooth',lp:2200,vol:.09});sT(c,o,t+d,{f:f*2,dur:l,type:'square',lp:3000,vol:.02})})},
+  v_airbag(c,o,t){sN(c,o,t,{dur:.25,type:'lowpass',f:2400,f2:300,vol:.35,a:.001});sT(c,o,t,{f:160,f2:60,dur:.3,vol:.3,a:.001})},
+  v_screech(c,o,t){sN(c,o,t,{dur:1.1,hold:.7,a:.03,type:'bandpass',f:2600,q:9,vol:.32});sT(c,o,t,{f:1300,f2:1100,dur:1.1,hold:.7,type:'sawtooth',lp:3000,vol:.03,vib:30,vibF:12})},
+  v_camp(c,o,t){sN(c,o,t,{dur:1.7,hold:1,a:.2,type:'lowpass',f:300,vol:.06});for(let n=0;n<16;n++)sN(c,o,t+rnd(0,1.6),{dur:.02,type:'highpass',f:rnd(2000,5000),vol:rnd(.06,.16),a:.001})},
+  v_busdoor(c,o,t){sN(c,o,t,{dur:.5,type:'highpass',f:2500,vol:.12});sT(c,o,t+.5,{f:880,dur:.5,vol:.15});sT(c,o,t+.75,{f:660,dur:.7,vol:.15})},
+  v_water(c,o,t){sN(c,o,t,{dur:1.4,hold:.9,a:.05,type:'bandpass',f:1200,q:.6,vol:.25});sN(c,o,t+1.1,{dur:.4,type:'lowpass',f:2000,f2:400,vol:.2})},
+  v_whoosh(c,o,t){sN(c,o,t,{dur:.5,a:.08,type:'bandpass',f:400,f2:3000,q:1.2,vol:.3})},
+  v_boost(c,o,t){sT(c,o,t,{f:80,f2:700,dur:.9,hold:.2,type:'sawtooth',lp:2400,vol:.12});sN(c,o,t,{dur:.9,type:'bandpass',f:800,f2:3000,vol:.15})},
+  v_pit(c,o,t){sT(c,o,t,{f:70,dur:.2,hold:.12,type:'square',lp:900,vol:.15,am:1,amF:40});sN(c,o,t,{dur:.2,type:'highpass',f:2000,vol:.06})},
+  v_coins(c,o,t){for(let n=0;n<7;n++)sT(c,o,t+n*.09,{f:rnd(2400,3600),dur:.25,vol:.08})},
+  v_steam(c,o,t){for(let n=0;n<4;n++)sN(c,o,t+n*.28,{dur:.16,type:'bandpass',f:900,q:.8,vol:.25,a:.005})},
+  v_count(c,o,t){sT(c,o,t,{f:880,dur:.18,hold:.08,vol:.2})},
+  v_rocket(c,o,t){sN(c,o,t,{dur:2.2,hold:1,a:.3,type:'lowpass',f:200,f2:900,vol:.4});sT(c,o,t,{f:40,f2:70,dur:2.2,hold:1,a:.3,type:'sawtooth',lp:300,vol:.15})},
+  v_bumper(c,o,t){sN(c,o,t,{dur:.1,type:'lowpass',f:800,vol:.35,a:.001});sT(c,o,t,{f:120,f2:60,dur:.15,vol:.3,a:.001});sT(c,o,t+.1,{f:220,f2:520,dur:.35,vol:.14,vib:40,vibF:14})},
+  v_golf(c,o,t){sN(c,o,t,{dur:.22,type:'bandpass',f:600,f2:2500,vol:.2});sT(c,o,t+.2,{f:2400,dur:.05,type:'triangle',vol:.25,a:.001});sN(c,o,t+.2,{dur:.02,type:'highpass',f:4000,vol:.2,a:.001})},
+  v_jingle(c,o,t){[1319,1568,1760,1568,1319,1047,1175,1319].forEach((f,i)=>{sT(c,o,t+i*.16,{f,dur:.38,type:'triangle',vol:.13});sT(c,o,t+i*.16,{f:f*2,dur:.15,vol:.02})})},
+  v_sizzle(c,o,t){sN(c,o,t,{dur:1.6,hold:1,a:.1,type:'highpass',f:3000,vol:.1});for(let n=0;n<12;n++)sN(c,o,t+rnd(0,1.5),{dur:.015,type:'highpass',f:6000,vol:.09,a:.001})},
+  v_stop(c,o,t){sN(c,o,t,{dur:.03,type:'highpass',f:3000,vol:.2,a:.001});sT(c,o,t,{f:300,f2:200,dur:.1,type:'square',lp:900,vol:.1});sT(c,o,t+.2,{f:1568,dur:.6,type:'triangle',vol:.12});sT(c,o,t+.45,{f:1568,dur:.6,type:'triangle',vol:.12})},
+  v_wind(c,o,t){sN(c,o,t,{dur:1.3,hold:.3,a:.3,type:'bandpass',f:500,f2:1100,q:1.4,vol:.2})},
+  v_crack(c,o,t){sN(c,o,t,{dur:.15,type:'highpass',f:2500,vol:.4,a:.001});for(let n=0;n<5;n++)sT(c,o,t+.05+n*.06,{f:rnd(3000,5000),dur:.1,vol:.05})},
+  v_crowd(c,o,t){sN(c,o,t,{dur:1.6,hold:.6,a:.15,type:'bandpass',f:1100,q:.7,vol:.25});sT(c,o,t+.3,{f:2000,f2:2600,dur:.3,vol:.06});sT(c,o,t+.8,{f:2200,f2:2900,dur:.3,vol:.06})},
+  v_party(c,o,t){const B=[110,110,147,131];for(let n=0;n<4;n++){const d=n*.4;sT(c,o,t+d,{f:140,f2:45,dur:.18,vol:.35,a:.001});sT(c,o,t+d,{f:B[n],dur:.3,hold:.1,type:'sawtooth',lp:420,vol:.1});sN(c,o,t+d+.2,{dur:.04,type:'highpass',f:7000,vol:.1,a:.001});sT(c,o,t+d+.2,{f:880,dur:.08,type:'square',lp:3000,vol:.04})}},
+  v_flame(c,o,t){sN(c,o,t,{dur:1,hold:.4,a:.05,type:'bandpass',f:300,f2:600,q:.7,vol:.35});sN(c,o,t,{dur:1,type:'lowpass',f:150,vol:.2})},
+  v_door(c,o,t){sN(c,o,t,{dur:.03,type:'highpass',f:2500,vol:.2,a:.001});sT(c,o,t+.04,{f:140,f2:70,dur:.12,vol:.2,a:.001});sN(c,o,t+.04,{dur:.08,type:'lowpass',f:500,vol:.15,a:.001})},
+  v_start(c,o,t){sT(c,o,t,{f:40,f2:120,dur:.6,hold:.1,type:'sawtooth',lp:700,vol:.18,am:.5,amF:18});sN(c,o,t,{dur:.5,type:'lowpass',f:400,vol:.1})},
+});
+/* 엔진: 타고 있는 동안 낮게 웅웅(서 있으면 공회전, 달리면 높아져요) */
+const ENGP={old:{f:34,t:'sawtooth',lp:420,cf:8,cd:.7,nz:.25,nf:260,v:.1,mf:1.5},gas:{f:46,t:'sawtooth',lp:520,cf:14,cd:.35,nz:.08,nf:400,v:.08,mf:1.8},sport:{f:62,t:'sawtooth',lp:900,cf:22,cd:.3,nz:.06,nf:700,v:.07,mf:2.3},
+  v8:{f:38,t:'sawtooth',lp:480,cf:11,cd:.55,nz:.08,nf:300,v:.1,mf:1.9},diesel:{f:40,t:'square',lp:380,cf:10,cd:.6,nz:.2,nf:500,v:.08,mf:1.5},ev:{f:220,t:'sine',lp:2000,cf:0,cd:0,nz:.03,nf:1500,v:.035,mf:2.2},
+  jet:{f:120,t:'sawtooth',lp:1400,cf:0,cd:0,nz:.6,nf:1800,v:.06,mf:1.4},prop:{f:70,t:'square',lp:700,cf:28,cd:.5,nz:.1,nf:600,v:.06,mf:1.6},f1:{f:110,t:'sawtooth',lp:1800,cf:30,cd:.2,nz:.05,nf:900,v:.055,mf:2.6},
+  train:{f:0,nz:.6,nf:700,cf:3,cd:.9,v:.12,mf:1.8},rocket:{f:30,t:'sawtooth',lp:300,cf:0,cd:0,nz:.8,nf:400,v:.09,mf:1.3},kick:{f:0,nz:.2,nf:900,cf:0,cd:0,v:.04,mf:1},burner:{f:0,nz:.25,nf:300,cf:0,cd:0,v:.03,mf:1}};
+const ENG={n:null,k:'',mv:false};
+function engStart(k){engStop();if(!SND.on||document.hidden)return;const c=sndCtx();if(!c||c.state!=='running')return;const P=ENGP[k]||ENGP.gas,t=c.currentTime,N={P,k,nodes:[]};
+  try{const out=c.createGain();out.gain.value=0;out.connect(SND.master);const am=c.createGain();am.gain.value=1-(P.cd||0)/2;am.connect(out);
+    if(P.cd){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=P.cf;lg.gain.value=P.cd/2;l.connect(lg);lg.connect(am.gain);l.start(t);N.lfo=l;N.nodes.push(l)}
+    if(P.f){const os=c.createOscillator(),fl=c.createBiquadFilter();os.type=P.t;os.frequency.value=P.f;fl.type='lowpass';fl.frequency.value=P.lp;fl.Q.value=1.2;os.connect(fl);fl.connect(am);os.start(t);N.os=os;N.fl=fl;N.nodes.push(os)}
+    if(P.nz){const s=c.createBufferSource();s.buffer=sNB(c);s.loop=true;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=P.nf;bp.Q.value=.9;const ng=c.createGain();ng.gain.value=P.nz;s.connect(bp);bp.connect(ng);ng.connect(am);s.start(t);N.bp=bp;N.nodes.push(s)}
+    out.gain.setTargetAtTime(P.v*.55,t,.15);N.out=out;ENG.n=N;ENG.k=k;ENG.mv=false}catch(e){}}
+function engSet(mv,off){const w=S.walk;if(off||!w||!w.ride){if(ENG.n&&off)engStop();return}if(!ENG.n){if(SND.on&&!document.hidden)engStart(vehOf(w.ride).eng);if(!ENG.n)return}
+  if(ENG.mv===!!mv)return;ENG.mv=!!mv;const N=ENG.n,P=N.P,c=SND.ctx,t=c.currentTime,m=mv?P.mf:1;
+  try{N.out.gain.setTargetAtTime(P.v*(mv?1:.55),t,.12);if(N.os)N.os.frequency.setTargetAtTime(P.f*m,t,.25);if(N.fl)N.fl.frequency.setTargetAtTime(P.lp*(mv?1.6:1),t,.25);if(N.lfo)N.lfo.frequency.setTargetAtTime(P.cf*m,t,.25);if(N.bp)N.bp.frequency.setTargetAtTime(P.nf*(mv?1.5:1),t,.25)}catch(e){}}
+function engStop(){const N=ENG.n;if(!N)return;ENG.n=null;ENG.mv=false;try{const c=SND.ctx,t=c.currentTime;N.out.gain.setTargetAtTime(0,t,.08);for(const n of N.nodes)n.stop(t+.5);setTimeout(()=>{try{N.out.disconnect()}catch(e){}},700)}catch(e){}}
+/* 마당을 떠나거나 화면이 꺼지면 엔진도 꺼요 */
+setInterval(()=>{const w=S.walk,want=!!(w&&w.ride&&S.tab==='home'&&SND.on&&!document.hidden);if(ENG.n&&!want)engStop();else if(!ENG.n&&want)engSet(!!w.mv)},700);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)engStop()});
 /* ========== 배경음악: 직접 작곡한 8비트·로파이 곡 5개를 코드로 연주해요(파일 없음) ========== */
 const BGM={on:true,vol:.4,mode:'auto',fix:'sunny',cur:'',bus:null,duck:null,rev:null,dly:null,timer:0,st:null,mixI:0,fade:null};
 (()=>{try{const s=JSON.parse(localStorage.getItem('tr_bgm')||'null');if(s){BGM.on=s.on!==false;BGM.vol=isFinite(+s.vol)?Math.max(0,Math.min(1,+s.vol)):.4;BGM.mode=['auto','mix','fix'].includes(s.mode)?s.mode:'auto';BGM.fix=s.fix||'sunny'}}catch(e){}})();
@@ -4414,7 +5014,11 @@ document.addEventListener('click',e=>{
     case'qSlip':closeSheet();onCheck(S.me,el.dataset.d,el.dataset.r);break;
     case'wHome':{const w=walkInit();if(w.zone==='trip')tripLeave();if(w.map!==S.me)wGo(S.me,WWD-40);break}
     case'tripGo':tripGo();break;
-    case'layEdit':layEdit();break;
+    case'layEdit':if(S.walk&&S.walk.ride){toast('내린 다음 꾸밀 수 있어요.');break}layEdit();break;
+    case'veh':vehSheet(o);break;
+    case'vHornTry':sfx('hn_'+vehOf(+el.dataset.i||1).hn);break;
+    case'vGoRide':closeSheet();setTab('home');setTimeout(()=>vehEnter(),350);break;
+    case'vRide':case'vOut':case'vHorn':case'vSp':vehAct(a,o);break;
     case'wSit':wPose('sit');break;
     case'wLie':wPose('lie');break;
     case'rbCk':rbCk(el.dataset.id);break;
@@ -4537,7 +5141,7 @@ let sw=null;
 document.addEventListener('touchstart',e=>{const z=e.target.closest('[data-swipe]');if(!z||e.target.closest('.noswipe,input,textarea,select')||e.touches.length>1){sw=null;return}sw={o:z.dataset.swipe,x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
 document.addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y,o=sw.o;sw=null;if(Math.abs(dx)>60&&Math.abs(dy)<45&&Math.abs(dx)>Math.abs(dy)*1.6)setSel(o,add(vs(o).sel,dx<0?1:-1))},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushAll()});addEventListener('pagehide',flushAll);
-window.__app={toast,schedule,closeSheet,openSheet};
+window.__app={toast,schedule,closeSheet,openSheet,st:()=>S,wPaint:()=>wPaint()};
 init();
 }
 
