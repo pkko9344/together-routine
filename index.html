@@ -1547,7 +1547,18 @@ const mlist=()=>memo('ml',()=>Object.entries(S.members).filter(([,m])=>m&&m.nick
 /* 친구 관리: 숨긴 친구, 내 캐릭터에 허용한 것 */
 const hidOf=o=>{const h=(S.members[o]||{}).hide;return Array.isArray(h)?h:[]};
 const allowOf=o=>{const a=(S.members[o]||{}).allow||{};return{visit:a.visit!==false,poop:a.poop!==false,nudge:a.nudge!==false}};
-const others=()=>mlist().filter(p=>p.id!==S.me&&!hidOf(S.me).includes(p.id));
+/* 친구 관계: members[o].friends = o가 친구로 둔 사람. 서로 넣어야 친구예요.
+   이 기능 전부터 쓰던 사람(friends 없음)끼리는 처음부터 서로 친구. 친구가 아니면 서로 보이지 않아요. */
+const FR_OLD=Date.UTC(2026,11,14,10,0);
+const frOld=o=>{const m=S.members[o];return!!m&&!Array.isArray(m.friends)&&!(+m.joinedAt>FR_OLD)};
+const frOf=o=>memo('fr'+o,()=>{const m=S.members[o]||{};if(Array.isArray(m.friends))return m.friends.filter(x=>typeof x==='string'&&x!==o);
+  return frOld(o)?Object.entries(S.members).filter(([id,x])=>id!==o&&x&&!(+x.joinedAt>FR_OLD)&&(!Array.isArray(x.friends)||x.friends.includes(o))).map(([id])=>id):[]});
+const isFr=(a,b)=>!!a&&!!b&&a!==b&&frOf(a).includes(b)&&frOf(b).includes(a);
+/* 내 화면에서 안 보이게 할 사람: 숨긴 친구 + 친구가 아닌 사람 */
+const blkIds=()=>memo('blk',()=>{const h=new Set(hidOf(S.me));for(const id of Object.keys(S.members))if(id!==S.me&&!isFr(S.me,id))h.add(id);return[...h]});
+const seeU=x=>!x||x===S.me||!blkIds().includes(x);
+const nmV=x=>seeU(x)?mname(x):'친구';
+const others=()=>mlist().filter(p=>p.id!==S.me&&isFr(S.me,p.id)&&!hidOf(S.me).includes(p.id));
 const fidNow=()=>{const os=others();return(os.find(p=>p.id===S.fid)||os[0]||{}).id||null};
 const mcol=id=>hex(S.members[id]?.color);
 const mname=id=>S.members[id]?.nick||'알 수 없음';
@@ -1684,6 +1695,7 @@ function ago(t){t=+t||0;if(!t)return'';const s=(Date.now()-t)/1e3;if(s<60)return
 function repTxt(r){const p=r.rep||{};switch(p.t){case'weekdays':return'월 — 금';case'weekends':return'토 — 일';case'week':{const a=(p.days||[]).slice().sort((x,y)=>((x+6)%7)-((y+6)%7));return a.map(i=>DOW[i]).join('·')||'요일 미정'}case'every':return`${p.n||2}일마다`;case'month':return`매월 ${p.dom||1}일`;case'once':return`${String(r.start).slice(5).replace('-','/')} 하루`;case'weekN':return`주 ${wnOf(r)}회`;default:return'매일'}}
 function groupCm(){const g={};for(const[id,c]of Object.entries(S.comments)){if(!c||typeof c.target!=='string')continue;(g[c.target]||(g[c.target]=[])).push({id,...c})}for(const k in g)g[k].sort((a,b)=>(a.at||0)-(b.at||0));return g}
 const cmOf=k=>S.cm[k]||[];
+const cmV=k=>cmOf(k).filter(c=>seeU(c.owner));
 const stampOf=(L,o)=>{for(let i=L.length-1;i>=0;i--)if(L[i].stamp&&L[i].owner!==o)return L[i];return null};
 
 /* ---------- rendering core ---------- */
@@ -1786,7 +1798,7 @@ function imgTag(ph,cls,extra){
   return'';
 }
 function thread(key,ph){
-  const L=cmOf(key);
+  const L=cmV(key);
   let h=`<div class="th"><div class="cl">${L.map(c=>`<div class="cm">${av(c.owner,'sm')}<div><b>${esc(mname(c.owner))}</b> <span class="mu">${ago(c.at)}</span>${c.owner===S.me&&S.canWrite?` <button class="lnk" data-act="cmDel" data-id="${esc(c.id)}">삭제</button>`:''}<p>${c.stamp?`<span class="tag ${c.stamp==='ok'?'ok':'warn'}">${c.stamp==='ok'?'인정':'재인증 요청'}</span> `:''}${esc(c.text)}</p></div></div>`).join('')}</div>`;
   if(S.me&&S.canWrite)h+=`<form class="cf" id="cff-${esc(key)}" data-k="${esc(key)}"><input type="text" id="cf-${esc(key)}" data-draft="${esc(key)}" value="${esc(S.drafts[key]||'')}" placeholder="${esc(ph||'댓글 남기기')}" maxlength="300"><button class="btn sm pri">보내기</button></form>`;
   return h+'</div>';
@@ -1827,7 +1839,7 @@ ${!ro&&f&&d===t&&duo(o,f).fr!==true&&S.canWrite&&allowOf(f).nudge?`<div class="s
   return h;
 }
 function item(o,d,r,ro){
-  const c=chk(o,d,r.id)||{},q=isQuit(r),s=rs(o,d,r),mu=isMulti(r),SP=rSteps(r),sd=sdOf(c,SP.length),nd=sd.filter(Boolean).length,rt=retried(o,d,r),slip=q&&s==='slip',key=`chk:${o}_${d}_${r.id}`,cms=cmOf(key),stp=stampOf(cms,o),open=S.open[key],fut=d>today(),busy=S.busy[d+'_'+r.id],run=o===S.me&&S.timer&&S.timer.rid===r.id;
+  const c=chk(o,d,r.id)||{},q=isQuit(r),s=rs(o,d,r),mu=isMulti(r),SP=rSteps(r),sd=sdOf(c,SP.length),nd=sd.filter(Boolean).length,rt=retried(o,d,r),slip=q&&s==='slip',key=`chk:${o}_${d}_${r.id}`,cms=cmV(key),stp=stampOf(cms,o),open=S.open[key],fut=d>today(),busy=S.busy[d+'_'+r.id],run=o===S.me&&S.timer&&S.timer.rid===r.id;
   const meta=[r.time?`<b>${esc(r.time)}</b>`:'',s==='miss'?'<span class="q ms">못 함</span>':'',mu?`<span class="stpn${nd===SP.length?' ok':''}">${nd}/${SP.length} · ${Math.round(nd/SP.length*100)}%</span>`:'',isQuit(r)?`<span class="q">${I.shield}끊기</span>`:'',isFlex(r)?`주 ${wnOf(r)}회 · 이번 주 ${flexCount(o,r,wkStart(d)).c}/${wnOf(r)}`:esc(repTxt(r)),q&&d<=today()?(slip?'<span class="tag warn">했어요 · 연속 기록 끊김</span>':`<span class="qok">${d<today()?`참음 · ${qStreak(o,r,d)}일째`:`참는 중 · ${qStreak(o,r,d)+1}일째 · 자정이 지나면 성공`}</span>`):'',r.mins||c.min?`<span class="cc">${I.timer}${c.min|0}${r.mins?'/'+r.mins:''}분</span>`:'',run?'<span class="tag ok">집중 중</span>':'',s==='rest'?'<span class="tag">휴식</span>':'',s==='excl'?'<span class="tag">제외</span>':'',stp?`<span class="tag ${stp.stamp==='ok'?'ok':'warn'}">${stp.stamp==='ok'?'인정받음':rt?'재인증 요청 · XP 보류':'재인증함'}</span>`:'',r.photo&&!c.ph?'<span>사진 인증</span>':'',c.note?`<span class="nt">${esc(c.note)}</span>`:'',cms.length?`<span class="cc">${I.chat}${cms.length}</span>`:''].filter(Boolean).join('<i class="dot"></i>');
   let h=`<div class="it${s==='done'&&!q?' done':''}${mu?' mu':''}${q?' qt'+(slip?' slip':''):''}${s==='rest'||s==='excl'?' off':''}${open?' op':''}">${q?`<span class="qic${slip?' on':s==='done'?' ok':''}" aria-hidden="true">${slip?'<b>✕</b>':I.shield}</span>`:mu?`<button class="cb stc${s==='done'?' on':''}${nd&&s!=='done'?' part':''}" data-act="tog" data-k="${esc(key)}" style="--p:${Math.round(nd/SP.length*100)}" aria-label="${esc(r.title)} ${nd}/${SP.length} 체크 · 눌러서 펼치기"><b>${s==='done'?I.check:`${nd}<small>/${SP.length}</small>`}</b></button>`:`<button class="cb${s==='done'?' on':''}${busy?' busy':''}" data-act="ck" data-o="${esc(o)}" data-d="${d}" data-r="${esc(r.id)}"${ro||fut?' disabled':''} aria-label="${esc(r.title)} ${s==='done'?'완료됨':'완료 체크'}">${I.check}</button>`}<button class="ti" data-act="tog" data-k="${esc(key)}" aria-expanded="${!!open}"><b>${esc(r.title)}</b><span class="meta">${meta}</span></button>${(s==='done'||(mu&&nd)||s==='rest'?imgTag(c.ph,'thumb'):'')||'<span></span>'}${ro?'<span></span>':`<button class="more" data-act="menu" data-d="${d}" data-r="${esc(r.id)}" aria-label="더보기">${I.dots}</button>`}</div>`;
   if(!open)return h;
@@ -1878,12 +1890,12 @@ function xpLine(o,d,ro){
   const parts=[];
   if(ro){
     if(C.x){if(C.wait&&!C.auto)parts.push(`<div class="xpl ap"><div><b>결재 요청 +${C.wait} XP</b><span>${[C.base?'약속 '+C.base:'',C.ph?'사진 '+C.ph:'',C.bonus?'모두 지킴 '+C.bonus:'',C.fm?'집중 '+C.fm:''].filter(Boolean).join(' · ')}${C.got?` (이미 승인 ${C.got})`:''}${cap}${rt}<br>승인하면 ${esc(mname(o))} 님에게 들어가요 · ${apWhen(d)} 자동 반영</span></div>${S.canWrite?`<button class="btn pri sm" data-act="apDay" data-o="${esc(o)}" data-d="${d}">승인</button>`:''}</div>`);
-      else parts.push(`<div class="xpl ok"><b>+${C.got} XP</b><span>${C.ap&&+C.ap.xp>=C.x?esc(mname(C.ap.by||S.me))+' 님이 결재 승인':'자동 반영'}${cap}${rt}</span></div>`)}
+      else parts.push(`<div class="xpl ok"><b>+${C.got} XP</b><span>${C.ap&&+C.ap.xp>=C.x?esc(nmV(C.ap.by||S.me))+' 님이 결재 승인':'자동 반영'}${cap}${rt}</span></div>`)}
     if(P.pen)parts.push(`<div class="xpl neg"><b>−${P.pen} XP</b><span>못 지킨 약속 ${P.miss}개</span></div>`);
     if(C.rt&&!C.x)parts.push(`<div class="xpl warn"><span>재인증을 요청한 약속 ${C.rt}개는 다시 인증할 때까지 경험치에서 빠져요</span></div>`);
   }else{
     if(C.wait&&!C.auto)parts.push(`<div class="xpl wait"><b>+${C.wait} XP 결재 대기</b><span>${fn} 님이 승인하면 들어와요 · ${apWhen(d)} 자동 반영${cap}${rt}</span></div>`);
-    if(C.got)parts.push(`<div class="xpl ok"><b>+${C.got} XP 받음</b><span>${C.ap&&+C.ap.xp>=C.got?esc(mname(C.ap.by))+' 님이 승인':'자동 반영'}${C.wait?'':cap}${C.wait?'':rt}</span></div>`);
+    if(C.got)parts.push(`<div class="xpl ok"><b>+${C.got} XP 받음</b><span>${C.ap&&+C.ap.xp>=C.got?esc(nmV(C.ap.by))+' 님이 승인':'자동 반영'}${C.wait?'':cap}${C.wait?'':rt}</span></div>`);
     if(P.pen)parts.push(`<div class="xpl neg"><b>−${P.pen} XP</b><span>못 지킨 약속 ${P.miss}개</span></div>`);
     else if(Pl.pen)parts.push(`<div class="xpl warn"><span>남은 약속을 오늘 못 지키면 내일 <b>−${Pl.pen} XP</b></span></div>`);
     if(C.rt&&!C.x)parts.push(`<div class="xpl warn"><span>친구가 재인증을 요청한 약속 ${C.rt}개는 다시 인증(체크·사진)할 때까지 경험치에서 빠져요</span></div>`);
@@ -1907,7 +1919,7 @@ function todoSec(o,d,ro){
 }
 /* 하루 정리: 일기의 핵심 칸(마음·평가·한 줄·지킨 것·배움·사진)을 하루 탭에서 바로 */
 function dayNote(o,d,ro){
-  const jd0=jdoc(o,d),dd=jd0||{},ph=Array.isArray(dd.photos)?dd.photos:[],sc=dd.score|0,key=`day:${o}_${d}`,nc=cmOf(key).length,hasBody=!!(dd.body||dd.memo),pub=jPub(o,d);
+  const jd0=jdoc(o,d),dd=jd0||{},ph=Array.isArray(dd.photos)?dd.photos:[],sc=dd.score|0,key=`day:${o}_${d}`,nc=cmV(key).length,hasBody=!!(dd.body||dd.memo),pub=jPub(o,d);
   if(ro&&!jd0)return sec('d-note','하루 정리',`<p class="empty lk">${jLocked(o,d)?`${I.lock}${esc(mname(o))} 님이 ‘나만 보기’로 쓴 하루예요.`:'아직 하루 정리가 없어요.'}</p>`);
   let b=`<div class="dn"><div class="dnr"><div class="mood sm">${MOODS.map(m=>ro?`<i class="${dd.mood===m?'on':''}">${m}</i>`:`<button class="${dd.mood===m?'on':''}" data-act="mood" data-d="${d}" data-v="${m}">${m}</button>`).join('')}</div><div class="stars sm">${[1,2,3,4,5].map(i=>ro?`<span class="st${i<=sc?' on':''}">${STAR}</span>`:`<button class="st${i<=sc?' on':''}" data-act="score" data-d="${d}" data-v="${i}" aria-label="하루 평가 ${i}점">${STAR}</button>`).join('')}</div></div>`;
   b+=ro?`<p class="dnt">${dd.title?esc(dd.title):'<span class="mu">한 줄 정리가 없어요</span>'}</p>`:`<input type="text" class="dnt" id="dt-${d}" data-jf="title" data-d="${d}" value="${esc(dd.title||'')}" placeholder="오늘을 한 줄로 정리하면?" maxlength="60">`;
@@ -1975,7 +1987,7 @@ function sumGoal(o,ro){
 }
 function gTag(g){const G=gState(g);return G.st==='done'?`<span class="tag ok">달성 +${G.xp}</span>`:G.st==='wait'?'<span class="tag warn">승인 대기</span>':G.st==='rej'?'<span class="tag warn">반려됨</span>':isDate(g.due)?`<span class="dd">${ddl(g.due)}</span>`:''}
 function goalCard(g){
-  const pr=gProg(g),L=gRts(g),cms=cmOf('goal:'+g.id).length,mt=gMeta(g,1);
+  const pr=gProg(g),L=gRts(g),cms=cmV('goal:'+g.id).length,mt=gMeta(g,1);
   return`<button class="gl" data-act="gOpen" data-id="${esc(g.id)}"><span class="glh"><span class="gk">${g.type==='habit'?I.flame:I.goal}</span><h4>${esc(g.title)}</h4>${gTag(g)}</span><span class="glp"><span class="meter"><i style="width:${pctN(pr)}%"></i></span><b>${pctN(pr)}%</b></span><span class="glm">${mt?`<span>${esc(mt)}</span>`:''}${L.length?`<span>약속: ${L.map(r=>esc(r.title)).join(', ')}</span>`:''}${cms?`<span class="cc">${I.chat}${cms}</span>`:''}</span></button>`;
 }
 
@@ -2002,7 +2014,7 @@ function journalDetail(o,ro){
   h+=`<div class="dn2"><label><span>오늘 지킨 한 가지</span>${ro?`<p>${dd.kept?esc(dd.kept):'—'}</p>`:`<textarea id="jk-${d}" data-jf="kept" data-d="${d}" rows="2" placeholder="작아도 좋아요" maxlength="500">${esc(dd.kept||'')}</textarea>`}</label><label><span>오늘의 배움</span>${ro?`<p>${dd.learn?esc(dd.learn):'—'}</p>`:`<textarea id="jl-${d}" data-jf="learn" data-d="${d}" rows="2" placeholder="새로 알게 된 것" maxlength="500">${esc(dd.learn||'')}</textarea>`}</label></div>`;
   h+=`<div class="dnp">${ph.map((p,i)=>imgTag(p,'thumb',ro?'':`<span class="x" data-act="dphDel" data-d="${d}" data-i="${i}" role="button" aria-label="사진 빼기">✕</span>`)).join('')}${!ro&&ph.length<4?`<button class="addph" data-act="dph" data-d="${d}">${S.busy['day_'+d]?'올리는 중…':I.cam+'<span>사진</span>'}</button>`:''}${ro&&!ph.length?'<p class="mu" style="font-size:13px">사진이 없어요.</p>':''}</div>`;
   if(!ro)h+='<p class="saved">쓰는 대로 자동 저장돼요</p>';
-  h+=`</section>`+(pub||cmOf(key).length?sec('j-cm',ro?'일기에 남기는 댓글':'친구가 남긴 댓글',thread(key,ro?'오늘 하루에 한마디':'친구에게 답하기'),{cnt:cmOf(key).length}):'');
+  h+=`</section>`+(pub||cmV(key).length?sec('j-cm',ro?'일기에 남기는 댓글':'친구가 남긴 댓글',thread(key,ro?'오늘 하루에 한마디':'친구에게 답하기'),{cnt:cmV(key).length}):'');
   return h+'</div>';
 }
 
@@ -2035,7 +2047,7 @@ function rankCard(o){
   return sec('s-rank','성장과 칭호',`${growCard(o)}<div class="bdg">${BADGES.map(b=>`<div class="${got.includes(b[0])?'on':''}" title="${esc(b[2])}">${I.medal}<b>${b[1]}</b><span>${b[2]}</span></div>`).join('')}</div>`,{cnt:`칭호 ${got.length}/${BADGES.length}`});
 }
 function nudgeCard(){
-  const seen=+LS.get('nseen.'+S.me)||0;if(!allowOf(S.me).nudge)return'';const L=Object.values(S.nudges||{}).filter(n=>n&&n.to===S.me&&!hidOf(S.me).includes(n.from)&&+n.at>seen&&Date.now()-n.at<3*864e5).sort((x,y)=>y.at-x.at);
+  const seen=+LS.get('nseen.'+S.me)||0;if(!allowOf(S.me).nudge)return'';const L=Object.values(S.nudges||{}).filter(n=>n&&n.to===S.me&&seeU(n.from)&&+n.at>seen&&Date.now()-n.at<3*864e5).sort((x,y)=>y.at-x.at);
   if(!L.length)return'';const n=L[0];
   return`<section class="card nud">${av(n.from)}<div><b>${esc(mname(n.from))} 님이 콕 찔렀어요${L.length>1?` <span class="mu">외 ${L.length-1}번</span>`:''}</b><p>${esc(n.text)} <span class="mu" style="font-size:12px">${ago(n.at)}</span></p></div><button class="btn sm" data-act="nudgeOk">확인</button></section>`;
 }
@@ -2044,7 +2056,7 @@ function nudgeCard(){
 function viewFriend(){
   const os=others();
   if(!os.length&&hidOf(S.me).some(x=>S.members[x]))return`<section class="card pad"><p class="serif" style="font-size:19px;font-weight:700">숨긴 친구만 있어요</p><p class="note">설정의 ‘친구 관리’에서 다시 보이게 할 수 있어요.</p><div class="acts"><button class="btn sm" data-act="set">설정 열기</button></div></section>`;
-  if(!os.length)return`<section class="card pad"><p class="serif" style="font-size:19px;font-weight:700">아직 친구가 없어요</p><p class="note" style="color:var(--ink)">1. 친구에게 이 앱 주소를 보내요.<br>2. 친구가 자기 구글 계정으로 로그인하고 이름을 정하면 여기서 친구의 약속과 기록을 볼 수 있어요.</p><p class="note">Firebase 보안 규칙에 친구 이메일이 들어 있어야 로그인할 수 있어요.</p></section>`;
+  if(!os.length)return`<section class="card pad"><p class="serif" style="font-size:19px;font-weight:700">아직 친구가 없어요</p><p class="note" style="color:var(--ink)">친구의 구글 이메일로 친구 신청을 보내거나, 받은 신청을 수락하면 여기서 서로의 약속과 기록을 볼 수 있어요.</p>${S.canWrite?frReqHTML():''}</section>`;
   const f=os.find(p=>p.id===S.fid)||os[0],t=today(),ws=wkStart(t),la=lastAct(f.id),fo=S.members[f.id]&&S.members[f.id].focus,live=fo&&+fo.since&&Date.now()-fo.since<12*36e5,fp=prof(f.id),D=duo(S.me,f.id);
   let h=os.length>1?`<div class="fchips">${os.map(p=>`<button class="${p.id===f.id?'on':''}" data-act="fpick" data-id="${esc(p.id)}">${esc(p.nick)}</button>`).join('')}</div>`:'';
   const me=range(S.me,ws,t),fr=range(f.id,ws,t),ft=stat(f.id,t);
@@ -2977,7 +2989,7 @@ function stick(x,base,k,pose,acc){
   return g+'</g></g>';
 }
 /* 오늘 놀러 온 사람(말풍선)과 치우지 않은 똥 */
-function visOf(o){return memo('vi'+o,()=>{const t=today(),al=allowOf(o),hd=hidOf(o),V=Object.entries(S.visits||{}).filter(([,v])=>v&&v.to===o&&v.from!==o&&!hd.includes(v.from)).map(([id,v])=>({id,...v}));
+function visOf(o){return memo('vi'+o,()=>{const t=today(),al=allowOf(o),hd=hidOf(o),V=Object.entries(S.visits||{}).filter(([,v])=>v&&v.to===o&&v.from!==o&&!hd.includes(v.from)&&seeU(v.from)).map(([id,v])=>({id,...v}));
   const poops=al.poop?V.filter(v=>v.kind==='poop').sort((a,b)=>(+a.at||0)-(+b.at||0)):[],G={};
   /* 놀러 온 사람: 지금 실제로 그 집에 있는 사람만(실시간 위치) */
   if(al.visit){const fp=fPres();if(fp&&fp.live&&fp.map===o&&fp.id!==o)G[fp.id]={from:fp.id,text:'',at:Date.now()};const w=S.walk;if(w&&w.map===o&&o!==S.me&&!hd.includes(S.me))G[S.me]={from:S.me,text:'',at:Date.now()}}
@@ -3191,8 +3203,9 @@ function bellItems(){
     else if(k.startsWith('goal:')){const g=S.goals[k.slice(5)];if(g&&g.owner===me){mine=true;go={t:'sum',seg:'goal'}}}
     else if(k.startsWith('ev:')){const e=S.events[k.slice(3)];if(e&&e.owner===me){mine=true;go={t:'ev',id:k.slice(3)}}}
     if(!mine)continue;
-    for(const c of L)if(c.owner!==me&&!hidOf(me).includes(c.owner)){const rid=k.startsWith('chk:')?k.split('_').pop():'';const rt=rid&&S.routines[rid]?S.routines[rid].title:'';out.push({at:+c.at||0,from:c.owner,text:c.stamp==='ok'?`${rt?`‘${rt}’에 `:''}인정 도장을 찍었어요`:c.stamp?`${rt?`‘${rt}’에 `:''}재인증을 요청했어요`:`${rt?`‘${rt}’에 `:''}댓글: ${c.text}`,go})}}
-  const al=allowOf(me),hd=hidOf(me),t=today();
+    for(const c of L)if(c.owner!==me&&seeU(c.owner)){const rid=k.startsWith('chk:')?k.split('_').pop():'';const rt=rid&&S.routines[rid]?S.routines[rid].title:'';out.push({at:+c.at||0,from:c.owner,text:c.stamp==='ok'?`${rt?`‘${rt}’에 `:''}인정 도장을 찍었어요`:c.stamp?`${rt?`‘${rt}’에 `:''}재인증을 요청했어요`:`${rt?`‘${rt}’에 `:''}댓글: ${c.text}`,go})}}
+  const al=allowOf(me),hd=blkIds(),t=today();
+  out.push(...frBell());
   /* 결재: 친구 하루 기록·목표 인증 승인 요청, 내 결재 결과 */
   for(const p of others())for(const d of[add(t,-1),t]){const C=dayCredit(p.id,d);if(C.wait&&!C.auto){const x=dayDoc(p.id,d);out.push({at:Math.max(+(x&&x.upd)||0,+(C.ap&&C.ap.at)||0)||autoAt(add(d,-1)),from:p.id,text:`${d===t?'오늘':'어제'} 하루 결재를 기다려요 · +${C.wait} XP`,go:{t:'friend',o:p.id,d}})}}
   for(const a of Object.values(S.approvals||{})){if(!a||hd.includes(a.by))continue;
@@ -3213,6 +3226,7 @@ function bellSheet(){
 }
 function bellGo(i){
   const x=(S.bellL||[])[i];closeSheet();if(!x||!x.go)return;const g=x.go,v=vs(S.me);
+  if(g.t==='set')return memberForm(false);
   if(g.t==='chat')return chatOpen(g.id);
   if(g.t==='ev')return eventView(g.id);
   if(g.t==='goal')return goalView(g.id);
@@ -3568,7 +3582,7 @@ function savePlan(ws,val){if(!canAct())return;const k=S.me+'_'+ws,old=S.weeks[k]
 
 /* ---------- quote ---------- */
 function quotePrompt(t){
-  const ms=mlist().map(p=>({이름:p.nick,최종목표:gOf(p.id).filter(g=>!gDone(g)).map(g=>({목표:g.title,목표일:g.due||'',진척률:(g.progress|0)+'%'})),약속:rOf(p.id).filter(r=>!r.end||r.end>=t).map(r=>r.title),최근7일수행률:pct(range(p.id,add(t,-6),t).rate),다가오는일정:evOf(p.id).filter(e=>e.date>=t&&e.date<=add(t,21)).map(e=>({일정:e.title,종류:kn(e.kind),날짜:e.date}))}));
+  const ms=mlist().filter(p=>p.id===S.me||isFr(S.me,p.id)).map(p=>({이름:p.nick,최종목표:gOf(p.id).filter(g=>!gDone(g)).map(g=>({목표:g.title,목표일:g.due||'',진척률:(g.progress|0)+'%'})),약속:rOf(p.id).filter(r=>!r.end||r.end>=t).map(r=>r.title),최근7일수행률:pct(range(p.id,add(t,-6),t).rate),다가오는일정:evOf(p.id).filter(e=>e.date>=t&&e.date<=add(t,21)).map(e=>({일정:e.title,종류:kn(e.kind),날짜:e.date}))}));
   const recent=Object.values(S.quotes).filter(q=>q&&q.text&&q.date!==t).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,10).map(q=>q.text);
   return`두 친구가 서로 자극을 주고 감시도 하면서 매일의 약속(자기계발 루틴)을 지키는 앱에 '오늘의 명언'을 하나 골라 주세요.
 오늘: ${t} (${DOW[pd(t).getDay()]}요일)
@@ -3697,7 +3711,7 @@ function goalView(id){
     if(L.length)h+=`<p class="lbl" style="margin:14px 0 6px">연결한 약속 · 이번 주</p><div class="glr">${L.map(r=>{const x=rRate(g.owner,r,ws,t<add(ws,6)?t:add(ws,6));return`<div><span>${esc(r.title)}</span><span class="meter"><i style="width:${pctN(x.rate)}%"></i></span><b>${x.n?`${x.done}/${x.n}`:'—'}</b></div>`}).join('')}</div>`;
     /* 달성 보상과 결재 */
     const RW=[50,100,200,300,500],cph=G.cl&&G.cl.ph?imgTag(G.cl.ph,'gcph'):'';
-    h+=`<div class="grw"><div class="grwh"><b>달성 보상</b><span class="lvb">${G.xp?G.xp+' XP':'미정'}</span><span class="mu">${G.ap&&G.ap.by?esc(mname(G.ap.by))+' 님이 정함':fr?esc(mname(fr))+' 님이 정해요':'친구가 정해요'}</span></div>`;
+    h+=`<div class="grw"><div class="grwh"><b>달성 보상</b><span class="lvb">${G.xp?G.xp+' XP':'미정'}</span><span class="mu">${G.ap&&G.ap.by?esc(nmV(G.ap.by))+' 님이 정함':fr?esc(mname(fr))+' 님이 정해요':'친구가 정해요'}</span></div>`;
     if(!mine&&S.canWrite&&!dn)h+=`<div class="chips">${RW.map(n=>`<button type="button" class="chip${G.xp===n?' on':''}" data-act="gRw" data-id="${esc(id)}" data-v="${n}">${n}</button>`).join('')}<label class="chip cmin"><input type="number" id="gRwIn" min="10" max="1000" step="10" value="${G.xp&&!RW.includes(G.xp)?G.xp:''}" placeholder="직접" inputmode="numeric" data-chg="gRw" data-id="${esc(id)}">XP</label></div>`;
     if(G.st==='wait'||G.st==='rej'||dn)h+=`<div class="gcl">${cph}<div><b>${dn?'달성 승인 완료':G.st==='rej'?'인증이 반려됐어요':'달성 인증 · 승인 대기'}</b><span class="mu">${G.cl?md(ds(new Date(+G.cl.at)))+' 인증':''}${dn&&G.ap?` · ${esc(mname(G.ap.by))} 님이 승인 · +${G.xp} XP`:G.st==='rej'?' · 사진을 다시 올려 인증해 주세요':mine?` · ${fr?esc(mname(fr))+' 님':'친구'}이 승인하면 달성이에요`:''}</span></div></div>`;
     if(!mine&&S.canWrite&&G.st==='wait')h+=`<div class="acts end"><button class="btn warn" data-act="gJudge" data-id="${esc(id)}" data-v="0">반려</button><button class="btn pri" data-act="gJudge" data-id="${esc(id)}" data-v="1">달성 승인 <small>+${G.xp||100} XP</small></button></div>`;
@@ -3721,7 +3735,7 @@ function xpHelp(){
 function memberForm(first){
   const me=S.me&&S.members[S.me],used=Object.values(S.members).map(m=>m&&m.color);
   S.fr={color:hex(me?.color||PAL.find(c=>!used.includes(c))||PAL[0]),partner:me?.partner==='bf'?'bf':'gf',kid:me?.kid==='daughter'?'daughter':'son',jpub:!!me?.jpub,hide:hidOf(S.me).slice()};
-  const al=S.me?allowOf(S.me):{visit:true,poop:true,nudge:true},fl=S.me?mlist().filter(p=>p.id!==S.me):[];
+  const al=S.me?allowOf(S.me):{visit:true,poop:true,nudge:true},fl=S.me?mlist().filter(p=>p.id!==S.me&&isFr(S.me,p.id)):[];
   const os=!S.pid&&first?mlist():[];
   openSheet(`<form id="mf">${shh(first?'반가워요! 수첩을 펼쳐요':'설정',first)}
 ${first?'<p class="note">기록에 표시될 이름과 색을 골라 주세요. 친구도 같은 페이지에서 각자 정해요. 내 약속은 내 탭에서 쓰고, 친구 기록은 ‘친구’ 탭에서 따로 볼 수 있어요.</p>':''}
@@ -3731,9 +3745,9 @@ ${first||!me?'':`<div class="fld"><span>프로필 사진</span><div class="picro
 <div class="fld"><span>가족 코스에서 만날 사람</span><div class="chips"><button type="button" class="chip${S.fr.partner==='gf'?' on':''}" data-act="ptype" data-v="gf">여자친구</button><button type="button" class="chip${S.fr.partner==='bf'?' on':''}" data-act="ptype" data-v="bf">남자친구</button></div><div class="chips" style="margin-top:6px"><button type="button" class="chip${S.fr.kid==='son'?' on':''}" data-act="ktype" data-v="son">아들</button><button type="button" class="chip${S.fr.kid==='daughter'?' on':''}" data-act="ktype" data-v="daughter">딸</button></div></div>
 ${os.length?`<p class="note">이미 등록했나요? 이 기기에서 본인을 골라 주세요.</p><div class="chips" style="margin-top:8px">${os.map(p=>`<button type="button" class="chip" data-act="who" data-id="${esc(p.id)}">${esc(p.nick)}</button>`).join('')}</div>`:''}
 ${first||!me?'':`<div class="setg"><p class="setgh">${I.lock}일기 공개 범위</p><div class="chips"><button type="button" class="chip${S.fr.jpub?'':' on'}" data-act="jpubDef" data-v="0">${I.lock}나만 보기</button><button type="button" class="chip${S.fr.jpub?' on':''}" data-act="jpubDef" data-v="1">${I.globe}친구에게 공개</button></div><p class="mu sm2">새로 쓰는 일기에 적용돼요. 일기마다 따로 바꿀 수 있어요. 나만 보기 일기는 친구도 읽을 수 없게 내 구글 계정 전용 공간에 저장돼요.</p></div>
-${first?'':bgmSet()+sndSet()}<div class="setg"><p class="setgh">${I.ppl}친구 관리</p>${fl.length?`<div class="frl">${fl.map(p=>{const hd=S.fr.hide.includes(p.id),la=lastAct(p.id);return`<div class="fri">${av(p.id)}<div><b>${esc(p.nick)}</b><small>${la?`최근 기록 ${ago(la)}`:'아직 기록 없음'}${hd?' · 숨김':''}</small></div><button type="button" class="chip${hd?' on':''}" data-act="fHide" data-id="${esc(p.id)}">${hd?'다시 보기':'숨기기'}</button></div>`}).join('')}</div><p class="mu sm2">숨기면 친구 탭·홈·알림에서 그 친구가 보이지 않아요. 친구의 기록은 지워지지 않아요.</p>`:'<p class="mu sm2">아직 함께 쓰는 친구가 없어요.</p>'}
+${first?'':bgmSet()+sndSet()}<div class="setg"><p class="setgh">${I.ppl}친구 관리</p>${fl.length?`<div class="frl">${fl.map(p=>{const hd=S.fr.hide.includes(p.id),la=lastAct(p.id);return`<div class="fri">${av(p.id)}<div><b>${esc(p.nick)}</b><small>${la?`최근 기록 ${ago(la)}`:'아직 기록 없음'}${hd?' · 숨김':''}</small></div><span class="frb"><button type="button" class="chip${hd?' on':''}" data-act="fHide" data-id="${esc(p.id)}">${hd?'다시 보기':'숨기기'}</button><button type="button" class="chip" data-act="frCut" data-id="${esc(p.id)}">끊기</button></span></div>`}).join('')}</div><p class="mu sm2">숨기면 친구 탭·홈·알림에서 그 친구가 보이지 않아요. 끊으면 서로 보이지 않아요. 기록은 지워지지 않아요.</p>`:'<p class="mu sm2">아직 함께 쓰는 친구가 없어요.</p>'}${frReqHTML()}
 <p class="lbl" style="margin:10px 0 4px">내 캐릭터에 친구가 할 수 있는 것</p><label class="tg"><input type="checkbox" name="al_visit"${al.visit?' checked':''}> 놀러 오기 · 말 걸기</label><label class="tg"><input type="checkbox" name="al_poop"${al.poop?' checked':''}> 똥 싸기 <span class="mu sm2">(끄면 있던 똥도 안 보이고 명성도 안 깎여요)</span></label><label class="tg"><input type="checkbox" name="al_nudge"${al.nudge?' checked':''}> 콕 찌르기</label>
-<p class="note"><b>친구 초대·내보내기</b>는 Firebase 콘솔의 Firestore 보안 규칙에 있는 이메일 목록으로 정해요. 목록에서 빼면 더 이상 로그인할 수 없어요.</p></div>`}
+</div>`}
 ${window.__fbSettings?window.__fbSettings(first):''}<div class="acts end"><button class="btn pri">${first?'시작하기':'저장'}</button></div>
 ${first?'':`${!S.pid&&mlist().length>1?`<p class="note">이 기기에서 다른 사람으로 보기:</p><div class="chips" style="margin-top:8px">${mlist().map(p=>`<button type="button" class="chip${p.id===S.me?' on':''}" data-act="who" data-id="${esc(p.id)}">${esc(p.nick)}</button>`).join('')}</div>`:''}`}
 </form>`,{modal:first});
@@ -3743,7 +3757,7 @@ function saveMember(f){
   const nick=String(new FormData(f).get('nick')||'').trim().slice(0,12);if(!nick)return toast('이름을 넣어 주세요.');
   const id=S.me||S.pid||nid(),old=S.members[id];
   const ex={};if(f.querySelector('[name=al_visit]')){const fd=new FormData(f);ex.allow={visit:!!fd.get('al_visit'),poop:!!fd.get('al_poop'),nudge:!!fd.get('al_nudge')};ex.jpub=!!S.fr.jpub;ex.hide=(S.fr.hide||[]).filter(x=>S.members[x]&&x!==id)}
-  S.me=id;if(!S.pid)LS.set('pairRoutine.me',id);put('members/'+id,{...(old||{}),...ex,nick,color:S.fr.color,partner:S.fr.partner,kid:S.fr.kid,joinedAt:old?.joinedAt||Date.now()});closeSheet();toast(old?'저장했어요.':`${nick} 님, 환영해요!`);needWin();maybeQuote();
+  S.me=id;if(!S.pid)LS.set('pairRoutine.me',id);put('members/'+id,{...(old||{}),...ex,...(old?{}:{friends:[]}),nick,color:S.fr.color,partner:S.fr.partner,kid:S.fr.kid,joinedAt:old?.joinedAt||Date.now()});EH_OK=false;setTimeout(ehSync,600);closeSheet();toast(old?'저장했어요.':`${nick} 님, 환영해요!`);needWin();maybeQuote();
 }
 
 /* ---------- 집중 타이머: 스톱워치·타이머·뽀모도로, 끝나면 고른 약속에 시간 기록 ---------- */
@@ -3856,6 +3870,7 @@ function afterData(){
   if(S.me&&S.ready.routines&&!S.tmTried){S.tmTried=true;tmLoad()}
   if(S.me)migrateJ();
   maybeQuote();schedule();rwSoon();wrapSoon();try{sndWatch()}catch(e){}
+  if(S.ready.members&&S.me)ehSync();
 }
 function sub(name,q,map){
   return q.onSnapshot(s=>{const o={};for(const d of s.docs)o[d.id]=d.data();S[map]=overlay(map,o);if(!s.metadata.fromCache)S.ready[name]=true;if(name==='members')needWin();afterData()},e=>{S.err=e&&e.code||'unavailable';clearTimeout(S.slowT);schedule()});
@@ -3903,6 +3918,41 @@ async function init(){
   needWin();
 }
 
+/* ========== 친구 맺기: 이메일로 신청 → 상대가 수락하면 서로 보여요 ========== */
+/* 이메일은 그대로 저장하지 않고 앞부분 해시(eh)만 남겨, 이메일을 아는 사람만 찾을 수 있어요 */
+async function emailHash(e){const b=new TextEncoder().encode(String(e||'').trim().toLowerCase());const h=await crypto.subtle.digest('SHA-256',b);return Array.from(new Uint8Array(h)).slice(0,12).map(x=>x.toString(16).padStart(2,'0')).join('')}
+let EH_OK=false;
+async function ehSync(){if(EH_OK||!S.me||!S.canWrite||!S.db)return;const u=window.__fbUser,m=S.members[S.me];if(!u||!u.email||!m)return;EH_OK=true;
+  try{const h=await emailHash(u.email),m2=S.members[S.me];if(m2&&m2.eh!==h)put('members/'+S.me,{...m2,eh:h})}catch(e){EH_OK=false}}
+/* 내 친구 목록 바꾸기(예전부터 쓰던 사람은 이때 목록이 처음 저장돼요) */
+function frSave(list,ex){const m=S.members[S.me];if(!m||!canAct())return false;put('members/'+S.me,{...m,...ex,friends:[...new Set(list)].filter(x=>x&&x!==S.me&&S.members[x])});RC={};schedule();return true}
+const frxOf=o=>{const x=(S.members[o]||{}).frx;return Array.isArray(x)?x:[]};
+/* 나한테 온 신청: 상대는 나를 넣었는데 나는 아직 안 넣은 사람(거절한 사람 빼고) */
+const frIn=()=>memo('frin',()=>mlist().filter(p=>p.id!==S.me&&frOf(p.id).includes(S.me)&&!frOf(S.me).includes(p.id)&&!frxOf(S.me).includes(p.id)));
+/* 내가 보낸 신청: 나는 넣었는데 상대가 아직 안 넣은 사람 */
+const frOut=()=>memo('frout',()=>mlist().filter(p=>p.id!==S.me&&frOf(S.me).includes(p.id)&&!frOf(p.id).includes(S.me)));
+function frAccept(id){if(!S.members[id])return;sfx('ding2');if(frSave([...frOf(S.me),id],{frx:frxOf(S.me).filter(x=>x!==id)}))toast(`${mname(id)} 님과 친구가 됐어요!`)}
+function frDecline(id){const m=S.members[S.me];if(!m||!canAct())return;sfx('undo');put('members/'+S.me,{...m,frx:[...new Set([...frxOf(S.me),id])]});RC={};schedule();toast('신청을 거절했어요. 상대에겐 따로 알리지 않아요.')}
+function frCancel(id){sfx('undo');if(frSave(frOf(S.me).filter(x=>x!==id)))toast('보낸 신청을 취소했어요.')}
+function frCut(id){if(!S.members[id])return;confirmSheet(`${mname(id)} 님과 친구를 끊을까요? 서로의 기록·마당·말풍선이 더 이상 보이지 않아요. 기록은 지워지지 않고, 다시 신청하면 이어서 볼 수 있어요.`,'친구 끊기',()=>{sfx('undo');if(frSave(frOf(S.me).filter(x=>x!==id))){if(S.fid===id)S.fid=null;toast('친구를 끊었어요.')}})}
+async function frAdd(){const el=document.getElementById('fremail'),v=String(el&&el.value||'').trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return toast('친구의 구글 이메일을 넣어 주세요.');
+  if(!canAct())return;const u=window.__fbUser;if(u&&u.email&&u.email.toLowerCase()===v)return toast('내 이메일이에요.');
+  let h='';try{h=await emailHash(v)}catch(e){return toast('이 기기에서는 이메일 확인이 안 돼요.')}
+  const p=mlist().find(x=>x.id!==S.me&&(S.members[x.id]||{}).eh===h);
+  if(!p)return toast('그 이메일로 시작한 사람이 아직 없어요. 친구가 먼저 앱에 로그인해서 이름을 정해야 해요.');
+  if(isFr(S.me,p.id))return toast(`${p.nick} 님은 이미 친구예요.`);
+  if(frOf(S.me).includes(p.id))return toast(`${p.nick} 님에게 이미 신청했어요. 수락을 기다려요.`);
+  const both=frOf(p.id).includes(S.me);sfx(both?'ding2':'send');
+  if(frSave([...frOf(S.me),p.id],{frq:{...((S.members[S.me]||{}).frq||{}),[p.id]:Date.now()},frx:frxOf(S.me).filter(x=>x!==p.id)})){if(el)el.value='';toast(both?`${p.nick} 님과 친구가 됐어요!`:`${p.nick} 님에게 친구 신청을 보냈어요. 수락하면 서로 보여요.`)}}
+/* 설정 · 친구 탭에 넣는 친구 신청 칸 */
+function frReqHTML(){const I_=frIn(),O=frOut();let h='';
+  if(I_.length)h+=`<p class="lbl" style="margin:10px 0 4px">받은 친구 신청</p><div class="frl">${I_.map(p=>`<div class="fri">${av(p.id)}<div><b>${esc(p.nick)}</b><small>나를 친구로 신청했어요</small></div><span class="frb"><button type="button" class="chip on" data-act="frOk" data-id="${esc(p.id)}">수락</button><button type="button" class="chip" data-act="frNo" data-id="${esc(p.id)}">거절</button></span></div>`).join('')}</div>`;
+  if(O.length)h+=`<p class="lbl" style="margin:10px 0 4px">보낸 신청 · 수락 기다리는 중</p><div class="frl">${O.map(p=>`<div class="fri">${av(p.id)}<div><b>${esc(p.nick)}</b><small>상대가 수락하면 서로 보여요</small></div><button type="button" class="chip" data-act="frCancel" data-id="${esc(p.id)}">취소</button></div>`).join('')}</div>`;
+  h+=`<p class="lbl" style="margin:10px 0 4px">친구 추가</p><div class="fradd"><input type="email" id="fremail" inputmode="email" autocomplete="off" placeholder="친구의 구글 이메일" enterkeyhint="send"><button type="button" class="btn sm" data-act="frAdd">신청</button></div><p class="mu sm2">친구가 먼저 앱에 로그인해 이름을 정해야 찾을 수 있어요. 서로 친구인 사람끼리만 기록·마당·말풍선이 보여요.</p>`;
+  return h}
+/* 알림함: 받은 친구 신청 */
+function frBell(){return frIn().map(p=>({at:+(((S.members[p.id]||{}).frq||{})[S.me])||+p.joinedAt||0,from:p.id,text:'친구 신청을 보냈어요. 수락하면 서로 보여요.',go:{t:'set'}}))}
 /* ---------- 홈 월드: 조이스틱으로 걸어 다니기 · 오른쪽 끝으로 가면 친구 집 · 서로의 실시간 위치 · 부딪힘 · 말풍선 ---------- */
 const WWD=720,WY0=262,WY1=414,WSPD=140,WFY=346;
 const wsc=y=>1;
@@ -3914,10 +3964,10 @@ function walkSave(){const w=S.walk;if(!w||!S.me||w.pend)return;try{localStorage.
 function walkSaved(){let p=null;try{p=JSON.parse(localStorage.getItem(WSAVE_K)||'null')}catch(e){}if(p&&p.me===S.me)return p;
   const q=S.pos&&S.pos[S.me];return q&&q.map?{me:S.me,map:q.map,zone:q.zn||'',x:+q.x,y:+q.y}:null}
 function walkInit(){let w=S.walk;if(!w)w=S.walk={map:S.me,zone:'',x:216,y:350,mv:false,act:'',tg:null,stk:0,pend:1};
-  if(w.pend&&S.me&&S.ready&&S.ready.members){const p=walkSaved(),f=fidNow();w.pend=0;
-    if(p&&w.x===216&&w.y===350&&(p.map===S.me||(f&&p.map===f))){w.map=p.map;w.zone=p.zone==='trip'?'trip':'';w.x=Math.min(WWD-10,Math.max(10,+p.x||216));w.y=wcl(+p.y||350);w.cam=0;
+  if(w.pend&&S.me&&S.ready&&S.ready.members){const p=walkSaved(),os=others().map(q=>q.id);w.pend=0;
+    if(p&&w.x===216&&w.y===350&&(p.map===S.me||os.includes(p.map))){w.map=p.map;w.zone=p.zone==='trip'?'trip':'';w.x=Math.min(WWD-10,Math.max(10,+p.x||216));w.y=wcl(+p.y||350);w.cam=0;
       if(+p.rd&&w.zone!=='trip'&&tiers(S.me).car===+p.rd){w.ride=+p.rd;if(vehOf(w.ride).fly)w.jz=VFLYZ[w.ride]||60}}}
-  const f=fidNow();if(!w.map||(w.map!==S.me&&w.map!==f)){w.map=S.me;w.zone=''}if(w.zone==='trip'&&!tripDest(w.map))w.zone='';return w}
+  if(!w.map||(w.map!==S.me&&!others().some(q=>q.id===w.map))){w.map=S.me;w.zone=''}if(w.zone==='trip'&&!tripDest(w.map))w.zone='';return w}
 /* 카메라: 캐릭터가 화면 가운데 구역(130~230)을 벗어날 때만 따라가요 */
 const camX=o=>{if(S.lay&&S.lay.on&&o===S.me)return S.lay.cam||0;const w=S.walk;if(!w||w.map!==o)return 0;let c=w.cam||0;const sx=w.x-c;if(sx>230)c=w.x-230;else if(sx<130)c=w.x-130;c=Math.max(0,Math.min(WWD-360,c));w.cam=c;return c};
 const poopXY=v=>{const fx=Math.min(1,Math.max(0,+v.x||0));return{x:v.wx!=null?Math.min(WWD-12,Math.max(12,+v.wx)):24+fx*(WWD-48),y:v.wy!=null?+v.wy:300+Math.round(fx*1000)%22}};
@@ -3944,8 +3994,11 @@ function jStep(j,dt,now){if(!j.air)return false;j.jv-=GRAV*dt;j.jz=Math.max(0,(j
 /* ---------- 친구의 실시간 위치 ---------- */
 const POS_STALE=150e3,POS_EVERY=600,POS_BEAT=45e3;
 /* 친구가 지금 있는 곳: 앱을 켜 두면 실시간, 꺼져 있으면 자기 집(마지막 자리) */
+/* 지금 보여 줄 친구: 친구 집에 와 있으면 그 친구, 우리 집이면 놀러 와 있는 친구(없으면 고른 친구) */
+function fpWho(){const w=S.walk,os=others().map(p=>p.id);if(w&&w.map&&w.map!==S.me&&os.includes(w.map))return w.map;
+  const now=Date.now(),here=os.find(id=>{const p=(S.pos||{})[id];return p&&!p.off&&now-(+p.at||0)<POS_STALE&&p.map===S.me});return here&&allowOf(S.me).visit?here:fidNow()}
 function fPres(){
-  const f=fidNow();if(!f)return null;const p=(S.pos||{})[f],fresh=p&&!p.off&&Date.now()-(+p.at||0)<POS_STALE;
+  const f=fpWho();if(!f)return null;const p=(S.pos||{})[f],fresh=p&&!p.off&&Date.now()-(+p.at||0)<POS_STALE;
   if(fresh&&(p.map===f||(p.map===S.me&&allowOf(S.me).visit)))return{id:f,map:p.map,x:Math.min(WWD-10,Math.max(10,+p.x||180)),y:wcl(p.y),z:Math.max(0,Math.min(200,+p.z||0)),zn:p.zn==='trip'?'trip':'',act:['squat','sweep','shake','sit','lie'].includes(p.act)?p.act:'',jp:+p.jp||0,stp:+p.stp||0,pu:+p.pu||0,pd:+p.pd<0?-1:1,pt:p.pt||'',pf:+p.pf<0?-1:1,rd:VSZ[+p.rd]?+p.rd:0,vk:String(p.vk||''),vt:+p.vt||0,live:true};
   const home=p&&p.map===f;return{id:f,map:f,zn:'',x:home?Math.min(WWD-10,Math.max(10,+p.x||180)):180,y:home?wcl(p.y):WFY,act:'',live:false};
 }
@@ -4164,7 +4217,7 @@ function wActHTML(){
   return h;
 }
 /* 머리 위 똥: 밟고 올라가서 싼 똥은 캐릭터를 따라다녀요. 털면 치워져요 */
-const headPoopsOf=o=>poopsOf(o).filter(v=>v.on==='head').sort((a,b)=>(+a.at||0)-(+b.at||0));
+const headPoopsOf=o=>poopsOf(o).filter(v=>v.on==='head'&&seeU(v.from)).sort((a,b)=>(+a.at||0)-(+b.at||0));
 function headPoops(o){const P=headPoopsOf(o).slice(-3);if(!P.length)return'';const nt=isNt(),XY=[[0,-79],[-11,-75],[11,-75]];
   return`<g class="hpoo">${P.map((v,i)=>pxAt(pxPoo(poopAge(v)>=1,nt),XY[i][0],XY[i][1])).join('')}${P.some(v=>poopAge(v)>=1)?`<g class="stk2">${pxAt(pxStink(),0,-100)}</g>`:''}</g>`}
 function wShake(){const w=walkInit(),P=headPoopsOf(S.me);if(!P.length||!canAct()||w.act)return;sfx('shake');w.act='shake';wPaint();posSend(1);
@@ -4218,7 +4271,7 @@ const CHAT_TTL=6*36e5;
 const chatLive=c=>!!c&&Date.now()-(+c.at||0)<CHAT_TTL;
 function chatSeen(){try{return JSON.parse(LS.get('chs.'+S.me)||'{}')||{}}catch(e){return{}}}
 function chatSeenSet(tid){const m=chatSeen();m[tid]=Date.now();for(const k of Object.keys(m))if(Date.now()-m[k]>2*CHAT_TTL)delete m[k];LS.set('chs.'+S.me,JSON.stringify(m))}
-function chatThreads(){return memo('cth',()=>{const T={},hd=hidOf(S.me);
+function chatThreads(){return memo('cth',()=>{const T={},hd=blkIds();
   for(const[id,c]of Object.entries(S.chats||{})){if(!chatLive(c)||!c.text)continue;if(c.from!==S.me&&c.to!==S.me)continue;if(hd.includes(c.from===S.me?c.to:c.from))continue;const r=c.re||id;(T[r]||(T[r]={id:r,msgs:[]})).msgs.push({id,...c})}
   for(const t of Object.values(T)){t.msgs.sort((a,b)=>(+a.at||0)-(+b.at||0));const a=t.msgs[0];t.other=a.from===S.me?a.to:a.from}return T})}
 /* 집 o 마당에 떠 있는 풍선: 대화마다 하나, o 앞으로 온 마지막 말 자리에 */
@@ -4987,6 +5040,11 @@ document.addEventListener('click',e=>{
     case'attOpen':attSheet();break;
     case'jPub':{const dd=el.dataset.d;if(!PJ()){toast('이 기기에서는 일기 공개 범위를 바꿀 수 없어요.');break}const was=jPub(S.me,dd);writeJ(dd,doc=>{doc.pub=!was}).then(ok=>{if(ok)toast(was?'이제 나만 볼 수 있어요.':'친구에게 공개했어요. 친구가 읽고 댓글을 달 수 있어요.')});break}
     case'jpubDef':S.fr.jpub=v==='1';for(const b of el.parentNode.children)b.classList.toggle('on',b===el);break;
+    case'frAdd':frAdd();break;
+    case'frOk':frAccept(id);break;
+    case'frNo':frDecline(id);break;
+    case'frCancel':frCancel(id);break;
+    case'frCut':frCut(id);break;
     case'fHide':{const L=S.fr.hide,k=L.indexOf(id);if(k<0)L.push(id);else L.splice(k,1);el.classList.toggle('on',k<0);el.textContent=k<0?'다시 보기':'숨기기';break}
     case'attDo':doAtt();break;
     case'picSet':pickPic();break;
