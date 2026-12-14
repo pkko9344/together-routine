@@ -405,6 +405,19 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .hwhale{animation:hmow 3s ease-in-out both}
 .himg{background:linear-gradient(180deg,#d8efff 0,#eaf6ff 78%,#cfe6c6 78%,#b9dbab 100%)}
 
+
+/* 고침: 아래 행동 버튼 4개면 2×2, 오른쪽 버튼이 잘리지 않게 / 친구 집 칩 / 아이폰 시간·날짜 칸 넘침 */
+.hb2 .acts.n4{display:grid;grid-template-columns:repeat(2,auto);gap:5px}
+.acts.n4 .abtn.sp{white-space:nowrap;width:auto;min-width:40px;padding:0 5px;background:#fff1b8}
+.hb2 .hbr{flex:none}
+.wact .wbt{max-width:46vw}
+.wact .wbt .wbl{min-width:0}
+.wact .wbt .wbl b,.wact .wbt .wbl small{overflow:hidden;text-overflow:ellipsis}
+.hrw .hpill .evt{max-width:7em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fld{min-width:0;grid-template-columns:minmax(0,1fr)}
+.fld>*{min-width:0}
+input[type=time],input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;box-sizing:border-box;text-align:left}
+input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and-time-value{text-align:left}
 /* ========== 옷 ========== */
 #walker,#fwalker{cursor:pointer}
 .wk.aura .figw{filter:drop-shadow(0 0 2px #ffd23f) drop-shadow(0 0 4px #fff3b0)}
@@ -2432,7 +2445,7 @@ function pxChar(A,fr,night){const F=A.fo||null,k=A.kid?.72:1,W=Math.round((fr===
   },{night:night?3:0})}
 /* 사진 머리 위에 얹는 것들(테두리 링·모자·선글라스) */
 function pxHeadRing(kid,night){const k=kid?.72:1,d=Math.round(16*k)+2;return pxMake('ring:'+(kid?1:0),d,d,(x)=>{const c=d/2,r=d/2;for(let y=0;y<d;y++)for(let X=0;X<d;X++){const q=Math.hypot(X+.5-c,y+.5-c);if(q<=r&&q>r-1.25)pD(x,X,y,'#3a2a3a');else if(q<=r-1.25&&q>r-2.2&&X+y<d*.8)pD(x,X,y,'rgba(255,255,255,.99)')}},{ol:0,night:night?3:0})}
-function pxHeadAcc(F,kid,night){if(!F||!(F.cap||F.shades||F.cs||F.helm||F.mask||F.ears||F.beard||F.mic))return null;const k=kid?.72:1,W=Math.round(22*k),H=Math.round(31*k);return pxMake('hacc:'+JSON.stringify([F.cap,F.shades,F.cs,F.helm,F.mask,F.ears,F.beard,F.mic,kid?1:0]),W,H,(x)=>{const R=v=>Math.round(v*k),cx=W/2,hy=R(20),hr=R(8);ofHead(x,F,cx,hy,hr,R,'st',1)},{night:night?3:0})}
+function pxHeadAcc(F,kid,night){if(!F||!(F.cap||F.shades||F.cs||F.helm||F.mask||F.ears||F.beard||F.mic||F.ring))return null;const k=kid?.72:1,W=Math.round(22*k),H=Math.round(31*k);return pxMake('hacc:'+JSON.stringify([F.cap,F.shades,F.cs,F.helm,F.mask,F.ears,F.beard,F.mic,F.ring,kid?1:0]),W,H,(x)=>{const R=v=>Math.round(v*k),cx=W/2,hy=R(20),hr=R(8);ofHead(x,F,cx,hy,hr,R,'st',1)},{night:night?3:0})}
 /* ---------- 옷 장식(도트): 뒤(망토·꼬리·가방) · 몸통(무늬·앞치마·벨트…) · 머리(모자 모양·헬멧·가면) ---------- */
 function ofBack(x,F,fr,cx,ty0,hip,H,R){
   if(F.cape){const c=F.cape,b=Math.min(H-2,hip+R(9));pP(x,[[cx-R(5),ty0],[cx+R(5),ty0],[cx+R(8),b],[cx-R(8),b]],c);pR(x,cx-R(8),b-1,R(16),1,dk(c,.25));if(F.capeT)pR(x,cx-R(6),ty0,R(12),2,F.capeT)}
@@ -2465,7 +2478,8 @@ function ofTorso(x,F,cx,tw,ty0,ty1,R){const W_=tw*2,Hh=ty1-ty0+1,c2=F.pc||'#ffff
   else if(F.badge==='emb'){pP(x,[[cx,ty0+R(2)],[cx+R(3),ty0+R(4)],[cx,ty0+R(7)],[cx-R(3),ty0+R(4)]],'#ffd23f');pD(x,cx,ty0+R(4),'#e2302e')}}
 function ofHead(x,F,cx,hy,hr,R,fr,photo){const cs=F.cs||(F.cap?'cap':''),C=F.cap||'#e2483d';
   if(F.ears==='panda'){pC(x,cx-hr+1,hy-hr+1,R(3),'#1f1f24');pC(x,cx+hr-1,hy-hr+1,R(3),'#1f1f24')}
-  if(F.ears==='bunny'){const c=F.cap||'#ffc2d6',ip='#fff3f7';pE(x,cx-R(3),hy-hr-R(3),R(1.9),R(6),c);pE(x,cx-R(3),hy-hr-R(2.5),R(.8),R(4.2),ip);pP(x,[[cx+R(2),hy-hr+R(1)],[cx+R(4.5),hy-hr+R(1)],[cx+R(8),hy-hr-R(5)],[cx+R(6.5),hy-hr-R(7)]],c);pL(x,cx+R(3.5),hy-hr,cx+R(6.5),hy-hr-R(5),ip)}
+  if(F.ring){for(let yy=Math.floor(hy-hr-2);yy<=hy+hr+2;yy++)for(let xx=Math.floor(cx-hr-2);xx<=cx+hr+2;xx++){const q=Math.hypot(xx+.5-cx,yy+.5-hy);if(q<=hr+1.2&&q>hr-.9)pD(x,xx,yy,F.ring)}}
+  if(F.ears==='bunny'){const c=F.ring||F.cap||'#ffc2d6',ip='#fff3f7';pE(x,cx-R(3),hy-hr-R(3),R(1.9),R(6),c);pE(x,cx-R(3),hy-hr-R(2.5),R(.8),R(4.2),ip);pP(x,[[cx+R(2),hy-hr+R(1)],[cx+R(4.5),hy-hr+R(1)],[cx+R(8),hy-hr-R(5)],[cx+R(6.5),hy-hr-R(7)]],c);pL(x,cx+R(3.5),hy-hr,cx+R(6.5),hy-hr-R(5),ip)}
   if(F.ears==='dino'){pE(x,cx,hy-hr+R(3),hr+1,R(5),F.hood2||'#5fbf5a');for(let k=-1;k<=1;k++)pP(x,[[cx+k*4-2,hy-hr+1],[cx+k*4,hy-hr-R(3)],[cx+k*4+2,hy-hr+1]],'#ffd23f')}
   if(F.mask){pC(x,cx,hy,hr,F.mask);pC(x,cx+1,hy+1,hr-1,F.mask);pR(x,cx-hr+2,hy-1,hr*2-3,R(3)+1,SKIN);if(!photo){const e1=cx-R(4),e2=cx+R(3),ey=hy+R(1);pR(x,e1,ey-1,2,2,'#2b2321');pR(x,e2,ey-1,2,2,'#2b2321');pD(x,e1,ey-1,'#ffffff');pD(x,e2,ey-1,'#ffffff')}pR(x,cx-hr+1,hy-hr+R(3),hr*2-2,1,lt(F.mask,.25));pP(x,[[cx-hr,hy-R(1)],[cx-hr-R(4),hy-R(3)],[cx-hr-R(3),hy+R(1)]],F.belt||'#c8102e')}
   if(cs==='cap'){pE(x,cx,hy-hr+R(4),hr+1,R(4),C);pR(x,cx,hy-R(3),hr+R(4),2,dk(C,.15))}
@@ -3384,7 +3398,7 @@ const OUTF={
   37:{f:{top:'#c9ced8',pants:'#a7afb8',cs:'knight',cape:'#c8102e',gl:'#a7afb8',boots:'#8a90a3',badge:'emb'},st:[1,5,4],sp:['칼 뽑기','sword']},
   38:{f:{top:'#1f1f24',pants:'#1f1f24',mask:'#1f1f24',belt:'#c8102e',shoe:'#1f1f24',gl:'#1f1f24'},st:[4,4,2],sp:['연막 순간이동','ninja']},
   39:{f:{top:'#ffffff',pants:'#ff8fb5',pat:'spark',mic:1,snk:1,skirt:0,jk:1,shirt:'#ff8fb5'},st:[3,5,2],sp:['응원봉 파도','idol']},
-  41:{f:{top:'#ffc2d6',pants:'#ffc2d6',cs:'hood',cap:'#ffc2d6',ears:'bunny',puff:'#ffffff',apron:'#fff3f7',gl:'#ffc2d6',shoe:'#ffffff'},st:[5,3,4],sp:['깡총깡총','hop']},
+  41:{f:{top:'#ffc2d6',pants:'#ffc2d6',ring:'#ffc2d6',ears:'bunny',puff:'#ffffff',apron:'#fff3f7',gl:'#ffc2d6',shoe:'#ffffff'},st:[5,3,4],sp:['깡총깡총','hop']},
   40:{f:{top:'#2f5bea',pants:'#2f5bea',cape:'#e2302e',badge:'emb',boots:'#e2302e',belt:'#ffd23f',gl:'#e2302e'},st:[3,5,3],sp:['출동!','hero'],pa:'hero'},
 };
 const ouOf=i=>OUTF[i]||OUTF[1];
@@ -3394,7 +3408,8 @@ const ouPa=o=>{const i=o&&S.members[o]?fitOf(o):0;return i?ouOf(i).pa||'':''};
 /* 점프 세기: 우주복은 낮고 길게(중력 0.35), 히어로는 높게 */
 const jumpF=o=>{const p=ouPa(o);return p==='hero'?1.15:p==='moon'?.6:1};
 /* 특수 동작 점프(친구 화면에서도 같이 뛰어요) */
-function oJump(c,f,always){if(c.me){const w=S.walk;if(w.air&&!always)return;w.air=true;w.jv=JUMP_V*f;w.bz=w.jz||0;w.jz=(w.jz||0)+.01;wStart()}else if(FW.f===c.o&&(!FW.air||always)){FW.air=true;FW.jv=JUMP_V*f;FW.jz=(FW.jz||0)+.01}}
+/* 공중에서는 한 번만 더(최대 2단 점프) — 계속 날아다니지 않게 */
+function oJump(c,f,always){const J=c.me?S.walk:(FW.f===c.o?FW:null);if(!J)return;if(J.air){if(!always||(J.nj||1)>=2)return;J.nj=2}else J.nj=1;J.air=true;J.jv=JUMP_V*f;if(c.me)J.bz=J.jz||0;J.jz=(J.jz||0)+.01;if(c.me)wStart()}
 
 /* ========== 효과(내 캐릭터·친구 캐릭터 둘 다) ========== */
 function oCtx(o){const w=S.walk;if(!w||S.tab!=='home')return null;let x,y,f,el;
@@ -3443,11 +3458,11 @@ function outfitFx(k,c){if(!c)return;const w=S.walk;
     case'sword':sfx('o_sword');vAdd(c,.4,.75,`<g class="osword" transform="scale(${c.f} 1)"><rect x="0" y="-1" width="26" height="2" fill="#eef1f7" stroke="#2a1838" stroke-width=".6"/><rect x="-3" y="-4" width="2" height="8" fill="#ffd23f"/></g>`,1600);vSpark(c,.9,.75,8,'#ffffff',300);vTx(c,'충성을 맹세합니다',0,1.2,'',200);break;
     case'ninja':sfx('o_poof');vPuff(c,0,.4,12,'#c9ced8',0,{dx:0,dy:-14,r:6,gap:20,dur:900});if(c.me){const nx=Math.min(WWD-10,Math.max(10,w.x+(w.face||1)*90));vLater(250,()=>{w.x=nx;wPaint();posSend(1);const c2=oCtx(S.me);if(c2)vPuff(c2,0,.4,10,'#c9ced8',0,{dx:0,dy:-14,r:6,gap:20,dur:900})})}vTx(c,'닌닌!',0,1.15,'',100);break;
     case'idol':{sfx('v_party');const C=['#ff5a8a','#ffd23f','#5be0ff','#9f7bff'];for(let n=0;n<8;n++)vAdd(c,vR(-1.4,1.4),.2,`<g class="olight" style="animation-delay:${n*120}ms"><rect x="-1.5" y="-14" width="3" height="12" fill="${C[n%4]}"/></g>`,1800);vNotes(c,0,1,5);vTx(c,'꺄아아~ 사랑해요!',0,1.25,'',200,2000);break}
-    case'hop':{vEmo(c,.7,.5,['🥕'],0,{up:6,sz:10,ms:1800});if(c.me){const w=S.walk;w.tg={x:Math.min(WWD-12,Math.max(12,w.x+(w.face||1)*110)),y:w.y};w.stk=0;wStart()}let n=0;const go=()=>{oJump(c,.5,1);sfx('o_hop');vTx(c,'깡총!',0,1.05,'sm',0,600);if(++n<3)setTimeout(go,480)};go();vLater(1500,()=>vTx(c,'당근 냠냠 🥕',0,1.2,'',0,1500));break}
+    case'hop':{vEmo(c,.7,.5,['🥕'],0,{up:6,sz:10,ms:1800});if(c.me){const w=S.walk;w.tg={x:Math.min(WWD-12,Math.max(12,w.x+(w.face||1)*80)),y:w.y};w.stk=0;wStart()}let n=0;const go=()=>{oJump(c,.5);sfx('o_hop');vTx(c,'깡총!',0,1.05,'sm',0,600);if(++n<2)setTimeout(go,520)};go();vLater(1100,()=>vTx(c,'당근 냠냠 🥕',0,1.2,'',0,1500));break}
     case'hero':sfx('v_boost');oJump(c,1.3,1);vPuff(c,0,0,8,'#ffffff',0,{dy:6,r:5,gap:30});vTx(c,'출동!',0,1.15,'big',100);break;
     default:vTx(c,'✨',0,1.1)}}
 /* 누르면: 효과 + 친구 화면에도 */
-function outfitDo(){const o=S.me,i=fitOf(o);if(!i){toast('옷을 사 입으면 특수 동작이 생겨요.');return}const k=ouOf(i).sp[1],c=oCtx(o);if(!c){toast(S.walk&&S.walk.ride?'차에서 내린 다음 해요.':'마당에서 할 수 있어요.');return}outfitFx(k,c);
+function outfitDo(){if(Date.now()<(S.oCd||0))return;const o=S.me,i=fitOf(o);if(!i){toast('옷을 사 입으면 특수 동작이 생겨요.');return}const k=ouOf(i).sp[1],c=oCtx(o);if(!c){toast(S.walk&&S.walk.ride?'차에서 내린 다음 해요.':'마당에서 할 수 있어요.');return}outfitFx(k,c);S.oCd=Date.now()+1400;
   if(S.canWrite){const w=S.walk;w.vk='o:'+k;w.vt=Date.now();posSend(1)}}
 function outfitRemote(fp){const k=String(fp.vk||'').slice(2),c=oCtx(fp.id);if(c)outfitFx(k,c)}
 /* 정보 카드: 크게 서 있는 모습 + 걷는 모습 */
@@ -3928,9 +3943,9 @@ function viewHome(me0){
 <div class="hdt"><b>${pd(t).getMonth()+1}월 ${pd(t).getDate()}일 ${DOW[pd(t).getDay()]}요일</b><small>${SSN[W.season]} · ${TODN[W.tod]} · 루틴 ${days}일째</small>${atF?'':`<button class="hatt${did?' on':''}" data-act="attOpen">${I.stamp}${did?`${attStreak(S.me)}일 연속`:'출석하기'}</button>`}</div></div>`;
   /* 그 아래: 목표·일정·오늘·돈·물건·칭호를 한 줄로 */
   h+=`<div class="hrw noswipe">`;
-  if(atF)h+=`<button class="hpill" data-act="tab" data-tab="friend"><b>${esc(mname(o))} 오늘 ${fs.n?`${fs.done}/${fs.n}`:'—'}</b>수첩 보기 ›</button>`;
-  if(ev)h+=`<button class="hpill" data-act="evOpen" data-id="${esc(ev.id)}"><b style="color:${kc(ev.kind)}">${ddl(ev.date)}</b>${esc(ev.title)}</button>`;
-  h+=`<button class="hpill tdy" data-act="goToday"><b>오늘 ${s.n?`${s.done}/${s.n}`:'0'}</b>${s.n&&s.done<s.n?'하러 가기':s.n?'완료!':'약속 만들기'}</button><button class="hpill" data-act="grow"><span class="emj">🛍️</span>상점 <b>${won(Wl.bal)}</b></button></div>`;
+  if(atF)h+=`<button class="hpill" data-act="tab" data-tab="friend"><b>${esc(mname(o).slice(0,4))} ${fs.n?`${fs.done}/${fs.n}`:'—'}</b>수첩 ›</button>`;
+  if(ev&&!atF)h+=`<button class="hpill" data-act="evOpen" data-id="${esc(ev.id)}"><b style="color:${kc(ev.kind)}">${ddl(ev.date)}</b><span class="evt">${esc(ev.title)}</span></button>`;
+  h+=`<button class="hpill tdy" data-act="goToday"><b>오늘 ${s.n?`${s.done}/${s.n}`:'0'}</b>${s.n&&s.done<s.n?'하러 가기':s.n?'완료!':'약속 만들기'}</button><button class="hpill" data-act="grow"><span class="emj">🛍️</span>상점${atF?'':` <b>${won(Wl.bal)}</b>`}</button></div>`;
   /* 알림: 콕 찌르기, 놀러 온 친구, 똥 */
   {const nd=atF?'':nudgeCard(),fp=fPres(),ub=balloonsAt(S.me).filter(b=>b.unread).length,N=[];
     if(!atF){if(V.guests.length)N.push(`<span>${esc(V.guests.map(x=>mname(x.from)).join(', '))} 님이 우리 집에 와 있어요</span>`);if(ub)N.push(`<span>🎈 새 말풍선 ${ub}개</span>`);if(V.poops.length)N.push(`<span class="warn">${I.poop}똥 ${V.poops.length}개 · 걸어가서 치워요</span>`)}
@@ -4515,7 +4530,7 @@ const JUMP_V=440,GRAV=980;
 const wCls=(w,base)=>{const n=performance.now();return`${base||'wk'}${w.au?' aura':''}${w.ride?' ride'+(vehOf(w.ride).fly?' rfly':''):''}${w.mv&&(!w.air||w.ride)?' walk':''}${w.act?' '+w.act:''}${w.act==='lie'?((w.face||1)<0?' ll':' lr'):''}${w.pu_t&&n-w.pu_t<280?' punch'+((w.pdir||1)<0?' pl':' pr'):''}${w.hu_t&&n-w.hu_t<480?' hurt':''}${w.air?' air':''}${w.land&&performance.now()-w.land<220?' land':''}${w.stp_t&&performance.now()-w.stp_t<420?' stomped':''}`};
 const wShR=w=>w.ride?Math.min(84,(VSZ[w.ride]||[30])[0]*.92):15;
 const wShd=w=>{const q=Math.max(.45,1-(w.jz||0)/(w.ride&&vehOf(w.ride).fly?220:110)),R=wShR(w);return`<ellipse class="wshd" cx="0" cy="1.2" rx="${(R*q).toFixed(2)}" ry="${(3.8*q*(w.ride?1.3:1)).toFixed(2)}" opacity="${(.5+.5*q).toFixed(2)}"/><g class="dust"><ellipse cx="-11" cy="-1" rx="5" ry="2.6"/><ellipse cx="11" cy="-1" rx="5" ry="2.6"/><ellipse cx="0" cy="1" rx="4" ry="2"/></g>`};
-function wJump(){const w=walkInit();if((w.act&&!POSE.has(w.act))||w.air||S.tab!=='home'||!document.getElementById('walker'))return;if(POSE.has(w.act)){w.act='';actsSync()}sfx('jump');w.bz=w.jz||0;w.air=true;w.jv=JUMP_V*jumpF(S.me);w.jz=(w.jz||0)+.01;w.base='';w.jat=Date.now();posSend(1);wStart()}
+function wJump(){const w=walkInit();if((w.act&&!POSE.has(w.act))||w.air||S.tab!=='home'||!document.getElementById('walker'))return;if(POSE.has(w.act)){w.act='';actsSync()}sfx('jump');w.bz=w.jz||0;w.air=true;w.nj=1;w.jv=JUMP_V*jumpF(S.me);w.jz=(w.jz||0)+.01;w.base='';w.jat=Date.now();posSend(1);wStart()}
 /* 점프 몸 상태 한 칸 진행: 땅에 닿으면 착지 표시 */
 function jStep(j,dt,now){if(!j.air)return false;j.jv-=GRAV*dt;j.jz=Math.max(0,(j.jz||0)+j.jv*dt);if(j.jz<=0&&j.jv<0){j.air=false;j.jz=0;j.jv=0;j.land=now}return true}
 /* ---------- 친구의 실시간 위치 ---------- */
@@ -4550,7 +4565,7 @@ function wBubLayer(o){let h='';if(S.walk&&S.walk.map===o&&o===S.me)h+=`<g id="wb
 function fwSync(){const fp=fPres();if(fp&&fp.live){if(FW.vt0==null)FW.vt0=fp.vt||0;else if(fp.vt&&fp.vt!==FW.vt0){FW.vt0=fp.vt;if(Date.now()-fp.vt<4000)setTimeout(()=>vehRemote(fp),30)}}
   if(!fp||fp.map!==FW.map||FW.f!==fp.id||(fp.zn||'')!==((S.walk&&S.walk.zone)||''))return;FW.tx=fp.x;FW.ty=fp.y;FW.tz=fp.z||0;FW.act=fp.act;FW.face=fp.pf||1;if((FW.ride||0)!==(fp.rd||0)){FW.ride=fp.rd||0;RC={};schedule()}
   /* 친구가 주먹을 휘둘렀어요(나를 맞혔으면 내가 밀려나요) */
-  if(FW.pu0==null)FW.pu0=fp.pu||0;else if(fp.pu&&fp.pu!==FW.pu0){FW.pu0=fp.pu;if(Date.now()-fp.pu<3000){FW.pu_t=performance.now();FW.pdir=fp.pd||1;if(fp.pt===S.me)beHit(fp.pd||1);else sfx('punch')}}if(fp.jp&&fp.jp!==FW.jp0){FW.jp0=fp.jp;if(Date.now()-fp.jp<2500&&!FW.air){FW.air=true;FW.jv=JUMP_V*jumpF(fp.id);FW.jz=(FW.jz||0)+.01}}
+  if(FW.pu0==null)FW.pu0=fp.pu||0;else if(fp.pu&&fp.pu!==FW.pu0){FW.pu0=fp.pu;if(Date.now()-fp.pu<3000){FW.pu_t=performance.now();FW.pdir=fp.pd||1;if(fp.pt===S.me)beHit(fp.pd||1,fp.id);else sfx('punch')}}if(fp.jp&&fp.jp!==FW.jp0){FW.jp0=fp.jp;if(Date.now()-fp.jp<2500&&!FW.air){FW.air=true;FW.jv=JUMP_V*jumpF(fp.id);FW.jz=(FW.jz||0)+.01}}
   /* 친구가 내 머리를 밟았어요 */
   if(FW.stp0==null)FW.stp0=fp.stp||0;
   else if(fp.stp&&fp.stp!==FW.stp0){const first=false;FW.stp0=fp.stp;const w=S.walk;if(!first&&Date.now()-fp.stp<4000&&w&&w.map===fp.map){w.stp_t=performance.now();sfx('stomped');toast(`${mname(fp.id)} 님이 내 머리를 밟았어요! 꾹!`)}}wStart()}
@@ -5015,15 +5030,15 @@ function wPunch(){const w=walkInit(),now=performance.now();if(S.tab!=='home'||w.
   else{sfx('punch');fxWhoosh(w.x+f*26,w.y-46-z,f)}
   wPaint();posSend(1);wStart();wActs(1)}
 /* 친구 주먹에 맞았을 때: 뒤로 밀리고, 아파하고, 별이 튀어요 */
-function beHit(d){const w=walkInit(),now=performance.now();if(POSE.has(w.act))w.act='';w.hu_t=now;w.kb={d:d<0?-1:1,t:now,left:34};if(!w.air){w.bz=w.jz||0;w.air=true;w.jv=170;w.jz=(w.jz||0)+.01;w.base=''}
-  sfx('oof');fxHit(w.x,w.y-44-(w.jz||0),1);const f=fidNow();if(f&&Date.now()-(S.hitToast||0)>15000){S.hitToast=Date.now();toast(`${mname(f)} 님한테 한 대 맞았어요! 퍽!`)}
+function beHit(d,by){const w=walkInit(),now=performance.now();if(POSE.has(w.act))w.act='';w.hu_t=now;w.kb={d:d<0?-1:1,t:now,left:34};if(!w.air){w.bz=w.jz||0;w.air=true;w.jv=170;w.jz=(w.jz||0)+.01;w.base=''}
+  sfx('oof');fxHit(w.x,w.y-44-(w.jz||0),1);const f=by||fidNow();if(f&&Date.now()-(S.hitToast||0)>15000){S.hitToast=Date.now();toast(`${mname(f)} 님한테 한 대 맞았어요! 퍽!`)}
   try{if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate(60)}catch(e){}
   wPaint();posSend(1);wStart()}
 /* 밀려나기(0.2초): 걷기 틱에서 불러요 */
 function kbStep(w,dt,ob){if(!w.kb)return false;const sp=130*Math.min(dt,.034),mv=Math.min(sp,w.kb.left);w.kb.left-=mv;const nx=Math.min(WWD-8,Math.max(8,w.x+w.kb.d*mv));if(!wHit(nx,w.y,ob,w.x,w.y))w.x=nx;else w.kb.left=0;if(w.kb.left<=.1)w.kb=null;return true}
 /* 아래 버튼 상태(앉음·누움 켜짐 표시) */
 function actsSync(){const w=S.walk;for(const b of document.querySelectorAll('.abtn[data-pose]'))b.classList.toggle('on',!!(w&&w.act===b.dataset.pose))}
-function actsHTML(){const w=S.walk||{};if(w.ride)return rideActsHTML();const oi=S.me&&fitOf(S.me),osp=oi?`<button type="button" class="abtn sp" data-act="oSp" aria-label="${esc(ouOf(oi).sp[0])}"><span>✨</span>${esc(ouOf(oi).sp[0].slice(0,4))}</button>`:'';return`<div class="acts" role="group" aria-label="행동"><button type="button" class="abtn${w.act==='sit'?' on':''}" data-act="wSit" data-pose="sit" aria-label="앉기"><span>🪑</span>앉기</button><button type="button" class="abtn${w.act==='lie'?' on':''}" data-act="wLie" data-pose="lie" aria-label="눕기"><span>🛌</span>눕기</button><button type="button" class="abtn pu" data-act="wPunch" aria-label="주먹질"><span>👊</span>주먹</button>${osp}</div>`}
+function actsHTML(){const w=S.walk||{};if(w.ride)return rideActsHTML();const oi=S.me&&fitOf(S.me),osp=oi?`<button type="button" class="abtn sp" data-act="oSp" aria-label="${esc(ouOf(oi).sp[0])}"><span>✨</span>${esc(ouOf(oi).sp[0].slice(0,4))}</button>`:'';return`<div class="acts${osp?' n4':''}" role="group" aria-label="행동"><button type="button" class="abtn${w.act==='sit'?' on':''}" data-act="wSit" data-pose="sit" aria-label="앉기"><span>🪑</span>앉기</button><button type="button" class="abtn${w.act==='lie'?' on':''}" data-act="wLie" data-pose="lie" aria-label="눕기"><span>🛌</span>눕기</button><button type="button" class="abtn pu" data-act="wPunch" aria-label="주먹질"><span>👊</span>주먹</button>${osp}</div>`}
 /* 주먹은 누르는 순간 바로(점프처럼) */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.abtn.pu');if(!b)return;e.preventDefault();b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),140);wPunch()},{passive:false});
 /* 누워 있으면 가끔 코 고는 소리 */
@@ -5151,8 +5166,8 @@ function rwCheck(){if(!rwReady()||document.hidden||rwOpen)return;const now=rwSna
   const dx=now.xp-old.xp,de=now.earn-old.earn,f=fidNow(),fn=f?mname(f):'친구';
   if(dx<=0&&de<=0){if(dx<0||de<0||now.L!==old.L)rwSave(now);return}
   const R=[];
-  for(const[d,g]of Object.entries(now.D)){const o=(old.D||{})[d]||0;if(g>o){const c=dayCredit(S.me,d);R.push({t:`${md(d)} 하루 기록`,v:g-o,by:c.ap&&!c.auto?`${fn} 님 결재`:'자동 확인'})}}
-  for(const[id,x]of Object.entries(now.G))if(!(id in(old.G||{}))){const g=(S.goals||{})[id];R.push({t:`목표 ‘${g&&g.title?String(g.title).slice(0,12):'목표'}’ 달성`,v:x,by:`${fn} 님 승인`})}
+  for(const[d,g]of Object.entries(now.D)){const o=(old.D||{})[d]||0;if(g>o){const c=dayCredit(S.me,d);R.push({t:`${md(d)} 하루 기록`,v:g-o,by:c.ap&&!c.auto?`${c.ap.by&&S.members[c.ap.by]?mname(c.ap.by):fn} 님 결재`:'자동 확인'})}}
+  for(const[id,x]of Object.entries(now.G))if(!(id in(old.G||{}))){const g=(S.goals||{})[id];const gb=(apOf('g_'+id)||{}).by;R.push({t:`목표 ‘${g&&g.title?String(g.title).slice(0,12):'목표'}’ 달성`,v:x,by:`${gb&&S.members[gb]?mname(gb):fn} 님 승인`})}
   rwSave(now);rwShow({dx:Math.max(0,dx),de:Math.max(0,de),up:now.L>old.L?now.L:0,R})}
 function rwShow(r){const el=document.getElementById('rwfx');if(!el)return;rwOpen=true;
   const coin=pxMake('rwcoin',9,9,x=>{pC(x,4.5,4.5,4.4,'#e8a317');pC(x,4.5,4.5,3.4,'#ffd23f');pR(x,3,2,1,5,'#fff1a8');pR(x,4,3,2,3,'#e8a317')},{}),
@@ -5798,7 +5813,7 @@ let sw=null;
 document.addEventListener('touchstart',e=>{const z=e.target.closest('[data-swipe]');if(!z||e.target.closest('.noswipe,input,textarea,select')||e.touches.length>1){sw=null;return}sw={o:z.dataset.swipe,x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
 document.addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y,o=sw.o;sw=null;if(Math.abs(dx)>60&&Math.abs(dy)<45&&Math.abs(dx)>Math.abs(dy)*1.6)setSel(o,add(vs(o).sel,dx<0?1:-1))},{passive:true});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushAll()});addEventListener('pagehide',flushAll);
-window.__app={toast,schedule,closeSheet,openSheet,st:()=>S,wPaint:()=>wPaint()};
+window.__app={toast,schedule,closeSheet,openSheet,st:()=>S,wPaint:()=>wPaint(),go:(m,x)=>wGo(m,x)};
 init();
 }
 
