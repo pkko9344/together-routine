@@ -1725,6 +1725,11 @@ const spentOf=o=>{const s=shopOf(o);let n=0;if(s)for(const[q,v]of Object.entries
 const spentSince=(o,at)=>{const s=shopOf(o);let n=0;if(s)for(const[q,v]of Object.entries(s.own)){if(!v||!(+v.at>at))continue;const[ck,ci]=q.split(':');if(!ALLK.includes(ck)||!(+ci<=tmax(ck)))continue;const p=Math.max(0,+v.p||0);n+=v.v>=2?p:p/2}return Math.round(n*100)/100};
 const walletOf=o=>memo('wl'+o,()=>{const p=prof(o),sp=spentOf(o),earn=Math.round(p.money*100)/100,wb=(S.members[o]||{}).wb,ok=!!(wb&&wb.v===2);
   return{earn,spent:sp,bal:ok?Math.round(((earn-(+wb.e||0))-spentSince(o,+wb.at||0))*100)/100:0,wage:wageOf(p.L),rate:wonRate(p.L),wb:ok}});
+/* 선물: 앱을 열면 한 번씩 받아요(id마다 한 번). won은 만 원 단위 */
+const GIFTS=[{id:'g1',won:100,tix:3,msg:'🎁 선물 도착! 100만 원 + 뽑기권 3장'}];
+let GIFT_BUSY=false;function giftMig(){if(GIFT_BUSY||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m||!m.wb||m.wb.v!==2)return;const got=m.gift||{},G=GIFTS.filter(g=>!got[g.id]);if(!G.length)return;
+  GIFT_BUSY=true;const won=G.reduce((a,g)=>a+(g.won||0),0),tix=G.reduce((a,g)=>a+(g.tix||0),0),d=m.doll||{},gift={...got};G.forEach(g=>gift[g.id]=Date.now());
+  put('members/'+S.me,{...m,wb:{...m.wb,e:Math.round(((+m.wb.e||0)-won)*100)/100},doll:{...d,used:(+d.used||0)-tix},gift});RC={};setTimeout(()=>{GIFT_BUSY=false;sfx('reward');toast(G.map(g=>g.msg).join(' · '));schedule()},400)}
 let WB_DONE=false;function walletMig(){if(WB_DONE||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m)return;if(m.wb&&m.wb.v===2){WB_DONE=true;return}
   if(!(rwReady()&&S.ready.journal))return;WB_DONE=true;RC={};const p=prof(S.me),sp=spentOf(S.me);put('members/'+S.me,{...m,wb:{v:2,e:Math.round(p.money*100)/100,s:sp,d:today(),at:Date.now()}});RC={}}
 const ptsOf=o=>Math.max(0,prof(o).L-1-growOf(o).h.length);
@@ -5264,7 +5269,7 @@ function afterData(){
   if(S.ready.members){clearTimeout(S.slowT);S.slow=false;resolveMe()}
   if(S.me&&S.ready.routines&&!S.tmTried){S.tmTried=true;tmLoad()}
   if(S.me)migrateJ();
-  maybeQuote();schedule();rwSoon();wrapSoon();if(qPopWant)qPopSoon();walletMig();try{sndWatch()}catch(e){}
+  maybeQuote();schedule();rwSoon();wrapSoon();if(qPopWant)qPopSoon();walletMig();giftMig();try{sndWatch()}catch(e){}
   if(S.ready.members&&S.me)ehSync();
 }
 function sub(name,q,map){
