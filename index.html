@@ -1823,10 +1823,11 @@ const spentSince=(o,at)=>{const s=shopOf(o);let n=0;if(s)for(const[q,v]of Object
 const walletOf=o=>memo('wl'+o,()=>{const p=prof(o),sp=spentOf(o),earn=Math.round(p.money*100)/100,wb=(S.members[o]||{}).wb,ok=!!(wb&&wb.v===2);
   return{earn,spent:sp,bal:ok?Math.round(((earn-(+wb.e||0))-spentSince(o,+wb.at||0))*100)/100:0,wage:wageOf(p.L),rate:wonRate(p.L),wb:ok}});
 /* 선물: 앱을 열면 한 번씩 받아요(id마다 한 번). won은 만 원 단위 */
-const GIFTS=[{id:'g1',won:100,tix:3,sub:'모두에게 100만 원이랑 뽑기권 3장!'}];
-let GIFT_BUSY=false;function giftMig(){if(GIFT_BUSY||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m||!m.wb||m.wb.v!==2)return;const got=m.gift||{},G=GIFTS.filter(g=>!got[g.id]);if(!G.length)return;
+/* to: 받을 사람 이름(일부만 맞아도 돼요). 없으면 모두에게 */
+const GIFTS=[{id:'g1',won:100,tix:3,sub:'모두에게 100만 원이랑 뽑기권 3장!'},{id:'g2',won:1180,to:'도솔',title:'💰 입금 도착!',sub:'정원희 님이 1,180만 원을 입금했어요'}];
+let GIFT_BUSY=false;function giftMig(){if(GIFT_BUSY||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m||!m.wb||m.wb.v!==2)return;const got=m.gift||{},myN=String(m.nick||mname(S.me)||'').replace(/\s/g,''),G=GIFTS.filter(g=>!got[g.id]&&(!g.to||myN.includes(g.to)));if(!G.length)return;
   GIFT_BUSY=true;const won=G.reduce((a,g)=>a+(g.won||0),0),tix=G.reduce((a,g)=>a+(g.tix||0),0),d=m.doll||{},gift={...got};G.forEach(g=>gift[g.id]=Date.now());
-  put('members/'+S.me,{...m,wb:{...m.wb,e:Math.round(((+m.wb.e||0)-won)*100)/100},doll:{...d,used:(+d.used||0)-tix},gift});RC={};schedule();const show=()=>{if(typeof rwOpen!=='undefined'&&rwOpen||document.hidden)return setTimeout(show,800);rwShow({dx:0,de:won,tix,R:[],title:'🎁 선물 도착!',sub:G.map(g=>g.sub||'').filter(Boolean).join(' · ')||'모두에게 주는 선물이에요'})};setTimeout(()=>{GIFT_BUSY=false;show()},900)}
+  put('members/'+S.me,{...m,wb:{...m.wb,e:Math.round(((+m.wb.e||0)-won)*100)/100},doll:{...d,used:(+d.used||0)-tix},gift});RC={};schedule();const show=()=>{if(typeof rwOpen!=='undefined'&&rwOpen||document.hidden)return setTimeout(show,800);rwShow({dx:0,de:won,tix,R:[],title:(G.find(g=>g.title)||{}).title||'🎁 선물 도착!',sub:G.map(g=>g.sub||'').filter(Boolean).join(' · ')||'모두에게 주는 선물이에요'})};setTimeout(()=>{GIFT_BUSY=false;show()},900)}
 let WB_DONE=false;function walletMig(){if(WB_DONE||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m)return;if(m.wb&&m.wb.v===2){WB_DONE=true;return}
   if(!(rwReady()&&S.ready.journal))return;WB_DONE=true;RC={};const p=prof(S.me),sp=spentOf(S.me);put('members/'+S.me,{...m,wb:{v:2,e:Math.round(p.money*100)/100,s:sp,d:today(),at:Date.now()}});RC={}}
 const ptsOf=o=>Math.max(0,prof(o).L-1-growOf(o).h.length);
