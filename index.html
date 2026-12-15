@@ -1814,12 +1814,15 @@ const growOf=o=>{const g=(S.members[o]||{}).grow||{};return{h:Array.isArray(g.h)
 /* 가격(만 원)과 살 수 있는 최소 레벨: 비쌀수록·높은 단계일수록 오래 걸려요 */
 /* 조사: 받침 있으면 a(이·을), 없으면 b(가·를) */
 const jo=(w,a,b)=>{w=String(w);const ch=w.replace(/[’'"”)\]\s]+$/,'').slice(-1),c=ch.charCodeAt(0);let j=false;if(c>=0xAC00&&c<=0xD7A3)j=(c-0xAC00)%28>0;else if(/[LMNRlmnr013678]/.test(ch))j=true;return w+(j?a:b)};
-/* 경험치 1당 버는 돈(만 원): Lv.1 2,500원에서 레벨마다 250원씩 늘어요 */
-const wonRate=L=>.25+.025*(Math.max(1,L)-1);
+/* 벌이 올림: 이날 번 것부터 새 기준. 지난 날은 그때 기준 그대로 계산해야 이미 가진 잔액이 부풀지 않아요(번 돈은 매번 기록 전체로 다시 세요) */
+const PAY_UP='2026-12-15',payNew=d=>!d||d>=PAY_UP;
+/* 경험치 1당 버는 돈(만 원): Lv.1 6,000원에서 레벨마다 600원씩 늘어요 (12/14까지는 2,500원 + 250원) */
+const wonRate=(L,d)=>payNew(d)?.6+.06*(Math.max(1,L)-1):.25+.025*(Math.max(1,L)-1);
 const XP_WON=5;/* 경험치 1 = 5만 원 (12/9 오후에 10만 원 → 5만 원으로 낮춤. 그 전에 산 물건은 반값으로 쳐서 잔액 비율이 그대로예요) */
 /* 레벨 칭호별 출석 용돈(만 원): 출석한 날 받아요 */
-const WAGEP=[[1,.5],[2,1],[3,1.5],[5,2],[8,3],[11,4],[15,5],[19,7],[23,9],[27,11],[31,13],[34,16],[37,20],[40,25],[45,30]];
-const wageOf=L=>{if(L>=45)return 30+(L-45);let a=WAGEP[0];for(const b of WAGEP){if(L<b[0])return Math.round(a[1]+(b[1]-a[1])*(L-a[0])/(b[0]-a[0]));a=b}return a[1]};
+const WAGEP=[[1,1.5],[2,2.5],[3,4],[5,5],[8,8],[11,10],[15,13],[19,18],[23,23],[27,28],[31,33],[34,40],[37,50],[40,60],[45,75]],
+  WAGEP0=[[1,.5],[2,1],[3,1.5],[5,2],[8,3],[11,4],[15,5],[19,7],[23,9],[27,11],[31,13],[34,16],[37,20],[40,25],[45,30]];/* 12/14까지 */
+const wageOf=(L,d)=>{const nw=payNew(d),W=nw?WAGEP:WAGEP0;if(L>=45)return nw?75+(L-45)*2:30+(L-45);let a=W[0];for(const b of W){if(L<b[0])return Math.round(a[1]+(b[1]-a[1])*(L-a[0])/(b[0]-a[0]));a=b}return a[1]};
 const won=n=>{n=+n||0;const neg=n<0;let w=Math.round(Math.abs(n)*100)*100;/* 만 원 단위 값 → 원(100원 단위) */if(!w)return'0원';const e=Math.floor(w/1e8),m=Math.floor(w%1e8/1e4),r=w%1e4;
   return(neg?'−':'')+(e?`${e.toLocaleString()}억${m?' '+m.toLocaleString()+'만':''} 원`:m?(r&&m<100?`${m.toLocaleString()}만 ${r.toLocaleString()}원`:`${m.toLocaleString()}만 원`):`${r.toLocaleString()}원`)};
 const shopOf=o=>{const s=(S.members[o]||{}).shop;return s&&typeof s==='object'?{own:s.own&&typeof s.own==='object'?s.own:{},eq:s.eq&&typeof s.eq==='object'?s.eq:{}}:null};
@@ -2023,10 +2026,10 @@ function prof(o){return memo('pf'+o,()=>{const t=today(),f=firstDate();let xp=0,
   let wait=0,penT=0;
   for(const g of gOf(o)){if(Array.isArray(g.steps))for(const x of g.steps)if(x&&x.d)gadd(x.at,10);const G=gState(g);if(G.st==='done'){gdone++;gadd(+G.ap.okAt||+G.ap.at,G.xp)}}
   let money=0;
-  for(let d=f;d<=t;d=add(d,1)){const s=stat(o,d),C=dayCredit(o,d),P=dayPen(o,d);done+=s.done;xp+=C.got-P.pen+(gx[d]||0);const rt_=wonRate(lvOf(Math.max(0,xp)));money+=(C.got+(gx[d]>0?gx[d]:0))*rt_;wait+=C.wait;penT+=P.pen;if(s.n&&s.rate===1)pd_++;
-    const x=dayDoc(o,d);if(x&&(x.att||(d>=ATT_AUTO&&s.done>0))){const ax=ar%7===6?25:5;xp+=5;att++;ar++;if(ar%7===0)xp+=20;money+=ax*rt_+wageOf(lvOf(Math.max(0,xp)))}else if(d<t)ar=0;
+  for(let d=f;d<=t;d=add(d,1)){const s=stat(o,d),C=dayCredit(o,d),P=dayPen(o,d);done+=s.done;xp+=C.got-P.pen+(gx[d]||0);const rt_=wonRate(lvOf(Math.max(0,xp)),d);money+=(C.got+(gx[d]>0?gx[d]:0))*rt_;wait+=C.wait;penT+=P.pen;if(s.n&&s.rate===1)pd_++;
+    const x=dayDoc(o,d);if(x&&(x.att||(d>=ATT_AUTO&&s.done>0))){const ax=ar%7===6?25:5;xp+=5;att++;ar++;if(ar%7===0)xp+=20;money+=ax*rt_+wageOf(lvOf(Math.max(0,xp)),d)}else if(d<t)ar=0;
     if(x){if(x.c)for(const c of Object.values(x.c))if(c&&c.ph&&st(c)==='done')photos++;
-    fmin+=dayMin(x)}{const J=jRew(o,d),jx=J.j+J.l+J.q;if(J.has)jd++;if(jx){xp+=jx;money+=jx*wonRate(lvOf(Math.max(0,xp)))}}
+    fmin+=dayMin(x)}{const J=jRew(o,d),jx=J.j+J.l+J.q;if(J.has)jd++;if(jx){xp+=jx;money+=jx*wonRate(lvOf(Math.max(0,xp)),d)}}
     while(xp>=lvNeed(nl)){reach[nl]=d;nl++}}
   let ok=0;for(const[k,L]of Object.entries(S.cm))if(k.startsWith('chk:'+o+'_'))for(const c of L)if(c.stamp==='ok'&&c.owner!==o)ok++;
   let pw=0;for(let ws=wkStart(f);add(ws,6)<t;ws=add(ws,7)){const R=range(o,ws,add(ws,6));if(R.n&&R.rate===1)pw++}
