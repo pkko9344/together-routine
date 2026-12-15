@@ -1701,7 +1701,7 @@ for(const k of Object.keys(CAT)){TRACKS[k]={n:CATN[k][0],e:CATN[k][1],t:CAT[k].m
 const NB={car:6,home:6,fit:6,money:6,fam:6,trip:6};
 const vis=(k,i)=>{const t=TRACKS[k]&&TRACKS[k].t[i-1];if(!t)return{b:0,e:''};if(k==='fit')return{b:i,e:'',f:(OUTF[i]||{}).f||null};if(k==='trip')return{b:i,e:''};if(k==='car'||k==='home'||NB[k]&&i<=NB[k])return{b:i,e:''};const o=t[3]||{};return{b:o.b||0,c:o.c||null,lb:o.lb||'',f:o.f||null,e:t[2]||''}};
 
-const TRK=['car','home','fit','money','fam','trip'],EMO=['hat','pet','snack','gadget','hobby','ride','deco','sky'],ALLK=['car','home','fit','trip','pet'];/* 상점에 남긴 것(새로 그린 것만). 나머지는 다시 그릴 때까지 숨겨요 */
+const TRK=['car','home','fit','money','fam','trip'],EMO=['hat','pet','snack','gadget','hobby','ride','deco','sky'],ALLK=['car','home','fit','trip'];/* 상점에 남긴 것(새로 그린 것만). 나머지는 다시 그릴 때까지 숨겨요 */
 const tierName=(o,k,i)=>{if(!i)return'';const n=TRACKS[k].t[i-1][0],m=(o&&S.members[o])||{};return n==='@partner'?(m.partner==='bf'?'남자친구':'여자친구'):n==='@kid'?(m.kid==='daughter'?'딸':'아들'):n};
 const growOf=o=>{const g=(S.members[o]||{}).grow||{};return{h:Array.isArray(g.h)?g.h.filter(k=>TRACKS[k]).slice(0,400):[],pin:TRACKS[g.pin]?g.pin:''}};
 /* 가격(만 원)과 살 수 있는 최소 레벨: 비쌀수록·높은 단계일수록 오래 걸려요 */
@@ -1721,8 +1721,10 @@ const owns=(o,k,i)=>{const s=shopOf(o);return!!(s&&s.own[k+':'+i])};
 const tiers=o=>memo('tr'+o,()=>{const T={};for(const k in TRACKS)T[k]=0;const s=shopOf(o);if(s){for(const k of ALLK){const i=+s.eq[k]|0;if(i>0&&i<=tmax(k)&&s.own[k+':'+i])T[k]=i}return T}const L=prof(o).L;for(const k of growOf(o).h.slice(0,L-1))if(ALLK.includes(k)&&T[k]<TRACKS[k].t.length)T[k]++;return T});
 const spentOf=o=>{const s=shopOf(o);let n=0;if(s)for(const[q,v]of Object.entries(s.own)){{const[ck,ci]=q.split(':');if(!ALLK.includes(ck)||!(+ci<=tmax(ck)))continue}/* 숨기거나 없앤 상품에 쓴 돈은 돌려받아요 */const p=Math.max(0,+(v&&v.p)||0);n+=v&&v.v>=2?p:p/2}return Math.round(n*100)/100};
 /* 지갑: 2026-12-15에 모두 0원에서 다시 시작(wb = 그때까지 번 돈·쓴 돈). 아직 새로 시작 안 한 사람은 0원으로 보여요 */
+/* 새 출발 뒤에 산 것만(지금 상점에 있는 물건) 빼요. 상점에서 없어진 물건 값은 돌려받아요 */
+const spentSince=(o,at)=>{const s=shopOf(o);let n=0;if(s)for(const[q,v]of Object.entries(s.own)){if(!v||!(+v.at>at))continue;const[ck,ci]=q.split(':');if(!ALLK.includes(ck)||!(+ci<=tmax(ck)))continue;const p=Math.max(0,+v.p||0);n+=v.v>=2?p:p/2}return Math.round(n*100)/100};
 const walletOf=o=>memo('wl'+o,()=>{const p=prof(o),sp=spentOf(o),earn=Math.round(p.money*100)/100,wb=(S.members[o]||{}).wb,ok=!!(wb&&wb.v===2);
-  return{earn,spent:sp,bal:ok?Math.round(((earn-(+wb.e||0))-(sp-(+wb.s||0)))*100)/100:0,wage:wageOf(p.L),rate:wonRate(p.L),wb:ok}});
+  return{earn,spent:sp,bal:ok?Math.round(((earn-(+wb.e||0))-spentSince(o,+wb.at||0))*100)/100:0,wage:wageOf(p.L),rate:wonRate(p.L),wb:ok}});
 let WB_DONE=false;function walletMig(){if(WB_DONE||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m)return;if(m.wb&&m.wb.v===2){WB_DONE=true;return}
   if(!(rwReady()&&S.ready.journal))return;WB_DONE=true;RC={};const p=prof(S.me),sp=spentOf(S.me);put('members/'+S.me,{...m,wb:{v:2,e:Math.round(p.money*100)/100,s:sp,d:today(),at:Date.now()}});RC={}}
 const ptsOf=o=>Math.max(0,prof(o).L-1-growOf(o).h.length);
@@ -3956,7 +3958,8 @@ function dollX(i){const f=i>2000,n=i%1000;
 const PET_MAX=3;
 const petKey=i=>i>2000?'f'+(i-2000):i>1000?'d'+(i-1000):'p'+i;
 const petIdxOf=k=>k[0]==='p'?+k.slice(1):dIdx(k);
-function petOk(o,i){if(!(i>0))return false;if(i>1000){const d=(S.members[o]||{}).doll;return!!(d&&d.own&&d.own[dKey(i)])}return i<=tmax('pet')&&(owns(o,'pet',i)||(!shopOf(o)&&i<=tiers(o).pet))}
+/* 펫은 인형뽑기 인형만(상점 펫은 없앴어요) */
+function petOk(o,i){if(!(i>1000))return false;const d=(S.members[o]||{}).doll;return!!(d&&d.own&&d.own[dKey(i)])}
 function petOuts(o){return memo('po'+o,()=>{const m=S.members[o]||{};let L;if(Array.isArray(m.pets))L=m.pets.map(k=>typeof k==='string'?petIdxOf(k):0);
   else{const d=m.doll;L=[d&&d.eq&&d.own&&d.own[d.eq]?dIdx(d.eq):0,tiers(o).pet]}const out=[];for(const i of L)if(petOk(o,i)&&!out.includes(i))out.push(i);return out.slice(0,PET_MAX)})}
 function petIx(o){return petOuts(o)[0]||0}
@@ -4627,7 +4630,7 @@ function invHTML(o){
 /* 내 물건: 뽑은 인형도 펫처럼 여기서 데려가기/빼기 */
 function invDolls(o,ro){const d=(S.members[o]||{}).doll||{},own=d.own||{},ks=Object.keys(own).sort((a,b)=>(a[0]===b[0]?+a.slice(1)-+b.slice(1):a[0]==='d'?-1:1));if(!ks.length)return'';
   ks.forEach(k=>dollLoad(k,ok=>{if(ok&&!DIMG[k].day){dollCut(k);if(document.querySelector('.ivg'))schedule()}}));
-  return`<p class="lbl" style="margin:12px 2px 6px">뽑은 인형 · ${ks.length}개</p><div class="ivg">${ks.map(k=>{const i=dIdx(k),eq=petIsOut(o,i);return`<button class="${eq?'eq':''}"${ro?' disabled':''} data-act="petOut" data-i="${i}"><span class="shth"><img src="${dollThumb(k)}" alt="" style="width:40px;height:40px;object-fit:contain"></span><b>${esc(dollName(k))}</b><small>${eq?'✓ 함께하는 중':ro?'':'누르면 데려가기'}</small>${eq&&!ro?'<i class="ivx">빼기</i>':''}</button>`}).join('')}</div>`}
+  return`<p class="lbl" style="margin:12px 2px 6px">펫 · 뽑은 인형 ${ks.length}개 <span class="mu">(함께 ${petOuts(o).length}/${PET_MAX})</span></p><div class="ivg">${ks.map(k=>{const i=dIdx(k),eq=petIsOut(o,i);return`<button class="${eq?'eq':''}"${ro?' disabled':''} data-act="petOut" data-i="${i}"><span class="shth"><img src="${dollThumb(k)}" alt="" style="width:40px;height:40px;object-fit:contain"></span><b>${esc(dollName(k))}</b><small>${eq?'✓ 함께하는 중':ro?'':'누르면 데려가기'}</small>${eq&&!ro?'<i class="ivx">빼기</i>':''}</button>`}).join('')}</div>`}
 function invSheet(o){if(myPage(o))return goShop('inv');o=o&&S.members[o]?o:S.me;openSheet(`${shh(`${esc(mname(o))} 님의 물건`)}${invHTML(o)}`)}
 /* 꾸미기 상점: 코스를 고르면 단계별 물건의 모양과 가격. 사면 바로 장착, 가진 물건은 바꿔 끼울 수 있어요 */
 function shopHTML(sel,o,pv){
@@ -4644,8 +4647,8 @@ function shopHTML(sel,o,pv){
   return(`<div class="gsc">${sceneSVG(o,{id:'gs',tv:pi?[k,pi]:null,still:1,noVis:1})}${pi&&pi!==T[k]?`<span class="gnew">미리보기 · ${esc(tierName(o,k,pi))}</span>`:''}</div>${k==='fit'&&(pi||T.fit)?outfitSpecHTML(o,pi||T.fit):''}${k==='pet'&&(pi||T.pet)?`${petSpecHTML(o,pi||T.pet)}${!ro&&T.pet&&(pi||T.pet)===T.pet?'<div class="vbts"><button class="btn sm" data-act="petSheetGo">✏️ 이름 짓기</button></div>':''}`:''}${k==='trip'&&(pi||T.trip)?`${tripSpecHTML(pi||T.trip)}${!ro&&T.trip&&(pi||T.trip)===T.trip?'<div class="vbts"><button class="btn sm pri" data-act="vGoTrip">🌀 여행지로 가기</button></div>':''}`:''}${k==='home'&&(pi||T.home)?`${houseSpecHTML(o,pi||T.home)}<div class="vbts"><button class="btn sm" data-act="hBellTry" data-i="${pi||T.home}">🔔 초인종 들어 보기</button></div>`:''}${k==='car'&&(pi||T.car)?`${vehSpecHTML(o,pi||T.car)}<div class="vbts"><button class="btn sm" data-act="vHornTry" data-i="${pi||T.car}">📯 경적 들어 보기</button>${!ro&&T.car&&(pi||T.car)===T.car?'<button class="btn sm pri" data-act="vGoRide">🚗 마당에서 타기</button>':''}</div>`:''}
 <div class="shw"><div><small>${ro?'가진 돈':'내 돈'}</small><b class="${W.bal<0?'neg':''}">${won(W.bal)}</b></div><div><small>경험치 1당</small><b>${won(W.rate)}</b></div><div><small>출석 용돈</small><b>${won(W.wage)}</b></div></div>
 ${!ro?`<p class="note" style="margin:0">레벨이 오를수록 경험치 1당 버는 돈과 출석 용돈이 늘어요. 비싼 물건은 레벨을 올려야 금방 모여요.</p>`:''}
-<div class="shtabs noswipe">${ALLK.map(x=>`<button class="${x===k?'on':''}" data-act="gSel" data-v="${x}" data-o="${esc(o)}">${T[x]&&TRACKS[x].t[T[x]-1][2]?`<span class="emj">${TRACKS[x].t[T[x]-1][2]}</span>`:TIC(x)}<b>${TRACKS[x].n}</b></button>`).join('')}</div>
-${k==='pet'&&!ro?dollBanner():''}<p class="lbl" style="margin:10px 2px 0">${TRACKS[k].n} · ${nOwn}/${tmax(k)}개 보유</p>
+${!ro?dollBanner():''}<div class="shtabs noswipe">${ALLK.map(x=>`<button class="${x===k?'on':''}" data-act="gSel" data-v="${x}" data-o="${esc(o)}">${T[x]&&TRACKS[x].t[T[x]-1][2]?`<span class="emj">${TRACKS[x].t[T[x]-1][2]}</span>`:TIC(x)}<b>${TRACKS[x].n}</b></button>`).join('')}</div>
+<p class="lbl" style="margin:10px 2px 0">${TRACKS[k].n} · ${nOwn}/${tmax(k)}개 보유</p>
 <div class="shl2">${rows}</div>`);
 }
 /* 내 꾸미기 화면은 따로 한 페이지, 친구 것은 시트로 구경 */
@@ -5445,10 +5448,11 @@ function qRe(){if(document.querySelector('#sheet .qpop'))qPopSheet();else if(doc
 document.addEventListener('visibilitychange',()=>{if(document.hidden){qHidAt=Date.now();return}
   if(qHidAt&&Date.now()-qHidAt>3*60e3){qPopWant=true;qPopSoon(2400)}});
 /* ---------- 홈 월드: 조이스틱으로 걸어 다니기 · 오른쪽 끝으로 가면 친구 집 · 서로의 실시간 위치 · 부딪힘 · 말풍선 ---------- */
-const WWD=720,WY0=262,WY1=414,WSPD=140,WFY=346;
+const WWD=720,WY0=200,WY0T=262,WY1=414,WSPD=140,WFY=346;
 const wsc=y=>1;
 const isNt=()=>{const t=skyNow().tod;return t==='evening'||t==='night'};
-const wcl=y=>Math.min(WY1,Math.max(WY0,+y||WFY));
+/* 집 마당은 게시판 발밑(y 200)까지 올라갈 수 있어요. 여행지는 예전처럼 262부터 */
+const wcl=y=>Math.min(WY1,Math.max(S.walk&&S.walk.zone==='trip'?WY0T:WY0,+y||WFY));
 /* 화면을 껐다 켜도(새로 열려도) 마지막 자리에서 시작해요: 이 폰에 저장 → 없으면 서버의 내 위치 */
 const WSAVE_K='tr_walk_v1';
 function walkSave(){const w=S.walk;if(!w||!S.me||w.pend)return;try{localStorage.setItem(WSAVE_K,JSON.stringify({me:S.me,map:w.map,zone:w.zone||'',x:Math.round(w.x),y:Math.round(w.y),rd:w.ride||0,at:Date.now()}))}catch(e){}}
