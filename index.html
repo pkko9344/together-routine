@@ -4019,7 +4019,7 @@ function petSpecHTML(o,i){const P=ptOf(i),rr=i>2000?0:i>1000?3:rarOf('pet',i),sp
   return`<div class="vcard r${rr}"><div class="vimg"><img src="${sp.u}" alt="" width="${sp.w*sc}" height="${sp.h*sc}"></div>${nm?`<p class="pnm">이름 · <b>${esc(nm)}</b></p>`:''}
 <p class="pnm">${PSR[P.sr]||''}</p><div class="vst">${statBar('귀여움',P.st[0],'bc')}${statBar('똑똑함',P.st[1],'be')}${statBar('활발함',P.st[2],'bs')}</div><p class="vspl">✨ 재롱 <b>${esc(P.sp[0])}</b> · 펫을 누르면 해요</p></div>`}
 function petSheet(){const o=PET.map||S.me,i=PET.map===o&&PET.i&&petIsOut(o,PET.i)?PET.i:petIx(o);if(!i)return;const mine=o===S.me,nm=petName(o,i),dl=i>1000,tn=dl?dollName(i):tierName(o,'pet',i);
-  openSheet(`${shh(esc(nm||tn))}<p class="note" style="margin-top:2px">${esc(tn)} · ${esc(dl?(i>2000?'짝퉁 · 불량 포인트: '+dollFxTxt(dKey(i)):'인형뽑기에서 나온 진품'):TRACKS.pet.t[i-1][1])}${mine?'':` · ${esc(mname(o))} 님의 펫`}</p>${petSpecHTML(o,i)}
+  openSheet(`${shh(esc(nm||tn))}<p class="note" style="margin-top:2px">${esc(tn)} · ${esc(dl?(i>2000?'짝퉁 · '+dollFxTxt(dKey(i)):'인형뽑기에서 나온 진품'):TRACKS.pet.t[i-1][1])}${mine?'':` · ${esc(mname(o))} 님의 펫`}</p>${petSpecHTML(o,i)}
 ${mine?`<div class="pnmr"><input id="pnmIn" maxlength="8" placeholder="펫 이름 짓기 (8자까지)" value="${esc(nm)}" enterkeyhint="done"><button type="button" class="btn sm pri" data-act="petName">저장</button></div>`:''}`)}
 function petShopLine(i){const P=ptOf(i);return`<i class="vmini">${vMiniBar('귀여움',P.st[0],'c')}${vMiniBar('똑똑함',P.st[1],'e')}${vMiniBar('활발함',P.st[2],'s')}</i><i class="vspx">${PSR[P.sr]||''} · ✨ ${esc(P.sp[0])}${(PDR[i]&&PDR[i][3].fly)?' · 둥실둥실':''}</i>`}
 /* ========== 파일에서 불러오는 펫 그림 ==========
@@ -4097,7 +4097,8 @@ const DFV={c:{t:'색깔 개성',k:'fakeC',say:['색깔은 개성입니다','정�
  l:{t:'멀대 휘청',k:'fakeL',say:['다리 길이 실수 아님, 디자인임','멀리서 보면 정품 같지?','키 크는 약 먹었어','넘어지면 일어나는 데 오래 걸려']},
  f:{t:'납작 꾸깃',k:'fakeF',say:['포장할 때 눌렸어…','택배 기사님이 앉으셨대','넓적해서 안정감 있지?','원래 이렇게 생겼어요 (아님)']}};
 function dollName(i){const k=typeof i==='string'?i:dKey(i),n=+k.slice(1);if(dReal(k))return(DOLLR[n]||[])[0]||'진품 인형 '+n+'호';return(DOLLF[n]||[])[0]||'짝퉁 인형 '+n+'호'}
-function dollFxTxt(k){if(dReal(k))return'';const c=DIMG[k];return((c&&c.fx)||(DFXA[+k.slice(1)]||[]).map(d=>DFXN[d])).join(' · ')}
+/* 짝퉁 그림은 저장소에 올린 그대로 써요(덧칠하지 않음). 어디가 다른지만 글로 알려 줘요 */
+const dollFxTxt=k=>dReal(k)?'':{c:'색이 살짝 달라요',l:'다리가 길어요',f:'납작하게 눌렸어요'}[DOLLFV[+k.slice(1)-1]||'c'];
 function dollLine(k){const X=dollX(dIdx(k));return X.say[Math.floor(Math.random()*X.say.length)]}
 PSR.doll='🎰 진품 인형';PSR.fake='🧵 짝퉁 인형';
 function dollX(i){const f=i>2000,n=i%1000;
@@ -4126,7 +4127,6 @@ function petOutToggle(i,quiet){const L=petOuts(S.me).slice();const nm=i>1000?dol
 function dollLoad(k,cb){let c=DIMG[k];if(c){if(cb){if(c.st==='load')(c.cbs=c.cbs||[]).push(cb);else cb(c.st==='ok')}return}
   c=DIMG[k]={st:'load',cbs:cb?[cb]:[]};const im=new Image();im.onload=()=>{c.im=im;c.st='ok';const L=c.cbs;c.cbs=[];L.forEach(f=>f(true))};im.onerror=()=>{c.st='no';const L=c.cbs;c.cbs=[];L.forEach(f=>f(false))};im.src=dFile(k)}
 function dollCut(k){const c=DIMG[k];if(!c||c.st!=='ok')return null;if(c.day)return c;try{let big=petFileCut(c.im,300);if(!big){c.st='no';return null}
-    if(!dReal(k)){const n=+k.slice(1);try{big=fakeMod(big,n)}catch(e){}c.fx=(DFXA[n]||[]).map(d=>DFXN[d]).filter(Boolean)}
     const o=cvFit(big,180),L=DOLL_H/o.height;c.big=big;c.cv=o;
     const mk=f=>{const cv=document.createElement('canvas');cv.width=o.width;cv.height=o.height;const x=cv.getContext('2d');x.drawImage(o,0,0);if(f){const D=x.getImageData(0,0,o.width,o.height),a=D.data;for(let p=0;p<a.length;p+=4){a[p]*=f[0];a[p+1]*=f[1];a[p+2]*=f[2]}x.putImageData(D,0,0)}return{u:cv.toDataURL('image/png'),w:o.width*L,h:o.height*L+1,pic:1}};
     c.day=mk(null);c.nt=mk([.7,.72,.9]);return c}catch(e){c.st='no';return null}}
@@ -4135,66 +4135,6 @@ function cvFit(src,MX){const k=Math.min(1,MX/Math.max(src.width,src.height));if(
   /* 반씩 줄이다가(목표의 2배 아래가 되면 멈춤) 마지막에 딱 맞게 */while(w/2>=tw&&h/2>=th){const t=document.createElement('canvas');t.width=Math.ceil(w/2);t.height=Math.ceil(h/2);const x=t.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,t.width,t.height);s=t;w=t.width;h=t.height}
   const o=document.createElement('canvas');o.width=tw;o.height=th;const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,tw,th);
   const D=x.getImageData(0,0,tw,th),a=D.data;for(let p=3;p<a.length;p+=4)a[p]=a[p]>=110?255:0;x.putImageData(D,0,0);return o}
-/* ---------- 짝퉁 불량 만들기 ----------
-   그림에서 눈(테두리에 안 닿는 작은 까만 덩어리)을 찾아 흰자·검은자를 바꾸거나, 짝눈·몰린 눈·왕눈 스티커를 붙이고,
-   색을 바꾸거나 물 빠지게, 실밥·헝겊·가짜 택·볼터치를 덧대고, 박음질을 어긋나게·삐뚤게 기울여요. 짝퉁 번호마다 늘 같은 불량이에요. */
-const DFXN={swap:'흰자·검은자 뒤바뀜',odd:'짝눈',cross:'몰린 눈',tiny:'콩알 눈',googly:'왕눈 스티커',mono:'한쪽 눈 실종',hue:'색깔 착각',fade:'물 빠짐',tilt:'삐뚤게 박음',glitch:'박음질 어긋남',stitch:'실밥 자국',patch:'헝겊 덧댐',blush:'볼터치 과다',tag:'가짜 정품 택'};
-const DFXA={1:['swap','tag'],2:['googly','glitch'],3:['odd','patch'],4:['cross','blush'],5:['swap','tilt'],6:['tiny','stitch'],7:['googly','fade'],8:['odd','tag'],9:['swap','hue'],10:['mono','patch'],
- 11:['cross','tilt'],12:['tiny','glitch'],13:['swap','blush'],14:['googly','stitch'],15:['odd','hue'],16:['swap','fade'],17:['tiny','tag'],18:['cross','patch'],19:['googly','glitch'],20:['swap','tilt'],
- 21:['odd','stitch'],22:['tiny','hue'],23:['swap','tag'],24:['mono','blush'],25:['googly','fade'],26:['cross','glitch'],27:['swap','patch'],28:['odd','tilt'],29:['tiny','stitch'],30:['googly','blush'],
- 31:['swap','glitch'],32:['cross','tag'],33:['odd','fade'],34:['swap','stitch'],35:['googly','tilt'],36:['tiny','patch'],37:['swap','hue'],38:['odd','glitch'],39:['googly','tag']};
-function fxEyes(D,w,h){const a=D.data,N=w*h,lum=p=>.3*a[p*4]+.59*a[p*4+1]+.11*a[p*4+2],seen=new Uint8Array(N),C=[];let op=0,y0=h,y1=0,x0=w,x1=0;
-  for(let p=0;p<N;p++)if(a[p*4+3]>200){op++;const X=p%w,Y=(p/w)|0;if(Y<y0)y0=Y;if(Y>y1)y1=Y;if(X<x0)x0=X;if(X>x1)x1=X}
-  const H=y1-y0+1,W=x1-x0+1;
-  for(let p=0;p<N;p++){if(seen[p]||a[p*4+3]<200||lum(p)>=75)continue;const st=[p],px=[];seen[p]=1;let edge=false,bx0=w,bx1=0,by0=h,by1=0;
-    while(st.length){const q=st.pop();px.push(q);const X=q%w,Y=(q/w)|0;if(X<bx0)bx0=X;if(X>bx1)bx1=X;if(Y<by0)by0=Y;if(Y>by1)by1=Y;
-      for(const r of[q-1,q+1,q-w,q+w]){if(r<0||r>=N||(r===q-1&&X===0)||(r===q+1&&X===w-1))continue;if(a[r*4+3]<60){edge=true;continue}if(!seen[r]&&a[r*4+3]>=200&&lum(r)<75){seen[r]=1;st.push(r)}}}
-    const ar=px.length,bw=bx1-bx0+1,bh=by1-by0+1,cy=(by0+by1)/2;
-    if(!edge&&ar>op*.0012&&ar<op*.045&&bw/bh<2.6&&bh/bw<2.8&&cy>y0+H*.08&&cy<y0+H*.72)C.push({px,ar,x0:bx0,x1:bx1,y0:by0,y1:by1,cx:(bx0+bx1)/2,cy,w:bw,h:bh})}
-  C.sort((p,q)=>q.ar-p.ar);let best=null,bs=-1;
-  for(let i=0;i<C.length;i++)for(let j=i+1;j<C.length;j++){const A=C[i],B=C[j],r=Math.max(A.ar,B.ar)/Math.min(A.ar,B.ar),dy=Math.abs(A.cy-B.cy),dx=Math.abs(A.cx-B.cx);
-    if(r<2.4&&dy<H*.07&&dx>W*.08&&dx<W*.7){const mx=(A.cx+B.cx)/2,sc=(A.ar+B.ar)*(1-Math.abs(mx-(x0+W/2))/W*2.2)-dy*8;if(sc>bs){bs=sc;best=A.cx<B.cx?[A,B]:[B,A]}}}
-  return best?{eyes:best,W,H,x0,y0,op}:{eyes:C.slice(0,2).sort((p,q)=>p.cx-q.cx),W,H,x0,y0,op}}
-function fxRing(a,w,h,e,pad){const R=[0,0,0],X0=Math.max(0,e.x0-pad),X1=Math.min(w-1,e.x1+pad),Y0=Math.max(0,e.y0-pad),Y1=Math.min(h-1,e.y1+pad);let n=0;const L=[];
-  for(let y=Y0;y<=Y1;y++)for(let x=X0;x<=X1;x++){if(x>e.x0-1&&x<e.x1+1&&y>e.y0-1&&y<e.y1+1)continue;const p=(y*w+x)*4;if(a[p+3]<200)continue;const l=.3*a[p]+.59*a[p+1]+.11*a[p+2];if(l<80)continue;L.push([a[p],a[p+1],a[p+2],l])}
-  if(!L.length)return[245,240,235];L.sort((p,q)=>p[3]-q[3]);const m=L[Math.floor(L.length*.6)];return[m[0],m[1],m[2]]}
-function fakeMod(src,n){const F=DFXA[n]||['swap','tag'],w=src.width,h=src.height,cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');g.drawImage(src,0,0);
-  let D=g.getImageData(0,0,w,h),a=D.data;const E=fxEyes(D,w,h),eyes=E.eyes,R=n=>hsh(n*7919+F.length*13);const has=k=>F.includes(k)&&(!['swap','odd','cross','tiny','googly','mono','blush'].includes(k)||eyes.length);
-  const fx=F.map(k=>has(k)?k:k==='blush'?'stitch':['swap','odd','cross','tiny','googly','mono'].includes(k)?'hue':k);
-  const eyeSpr=e=>{const t=document.createElement('canvas');t.width=e.w+2;t.height=e.h+2;const x=t.getContext('2d'),I=x.createImageData(t.width,t.height);for(const p of e.px){const X=p%w-e.x0+1,Y=((p/w)|0)-e.y0+1,o=(Y*t.width+X)*4;I.data[o]=a[p*4];I.data[o+1]=a[p*4+1];I.data[o+2]=a[p*4+2];I.data[o+3]=255}x.putImageData(I,0,0);return t};
-  const erase=e=>{const c=fxRing(a,w,h,e,Math.ceil(Math.max(e.w,e.h)*.6));for(const p of e.px){a[p*4]=c[0];a[p*4+1]=c[1];a[p*4+2]=c[2]}
-    for(let y=e.y0-1;y<=e.y1+1;y++)for(let x=e.x0-1;x<=e.x1+1;x++){if(x<0||y<0||x>=w||y>=h)continue;const p=(y*w+x)*4;if(a[p+3]>200&&.3*a[p]+.59*a[p+1]+.11*a[p+2]>200){a[p]=c[0];a[p+1]=c[1];a[p+2]=c[2]}}};
-  if(fx.includes('swap'))for(const e of eyes){const pad=0,wh=[];for(let y=e.y0-pad;y<=e.y1+pad;y++)for(let x=e.x0-pad;x<=e.x1+pad;x++){if(x<0||y<0||x>=w||y>=h)continue;const p=y*w+x;if(a[p*4+3]>200&&.3*a[p*4]+.59*a[p*4+1]+.11*a[p*4+2]>205)wh.push(p)}
-    const seen=new Set(e.px);let scl=[];{const st=[],vis=new Uint8Array(w*h);for(const p of e.px)for(const r of[p-1,p+1,p-w,p+w])if(r>=0&&r<w*h&&!seen.has(r)){st.push(r)}
-      while(st.length&&scl.length<e.ar*7){const q=st.pop();if(vis[q])continue;vis[q]=1;if(a[q*4+3]<200||.3*a[q*4]+.59*a[q*4+1]+.11*a[q*4+2]<190)continue;scl.push(q);for(const r of[q-1,q+1,q-w,q+w])if(r>=0&&r<w*h&&!vis[r]&&!seen.has(r))st.push(r)}
-      if(scl.length>=e.ar*7||scl.length<e.ar*.6)scl=[]}
-    const inS=new Set(scl);for(const p of e.px){a[p*4]=a[p*4+1]=252;a[p*4+2]=255}for(const p of wh)if(!inS.has(p)){a[p*4]=34;a[p*4+1]=20;a[p*4+2]=46}for(const p of scl){a[p*4]=28;a[p*4+1]=18;a[p*4+2]=40}
-    if(!scl.length){/* 흰자가 따로 없으면 까만 테두리를 둘러 '흰 눈동자'로 */for(const p of e.px){const X=p%w,Y=(p/w)|0;for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1]]){const q=(Y+dy)*w+X+dx;if(q>=0&&q<w*h&&!seen.has(q)&&a[q*4+3]>200){a[q*4]=34;a[q*4+1]=20;a[q*4+2]=46}}}}}
-  g.putImageData(D,0,0);
-  if(fx.includes('odd')&&eyes.length){const e=eyes[R(1)>.5?0:eyes.length-1],t=eyeSpr(e);D=g.getImageData(0,0,w,h);a=D.data;erase(e);g.putImageData(D,0,0);const s=1.7;g.imageSmoothingEnabled=false;g.drawImage(t,e.cx-t.width*s/2,e.cy-t.height*s/2-1,t.width*s,t.height*s)}
-  if((fx.includes('cross')||fx.includes('tiny')||fx.includes('mono'))&&eyes.length){const S=eyes.map(eyeSpr);D=g.getImageData(0,0,w,h);a=D.data;eyes.forEach(erase);g.putImageData(D,0,0);g.imageSmoothingEnabled=false;
-    const mid=eyes.length>1?(eyes[0].cx+eyes[1].cx)/2:eyes[0].cx,dd=eyes.length>1?(eyes[1].cx-eyes[0].cx)/2:0;
-    eyes.forEach((e,i)=>{const t=S[i];if(fx.includes('mono')&&i===(R(3)>.5?0:1))return;if(fx.includes('tiny')){const s=.5;g.drawImage(t,e.cx-t.width*s/2,e.cy-t.height*s/2,t.width*s,t.height*s)}
-      else if(fx.includes('cross')){const x=mid+(e.cx<mid?-1:1)*dd*.35;g.drawImage(t,x-t.width/2,e.cy-t.height/2+(i?2:-1))}else g.drawImage(t,e.cx-t.width/2,e.cy-t.height/2)})}
-  if(fx.includes('googly')&&eyes.length)eyes.forEach((e,i)=>{const r=Math.max(e.w,e.h)*.95+3,ox=(R(10+i)-.5)*r*.8,oy=(R(20+i)-.5)*r*.8;g.fillStyle='#ffffff';g.strokeStyle='#22142e';g.lineWidth=Math.max(1.5,r*.12);g.beginPath();g.arc(e.cx,e.cy,r,0,7);g.fill();g.stroke();g.fillStyle='#22142e';g.beginPath();g.arc(e.cx+ox*.6,e.cy+oy*.6,r*.42,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(e.cx+ox*.6-r*.12,e.cy+oy*.6-r*.14,r*.1,0,7);g.fill()});
-  if(fx.includes('hue')||fx.includes('fade')){D=g.getImageData(0,0,w,h);a=D.data;const sh=(R(4)*.5+.3)*360;for(let p=0;p<a.length;p+=4){if(a[p+3]<200)continue;let r=a[p]/255,gg=a[p+1]/255,b=a[p+2]/255;const mx=Math.max(r,gg,b),mn=Math.min(r,gg,b),l=(mx+mn)/2,d=mx-mn;
-      if(fx.includes('fade')){const m=(r+gg+b)/3;r=Math.min(1,(r*.35+m*.65)*.8+.22);gg=Math.min(1,(gg*.35+m*.65)*.8+.22);b=Math.min(1,(b*.35+m*.65)*.8+.24)}
-      else if(d>.12&&l>.12&&l<.94){let hh=mx===r?((gg-b)/d)%6:mx===gg?(b-r)/d+2:(r-gg)/d+4;hh=(hh*60+sh)%360;const s2=d/(1-Math.abs(2*l-1)),C=(1-Math.abs(2*l-1))*s2,X=C*(1-Math.abs((hh/60)%2-1)),m=l-C/2;const q=hh<60?[C,X,0]:hh<120?[X,C,0]:hh<180?[0,C,X]:hh<240?[0,X,C]:hh<300?[X,0,C]:[C,0,X];r=q[0]+m;gg=q[1]+m;b=q[2]+m}
-      a[p]=r*255;a[p+1]=gg*255;a[p+2]=b*255}g.putImageData(D,0,0)}
-  g.save();g.globalCompositeOperation='source-atop';
-  if(fx.includes('blush')&&eyes.length)eyes.forEach(e=>{const r=Math.max(4,E.W*.085);g.fillStyle='rgba(255,60,90,.55)';g.beginPath();g.ellipse(e.cx+(e.cx<E.x0+E.W/2?-r*.5:r*.5),e.y1+r*.9,r,r*.62,0,0,7);g.fill()});
-  if(fx.includes('stitch')){const y=E.y0+E.H*(.45+R(5)*.25),x0=E.x0+E.W*.15,x1=E.x0+E.W*.85,tl=(R(6)-.5)*.5;g.strokeStyle='#3b2440';g.lineWidth=Math.max(1.6,w*.009);g.lineCap='round';
-    for(let x=x0;x<x1;x+=w*.035){const yy=y+(x-x0)*tl;g.beginPath();g.moveTo(x,yy-w*.018);g.lineTo(x+w*.022,yy+w*.018);g.stroke()}g.strokeStyle='rgba(59,36,64,.6)';g.setLineDash([w*.012,w*.01]);g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y+(x1-x0)*tl);g.stroke();g.setLineDash([])}
-  if(fx.includes('patch')){const s=E.W*.22,x=E.x0+E.W*(.2+R(7)*.45),y=E.y0+E.H*(.5+R(8)*.25),P=['#9be0ff','#ffd23f','#b58cff','#7ee08a','#ff9a52'];g.save();g.translate(x,y);g.rotate((R(9)-.5)*.6);g.fillStyle=P[Math.floor(R(11)*P.length)];g.fillRect(-s/2,-s/2,s,s);
-    g.fillStyle='rgba(255,255,255,.35)';for(let i=-s/2;i<s/2;i+=s/5)g.fillRect(i,-s/2,s/10,s);g.strokeStyle='#3b2440';g.lineWidth=Math.max(1.2,w*.007);g.setLineDash([w*.014,w*.01]);g.strokeRect(-s/2+2,-s/2+2,s-4,s-4);g.setLineDash([]);g.restore()}
-  g.restore();
-  if(fx.includes('tag')){const tw=Math.min(w-4,Math.max(40,E.W*.34)),th=tw*.6,x=Math.max(2,Math.min(w-tw-2,E.x0+E.W*(R(12)>.5?.62:.1))),y=Math.min(h-th-2,E.y0+E.H*.7);g.save();g.translate(x,y);g.rotate((R(13)-.5)*.5);g.fillStyle='#ffffff';g.strokeStyle='#3b2440';g.lineWidth=2;g.fillRect(0,0,tw,th);g.strokeRect(0,0,tw,th);
-    g.fillStyle='#e0283a';g.font=`900 ${Math.round(th*.42)}px "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(['졍품','정픔','정품?','증품'][Math.floor(R(14)*4)],tw/2,th*.4);g.fillStyle='#6f6559';g.font=`700 ${Math.round(th*.2)}px "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif`;g.fillText('MADE IN ???',tw/2,th*.78);g.restore()}
-  let out=cv;
-  if(fx.includes('glitch')){const t=document.createElement('canvas');t.width=w;t.height=h;const x=t.getContext('2d');const y0=Math.round(E.y0+E.H*(.38+R(15)*.2)),bh=Math.round(E.H*(.08+R(16)*.08)),dx=Math.round((R(17)>.5?1:-1)*w*(.03+R(18)*.03));
-    x.drawImage(cv,0,0,w,y0,0,0,w,y0);x.drawImage(cv,0,y0,w,bh,dx,y0,w,bh);x.drawImage(cv,0,y0+bh,w,h-y0-bh,0,y0+bh,w,h-y0-bh);out=t}
-  if(fx.includes('tilt')){const an=(R(19)>.5?1:-1)*(.12+R(20)*.1),c=Math.abs(Math.cos(an)),s=Math.abs(Math.sin(an)),W2=Math.ceil(w*c+h*s),H2=Math.ceil(w*s+h*c),t=document.createElement('canvas');t.width=W2;t.height=H2;const x=t.getContext('2d');x.translate(W2/2,H2/2);x.rotate(an);x.drawImage(out,-w/2,-h/2);out=t}
-  return out}
 /* 화면에 쓸 인형 스프라이트(아직이면 불러오고 null) */
 function dollSp(i,nt){const k=dKey(i),c=DIMG[k];if(c&&c.day)return nt?c.nt:c.day;if(!c)dollLoad(k,ok=>{if(ok)setTimeout(()=>{if(dollCut(k)){RC={};schedule();if(S.sheetRefresh)S.sheetRefresh()}},0)});else if(c.st==='ok'&&!c.day){if(dollCut(k))return nt?c.nt:c.day}return null}
 const dollThumb=k=>{const c=DIMG[k];return c&&c.day?c.day.u:pxCapsule(dIdx(k),0).u};
@@ -4259,9 +4199,10 @@ function m3Sphere(g,x,y,r,col,k,th,o){o=o||{};if(r<.5)return;g.save();g.translat
 function m3CapSpr(c,r){const d=M3.dpr,R=Math.ceil(r+2),cv=document.createElement('canvas');cv.width=cv.height=Math.ceil(R*2*d);const g=cv.getContext('2d');g.scale(d,d);m3Sphere(g,R,R,r,c.c,c.k,c.th);return{cv,R,r}}
 /* 더미 쌓기: 떨어뜨려서 아래부터 채워요 */
 /* 기계 안: 진품 모습의 인형만 줄지어 쌓여 있어요. 진품인지 짝퉁인지는 뽑아 봐야 알아요(짝퉁 80%) */
-function m3Chars(n){const R=DOLLS.real;if(!R)return[];const own=Object.keys((((S.members[S.me]||{}).doll||{}).own)||{}).map(k=>+k.slice(1)).map(x=>x>R?0:x),L=[],add=c=>{if(c>0&&c<=R&&!L.includes(c))L.push(c)};
-  const all=Array.from({length:R},(_,i)=>i+1).sort(()=>Math.random()-.5);own.sort(()=>Math.random()-.5).slice(0,2).forEach(add);all.forEach(add);return L.slice(0,n)}
-function m3Pile(){const C=[],CH=m3Chars(9);let s=(Date.now()%9973)+11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+/* 나오는 종류와 자리는 날짜로 정해요: 자정에 한 번만 바뀌고, 껐다 켜도 친구가 열어도 같아요 */
+const m3Seed=()=>+today().replace(/-/g,'');
+function m3Chars(n){const R=DOLLS.real,s=m3Seed();return Array.from({length:R},(_,i)=>i+1).sort((a,b)=>hsh(s*31+a)-hsh(s*31+b)).slice(0,n)}
+function m3Pile(){const C=[],CH=m3Chars(9);let s=m3Seed()%9973+11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
   /* 뒤로 갈수록 더미 위에 올라앉아 다 보이게 */const SL=[[-14,53,10],[9,54,11],[32,52,10],[-3,39,5],[21,40,5.5],[43,38,5],[-15,24,0],[9,23,0],[32,25,0]];
   CH.forEach((c,i)=>{const p=SL[i],k='d'+c;C.push({doll:k,ch:c,x:p[0]+(rnd()-.5)*4,z:p[1]+(rnd()-.5)*3,y:p[2]+rnd()*1.2,h:30+rnd()*3.5,rot:(rnd()-.5)*.3,R:8.5});dollLoad(k,ok=>{if(ok)setTimeout(()=>dollCut(k),40*i)})});
   return C}
@@ -4383,7 +4324,7 @@ async function dmGo(){if(M3.busy||!canAct())return;if(!dollTix()){sfx('nope');re
 const RV={cv:null,g:null,t0:0,raf:0,k:'',real:false,img:null,img2:null,conf:[],dust:[],vt:0};
 function dmReveal(){const{k,isNew,ch}=M3.res,real=dReal(k),own=(((S.members[S.me]||{}).doll||{}).own||{})[k],n=own?own.n:1,tix=dollTix(),look=dollCut('d'+ch);
   openSheet(`${shh('🔍 두근두근 감정 중…')}<div class="dmr ${real?'real':'fake'}"><canvas id="m3rv" class="m3rv"></canvas>
-<div class="dmtx"><b>${esc(dollName(k))}</b><small>${isNew?'✨ 새로 모은 인형':`또 나왔어요 · ${n}개째`}</small><p>“${esc(dollLine(k))}”</p>${real?'':`<p class="dmfx">🔍 불량 포인트: ${esc(dollFxTxt(k))}</p>`}</div>
+<div class="dmtx"><b>${esc(dollName(k))}</b><small>${isNew?'✨ 새로 모은 인형':`또 나왔어요 · ${n}개째`}</small><p>“${esc(dollLine(k))}”</p>${real?'':`<p class="dmfx">🔍 짝퉁 포인트: ${esc(dollFxTxt(k))}</p>`}</div>
 <div class="acts end dmbt"><button type="button" class="btn sm pri" data-act="dollEq" data-k="${k}">펫으로 데려가기</button>${tix?`<button type="button" class="btn sm" data-act="dollMachine">한 번 더 (${tix}장)</button>`:''}<button type="button" class="btn sm" data-act="x">닫기</button></div></div>`,{pop:true,modal:true});
   const cv=document.getElementById('m3rv'),d=Math.min(3,window.devicePixelRatio||1);cv.width=300*d;cv.height=270*d;
   Object.assign(RV,{cv,g:cv.getContext('2d'),d,t0:performance.now(),k,real,img:look&&look.big||null,img2:null,conf:[],dust:[],vt:0,stp:0,popd:0});
