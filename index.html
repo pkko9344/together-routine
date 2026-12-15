@@ -1110,6 +1110,9 @@ button.gl{width:100%;text-align:left}.gl .glh{align-items:center}.gl .meter i{ba
 .jpub{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px}.jpub .mu{font-size:11.5px}
 .jx .pv{display:inline-grid;place-items:center;color:var(--mu)}.jx .pv svg.i{width:14px;height:14px}.jx .pv.on{color:light-dark(#3f8a5c,#8fd1a8)}
 .jm .mu svg.i,.empty.lk svg.i{width:14px;height:14px;vertical-align:-2px;margin-right:3px}
+.setlk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.setlk button{display:grid;gap:2px;justify-items:start;text-align:left;padding:10px 12px;border:2px solid var(--pxb);border-radius:10px;background:var(--pxp);box-shadow:0 3px 0 var(--pxb);color:inherit}.setlk b{font-size:14.5px}.setlk b i{font-style:normal;font-size:11.5px;background:#ff6b5e;color:#fff;border-radius:9px;padding:1px 7px;margin-left:2px}.setlk small{font-size:12px;color:var(--mu)}
+.pnl{display:grid;gap:12px;margin-top:10px}.pnl.pop{max-height:max(180px,calc(100vh - 400px));max-height:max(180px,calc(100dvh - 400px));overflow:auto;overscroll-behavior:contain;border-radius:12px}.pnp{background:var(--bg);border-radius:12px;padding:12px 14px}.pnp h4{margin:2px 0 8px;font-size:15.5px}.pnd{font-size:12px;font-weight:700;color:var(--pri);margin:0}.pnp ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}.pnp li{font-size:13.5px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+#sgf{margin-top:10px}#sgf .sgk{grid-auto-columns:minmax(0,1fr)}#sgf textarea{width:100%;margin-top:8px;min-height:96px}.sgh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 8px;min-height:32px}.sgr{position:relative;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:8px}.sgr.fin{opacity:.62}.sgm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;font-size:12.5px}.sgm small{color:var(--mu)}.sgst{margin-left:auto;font-style:normal;font-weight:700;font-size:12px;color:var(--mu)}.sgst.see{color:#c98a00}.sgst.done{color:#2f9e5b}.sgt{margin:6px 0 0;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.sgb{display:flex;gap:6px;margin-top:8px}.sgx{margin-top:6px;font-size:12px;color:var(--mu);text-decoration:underline;padding:4px 0}
 .setg{margin-top:16px;padding-top:12px;border-top:1px solid var(--ln)}.setgh{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;margin-bottom:8px}.setgh svg.i{width:18px;height:18px;color:var(--pri)}
 .sm2{font-size:11.5px;margin-top:4px;line-height:1.45}
 .frl{display:grid;gap:6px}.fri{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--ln);border-radius:14px;background:var(--bg)}.fri b{font-size:14px}.fri small{display:block;font-size:11.5px;color:var(--mu)}
@@ -1843,7 +1846,7 @@ const walletOf=o=>memo('wl'+o,()=>{const p=prof(o),sp=spentOf(o),earn=Math.round
 const GIFTS=[{id:'g1',won:100,tix:3,sub:'모두에게 100만 원이랑 뽑기권 3장!'},{id:'g2',won:1180,to:'도솔',title:'💰 입금 도착!',sub:'정원희 님이 1,180만 원을 입금했어요'},{id:'g3',tix:1,to:'도솔',title:'🎟️ 뽑기권 도착!',sub:'정원희 님이 인형뽑기 1번을 선물했어요'}];
 let GIFT_BUSY=false;function giftMig(){if(GIFT_BUSY||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m||!m.wb||m.wb.v!==2)return;const got=m.gift||{},myN=String(m.nick||mname(S.me)||'').replace(/\s/g,''),G=GIFTS.filter(g=>!got[g.id]&&(!g.to||myN.includes(g.to)));if(!G.length)return;
   GIFT_BUSY=true;const won=G.reduce((a,g)=>a+(g.won||0),0),tix=G.reduce((a,g)=>a+(g.tix||0),0),d=m.doll||{},gift={...got};G.forEach(g=>gift[g.id]=Date.now());
-  put('members/'+S.me,{...m,wb:{...m.wb,e:Math.round(((+m.wb.e||0)-won)*100)/100},doll:{...d,g:Math.max(0,+d.g||0)+tix},gift});RC={};schedule();const show=()=>{if(typeof rwOpen!=='undefined'&&rwOpen||document.hidden)return setTimeout(show,800);rwShow({dx:0,de:won,tix,R:[],title:(G.find(g=>g.title)||{}).title||'🎁 선물 도착!',sub:G.map(g=>g.sub||'').filter(Boolean).join(' · ')||'모두에게 주는 선물이에요'})};setTimeout(()=>{GIFT_BUSY=false;show()},900)}
+  put('members/'+S.me,{...m,wb:{...m.wb,e:Math.round(((+m.wb.e||0)-won)*100)/100},doll:{...d,g:Math.max(0,+d.g||0)+tix},gift});RC={};schedule();const show=()=>{if(typeof rwOpen!=='undefined'&&rwOpen||document.hidden||document.body.classList.contains('sho'))return setTimeout(show,800);rwShow({dx:0,de:won,tix,R:[],title:(G.find(g=>g.title)||{}).title||'🎁 선물 도착!',sub:G.map(g=>g.sub||'').filter(Boolean).join(' · ')||'모두에게 주는 선물이에요'})};setTimeout(()=>{GIFT_BUSY=false;show()},900)}
 let WB_DONE=false;function walletMig(){if(WB_DONE||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m)return;if(m.wb&&m.wb.v===2){WB_DONE=true;return}
   if(!(rwReady()&&S.ready.journal))return;WB_DONE=true;RC={};const p=prof(S.me),sp=spentOf(S.me);put('members/'+S.me,{...m,wb:{v:2,e:Math.round(p.money*100)/100,s:sp,d:today(),at:Date.now()}});RC={}}
 const ptsOf=o=>Math.max(0,prof(o).L-1-growOf(o).h.length);
@@ -4715,6 +4718,7 @@ function bellItems(){
   const al=allowOf(me),hd=blkIds(),t=today();
   out.push(...frBell());
   out.push(...qBell());
+  out.push(...sgBell());
   /* 결재: 친구 하루 기록·목표 인증 승인 요청, 내 결재 결과 */
   for(const p of others())for(const d of[add(t,-1),t]){const C=dayCredit(p.id,d);if(C.wait&&!C.auto){const x=dayDoc(p.id,d);out.push({at:Math.max(+(x&&x.upd)||0,+(C.ap&&C.ap.at)||0)||autoAt(add(d,-1)),from:p.id,text:`${d===t?'오늘':'어제'} 하루 결재를 기다려요 · +${C.wait} XP`,go:{t:'friend',o:p.id,d}})}}
   for(const a of Object.values(S.approvals||{})){if(!a||hd.includes(a.by))continue;
@@ -4736,6 +4740,7 @@ function bellSheet(){
 function bellGo(i){
   const x=(S.bellL||[])[i];closeSheet();if(!x||!x.go)return;const g=x.go,v=vs(S.me);
   if(g.t==='set')return memberForm(false);
+  if(g.t==='sg')return sgSheet();
   if(g.t==='chat')return chatOpen(g.id);
   if(g.t==='ev')return eventView(g.id);
   if(g.t==='goal')return goalView(g.id);
@@ -4852,6 +4857,62 @@ function titleHTML(o){
 }
 function titleSheet(o){if(myPage(o))return goShop('title');o=o&&S.members[o]?o:S.me;openSheet(`${shh(`${esc(mname(o))} 님의 칭호`)}${titleHTML(o)}`)}
 function setTitle(id){const m=S.members[S.me];if(!m||!canAct())return;const b=BADGES.find(x=>x[0]===id);sfx(b?'ding2':'undo');put('members/'+S.me,{...m,title:b?id:''});RC={};toast(b?`칭호 ${jo('‘'+b[1]+'’','을','를')} 달았어요.`:'칭호를 뗐어요.');if(S.tab==='shop')schedule();else titleSheet(S.me)}
+/* ========== 패치노트 ==========
+   업데이트할 때마다 맨 위에 한 덩어리 추가: id 는 겹치지 않게(날짜+글자), n 은 한 줄씩.
+   건의함에서 온 걸 처리했으면 done:['건의 번호'] 를 넣으면 보낸 사람에게 '반영됐어요'로 떠요 */
+const PATCH=[
+{id:'20261216a',d:'2026-12-16',t:'건의함과 패치노트',n:['📮 건의함이 생겼어요. 설정에서 버그나 바라는 기능을 보내면, 확인했는지·반영됐는지도 볼 수 있어요.','📋 업데이트가 있으면 이렇게 팝업으로 알려 드려요. 지난 소식은 설정 → 패치노트에 모여 있어요.']},
+{id:'20261215b',d:'2026-12-15',t:'돌아다니면 벌려요',n:['🎁 활동 보상: 똥 싸기·치우기, 여행지 특수 동작, 놀러 가기, 말풍선, 옷·차 특수 동작으로 하루 최대 40 XP. 결재 없이 바로 들어와요.','💰 3시간마다 내 마당에 돈이 3개씩 떨어져요. 걸어가서 주우면 돼요.','📈 약속 경험치 하루 한도 60 → 80, 벌이는 약 2.4배로 올렸어요.','🕹 앉기·눕기·주먹 버튼을 점프 옆으로 옮기고 크게 했어요. 홈의 꾸미기 버튼도 돌아왔어요.','🐞 말풍선 답장, 콕 찌르기, 일정·목표 댓글이 안 써지던 버그를 고쳤어요.','🐞 선물 받은 뽑기권이 0장으로 보이던 버그를 고쳤어요.']},
+{id:'20261215a',d:'2026-12-15',t:'인형뽑기 · 오늘의 질문 · 밤 11시 마감',n:['🎰 인형뽑기: 하루 약속을 다 지키면 뽑기권 1장. 진품 20%, 짝퉁 80%예요. 뽑은 인형은 3마리까지 펫으로 데리고 다녀요.','💬 오늘의 질문: 매일 하나씩, 인생과 가치관을 묻는 질문 100개.','🌙 하루 마감은 밤 11시. 참음 약속도 그때 성공으로 정리되고 보상을 받아요.','📔 일기와 오늘의 질문을 쓰면 보상을 받아요.','💵 돈을 모두 0원에서 다시 시작하고, 물건값을 새로 맞췄어요.','✂️ 결재는 친구 탭으로 합치고, 안 쓰는 버튼들을 정리했어요.']},
+{id:'20261214a',d:'2026-12-14',t:'차·집·옷·여행 40종씩',n:['🚗 차 40종: 타고 운전하고, 차마다 경적과 특수 기능이 달라요.','🏠 집 40종, 👕 옷 40종, ✈️ 여행지 40곳이 모두 전용 그림과 특수 동작을 갖게 됐어요.','🤝 친구 맺기: 서로 친구인 사람끼리만 보여요.','👊 앉기·눕기·주먹 동작이 생겼어요.','📌 마당에 오늘 약속이 보이고, 약속을 못 지키면 마당이 시들었다가 다시 지키면 살아나요.','🎵 배경음악 5곡.']},
+{id:'20261213a',d:'2026-12-13',t:'효과음',n:['🔊 버튼, 체크, 발소리, 점프, 청소, 여행까지 효과음이 생겼어요. 설정에서 끄거나 크기를 바꿀 수 있어요.']},
+{id:'20261211a',d:'2026-12-11',t:'보상 팝업',n:['🎉 지난번 이후 들어온 경험치와 돈을 팝업으로 보여 줘요.','📍 화면을 껐다 켜도 있던 자리에서 이어져요.']},
+{id:'20261210a',d:'2026-12-10',t:'마당이 넓어졌어요',n:['🌀 포탈로 여행지에 직접 걸어가요.','🛠 꾸미기: 마당 물건을 끌어서 원하는 자리로 옮겨요.','📝 마당에 할 일 게시판이 생겼어요.','💪 친구와 물건을 밟고 점프할 수 있어요.']},
+{id:'20261209a',d:'2026-12-09',t:'앱으로 새 출발',n:['📱 함께 루틴을 홈 화면에 설치해서 앱처럼 쓸 수 있게 됐어요.']}];
+const pnMD=d=>{const[,m,x]=d.split('-');return`${+m}월 ${+x}일`};
+const pnHTML=L=>L.map(p=>`<section class="pnp"><p class="pnd">${pnMD(p.d)}</p><h4>${esc(p.t)}</h4><ul>${p.n.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`).join('');
+/* 앱을 열었을 때 아직 안 본 업데이트가 있으면 한 번 띄워요(본 것은 이 폰에 기억). 방금 가입한 사람에겐 안 띄워요 */
+let pnWant=true,pnT=0;function pnSoon(ms){if(!pnWant)return;clearTimeout(pnT);pnT=setTimeout(pnCheck,ms||1200)}
+function pnCheck(){clearTimeout(pnT);if(!pnWant)return;const m=S.me&&S.members[S.me];
+  if(!m||!S.ready.members||document.hidden||document.body.classList.contains('sho')||(typeof rwOpen!=='undefined'&&rwOpen)||(S.lay&&S.lay.on)){pnT=setTimeout(pnCheck,1200);return}
+  pnWant=false;const seen=LS.get('pn.seen'),i=PATCH.findIndex(p=>p.id===seen),fresh=!seen&&Date.now()-(+m.joinedAt||0)<36e5,L=i<0?PATCH.slice(0,2):PATCH.slice(0,i);
+  LS.set('pn.seen',PATCH[0].id);if(LS.get('pn.off')==='1'||fresh||!L.length)return;
+  openSheet(`${shh('📋 업데이트 소식')}<div class="pnl pop">${pnHTML(L)}</div><p class="note">지난 소식은 설정 → 패치노트에서 모아 볼 수 있어요.</p><div class="acts end"><button type="button" class="btn" data-act="pnOff">이제 보지 않기</button><button type="button" class="btn pri" data-act="pnOk">확인</button></div>`);sfx('paper')}
+function pnAll(){const off=LS.get('pn.off')==='1';openSheet(`${shh('📋 패치노트')}<label class="tg"><input type="checkbox" id="pnsw"${off?'':' checked'}> 업데이트하면 팝업으로 알려 주기</label><div class="pnl all">${pnHTML(PATCH)}</div>`);
+  $('#pnsw').onchange=e=>{LS.set('pn.off',e.target.checked?'':'1');toast(e.target.checked?'업데이트하면 팝업으로 알려 드릴게요.':'이제 패치노트 팝업을 띄우지 않아요.')}}
+
+/* ========== 건의함 ==========
+   보낸 건의는 내 프로필(members)의 sg 칸에, 처리 상태는 관리자 프로필의 sgs 칸에 적어요(각자 자기 문서만 고쳐요).
+   관리자 = 이름에 '원희'가 있는 사람, 없으면 친구가 가장 많은 사람 */
+const SG_ST={see:'확인했어요',done:'반영됐어요',no:'보류했어요'},SG_K={bug:['🐞','버그'],idea:['💡','건의']};
+const sgBoss=()=>memo('sgb',()=>{const L=mlist().slice().sort((a,b)=>(a.joinedAt||0)-(b.joinedAt||0)),w=L.find(p=>/원희/.test(p.nick));if(w)return w.id;const n=p=>L.filter(q=>isFr(p.id,q.id)).length;let b=L[0]||null;for(const p of L)if(n(p)>n(b))b=p;return b?b.id:null});
+const sgOf=o=>{const g=(S.members[o]||{}).sg;return g&&typeof g==='object'?Object.entries(g).filter(([,x])=>x&&x.t).map(([id,x])=>({id,o,...x})):[]};
+function sgSt(id){const p=PATCH.find(p=>(p.done||[]).includes(id));if(p)return{s:'done',p};const b=sgBoss(),x=b&&((S.members[b]||{}).sgs||{})[id];return x&&SG_ST[x.s]?x:{s:''}}
+const sgList=()=>(S.me===sgBoss()?mlist().flatMap(p=>sgOf(p.id)):sgOf(S.me)).sort((a,b)=>(/done|no/.test(sgSt(a.id).s)?1:0)-(/done|no/.test(sgSt(b.id).s)?1:0)||b.at-a.at);
+const sgOpenN=()=>S.me&&S.me===sgBoss()?sgList().filter(x=>!sgSt(x.id).s).length:0;
+function sgDev(){const u=navigator.userAgent,a=/Android (\d+)/.exec(u),i=/iPhone OS (\d+)/.exec(u);return(a?'안드로이드 '+a[1]:i?'아이폰 iOS '+i[1]:'PC')+(/SamsungBrowser/.test(u)?' · 삼성 인터넷':'')}
+function sgRows(){const L=sgList(),boss=S.me===sgBoss(),nOpen=L.filter(x=>!/done|no/.test(sgSt(x.id).s)).length;
+  return`<div class="sgh"><b>${boss?'모두가 보낸 것':'내가 보낸 것'}</b>${boss&&nOpen?`<button type="button" class="btn sm" data-act="sgCopy">안 끝난 ${nOpen}개 복사</button>`:''}</div>`+(L.length?L.map(x=>{const st=sgSt(x.id),K=SG_K[x.k]||SG_K.idea;
+    return`<div class="sgr${/done|no/.test(st.s)?' fin':''}"><p class="sgm"><span>${K[0]} ${K[1]}</span>${boss?`<b>${esc(mname(x.o))}</b>`:''}<small>${ago(x.at)}</small><i class="sgst ${st.s}">${st.s?SG_ST[st.s]+(st.p?` · ${pnMD(st.p.d)}`:''):'보냈어요'}</i></p><p class="sgt">${esc(x.t)}</p>${boss&&!st.p?`<div class="sgb">${[['see','확인'],['done','반영'],['no','보류']].map(([k,l])=>`<button type="button" class="chip${st.s===k?' on':''}" data-act="sgSet" data-id="${esc(x.id)}" data-v="${k}">${l}</button>`).join('')}</div>`:''}${x.o===S.me&&!st.s?`<button type="button" class="sgx" data-act="sgDel" data-id="${esc(x.id)}">지우기</button>`:''}</div>`}).join(''):`<p class="empty">아직 보낸 건의가 없어요.</p>`)}
+function sgSheet(){if(!canAct())return;S.sgK=S.sgK||'bug';const bn=mname(sgBoss());
+  openSheet(`${shh('📮 건의함')}<form id="sgf"><div class="seg sgk">${Object.entries(SG_K).map(([k,K])=>`<button type="button" class="${S.sgK===k?'on':''}" data-act="sgKind" data-v="${k}">${K[0]} ${k==='bug'?'버그 신고':'기능 건의'}</button>`).join('')}</div>
+<textarea name="t" rows="4" maxlength="500" required placeholder="${sgPh()}"></textarea><div class="acts end"><button class="btn pri">보내기</button></div></form><p class="mu sm2">${S.me===sgBoss()?'내가 보낸 것도 여기에 모여요.':`${esc(bn)} 님에게 전달돼요.`} 기기 종류와 앱 날짜가 같이 적혀요.</p><div id="sgl"></div>`,{refresh(){const b=$('#sgl');if(b)setHTML(b,sgRows())}})}
+const sgPh=()=>S.sgK==='bug'?'어느 화면에서 뭘 눌렀더니 어떻게 됐는지 적어 주세요.':'있으면 좋겠는 기능이나 바꾸고 싶은 점을 적어 주세요.';
+function sgKind(k){S.sgK=SG_K[k]?k:'bug';for(const b of document.querySelectorAll('.sgk button'))b.classList.toggle('on',b.dataset.v===S.sgK);const t=document.querySelector('#sgf textarea');if(t)t.placeholder=sgPh()}
+function sgSend(f){if(!canAct())return;const t=String(new FormData(f).get('t')||'').trim().slice(0,500);if(!t)return toast('내용을 적어 주세요.');const m=S.members[S.me];if(!m)return;
+  /* 30개까지: 넘치면 끝난 것부터, 없으면 오래된 것부터 지워요 */
+  const L=sgOf(S.me).sort((a,b)=>a.at-b.at);while(L.length>=30){const i=L.findIndex(x=>/done|no/.test(sgSt(x.id).s));L.splice(i<0?0:i,1)}
+  const sg={};for(const{id,o,...x}of L)sg[id]=x;sg[nid()]={k:S.sgK,t,at:Date.now(),v:PATCH[0].id,dv:sgDev()};put('members/'+S.me,{...m,sg});RC={};f.reset();const a=document.activeElement;if(a&&a.blur)a.blur();sfx('slip');toast('건의를 보냈어요. 고마워요!');if(S.sheetRefresh)S.sheetRefresh()}
+function sgDel(id){const m=S.members[S.me];if(!canAct()||!m||!m.sg||!m.sg[id])return;const sg={...m.sg};delete sg[id];put('members/'+S.me,{...m,sg});RC={};sfx('undo');if(S.sheetRefresh)S.sheetRefresh()}
+function sgSet(id,v){const m=S.members[S.me];if(!canAct()||!m||S.me!==sgBoss())return;const live=new Set(mlist().flatMap(p=>sgOf(p.id)).map(x=>x.id)),sgs={};for(const k in m.sgs||{})if(live.has(k))sgs[k]=m.sgs[k];
+  if(sgs[id]&&sgs[id].s===v)delete sgs[id];else if(SG_ST[v])sgs[id]={s:v,at:Date.now()};put('members/'+S.me,{...m,sgs});RC={};if(S.sheetRefresh)S.sheetRefresh()}
+async function sgCopy(){const L=sgList().filter(x=>!/done|no/.test(sgSt(x.id).s)),T=`[함께 루틴 건의함] 안 끝난 것 ${L.length}개\n\n`+L.map((x,i)=>`${i+1}. [${(SG_K[x.k]||SG_K.idea)[1]}] ${mname(x.o)} · ${new Date(x.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})} · ${x.dv||''} · 앱 ${x.v||''}\n${x.t}\n(번호: ${x.id})`).join('\n\n');
+  let ok=false;try{await navigator.clipboard.writeText(T);ok=true}catch(e){const t=document.createElement('textarea');t.value=T;t.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(e2){}t.remove()}
+  toast(ok?'복사했어요. Claude 대화에 붙여 넣으면 돼요.':'복사하지 못했어요.')}
+/* 알림: 관리자에겐 새 건의, 보낸 사람에겐 처리 결과 */
+function sgBell(){const b=sgBoss(),out=[];if(!b)return out;if(S.me===b){for(const p of mlist())if(p.id!==S.me&&seeU(p.id))for(const x of sgOf(p.id))out.push({at:+x.at||0,from:p.id,text:`건의함에 ${(SG_K[x.k]||SG_K.idea)[1]}: ${x.t}`,go:{t:'sg'}})}
+  else for(const x of sgOf(S.me)){const s=sgSt(x.id);if(s.s&&s.at)out.push({at:+s.at,from:b,text:`내 건의 ‘${x.t.slice(0,24)}${x.t.length>24?'…':''}’ · ${SG_ST[s.s]}`,go:{t:'sg'}})}return out}
+
 function maybeCelebrate(){
   if(!S.me||!S.ready.routines||!S.ready.members||!WIN.base||!WIN.base.ready)return;
   migrateShop();if($('#sheet .ov'))return;
@@ -5296,6 +5357,7 @@ function memberForm(first){
   const os=!S.pid&&first?mlist():[];
   openSheet(`<form id="mf">${shh(first?'반가워요! 수첩을 펼쳐요':'설정',first)}
 ${first?'<p class="note">기록에 표시될 이름과 색을 골라 주세요. 친구도 같은 페이지에서 각자 정해요. 내 약속은 내 탭에서 쓰고, 친구 기록은 ‘친구’ 탭에서 따로 볼 수 있어요.</p>':''}
+${first||!me?'':`<div class="setlk"><button type="button" data-act="sgOpen"><b>📮 건의함${sgOpenN()?` <i>${sgOpenN()}</i>`:''}</b><small>버그·바라는 기능</small></button><button type="button" data-act="pnAll"><b>📋 패치노트</b><small>업데이트 모아 보기</small></button></div>`}
 <label class="fld"><span>이름</span><input type="text" name="nick" required maxlength="12" value="${esc(me?.nick||S.myName||'')}" placeholder="예: 원희" data-af></label>
 ${first||!me?'':`<div class="fld"><span>프로필 사진</span><div class="picrow"><span id="picPv">${av(S.me,'xl')}</span><button type="button" class="btn sm" data-act="picSet">${I.cam}사진 고르기</button>${me.pic?'<button type="button" class="btn sm" data-act="picDel">지우기</button>':''}</div></div>`}
 <div class="fld"><span>내 색</span><div class="chips">${PAL.map(c=>`<button type="button" class="sw${c===S.fr.color?' on':''}" style="background:${c}" data-act="color" data-v="${c}" aria-label="색 ${c}"></button>`).join('')}</div></div>
@@ -5427,7 +5489,7 @@ function afterData(){
   if(S.ready.members){clearTimeout(S.slowT);S.slow=false;resolveMe()}
   if(S.me&&S.ready.routines&&!S.tmTried){S.tmTried=true;tmLoad()}
   if(S.me)migrateJ();
-  maybeQuote();qaMig();schedule();dlSettle();rwSoon();wrapSoon();if(qPopWant)qPopSoon();walletMig();giftMig();dollMig();try{sndWatch()}catch(e){}
+  maybeQuote();qaMig();schedule();dlSettle();rwSoon();wrapSoon();pnSoon();if(qPopWant)qPopSoon();walletMig();giftMig();dollMig();try{sndWatch()}catch(e){}
   if(S.ready.members&&S.me)ehSync();
 }
 function sub(name,q,map){
@@ -5603,7 +5665,7 @@ let qPopT=0,qPopWant=true,qHidAt=0;
 function qPopReady(){return!!(S.me&&S.canWrite&&S.ready.members&&S.ready.qa&&(S.ready.pj||!PJ()))}
 function qPopCheck(){clearTimeout(qPopT);if(!qPopWant)return;
   if(qPopReady()&&!qTodo()){qPopWant=false;return}
-  const busy=document.hidden||!qPopReady()||S.tab!=='home'||document.body.classList.contains('sho')||(typeof rwOpen!=='undefined'&&rwOpen)||(S.lay&&S.lay.on)||Date.now()-(S.layWait||0)<1500;
+  const busy=document.hidden||pnWant||!qPopReady()||S.tab!=='home'||document.body.classList.contains('sho')||(typeof rwOpen!=='undefined'&&rwOpen)||(S.lay&&S.lay.on)||Date.now()-(S.layWait||0)<1500;
   if(busy){qPopT=setTimeout(qPopCheck,1500);return}
   qPopWant=false;qPopSheet();sfx('paper')}
 function qPopSoon(ms){clearTimeout(qPopT);qPopT=setTimeout(qPopCheck,ms||3400)}
@@ -7527,6 +7589,14 @@ document.addEventListener('click',e=>{
     case'gEdit':goalForm(id);break;
     case'gDel':confirmSheet('이 목표를 삭제할까요?','삭제',()=>delDoc('goals/'+id,'목표를 삭제했어요.'));break;
     case'gp':{const g=S.goals[id];if(g&&g.owner===S.me&&canAct()){const p=Math.max(0,Math.min(100,(g.progress|0)+(+v)));if(p!==(g.progress|0))saveDoc('goals/'+id,{...g,progress:p})}break}
+    case'pnOk':closeSheet();wrapSoon();break;
+    case'pnOff':LS.set('pn.off','1');closeSheet();wrapSoon();toast('이제 패치노트 팝업을 띄우지 않아요. 설정 → 패치노트에서 볼 수 있어요.');break;
+    case'pnAll':pnAll();break;
+    case'sgOpen':sgSheet();break;
+    case'sgKind':sgKind(v);break;
+    case'sgSet':sgSet(id,v);break;
+    case'sgDel':sgDel(id);break;
+    case'sgCopy':sgCopy();break;
     case'set':if(S.db&&S.canWrite)memberForm(!S.me);else toast('지금은 설정을 바꿀 수 없어요.');break;
     case'who':if(S.members[id]){S.me=id;LS.set('pairRoutine.me',id);closeSheet();needWin();schedule();maybeQuote()}break;
     case'qRe':genQuote(true);break;
@@ -7552,7 +7622,7 @@ document.addEventListener('click',e=>{
     case'nudgeOk':LS.set('nseen.'+S.me,String(Date.now()));schedule();break;
   }
 });
-document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.classList.contains('tdf'))tdAdd(f);else if(f.id==='tdrf')tdRename(f);else if(f.classList.contains('cf'))sendComment(f.dataset.k);else if(f.id==='rf')saveRoutine(f);else if(f.id==='ef')saveEvent(f);else if(f.id==='gf')saveGoal(f);else if(f.id==='tf')saveRec(f);else if(f.id==='chatf')chatSend(f);else if(f.id==='vf')visitAct('talk',f.dataset.id,new FormData(f).get('t'));else if(f.id==='mf')saveMember(f);else if(f.id==='nf')sendNudge(f.dataset.id,new FormData(f).get('t'))});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.classList.contains('tdf'))tdAdd(f);else if(f.id==='tdrf')tdRename(f);else if(f.classList.contains('cf'))sendComment(f.dataset.k);else if(f.id==='rf')saveRoutine(f);else if(f.id==='ef')saveEvent(f);else if(f.id==='gf')saveGoal(f);else if(f.id==='tf')saveRec(f);else if(f.id==='chatf')chatSend(f);else if(f.id==='sgf')sgSend(f);else if(f.id==='vf')visitAct('talk',f.dataset.id,new FormData(f).get('t'));else if(f.id==='mf')saveMember(f);else if(f.id==='nf')sendNudge(f.dataset.id,new FormData(f).get('t'))});
 document.addEventListener('input',e=>{const t=e.target,ds_=t.dataset;if(!ds_)return;
   if(ds_.draft!=null)S.drafts[ds_.draft]=t.value;
   if(ds_.live){const n=document.getElementById(ds_.live);if(n)n.textContent=t.value+'%'}
