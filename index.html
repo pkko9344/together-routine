@@ -1843,7 +1843,7 @@ const walletOf=o=>memo('wl'+o,()=>{const p=prof(o),sp=spentOf(o),earn=Math.round
 const GIFTS=[{id:'g1',won:100,tix:3,sub:'모두에게 100만 원이랑 뽑기권 3장!'},{id:'g2',won:1180,to:'도솔',title:'💰 입금 도착!',sub:'정원희 님이 1,180만 원을 입금했어요'},{id:'g3',tix:1,to:'도솔',title:'🎟️ 뽑기권 도착!',sub:'정원희 님이 인형뽑기 1번을 선물했어요'}];
 let GIFT_BUSY=false;function giftMig(){if(GIFT_BUSY||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m||!m.wb||m.wb.v!==2)return;const got=m.gift||{},myN=String(m.nick||mname(S.me)||'').replace(/\s/g,''),G=GIFTS.filter(g=>!got[g.id]&&(!g.to||myN.includes(g.to)));if(!G.length)return;
   GIFT_BUSY=true;const won=G.reduce((a,g)=>a+(g.won||0),0),tix=G.reduce((a,g)=>a+(g.tix||0),0),d=m.doll||{},gift={...got};G.forEach(g=>gift[g.id]=Date.now());
-  put('members/'+S.me,{...m,wb:{...m.wb,e:Math.round(((+m.wb.e||0)-won)*100)/100},doll:{...d,used:(+d.used||0)-tix},gift});RC={};schedule();const show=()=>{if(typeof rwOpen!=='undefined'&&rwOpen||document.hidden)return setTimeout(show,800);rwShow({dx:0,de:won,tix,R:[],title:(G.find(g=>g.title)||{}).title||'🎁 선물 도착!',sub:G.map(g=>g.sub||'').filter(Boolean).join(' · ')||'모두에게 주는 선물이에요'})};setTimeout(()=>{GIFT_BUSY=false;show()},900)}
+  put('members/'+S.me,{...m,wb:{...m.wb,e:Math.round(((+m.wb.e||0)-won)*100)/100},doll:{...d,g:Math.max(0,+d.g||0)+tix},gift});RC={};schedule();const show=()=>{if(typeof rwOpen!=='undefined'&&rwOpen||document.hidden)return setTimeout(show,800);rwShow({dx:0,de:won,tix,R:[],title:(G.find(g=>g.title)||{}).title||'🎁 선물 도착!',sub:G.map(g=>g.sub||'').filter(Boolean).join(' · ')||'모두에게 주는 선물이에요'})};setTimeout(()=>{GIFT_BUSY=false;show()},900)}
 let WB_DONE=false;function walletMig(){if(WB_DONE||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m)return;if(m.wb&&m.wb.v===2){WB_DONE=true;return}
   if(!(rwReady()&&S.ready.journal))return;WB_DONE=true;RC={};const p=prof(S.me),sp=spentOf(S.me);put('members/'+S.me,{...m,wb:{v:2,e:Math.round(p.money*100)/100,s:sp,d:today(),at:Date.now()}});RC={}}
 const ptsOf=o=>Math.max(0,prof(o).L-1-growOf(o).h.length);
@@ -4195,9 +4195,18 @@ const dollThumb=k=>{const c=DIMG[k];return c&&c.day?c.day.u:pxCapsule(dIdx(k),0)
 function pxCapsule(i,nt){const f=i>2000;return pxMake('cap:'+(f?1:0)+':'+(nt?1:0),16,17,x=>{const T=f?'#9aa7b8':'#ff8fb1',Td=f?'#7a8698':'#e86b93';
   pC(x,8,9,7.5,'#f6f4fb');x.save();x.beginPath();x.rect(0,0,16,9);x.clip();pC(x,8,9,7.5,T);x.restore();pR(x,1,8,14,1.4,Td);pR(x,4,4,2,1,'#ffffffcc');pR(x,3,5,1,2,'#ffffffaa');pR(x,7,12,2,2,f?'#c7ccd6':'#ffd54a')},{night:nt?2:0})}
 /* ---------- 뽑기권 ---------- */
-function dollEarn(o){return memo('dle'+o,()=>{let n=0,d=DOLL_START;const t=today();for(let i=0;i<500&&d<=t;i++,d=add(d,1)){const s=stat(o,d);if(s.n>0&&s.rate===1)n++}return n})}
-/* 뽑기권: 약속을 다 지킨 날마다 1장(참음 약속은 밤 11시에 성공으로 정리돼요), 안 사라지고 쌓여요 */
-function dollTix(){if(!S.me)return 0;const d=(S.members[S.me]||{}).doll||{};return Math.max(0,dollEarn(S.me)-(+d.used||0))}
+/* 번 장수: 약속을 다 지킨 날마다 1장. 한 번 뽑고 나면 그때까지 번 장수(eb)를 적어 둬서, 나중에 약속을 추가하거나 체크를 풀어도 줄지 않아요
+   (예전엔 줄어들어 속으로 마이너스가 됐고, 선물 받은 뽑기권이 그 빚을 메우느라 0장으로 보였어요) */
+const dollDay=(o,d)=>{const s=stat(o,d);return s.n>0&&s.rate===1};
+function dollEarn(o){return memo('dle'+o,()=>{const e=((S.members[o]||{}).doll||{}).eb,ok=!!(e&&isDate(e.d));let n=ok?Math.max(0,+e.n||0)+(!e.t&&dollDay(o,e.d)?1:0):0,d=ok?add(e.d,1):DOLL_START;const t=today();for(let i=0;i<500&&d<=t;i++,d=add(d,1))if(dollDay(o,d))n++;return n})}
+const dollMark=()=>{const t=today();return{d:t,n:dollEarn(S.me),t:dollDay(S.me,t)?1:0}};
+/* 뽑기권 = 번 것 중 남은 것 + 선물 받은 것(g). 안 사라지고 쌓여요(참음 약속은 밤 11시에 성공으로 정리돼요) */
+const dollLeft=()=>{const d=(S.members[S.me]||{}).doll||{};return Math.max(0,dollEarn(S.me)-(+d.used||0))};
+function dollTix(){if(!S.me)return 0;return dollLeft()+Math.max(0,Math.floor(+((S.members[S.me]||{}).doll||{}).g||0))}
+/* 예전 기록 고치기(한 번): 마이너스는 0으로 돌리고, 빚에 먹힌 선물(g3)은 다시 살려요. 기록을 다 불러온 뒤에만 해요 */
+let DOLL_FIX=false;function dollMig(){if(DOLL_FIX||!S.me||!S.canWrite)return;const m=S.members[S.me],d=m&&m.doll;if(!d)return;if(d.v===2){DOLL_FIX=true;return}
+  if(!rwReady()||!dayReady(today()))return;DOLL_FIX=true;RC={};const E=dollEarn(S.me),g3=+((m.gift||{}).g3)||0,back=g3&&!(+d.g>0)&&!(d.last&&+d.last.at>g3)?1:0;
+  put('members/'+S.me,{...m,doll:{...d,v:2,used:Math.min((+d.used||0)+back,E),g:Math.max(0,+d.g||0)+back,eb:dollMark()}});RC={}}
 /* 몇 호까지 있는지 확인(기계를 열 때 한 번) */
 /* 몇 호까지 있는지: 파일을 받지 않고(HEAD) 1,2,4,8…로 넘겨 보며 찾아요. 지난 결과는 기억해 두고 바로 써요 */
 async function dollCount(pre){const ex=async n=>{try{const r=await fetch(dFile(pre+n),{method:'HEAD',cache:'no-store'});return r.ok}catch(e){return null}};
@@ -4208,7 +4217,8 @@ function dollProbe(){if(DOLLS.go)return;DOLLS.go=true;const c=String(LS.get('dol
 const dollReady=()=>DOLLS.done.real&&DOLLS.done.fake;
 function dollRoll(){const R=DOLLS.real,F=DOLLS.fake;if(!R&&!F)return null;let real=Math.random()<DOLL_REAL;if(!R)real=false;if(!F)real=true;return(real?'d':'f')+(1+Math.floor(Math.random()*(real?R:F)))}
 function dollCommit(k){const m=S.members[S.me];if(!m)return false;const d=m.doll||{},own={...(d.own||{})},prev=own[k];own[k]={n:((prev&&prev.n)||0)+1,at:(prev&&prev.at)||Date.now()};
-  put('members/'+S.me,{...m,doll:{...d,used:(+d.used||0)+1,own,last:{k,at:Date.now()}}});RC={};return!prev}
+  const e=dollLeft()>0;/* 번 것부터 쓰고, 없으면 선물 받은 것을 써요 */
+  put('members/'+S.me,{...m,doll:{...d,v:2,eb:dollMark(),...(e?{used:(+d.used||0)+1}:{used:Math.min(+d.used||0,dollEarn(S.me)),g:Math.max(0,(+d.g||0)-1)}),own,last:{k,at:Date.now()}}});RC={};return!prev}
 function dollEq(k){if(!k)return;const i=dIdx(k);if(petIsOut(S.me,i)){toast(`${dollName(k)}는 벌써 함께하고 있어요.`);return}petOutToggle(i);if(petIsOut(S.me,i)&&!document.querySelector('#sheet .dbx')){closeSheet();schedule()}}
 /* ---------- 보관함 ---------- */
 function dollBox(){dollProbe();const d=(S.members[S.me]||{}).doll||{},own=d.own||{},ks=Object.keys(own).sort((a,b)=>(a[0]===b[0]?+a.slice(1)-+b.slice(1):a[0]==='d'?-1:1));ks.forEach(k=>{dollLoad(k,ok=>{if(ok&&!DIMG[k].day){dollCut(k);if(document.querySelector('#sheet .dbx'))dollBox()}})});
@@ -5417,7 +5427,7 @@ function afterData(){
   if(S.ready.members){clearTimeout(S.slowT);S.slow=false;resolveMe()}
   if(S.me&&S.ready.routines&&!S.tmTried){S.tmTried=true;tmLoad()}
   if(S.me)migrateJ();
-  maybeQuote();qaMig();schedule();dlSettle();rwSoon();wrapSoon();if(qPopWant)qPopSoon();walletMig();giftMig();try{sndWatch()}catch(e){}
+  maybeQuote();qaMig();schedule();dlSettle();rwSoon();wrapSoon();if(qPopWant)qPopSoon();walletMig();giftMig();dollMig();try{sndWatch()}catch(e){}
   if(S.ready.members&&S.me)ehSync();
 }
 function sub(name,q,map){
