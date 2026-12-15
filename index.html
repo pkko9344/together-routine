@@ -129,9 +129,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 @keyframes hfly{0%{transform:none;opacity:1}100%{transform:translate(26px,-30px) rotate(40deg);opacity:0}}
 
 /* 돌아다니는 펫 */
-#wpet .hit{fill:transparent}
-.scn #wpet.pwalk .pbob{animation:pstep .32s steps(2,end) infinite}
-.scn #wpet.phop .pbob{animation:phop .45s ease-out}
+.wpet .hit{fill:transparent}
+.scn .wpet.pwalk .pbob{animation:pstep .32s steps(2,end) infinite}
+.scn .wpet.phop .pbob{animation:phop .45s ease-out}
 @keyframes pstep{0%{transform:translateY(0)}50%{transform:translateY(-3px)}100%{transform:translateY(0)}}
 @keyframes phop{0%{transform:none}40%{transform:translateY(-16px)}100%{transform:none}}
 .pebub{animation:pbin .18s ease-out}
@@ -152,7 +152,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 /* 꾸미기 */
 .scn.layon{touch-action:none}
 .scn.layon .lyi{cursor:grab}
-.scn.layon #walker,.scn.layon #fwalker,.scn.layon #wpet,.scn.layon #wbb,.scn.layon #wpb,.scn.layon #wbl{pointer-events:none;opacity:.45}
+.scn.layon #walker,.scn.layon #fwalker,.scn.layon .wpet,.scn.layon #wbb,.scn.layon #wpb,.scn.layon #wbl{pointer-events:none;opacity:.45}
 .lybox{fill:rgba(255,255,255,.12);stroke:#ffd23f;stroke-width:1.6;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
 .scn.layon .lydrag .lybox{fill:rgba(255,210,63,.22);stroke:#ff8a3d;stroke-dasharray:none}
 .scn.layon .lydrag{filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
@@ -452,12 +452,12 @@ input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and
 .nbm b{padding:3px 8px;border-radius:8px;background:#ffd23f;color:#2a1838}.nbm i{font-style:normal;color:#b0a594}.nbm span{font-weight:700}
 
 /* ========== 펫 ========== */
-#wpet .peo{animation:pblinkO 4.2s steps(1) infinite}#wpet .pec{animation:pblinkC 4.2s steps(1) infinite;display:inline}
+.wpet .peo{animation:pblinkO 4.2s steps(1) infinite}.wpet .pec{animation:pblinkC 4.2s steps(1) infinite;display:inline}
 @keyframes pblinkO{0%,93%{opacity:1}94%,97%{opacity:0}98%{opacity:1}}@keyframes pblinkC{0%,93%{opacity:0}94%,97%{opacity:1}98%{opacity:0}}
-#wpet.psleep .peo{animation:none;opacity:0}#wpet.psleep .pec{animation:none;opacity:1}
-#wpet .pzz{display:none}#wpet.psleep .pzz{display:inline}#wpet .pzz text{font-size:9px;fill:#9fb8ff;animation:pzz 2.4s ease-in-out infinite}#wpet .pzz text+text{animation-delay:-1.2s}
+.wpet.psleep .peo{animation:none;opacity:0}.wpet.psleep .pec{animation:none;opacity:1}
+.wpet .pzz{display:none}.wpet.psleep .pzz{display:inline}.wpet .pzz text{font-size:9px;fill:#9fb8ff;animation:pzz 2.4s ease-in-out infinite}.wpet .pzz text+text{animation-delay:-1.2s}
 @keyframes pzz{0%{opacity:0;transform:translate(0,4px)}50%{opacity:1}100%{opacity:0;transform:translate(4px,-6px)}}
-#wpet.pfly .pbob{animation:pflyb 2.6s ease-in-out infinite}@keyframes pflyb{50%{transform:translateY(-5px)}}
+.wpet.pfly .pbob{animation:pflyb 2.6s ease-in-out infinite}@keyframes pflyb{50%{transform:translateY(-5px)}}
 .pnmt{font-size:8.5px;fill:#2a1838;stroke:#fffaf0;stroke-width:2.5px;paint-order:stroke}
 .pnm{text-align:center;margin:4px 0 0;font-size:13px}.pnmr{display:flex;gap:6px;margin-top:10px}.pnmr input{flex:1;min-width:0}
 .vx-spin{animation:vxspin .8s ease-in-out}@keyframes vxspin{to{transform:rotate(360deg)}}
@@ -541,9 +541,10 @@ input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and
 .m3go{width:104px;height:104px;border-radius:50%;border:4px solid #2a1838;background:radial-gradient(circle at 35% 28%,#ff9a9a,#ff3b4e 55%,#c81e35);color:#fff;box-shadow:0 7px 0 #2a1838,inset 0 -6px 0 rgba(0,0,0,.15);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .m3go b{font:900 20px/1 inherit;text-shadow:0 2px 0 rgba(0,0,0,.25)}.m3go small{font-size:11px;opacity:.9}
 .m3go:active{transform:translateY(5px);box-shadow:0 2px 0 #2a1838}.m3go:disabled{background:radial-gradient(circle at 35% 28%,#e8e4ee,#bdb6c7);box-shadow:0 4px 0 #8f8796}
-#wpet.psq .pbob{animation:psq .5s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:50% 100%}
+.wpet.psq .pbob{animation:psq .5s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:50% 100%}
 @keyframes psq{0%{transform:scale(1.35,.45)}45%{transform:scale(.88,1.15)}100%{transform:none}}
 .dmtx .dmfx{font-size:12px;color:#e0283a;font-weight:700;margin-top:4px}
+.ivg button{position:relative}.ivg .ivx{position:absolute;top:4px;right:4px;font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:#e0457b;border:2px solid #2a1838;border-radius:8px;padding:0 5px;line-height:16px}
 /* ========== 오늘의 질문 ========== */
 .card.qa{background:linear-gradient(#fffaf0,#fff);}
 .card.qa>.qbox{padding:0 14px 14px}.qbox small svg,.qbox .qlk svg{width:13px;height:13px;vertical-align:-2px;margin-right:2px}.qli .qbox{padding:0}
@@ -1614,33 +1615,33 @@ I.medal=sv('<circle cx="12" cy="14.6" r="5.6"/><path d="M8.4 3.4l2.1 6M15.6 3.4l
    모양: 0 = 원래 그림, '이모지' = 이모지로 등장, {b:그림 번호, c:색, lb:글자, f:옷} = 원래 그림을 색·글자만 바꿔서
    앞쪽 물건 순서는 절대 바꾸지 않아요(이미 산 물건 번호가 그대로 유지되도록). 새 물건은 뒤에 붙여요 */
 const CAT={
-car:[['똥차','시동 걸 때마다 기도해요. 짝짝이 문에 테이프 칭칭',150,0],['횬다이','무난함이 무기인 국민 세단',2800,0],['BWM','콩팥 그릴 독일 세단',7000,0],['폴쉐','엉덩이에 엔진 단 빨간 스포츠카',17000,0],['람보르긔니','문이 위로 열리는 노란 쐐기',45000,0],['개인 전용기','이제 하늘로 출근',900000,0],
-  ['중고 마티쯔','언덕에선 내려서 밀어요',250,{v:1}],['기야 모닝콜','지붕 위 알람시계가 깨워 줘요',1300,{v:1}],['개인택시','빈차 등 켜고 총알처럼',9000,{v:1}],['봉고 트럭','이사·배달 다 됩니다',2200,{v:1}],['민트 소형차','헤드라이트가 눈처럼 깜빡',1500,{v:1}],
-  ['테술라','충전은 회사에서',5500,{v:1}],['아우뒤','링이 네 개',7500,{v:1}],['벤쯔','보닛 위 별, 사장님 차',8000,{v:1}],['볼보오','에어백이 아홉 개',6500,{v:1}],
-  ['머스땡','검은 줄무늬 머슬카, 번아웃 가능',7000,{v:1}],['캠핑카','어닝 펴고 불멍',9000,{v:1}],['시내버스','153번, 내 버스 내가 몰아요',30000,{v:1}],['경찰차','삐뽀삐뽀 (장난감 아님)',4000,{v:1}],['소방차','물대포 장착',50000,{v:1}],
-  ['페라뤼','빨간 말 엠블럼',40000,{v:1}],['맥라렌드','문짝이 날개처럼',35000,{v:1}],['롤스로이쓰','내리면 레드카펫이 깔려요',60000,{v:1}],['부가띠','제로백 2초',400000,{v:1}],
-  ['경비행기','주말 비행 클럽',50000,{v:1}],['F1 머신','피트스톱 2초',1.5e+06,{v:1}],['황금 전용기','기내식은 한우, 금가루 뿌림',5e+06,{v:1}],['증기기관차','칙칙폭폭 통째로 샀어요',200000,{v:1}],['우주왕복선','출근길이 대기권 밖',1e+07,{v:1}],
-  ['범퍼카','놀이공원에서 데려왔어요',600,{v:1}],['미니 골프카트','필드 감성, 뒤에 골프백',1200,{v:1}],['아이스크림 트럭','음악 나오면 다 모여요',5000,{v:1}],['떡볶이 푸드트럭','1인분 삼천 원',3500,{v:1}],['빈티지 비틀','꽃 스티커 덕지덕지',3000,{v:1}],
-  ['노란 스쿨버스','정지 표지판이 펼쳐져요',12000,{v:1}],['하늘색 오픈카','머리카락 휘날리며',5000,{v:1}],['사이버 트럭','세모난 방탄 픽업',15000,{v:1}],['몬스터 트럭','바퀴가 내 키만 해요',30000,{v:1}],['화이트 리무진','안에서 파티 중',25000,{v:1}],['무지개 열기구','불 붙이면 둥실',8000,{v:1}]],
-home:[['텐트','지퍼 열면 모기가 먼저 들어와요',30,0],['원룸','실외기 소리가 자장가',15000,0],['투룸 빌라','필로티 주차장 있는 빨간 벽돌',25000,0],['흰래미안 아파트','드디어 아파트 입성',200000,0],['마당 있는 집','잔디 마당에 그네까지',80000,0],['한강뷰 펜트하우스','옥상에 헬기장',1e+06,0],
-  ['움막','자연인 체험',100,{v:1}],['고시원 한 칸','책상 = 침대 = 식탁',800,{v:1}],['반지하 원룸','창문 반이 땅속, 비 오면 긴장',9000,{v:1}],['빨간 지붕 오두막','굴뚝에서 쿠키 냄새',8000,{v:1}],['초록 지붕 집','다락방 창문이 있는 동화 같은 집',30000,{v:1}],
-  ['오피스텔','출퇴근 5분, 야근도 5분',25000,{v:1}],['파란 지붕 이층집','발코니에서 동네 구경',60000,{v:1}],['보라 지붕 이층집','뾰족 탑방이 있는 집',65000,{v:1}],
-  ['푸르지옹 아파트','베란다마다 화분, 숲세권',120000,{v:1}],['자이언트 아파트','엘리베이터 타는 데만 1분',150000,{v:1}],['힐스테잇 아파트','왕관 쓴 언덕 위 랜드마크',100000,{v:1}],
-  ['타운하우스','지붕 색 다른 세 집이 나란히',90000,{v:1}],['제주 돌담집','현무암 돌담에 귤나무',50000,{v:1}],['기와 한옥','처마 끝 풍경 소리',150000,{v:1}],
-  ['호텔 스위트룸','룸서비스 무제한',120000,{v:1}],['골드 타워','번쩍번쩍 3단 금빛 타워',5e+06,{v:1}],['유럽 고성','깃발 휘날리는 성, 용은 포함 안 됨',500000,{v:1}],['그리스 신전','제우스 옆집',3e+06,{v:1}],['개인 섬','야자수랑 빌라 포함',1e+06,{v:1}],['달 기지','월세 대신 월(月)세',5e+07,{v:1}],
-  ['박스 집','택배 상자 리모델링',1,{v:1}],['컨테이너 하우스','빨강 파랑 레고처럼 쌓은 집',2000,{v:1}],['옥탑방','초록 옥상에 평상, 물탱크 뷰',8000,{v:1}],['통나무 캐빈','벽난로 타닥타닥',15000,{v:1}],['이글루','여름엔 녹아요',50,{v:1}],
-  ['트리하우스','사다리 올리면 아무도 못 와',3000,{v:1}],['풍차 집','날개가 빙글빙글 도는 집',40000,{v:1}],['등대','밤마다 불빛이 빙글',200000,{v:1}],['버섯 집','빨간 갓에 하얀 점',20000,{v:1}],['하우스보트','물 위에서 출퇴근',30000,{v:1}],
-  ['과자 집','벽지가 쿠키, 지붕은 아이싱',5000,{v:1}],['UFO 하우스','외계인 이웃 있음',8e+06,{v:1}],['피라미드','파라오가 리모델링 허락함',1e+07,{v:1}],['해저 돔','창밖에 고래가 지나가요',2e+07,{v:1}]],
-fit:[['늘어난 츄리닝','무릎 나온 국민 홈웨어, 삼선 슬리퍼',1,0],['보세 티셔츠','스마일 프린팅, 만 원의 행복',1.5,0],['무싱사 스트릿','후드에 캡, 백팩까지 깔맞춤',25,0],['오피스룩','셔츠에 넥타이, 사원증 필수',40,0],['구지 정장','선글라스는 필수',600,0],['루이뷔똥 풀착장','모노그램 무늬, 가방부터 다르다',2500,0],
-  ['잠옷 세트','물방울 잠옷에 수면 모자',3,{v:1}],['삼선 츄리닝','국민 운동복',5,{v:1}],['노랑 비옷','노랑 장화까지 장마 대비 완료',2,{v:1}],['예비군복','다시 입게 될 줄이야',3,{v:1}],
-  ['청청 패션','위아래 데님',15,{v:1}],['빨간 후드티','자취생 교복',6,{v:1}],['산타 옷','수염까지 풀세트',4,{v:1}],['요리사복','높은 모자, 오늘의 셰프',8,{v:1}],
-  ['등산복 풀세트','배낭 메고 아웃도어 대장',80,{v:1}],['경찰 제복','충성! 배지 반짝',30,{v:1}],['골프웨어','필드 위의 패셔니스타',120,{v:1}],
-  ['해커 후드','보안 전문가 (자칭)',10,{v:1}],['하늘색 정장','봄 결혼식 하객 룩, 꽃 장식',70,{v:1}],['구지 츄리닝','금색 삼선, 츄리닝인데 300만 원',300,{v:1}],
-  ['턱시도','나비넥타이, 하객 아니고 주인공',150,{v:1}],['파일럿 제복','날개 배지, 기장입니다',50,{v:1}],['핑크 정장','아무나 못 입어요',90,{v:1}],
-  ['금색 무대의상','반짝이에 마이크, 트로트 가수 데뷔',500,{v:1}],['왕실 예복','망토에 왕관, 폐하 납시오',3000,{v:1}],['우주복','입으면 둥실둥실 점프',100000,{v:1}],
-  ['공룡 잠옷','꼬리 달린 공룡 인형옷',4,{v:1}],['판다 인형옷','귀 달린 판다, 대나무 포함',8,{v:1}],['한복','고름 매고 세배 준비',60,{v:1}],['교복','그 시절 넥타이 교복',25,{v:1}],['태권도 도복','검은 띠, 격파 가능',5,{v:1}],
-  ['축구 유니폼','등번호 7번, 반바지',12,{v:1}],['의사 가운','청진기 걸고 진료 중',6,{v:1}],['소방관 방화복','반사띠에 헬멧, 물 뿌리면 똥도 청소',150,{v:1}],['해적 선장','삼각모 쓰고 보물 찾기',20,{v:1}],
-  ['마법사 로브','별무늬 로브에 뾰족 모자',15,{v:1}],['기사 갑옷','빨간 망토 휘날리며',800,{v:1}],['닌자복','연막 치고 순간이동',10,{v:1}],['아이돌 무대의상','반짝이 의상에 헤드셋 마이크',400,{v:1}],['슈퍼히어로 슈트','빨간 망토, 입으면 점프가 높아요',300,{v:1}],
+car:[['똥차','시동 걸 때마다 기도해요. 짝짝이 문에 테이프 칭칭',35,0],['횬다이','무난함이 무기인 국민 세단',250,0],['BWM','콩팥 그릴 독일 세단',400,0],['폴쉐','엉덩이에 엔진 단 빨간 스포츠카',900,0],['람보르긔니','문이 위로 열리는 노란 쐐기',1800,0],['개인 전용기','이제 하늘로 출근',3500,0],
+  ['중고 마티쯔','언덕에선 내려서 밀어요',50,{v:1}],['기야 모닝콜','지붕 위 알람시계가 깨워 줘요',90,{v:1}],['개인택시','빈차 등 켜고 총알처럼',150,{v:1}],['봉고 트럭','이사·배달 다 됩니다',180,{v:1}],['민트 소형차','헤드라이트가 눈처럼 깜빡',180,{v:1}],
+  ['테술라','충전은 회사에서',350,{v:1}],['아우뒤','링이 네 개',350,{v:1}],['벤쯔','보닛 위 별, 사장님 차',400,{v:1}],['볼보오','에어백이 아홉 개',500,{v:1}],
+  ['머스땡','검은 줄무늬 머슬카, 번아웃 가능',500,{v:1}],['캠핑카','어닝 펴고 불멍',600,{v:1}],['시내버스','153번, 내 버스 내가 몰아요',700,{v:1}],['경찰차','삐뽀삐뽀 (장난감 아님)',700,{v:1}],['소방차','물대포 장착',800,{v:1}],
+  ['페라뤼','빨간 말 엠블럼',1500,{v:1}],['맥라렌드','문짝이 날개처럼',1800,{v:1}],['롤스로이쓰','내리면 레드카펫이 깔려요',2000,{v:1}],['부가띠','제로백 2초',2500,{v:1}],
+  ['경비행기','주말 비행 클럽',2500,{v:1}],['F1 머신','피트스톱 2초',3000e+06,{v:1}],['황금 전용기','기내식은 한우, 금가루 뿌림',7000e+06,{v:1}],['증기기관차','칙칙폭폭 통째로 샀어요',5000,{v:1}],['우주왕복선','출근길이 대기권 밖',12000e+07,{v:1}],
+  ['범퍼카','놀이공원에서 데려왔어요',30,{v:1}],['미니 골프카트','필드 감성, 뒤에 골프백',80,{v:1}],['아이스크림 트럭','음악 나오면 다 모여요',250,{v:1}],['떡볶이 푸드트럭','1인분 삼천 원',300,{v:1}],['빈티지 비틀','꽃 스티커 덕지덕지',400,{v:1}],
+  ['노란 스쿨버스','정지 표지판이 펼쳐져요',500,{v:1}],['하늘색 오픈카','머리카락 휘날리며',600,{v:1}],['사이버 트럭','세모난 방탄 픽업',1000,{v:1}],['몬스터 트럭','바퀴가 내 키만 해요',1200,{v:1}],['화이트 리무진','안에서 파티 중',1800,{v:1}],['무지개 열기구','불 붙이면 둥실',3500,{v:1}]],
+home:[['텐트','지퍼 열면 모기가 먼저 들어와요',18,0],['원룸','실외기 소리가 자장가',300,0],['투룸 빌라','필로티 주차장 있는 빨간 벽돌',900,0],['흰래미안 아파트','드디어 아파트 입성',1800,0],['마당 있는 집','잔디 마당에 그네까지',3000,0],['한강뷰 펜트하우스','옥상에 헬기장',5000e+06,0],
+  ['움막','자연인 체험',40,{v:1}],['고시원 한 칸','책상 = 침대 = 식탁',90,{v:1}],['반지하 원룸','창문 반이 땅속, 비 오면 긴장',150,{v:1}],['빨간 지붕 오두막','굴뚝에서 쿠키 냄새',350,{v:1}],['초록 지붕 집','다락방 창문이 있는 동화 같은 집',400,{v:1}],
+  ['오피스텔','출퇴근 5분, 야근도 5분',800,{v:1}],['파란 지붕 이층집','발코니에서 동네 구경',1000,{v:1}],['보라 지붕 이층집','뾰족 탑방이 있는 집',1200,{v:1}],
+  ['푸르지옹 아파트','베란다마다 화분, 숲세권',1800,{v:1}],['자이언트 아파트','엘리베이터 타는 데만 1분',2000,{v:1}],['힐스테잇 아파트','왕관 쓴 언덕 위 랜드마크',2000,{v:1}],
+  ['타운하우스','지붕 색 다른 세 집이 나란히',2500,{v:1}],['제주 돌담집','현무암 돌담에 귤나무',2500,{v:1}],['기와 한옥','처마 끝 풍경 소리',3000,{v:1}],
+  ['호텔 스위트룸','룸서비스 무제한',3500,{v:1}],['골드 타워','번쩍번쩍 3단 금빛 타워',7000e+06,{v:1}],['유럽 고성','깃발 휘날리는 성, 용은 포함 안 됨',8000,{v:1}],['그리스 신전','제우스 옆집',10000e+06,{v:1}],['개인 섬','야자수랑 빌라 포함',15000e+06,{v:1}],['달 기지','월세 대신 월(月)세',20000e+07,{v:1}],
+  ['박스 집','택배 상자 리모델링',12,{v:1}],['컨테이너 하우스','빨강 파랑 레고처럼 쌓은 집',250,{v:1}],['옥탑방','초록 옥상에 평상, 물탱크 뷰',250,{v:1}],['통나무 캐빈','벽난로 타닥타닥',500,{v:1}],['이글루','여름엔 녹아요',80,{v:1}],
+  ['트리하우스','사다리 올리면 아무도 못 와',600,{v:1}],['풍차 집','날개가 빙글빙글 도는 집',1000,{v:1}],['등대','밤마다 불빛이 빙글',1500,{v:1}],['버섯 집','빨간 갓에 하얀 점',700,{v:1}],['하우스보트','물 위에서 출퇴근',1500,{v:1}],
+  ['과자 집','벽지가 쿠키, 지붕은 아이싱',2500,{v:1}],['UFO 하우스','외계인 이웃 있음',12000e+06,{v:1}],['피라미드','파라오가 리모델링 허락함',12000e+07,{v:1}],['해저 돔','창밖에 고래가 지나가요',18000e+07,{v:1}]],
+fit:[['늘어난 츄리닝','무릎 나온 국민 홈웨어, 삼선 슬리퍼',6,0],['보세 티셔츠','스마일 프린팅, 만 원의 행복',18,0],['무싱사 스트릿','후드에 캡, 백팩까지 깔맞춤',50,0],['오피스룩','셔츠에 넥타이, 사원증 필수',150,0],['구지 정장','선글라스는 필수',300,0],['루이뷔똥 풀착장','모노그램 무늬, 가방부터 다르다',700,0],
+  ['잠옷 세트','물방울 잠옷에 수면 모자',9,{v:1}],['삼선 츄리닝','국민 운동복',12,{v:1}],['노랑 비옷','노랑 장화까지 장마 대비 완료',18,{v:1}],['예비군복','다시 입게 될 줄이야',25,{v:1}],
+  ['청청 패션','위아래 데님',30,{v:1}],['빨간 후드티','자취생 교복',40,{v:1}],['산타 옷','수염까지 풀세트',50,{v:1}],['요리사복','높은 모자, 오늘의 셰프',60,{v:1}],
+  ['등산복 풀세트','배낭 메고 아웃도어 대장',70,{v:1}],['경찰 제복','충성! 배지 반짝',100,{v:1}],['골프웨어','필드 위의 패셔니스타',120,{v:1}],
+  ['해커 후드','보안 전문가 (자칭)',150,{v:1}],['하늘색 정장','봄 결혼식 하객 룩, 꽃 장식',180,{v:1}],['구지 츄리닝','금색 삼선, 츄리닝인데 300만 원',250,{v:1}],
+  ['턱시도','나비넥타이, 하객 아니고 주인공',250,{v:1}],['파일럿 제복','날개 배지, 기장입니다',350,{v:1}],['핑크 정장','아무나 못 입어요',400,{v:1}],
+  ['금색 무대의상','반짝이에 마이크, 트로트 가수 데뷔',900,{v:1}],['왕실 예복','망토에 왕관, 폐하 납시오',1800,{v:1}],['우주복','입으면 둥실둥실 점프',3000,{v:1}],
+  ['공룡 잠옷','꼬리 달린 공룡 인형옷',35,{v:1}],['판다 인형옷','귀 달린 판다, 대나무 포함',90,{v:1}],['한복','고름 매고 세배 준비',180,{v:1}],['교복','그 시절 넥타이 교복',50,{v:1}],['태권도 도복','검은 띠, 격파 가능',80,{v:1}],
+  ['축구 유니폼','등번호 7번, 반바지',60,{v:1}],['의사 가운','청진기 걸고 진료 중',250,{v:1}],['소방관 방화복','반사띠에 헬멧, 물 뿌리면 똥도 청소',350,{v:1}],['해적 선장','삼각모 쓰고 보물 찾기',500,{v:1}],
+  ['마법사 로브','별무늬 로브에 뾰족 모자',600,{v:1}],['기사 갑옷','빨간 망토 휘날리며',1000,{v:1}],['닌자복','연막 치고 순간이동',800,{v:1}],['아이돌 무대의상','반짝이 의상에 헤드셋 마이크',1200,{v:1}],['슈퍼히어로 슈트','빨간 망토, 입으면 점프가 높아요',2000,{v:1}],
   ['토끼 잠옷','긴 귀에 동그란 꼬리, 깡총깡총',100,{v:1}]],
 money:[['돼지저금통','동전 짤랑짤랑',10,0],['적금 통장','매달 꼬박꼬박',1000,0],['주식 떡상','빨간 불기둥',8000,0],['코인 투더문','가즈아!',30000,0],['금괴','반짝반짝 금덩이',100000,0],['건물주','월세 받는 삶',400000,0],
   ['동전 지갑','짤랑짤랑',30,'👛'],['체크카드','잔고가 곧 한도',100,'💳'],['비상금 봉투','엄마 몰래',200,'🧧'],['현금 뭉치','현금 박치기',500,'💵'],['엔화 지갑','여행 대비 환전',800,'💴'],['유로 지갑','유럽 갈 준비 완료',1200,'💶'],['파운드 지갑','홍차 한 잔의 여유',1500,'💷'],
@@ -1650,23 +1651,23 @@ fam:[['반려식물','물 주기부터 시작',5,0],['고양이','집사가 됐�
   ['병아리','삐약삐약',30,'🐥'],['부모님 꽃다발','효도 시작',50,'💐'],['다람쥐','도토리 저장 중',80,'🐿️'],['토끼','당근 한 박스',150,'🐇'],['거북이','느려도 꾸준히',200,'🐢'],['길냥이 입양','츄르 정기 배송',300,'🐈'],['가족사진 액자','온 가족 한 컷',300,'🖼️'],
   ['푸들','곱슬머리 매력',700,'🐩'],['리트리버','든든한 산책 메이트',800,'🦮'],['미니피그','꿀꿀',1000,'🐖'],['양 떼','구름 같은 친구들',3000,'🐑'],['조랑말','출퇴근용 (농담)',5000,'🐎'],['젖소','매일 아침 우유',8000,'🐄'],
   ['아기 판다','대나무 정기 배송',50000,'🐼'],['코끼리','집이 좁아졌어요',80000,'🐘'],['기린','천장 높이 필수',100000,'🦒'],['반려 공룡','쥬라기 가족',500000,'🦖']],
-trip:[['동네 한 바퀴','공원 벤치에 자판기 하나',0.5,0],['바다 당일치기','파도 소리 힐링',8,0],['귤섬 여행','귤 한 박스 득템',50,0],['벚꽃 열도','후지산 보며 꽃놀이',100,0],['유럽 배낭여행','철탑 앞에서 한 컷',400,0],['우주여행','달에서 지구 보기, 몸이 가벼워요',60000,0],
-  ['한강 피크닉','돗자리에 라면, 남산타워 뷰',2,{v:1}],['캠핑장','모닥불 앞 불멍',10,{v:1}],['놀이공원','관람차와 롤러코스터',8,{v:1}],['스키장','눈 내리는 슬로프',20,{v:1}],['경주 수학여행','첨성대 앞 단체 사진',30,{v:1}],['고궁 나들이','수문장 교대식 구경',1,{v:1}],
-  ['온천 마을','김 모락모락 노천탕',40,{v:1}],['사하라 사막','낙타 타고 모래 바람',350,{v:1}],['하와이 서핑','화산 섬에서 파도 타기',350,{v:1}],['몰디브 수상빌라','바다 위 오두막, 물이 투명해요',600,{v:1}],['이집트 피라미드','스핑크스와 눈싸움',300,{v:1}],['아프리카 사파리','기린이랑 지프차',700,{v:1}],
-  ['네덜란드 풍차마을','튤립 밭과 빙글빙글 풍차',300,{v:1}],['런던 빅벤','비 오는 날 빨간 버스',300,{v:1}],['뉴욕 타임스퀘어','마천루와 노란 택시',350,{v:1}],['이탈리아 일주','콜로세움과 기울어진 탑',450,{v:1}],['베네치아 곤돌라','물길 따라 노 젓는 곤돌라',350,{v:1}],['산토리니','하얀 집 파란 지붕, 노을 맛집',400,{v:1}],
-  ['스위스 알프스','뾰족산 아래 젖소 목장',500,{v:1}],['시드니 하버','오페라하우스와 캥거루',300,{v:1}],['그랜드캐니언','끝없는 붉은 협곡',400,{v:1}],['나이아가라 폭포','물보라와 무지개',350,{v:1}],['만리장성','끝까지 걸으면 만 보',80,{v:1}],['앙코르와트','정글 속 돌 사원',100,{v:1}],
-  ['아마존 정글','앵무새와 원숭이의 숲',600,{v:1}],['타지마할','하얀 궁전 앞 물길',200,{v:1}],['아이슬란드 오로라','밤하늘 초록 커튼',500,{v:1}],['리우 카니발','삼바 리듬에 꽃가루',500,{v:1}],['마추픽추','구름 위 공중 도시와 라마',600,{v:1}],['남극 펭귄 탐험','빙산과 펭귄 친구들',2500,{v:1}],
-  ['두바이','사막 위 제일 높은 빌딩',400,{v:1}],['해저 도시','물고기 떼 사이로 둥실',5000,{v:1}],['구름 위 하늘섬','떠다니는 섬과 구름 성',10000,{v:1}],['화성 탐사','붉은 땅, 몸이 가벼워요',100000,{v:1}]],
+trip:[['동네 한 바퀴','공원 벤치에 자판기 하나',3,0],['바다 당일치기','파도 소리 힐링',12,0],['귤섬 여행','귤 한 박스 득템',40,0],['벚꽃 열도','후지산 보며 꽃놀이',90,0],['유럽 배낭여행','철탑 앞에서 한 컷',300,0],['우주여행','달에서 지구 보기, 몸이 가벼워요',8000,0],
+  ['한강 피크닉','돗자리에 라면, 남산타워 뷰',6,{v:1}],['캠핑장','모닥불 앞 불멍',18,{v:1}],['놀이공원','관람차와 롤러코스터',25,{v:1}],['스키장','눈 내리는 슬로프',35,{v:1}],['경주 수학여행','첨성대 앞 단체 사진',50,{v:1}],['고궁 나들이','수문장 교대식 구경',60,{v:1}],
+  ['온천 마을','김 모락모락 노천탕',70,{v:1}],['사하라 사막','낙타 타고 모래 바람',150,{v:1}],['하와이 서핑','화산 섬에서 파도 타기',120,{v:1}],['몰디브 수상빌라','바다 위 오두막, 물이 투명해요',180,{v:1}],['이집트 피라미드','스핑크스와 눈싸움',150,{v:1}],['아프리카 사파리','기린이랑 지프차',250,{v:1}],
+  ['네덜란드 풍차마을','튤립 밭과 빙글빙글 풍차',200,{v:1}],['런던 빅벤','비 오는 날 빨간 버스',250,{v:1}],['뉴욕 타임스퀘어','마천루와 노란 택시',250,{v:1}],['이탈리아 일주','콜로세움과 기울어진 탑',250,{v:1}],['베네치아 곤돌라','물길 따라 노 젓는 곤돌라',300,{v:1}],['산토리니','하얀 집 파란 지붕, 노을 맛집',350,{v:1}],
+  ['스위스 알프스','뾰족산 아래 젖소 목장',350,{v:1}],['시드니 하버','오페라하우스와 캥거루',400,{v:1}],['그랜드캐니언','끝없는 붉은 협곡',400,{v:1}],['나이아가라 폭포','물보라와 무지개',500,{v:1}],['만리장성','끝까지 걸으면 만 보',500,{v:1}],['앙코르와트','정글 속 돌 사원',500,{v:1}],
+  ['아마존 정글','앵무새와 원숭이의 숲',500,{v:1}],['타지마할','하얀 궁전 앞 물길',600,{v:1}],['아이슬란드 오로라','밤하늘 초록 커튼',600,{v:1}],['리우 카니발','삼바 리듬에 꽃가루',600,{v:1}],['마추픽추','구름 위 공중 도시와 라마',700,{v:1}],['남극 펭귄 탐험','빙산과 펭귄 친구들',700,{v:1}],
+  ['두바이','사막 위 제일 높은 빌딩',800,{v:1}],['해저 도시','물고기 떼 사이로 둥실',1200,{v:1}],['구름 위 하늘섬','떠다니는 섬과 구름 성',1800,{v:1}],['화성 탐사','붉은 땅, 몸이 가벼워요',15000,{v:1}]],
 hat:[['동네 야구모자','모자 쓰면 머리 안 감아도 돼요',5,'🧢'],['밀짚모자','여름엔 역시 밀짚',30,'👒'],['학사모','졸업은 했는데…',150,'🎓'],['리본 머리띠','깜찍함 +100',500,'🎀'],['안전제일 헬멧','공사장 감성',1000,'⛑️'],['신사의 실크햇','신사의 품격',5000,'🎩'],['황금 왕관','오늘부터 내가 왕',30000,'👑'],['천사 후광','성인군자 인증',100000,'😇'],
   ['꽃 머리핀','봄의 요정',20,'🌸'],['바나나 모자','오늘의 개그 담당',40,'🍌'],['개구리 모자','개굴개굴',60,'🐸'],['예비군 헬멧','소집 해제!',100,'🪖'],['수박 헬멧','여름 한정',120,'🍉'],['버섯 모자','숲속 요정',200,'🍄'],['생일 케이크 모자','매일이 생일',300,'🎂'],
   ['아이디어 전구','번뜩!',800,'💡'],['문어 모자','다리가 여덟 개',1500,'🐙'],['별 머리띠','반짝반짝',2000,'⭐'],['트리 모자','크리스마스 한정',2500,'🎄'],['불타는 열정','머리에 불났어요',3000,'🔥'],['공룡 모자','어흥',4000,'🦖'],['유니콘 뿔','전설 속 그 뿔',12000,'🦄'],['달 모자','밤하늘 감성',20000,'🌙'],['행성 모자','머리 위에 토성',50000,'🪐']],
-pet:[['출근개미','9시 출근, 6시 퇴근은 꿈',2,'🐜'],['잊어붕어','3초 전 일도 잊어요',0.5,'🐠'],['마카롱 햄찌','볼에 마카롱 숨겼어요',3,'🐹'],['갓생앵무','“갓생! 갓생!” 무한 반복',50,'🦜'],['철벽 도치','가시는 철벽, 속은 말랑',20,'🦔'],['칼퇴펭','6시 땡 하면 미끄럼 퇴근',3000,'🐧'],
-  ['알바카','주 5일 알바하는 알파카',1500,'🦙'],['용용이','“약 오르지? 용용~” 아기 드래곤',500000,'🐉'],['삐약사원','신입사원입니다, 삐약!',0.3,'🐥'],['퀵서비스 팽이','세상에서 제일 느린 퀵서비스',0.2,'🐌'],['럭키 무당이','점 일곱 개, 오늘 운세 대박',0.1,'🐞'],['오리발 요원','“제가 안 그랬는데요?”',5,'🦆'],
-  ['식빵굽냥','제빵 알바 3년 차, 골골골',50,'🐱'],['스파이시 멍','선글라스 낀 매운맛 요원',80,'🐶'],['딸기우유 토끼','분홍 리본에 딸기우유 한 팩',10,'🐰'],['닥스훈남','길쭉하고 잘생긴 훈남',120,'🐕'],['잠복 미어캣','잠복근무 24시간째',300,'🐾'],['만세 판다','만세 하면 무서운 줄 알아요',3000,'🦝'],
-  ['해달별','해도 달도 별도 사랑해',2000,'🦦'],['코알라뷰','I 코알라 뷰 ♡',5000,'🐨'],['변장 요원 구리','가면 쓰고 손 씻는 변장 요원',200,'🦝'],['저금통 꿀꿀이','배에 동전 구멍 있음',60,'🐷'],['솜사탕 양','솜사탕 맛 양털(먹으면 안 돼요)',40,'🐑'],['기밀 다람쥐','기밀문서(도토리) 숨기는 중',10,'🐿️'],
-  ['거북목','폰 오래 보면 너처럼 돼',5,'🐢'],['해파티','물속 파티는 해파티',15,'🪼'],['웃상 아홀로','아홀로 있어도 웃상',5,'🦎'],['카피 바라봄','카피를 바라봄, 멍때리기 장인',1000,'🦫'],['얼음땡 곰','얼음! 땡! 놀이 챔피언',10000,'🐻‍❄️'],['판다 판다','대나무 판다, 판다가 판다',50000,'🐼'],
-  ['다들려우','귀가 커서 다 들려우',600,'🦊'],['암호 부엉','암호도 퀴즈도 다 풀어요',300,'🦉'],['고래고래','기쁘면 고래고래 소리 질러요',100000,'🐳'],['유니콘 기업 대표','몸값 1조, 이마에 뿔',300000,'🦄'],['구미당겨','구미가 당기는 아홉 꼬리 둔갑 요원',200000,'🦊'],['불사조 핫팩','한겨울 손난로 대신',400000,'🐦‍🔥'],
-  ['해태 경비원','우리 집 24시 경비원',600000,'🦁'],['몽글 구름양','하늘 산책 중인 몽글 구름',150000,'☁️'],['우주 직구 택배','우주에서 직구로 왔어요',800000,'👽'],['별다줄','리뷰 별 다섯 개 줄게',1e+06,'⭐']],
+pet:[['출근개미','9시 출근, 6시 퇴근은 꿈',3,'🐜'],['잊어붕어','3초 전 일도 잊어요',18,'🐠'],['마카롱 햄찌','볼에 마카롱 숨겼어요',40,'🐹'],['갓생앵무','“갓생! 갓생!” 무한 반복',90,'🦜'],['철벽 도치','가시는 철벽, 속은 말랑',180,'🦔'],['칼퇴펭','6시 땡 하면 미끄럼 퇴근',400,'🐧'],
+  ['알바카','주 5일 알바하는 알파카',900,'🦙'],['용용이','“약 오르지? 용용~” 아기 드래곤',2500,'🐉'],['삐약사원','신입사원입니다, 삐약!',6,'🐥'],['퀵서비스 팽이','세상에서 제일 느린 퀵서비스',9,'🐌'],['럭키 무당이','점 일곱 개, 오늘 운세 대박',12,'🐞'],['오리발 요원','“제가 안 그랬는데요?”',25,'🦆'],
+  ['식빵굽냥','제빵 알바 3년 차, 골골골',30,'🐱'],['스파이시 멍','선글라스 낀 매운맛 요원',50,'🐶'],['딸기우유 토끼','분홍 리본에 딸기우유 한 팩',60,'🐰'],['닥스훈남','길쭉하고 잘생긴 훈남',70,'🐕'],['잠복 미어캣','잠복근무 24시간째',80,'🐾'],['만세 판다','만세 하면 무서운 줄 알아요',120,'🦝'],
+  ['해달별','해도 달도 별도 사랑해',150,'🦦'],['코알라뷰','I 코알라 뷰 ♡',150,'🐨'],['변장 요원 구리','가면 쓰고 손 씻는 변장 요원',180,'🦝'],['저금통 꿀꿀이','배에 동전 구멍 있음',90,'🐷'],['솜사탕 양','솜사탕 맛 양털(먹으면 안 돼요)',120,'🐑'],['기밀 다람쥐','기밀문서(도토리) 숨기는 중',100,'🐿️'],
+  ['거북목','폰 오래 보면 너처럼 돼',60,'🐢'],['해파티','물속 파티는 해파티',250,'🪼'],['웃상 아홀로','아홀로 있어도 웃상',250,'🦎'],['카피 바라봄','카피를 바라봄, 멍때리기 장인',300,'🦫'],['얼음땡 곰','얼음! 땡! 놀이 챔피언',350,'🐻‍❄️'],['판다 판다','대나무 판다, 판다가 판다',500,'🐼'],
+  ['다들려우','귀가 커서 다 들려우',500,'🦊'],['암호 부엉','암호도 퀴즈도 다 풀어요',600,'🦉'],['고래고래','기쁘면 고래고래 소리 질러요',700,'🐳'],['유니콘 기업 대표','몸값 1조, 이마에 뿔',1000,'🦄'],['구미당겨','구미가 당기는 아홉 꼬리 둔갑 요원',1200,'🦊'],['불사조 핫팩','한겨울 손난로 대신',1500,'🐦‍🔥'],
+  ['해태 경비원','우리 집 24시 경비원',1800,'🦁'],['몽글 구름양','하늘 산책 중인 몽글 구름',1800,'☁️'],['우주 직구 택배','우주에서 직구로 왔어요',3000,'👽'],['별다줄','리뷰 별 다섯 개 줄게',3500e+06,'⭐']],
 
 
 
@@ -2374,7 +2375,7 @@ function itemShadows(home,car,mon,fam,trip,VH,VC,VM){const IS=(cx,cy,rx,ry)=>`<e
   return s}
 /* 상점 등급: 가격으로 일반·레어·에픽·전설 */
 const RAR=['일반','레어','에픽','전설'];
-const rarOf=(k,i)=>{const p=(PRICE[k]||[])[i-1]||0;return p>=10000?3:p>=1000?2:p>=100?1:0};
+const rarOf=(k,i)=>{const p=(PRICE[k]||[])[i-1]||0;return p>=2500?3:p>=600?2:p>=80?1:0};
 /* ===== 도트(픽셀) 그래픽 엔진 =====
    작은 캔버스에 픽셀 단위로 그림 → 가장자리 번짐 제거 → 옆 색을 어둡게 한 테두리 → 밤이면 어둡게(불빛 픽셀은 그대로) → blob 이미지.
    화면에서는 SVG <image>를 픽셀이 뭉개지지 않게(pixelated) 키워서 보여 줘요. 월드 2칸 = 도트 1칸. */
@@ -2743,7 +2744,7 @@ function sceneSVG(o,opt){
   if(!TT)V.guests.forEach((x,i)=>{const gx=i?62:100,gt=tiers(x.from);g+=sh(gx,239,13)+`<g transform="translate(${gx} 239)">${pxCharSVG(x.from,{night:nt,T:gt,pic:picOf(x.from),cid:`hp-${uid}-g${i}`,frames:['wave']})}</g><text class="pxt vnm2" x="${gx}" y="252" text-anchor="middle">${esc(mname(x.from).slice(0,6))}</text>`});
   /* 하늘 소품(산 물건) */
   if(T.sky){const e=TRACKS.sky.t[T.sky-1][2];g+=(WD?(T.sky>=6?[[360,26,30]]:[[110,40,14],[300,84,12],[470,24,14],[628,76,12]]):T.sky>=6?[[118,52,18]]:[[118,50,12],[238,92,10],[30,150,10]]).map(([x,y,sz])=>`<g class="fly">${pxAt(pxEmoji(e,sz,nt),x,y)}</g>`).join('')}
-  if(!TT){const E2=(k,x,y,sz,cls)=>{const sp=EM(k,sz);return sp?sh(x,y,sz*.8)+pxAt(sp,x,y,cls):''};g+=E2('deco',46,253,12)+E2('ride',330,253,13)+E2('hobby',130,247,12);if(petIx(o)){const sp=pxPet(petIx(o),0,nt);g+=sh(152,248,8)+pxAt(sp,152,248,'pet','',Math.min(1,22/sp.h))}}
+  if(!TT){const E2=(k,x,y,sz,cls)=>{const sp=EM(k,sz);return sp?sh(x,y,sz*.8)+pxAt(sp,x,y,cls):''};g+=E2('deco',46,253,12)+E2('ride',330,253,13)+E2('hobby',130,247,12);petOuts(o).forEach((pi,j)=>{const sp=pxPet(pi,0,nt),x=[152,122,184][j];g+=sh(x,248,8)+pxAt(sp,x,248,'pet','',Math.min(1,22/sp.h))})}
   if(!opt.noMe&&!TT&&!away)g+=sh(176,237,15)+`<g transform="translate(176 237)">${pxCharSVG(o,{night:nt,T,shoes:trip>=1,pic:opt.only?null:picOf(o),cid:`hp-${uid}-m`,frames:[opt.only?'st':pose==='stand'?'st':pose]})}</g>`;
   if(pose==='cheer'&&!TT&&!away)g+=`<g class="spk2" shape-rendering="crispEdges"><path d="M146 150h2v4h4v2h-4v4h-2v-4h-4v-2h4zM204 140h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></g>`;
   /* 큰 화면(홈): 앞마당 */
@@ -2755,7 +2756,7 @@ function sceneSVG(o,opt){
       g+=`<g${opt.clean?` class="ptap" data-act="vCleanOne" data-id="${esc(v.id)}" role="button" aria-label="똥 치우기"`:''}>${opt.clean?`<circle class="hit" cx="${x.toFixed(1)}" cy="${y-7}" r="16"/>`:''}${pxShadow(x,y,10)}${pxAt(pxPoo(a>=1,nt),x,y)}${a>=1?`<g class="stk2">${pxAt(pxStink(),x,y-22)}</g>`:''}</g>`;
       if(a>=2)g+=`<g class="bug2" style="animation-delay:-${(i*1.7).toFixed(1)}s">${pxAt(pxBug(nt),x+(i%2?18:-18),y)}</g>`});
     if(WD){const Pp=WLAY,GE=(k,pt,sz,cls)=>{const sp=EM(k,sz);return sp?pxShadow(pt[0],pt[1],sz*.75)+pxAt(sp,pt[0],pt[1],cls):''};
-      pl('deco',GE('deco',Pp.deco,T.deco>=5?30:20));pl('hobby',GE('hobby',Pp.hobby,18));pl('ride',GE('ride',Pp.ride,24));{const pv=petSVG(o);if(pv)Z.push([PET.y,pv])}
+      pl('deco',GE('deco',Pp.deco,T.deco>=5?30:20));pl('hobby',GE('hobby',Pp.hobby,18));pl('ride',GE('ride',Pp.ride,24));for(const pv of petSVGs(o))Z.push(pv);
       if(T.snack&&TRACKS.snack.t[T.snack-1])pl('pic',picnicSVG(Pp.pic[0],Pp.pic[1],TRACKS.snack.t[T.snack-1][2]));
       if(fam>=4){const[px,py]=Pp.partner,bf=m.partner==='bf',wed=fam>=5;pl('partner',pxShadow(px,py,15)+`<g class="idle" transform="translate(${px} ${py})">${pxCharSVG(o,{night:nt,fo:null,noEmo:1,frames:[pose==='cheer'?'cheer':'st'],hair:bf?'short':'long',skirt:!bf,veil:wed&&!bf,bow:wed&&bf,T:{}})}</g>`)}
       if(fam>=6){const[px,py]=Pp.kid,dau=m.kid==='daughter';pl('kid',pxShadow(px,py,11)+`<g class="idle" transform="translate(${px} ${py})">${pxCharSVG(o,{night:nt,fo:null,noEmo:1,kid:1,frames:[pose==='stand'?'st':'wave'],hair:dau?'':'short',pony:dau,skirt:dau,T:{}})}</g>`)}
@@ -3791,10 +3792,10 @@ const PACC={1:x=>pTie(x,17,12,'#2f5bea'),9:x=>pTie(x,8,11,'#e2302e'),7:x=>pCap(x
 function pxPetD(i,cl,nt){const d=PDR[i]||PDR[1],ac=PACC[i];return pxMake('pet:'+i+':'+(cl?1:0)+':'+(nt?1:0),d[0],d[1],(x,w,h)=>{d[2](x,w,h,cl,nt);if(ac)ac(x)},{night:nt?2:0})}
 /* 펫 이름: 주인이 붙인 이름(펫마다 따로) */
 const petName=(o,i)=>{const n=(((S.members[o]||{}).pnm)||{})[i];return n?String(n).slice(0,8):''};
-function petRename(){const o=S.me,i=petIx(o);if(!i)return;const el=document.getElementById('pnmIn'),v=String(el&&el.value||'').trim().slice(0,8),m=S.members[o];if(!m||!canAct())return;
+function petRename(){const o=S.me,i=PET.map===o&&PET.i?PET.i:petIx(o);if(!i)return;const el=document.getElementById('pnmIn'),v=String(el&&el.value||'').trim().slice(0,8),m=S.members[o];if(!m||!canAct())return;
   sfx('ding2');put('members/'+o,{...m,pnm:{...(m.pnm||{}),[i]:v}});RC={};schedule();closeSheet();toast(v?`이제 이름은 ‘${v}’!`:'이름을 지웠어요.')}
 /* 재롱: 펫 기준점 */
-function pCtx(){if(!PET.map||!document.getElementById('wpet'))return null;return{o:PET.map,x:PET.x,y:PET.y,w:30,h:40,f:PET.dir||1,el:document.querySelector('#wpet .pbob'),me:false}}
+function pCtx(){const el=petEl();if(!PET.map||!el)return null;return{o:PET.map,x:PET.x,y:PET.y,w:30,h:40,f:PET.dir||1,el:el.querySelector('.pbob'),me:false}}
 function petMove(dx,ms){PET.tx=Math.min(WWD-30,Math.max(30,PET.x+dx));PET.ty=PET.y;PET.mode='walk';PET.spd=Math.abs(dx)/(ms/1000);petStart()}
 function petTrick(k,c){if(!c)return;const E=(a,u,v,o)=>vEmo(c,u,v,a,0,o||{});
   switch(k){
@@ -3867,7 +3868,7 @@ function oPetHop(n,f){let k=0;const go=()=>{PET.jz=0;PET.jv=(f||.7)*240;PET.air=
 function petSpecHTML(o,i){const P=ptOf(i),rr=i>2000?0:i>1000?3:rarOf('pet',i),sp=pxPet(i,0,0),sc=Math.min(6,Math.floor(150/Math.max(sp.w,sp.h))),nm=petName(o,i);
   return`<div class="vcard r${rr}"><div class="vimg"><img src="${sp.u}" alt="" width="${sp.w*sc}" height="${sp.h*sc}"></div>${nm?`<p class="pnm">이름 · <b>${esc(nm)}</b></p>`:''}
 <p class="pnm">${PSR[P.sr]||''}</p><div class="vst">${statBar('귀여움',P.st[0],'bc')}${statBar('똑똑함',P.st[1],'be')}${statBar('활발함',P.st[2],'bs')}</div><p class="vspl">✨ 재롱 <b>${esc(P.sp[0])}</b> · 펫을 누르면 해요</p></div>`}
-function petSheet(){const o=PET.map||S.me,i=petIx(o);if(!i)return;const mine=o===S.me,nm=petName(o,i),dl=i>1000,tn=dl?dollName(i):tierName(o,'pet',i);
+function petSheet(){const o=PET.map||S.me,i=PET.map===o&&PET.i&&petIsOut(o,PET.i)?PET.i:petIx(o);if(!i)return;const mine=o===S.me,nm=petName(o,i),dl=i>1000,tn=dl?dollName(i):tierName(o,'pet',i);
   openSheet(`${shh(esc(nm||tn))}<p class="note" style="margin-top:2px">${esc(tn)} · ${esc(dl?(i>2000?'짝퉁 · 불량 포인트: '+dollFxTxt(dKey(i)):'인형뽑기에서 나온 진품'):TRACKS.pet.t[i-1][1])}${mine?'':` · ${esc(mname(o))} 님의 펫`}</p>${petSpecHTML(o,i)}
 ${mine?`<div class="pnmr"><input id="pnmIn" maxlength="8" placeholder="펫 이름 짓기 (8자까지)" value="${esc(nm)}" enterkeyhint="done"><button type="button" class="btn sm pri" data-act="petName">저장</button></div>`:''}`)}
 function petShopLine(i){const P=ptOf(i);return`<i class="vmini">${vMiniBar('귀여움',P.st[0],'c')}${vMiniBar('똑똑함',P.st[1],'e')}${vMiniBar('활발함',P.st[2],'s')}</i><i class="vspx">${PSR[P.sr]||''} · ✨ ${esc(P.sp[0])}${(PDR[i]&&PDR[i][3].fly)?' · 둥실둥실':''}</i>`}
@@ -3951,20 +3952,35 @@ function dollX(i){const f=i>2000,n=i%1000;
   const v=DFV[DOLLFV[n-1]||'c'],R=DOLLR[Math.ceil(n/3)],F=DOLLF[n],b=R?[R[1],R[2],R[3]]:[4,3,4],m=DOLLFV[n-1]||'c',st=m==='c'?[b[0]-1,b[1]-2,b[2]-1]:m==='l'?[b[0]-2,b[1]-1,b[2]]:[b[0]-1,b[1]-2,b[2]-2];
   return{sr:'fake',st:st.map(x=>Math.max(1,x)),sp:[v.t,v.k],say:[...(F?[F[1],F[1]]:[]),...v.say]}}
 /* 지금 데리고 다니는 펫 번호(인형을 골랐으면 인형, 아니면 상점 펫) */
-function petIx(o){const d=(S.members[o]||{}).doll;if(d&&d.eq&&d.own&&d.own[d.eq])return dIdx(d.eq);return tiers(o).pet}
+/* 함께 다니는 펫(최대 3): members.pets = ['p5','d3','f12'] · p=상점 펫, d=진품 인형, f=짝퉁 인형 */
+const PET_MAX=3;
+const petKey=i=>i>2000?'f'+(i-2000):i>1000?'d'+(i-1000):'p'+i;
+const petIdxOf=k=>k[0]==='p'?+k.slice(1):dIdx(k);
+function petOk(o,i){if(!(i>0))return false;if(i>1000){const d=(S.members[o]||{}).doll;return!!(d&&d.own&&d.own[dKey(i)])}return i<=tmax('pet')&&(owns(o,'pet',i)||(!shopOf(o)&&i<=tiers(o).pet))}
+function petOuts(o){return memo('po'+o,()=>{const m=S.members[o]||{};let L;if(Array.isArray(m.pets))L=m.pets.map(k=>typeof k==='string'?petIdxOf(k):0);
+  else{const d=m.doll;L=[d&&d.eq&&d.own&&d.own[d.eq]?dIdx(d.eq):0,tiers(o).pet]}const out=[];for(const i of L)if(petOk(o,i)&&!out.includes(i))out.push(i);return out.slice(0,PET_MAX)})}
+function petIx(o){return petOuts(o)[0]||0}
+function petIsOut(o,i){return petOuts(o).includes(i)}
+/* 데려가기/빼기 */
+function petOutSet(L){const m=S.members[S.me];if(!m||!canAct())return false;const ks=L.slice(0,PET_MAX).map(petKey),fd=L.find(i=>i>1000),fs=L.find(i=>i<1000),sh=shopOf(S.me);
+  put('members/'+S.me,{...m,pets:ks,doll:{...(m.doll||{}),eq:fd?dKey(fd):''},...(sh?{shop:{own:sh.own,eq:{...sh.eq,pet:fs||0}}}:{})});RC={};return true}
+function petOutToggle(i,quiet){const L=petOuts(S.me).slice();const nm=i>1000?dollName(i):tierName(S.me,'pet',i);
+  if(L.includes(i)){if(!petOutSet(L.filter(x=>x!==i)))return;sfx('pop');if(!quiet)toast(`${nm} 빼기 완료 · 집에서 쉬어요`)}
+  else{if(!petOk(S.me,i))return;if(L.length>=PET_MAX){sfx('nope');return toast(`펫은 ${PET_MAX}마리까지 데리고 다녀요. 한 마리를 먼저 빼 주세요.`)}if(!petOutSet([...L,i]))return;sfx('pet');if(!quiet)toast(`${nm} 데려가기! (${L.length+1}/${PET_MAX})`)}
+  if(document.querySelector('#sheet .dbx'))dollBox();else if(document.querySelector('#sheet .ivg')||S.tab==='shop')schedule()}
 /* ---------- 그림 불러오기 ---------- */
 function dollLoad(k,cb){let c=DIMG[k];if(c){if(cb){if(c.st==='load')(c.cbs=c.cbs||[]).push(cb);else cb(c.st==='ok')}return}
   c=DIMG[k]={st:'load',cbs:cb?[cb]:[]};const im=new Image();im.onload=()=>{c.im=im;c.st='ok';const L=c.cbs;c.cbs=[];L.forEach(f=>f(true))};im.onerror=()=>{c.st='no';const L=c.cbs;c.cbs=[];L.forEach(f=>f(false))};im.src=dFile(k)}
 function dollCut(k){const c=DIMG[k];if(!c||c.st!=='ok')return null;if(c.day)return c;try{let big=petFileCut(c.im,300);if(!big){c.st='no';return null}
     if(!dReal(k)){const n=+k.slice(1);try{big=fakeMod(big,n)}catch(e){}c.fx=(DFXA[n]||[]).map(d=>DFXN[d]).filter(Boolean)}
-    const o=cvFit(big,128),L=DOLL_H/o.height;c.big=big;c.cv=o;
+    const o=cvFit(big,180),L=DOLL_H/o.height;c.big=big;c.cv=o;
     const mk=f=>{const cv=document.createElement('canvas');cv.width=o.width;cv.height=o.height;const x=cv.getContext('2d');x.drawImage(o,0,0);if(f){const D=x.getImageData(0,0,o.width,o.height),a=D.data;for(let p=0;p<a.length;p+=4){a[p]*=f[0];a[p+1]*=f[1];a[p+2]*=f[2]}x.putImageData(D,0,0)}return{u:cv.toDataURL('image/png'),w:o.width*L,h:o.height*L+1,pic:1}};
     c.day=mk(null);c.nt=mk([.7,.72,.9]);return c}catch(e){c.st='no';return null}}
 /* 캔버스를 max 안으로 깔끔하게 줄이기(가장자리 투명도는 또렷하게) */
-function cvFit(src,MX){let s=src,w=s.width,h=s.height;const k=Math.min(1,MX/Math.max(w,h));if(k>=1)return src;
-  while(w*k<w/2-1){const t=document.createElement('canvas');t.width=Math.ceil(w/2);t.height=Math.ceil(h/2);const x=t.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,t.width,t.height);s=t;w=t.width;h=t.height}
-  const o=document.createElement('canvas');o.width=Math.max(1,Math.round(src.width*k));o.height=Math.max(1,Math.round(src.height*k));const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,o.width,o.height);
-  const D=x.getImageData(0,0,o.width,o.height),a=D.data;for(let p=3;p<a.length;p+=4)a[p]=a[p]>=110?255:0;x.putImageData(D,0,0);return o}
+function cvFit(src,MX){const k=Math.min(1,MX/Math.max(src.width,src.height));if(k>=1)return src;const tw=Math.max(1,Math.round(src.width*k)),th=Math.max(1,Math.round(src.height*k));let s=src,w=s.width,h=s.height;
+  /* 반씩 줄이다가(목표의 2배 아래가 되면 멈춤) 마지막에 딱 맞게 */while(w/2>=tw&&h/2>=th){const t=document.createElement('canvas');t.width=Math.ceil(w/2);t.height=Math.ceil(h/2);const x=t.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,t.width,t.height);s=t;w=t.width;h=t.height}
+  const o=document.createElement('canvas');o.width=tw;o.height=th;const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(s,0,0,tw,th);
+  const D=x.getImageData(0,0,tw,th),a=D.data;for(let p=3;p<a.length;p+=4)a[p]=a[p]>=110?255:0;x.putImageData(D,0,0);return o}
 /* ---------- 짝퉁 불량 만들기 ----------
    그림에서 눈(테두리에 안 닿는 작은 까만 덩어리)을 찾아 흰자·검은자를 바꾸거나, 짝눈·몰린 눈·왕눈 스티커를 붙이고,
    색을 바꾸거나 물 빠지게, 실밥·헝겊·가짜 택·볼터치를 덧대고, 박음질을 어긋나게·삐뚤게 기울여요. 짝퉁 번호마다 늘 같은 불량이에요. */
@@ -4045,14 +4061,13 @@ const dollReady=()=>DOLLS.done.real&&DOLLS.done.fake;
 function dollRoll(){const R=DOLLS.real,F=DOLLS.fake;if(!R&&!F)return null;let real=Math.random()<DOLL_REAL;if(!R)real=false;if(!F)real=true;return(real?'d':'f')+(1+Math.floor(Math.random()*(real?R:F)))}
 function dollCommit(k){const m=S.members[S.me];if(!m)return false;const d=m.doll||{},own={...(d.own||{})},prev=own[k];own[k]={n:((prev&&prev.n)||0)+1,at:(prev&&prev.at)||Date.now()};
   put('members/'+S.me,{...m,doll:{...d,used:(+d.used||0)+1,own,last:{k,at:Date.now()}}});RC={};return!prev}
-function dollEq(k){const m=S.members[S.me];if(!m||!canAct())return;const d=m.doll||{};if(k&&!(d.own||{})[k])return;put('members/'+S.me,{...m,doll:{...d,eq:k||''}});RC={};sfx(k?'pet':'pop');
-  toast(k?`${dollName(k)}${dReal(k)?'':'(짝퉁)'}랑 함께해요!`:'상점 펫으로 돌아왔어요.');closeSheet();schedule()}
+function dollEq(k){if(!k)return;const i=dIdx(k);if(petIsOut(S.me,i)){toast(`${dollName(k)}는 벌써 함께하고 있어요.`);return}petOutToggle(i);if(petIsOut(S.me,i)&&!document.querySelector('#sheet .dbx')){closeSheet();schedule()}}
 /* ---------- 보관함 ---------- */
 function dollBox(){dollProbe();const d=(S.members[S.me]||{}).doll||{},own=d.own||{},ks=Object.keys(own).sort((a,b)=>(a[0]===b[0]?+a.slice(1)-+b.slice(1):a[0]==='d'?-1:1));ks.forEach(k=>{dollLoad(k,ok=>{if(ok&&!DIMG[k].day){dollCut(k);if(document.querySelector('#sheet .dbx'))dollBox()}})});
   const nr=ks.filter(dReal).length,nf=ks.length-nr,rd=dollReady();
   openSheet(`${shh('📦 인형 보관함')}<p class="note" style="margin-top:2px">진품 ${nr}${rd?'/'+DOLLS.real:''}종 · 짝퉁 ${nf}${rd?'/'+DOLLS.fake:''}종 모았어요</p>
-<div class="dbx">${ks.length?ks.map(k=>{const on=d.eq===k;return`<button type="button" class="dbi${dReal(k)?' real':' fake'}${on?' on':''}" data-act="dollEq" data-k="${on?'':k}"><img src="${dollThumb(k)}" alt=""><b>${esc(dollName(k))}</b><small>${on?'함께하는 중 · 누르면 해제':'×'+own[k].n+' · 데려가기'}</small></button>`}).join(''):'<p class="mu">아직 뽑은 인형이 없어요.</p>'}</div>
-<div class="acts end" style="margin-top:12px">${d.eq?'<button type="button" class="btn sm" data-act="dollEq" data-k="">상점 펫으로 돌아가기</button>':''}<button type="button" class="btn sm pri" data-act="dollMachine">🎰 기계로</button></div>`)}
+<div class="dbx">${ks.length?ks.map(k=>{const on=petIsOut(S.me,dIdx(k));return`<button type="button" class="dbi${dReal(k)?' real':' fake'}${on?' on':''}" data-act="petOut" data-i="${dIdx(k)}"><img src="${dollThumb(k)}" alt=""><b>${esc(dollName(k))}</b><small>${on?'함께하는 중 · 누르면 빼기':'×'+own[k].n+' · 데려가기'}</small></button>`}).join(''):'<p class="mu">아직 뽑은 인형이 없어요.</p>'}</div>
+<p class="note" style="margin-top:8px">펫은 상점 펫·인형 합쳐서 ${PET_MAX}마리까지 함께 다녀요 (지금 ${petOuts(S.me).length}마리)</p><div class="acts end" style="margin-top:8px"><button type="button" class="btn sm pri" data-act="dollMachine">🎰 기계로</button></div>`)}
 /* 상점 펫 칸 위 배너 */
 function dollBanner(){const n=dollTix();return`<div class="dmban"><span class="dmbi">🎰</span><div><b>인형뽑기</b><small>오늘 약속을 다 지킨 날마다 1장 · 진품일까 짝퉁일까?</small></div><span class="dmbb"><button type="button" class="btn sm pri" data-act="dollMachine">뽑기권 ${n}장</button><button type="button" class="btn xs" data-act="dollBox">보관함</button></span></div>`}
 /* ========== 인형뽑기 기계(입체 캔버스) ==========
@@ -4603,9 +4618,15 @@ function growCard(o){
 function invHTML(o){
   o=o&&S.members[o]?o:S.me;const ro=o!==S.me||!S.canWrite,T=tiers(o),sh=shopOf(o),W=walletOf(o);let b='',n=0;
   for(const k of ALLK){const L=Array.from({length:tmax(k)},(_,i)=>i+1).filter(i=>owns(o,k,i)||(!sh&&i<=T[k]));if(!L.length)continue;n+=L.length;
-    b+=`<p class="lbl" style="margin:12px 2px 6px">${TRACKS[k].n} · ${L.length}개</p><div class="ivg">${L.map(i=>{const eq=T[k]===i;return`<button class="${eq?'eq':''}"${ro?' disabled':''} data-act="shEq" data-v="${k}" data-i="${eq?0:i}" data-inv="1"><span class="shth">${itemThumb(o,k,i)}</span><b>${esc(tierName(o,k,i))}</b><small>${eq?'장착 중 · 누르면 해제':ro?'':'누르면 장착'}</small></button>`}).join('')}</div>`}
+    const PK=k==='pet';b+=`<p class="lbl" style="margin:12px 2px 6px">${TRACKS[k].n} · ${L.length}개${PK?` <span class="mu">(함께 ${petOuts(o).length}/${PET_MAX})</span>`:''}</p><div class="ivg">${L.map(i=>{const eq=PK?petIsOut(o,i):T[k]===i;return`<button class="${eq?'eq':''}"${ro?' disabled':''} ${PK?`data-act="petOut" data-i="${i}"`:`data-act="shEq" data-v="${k}" data-i="${eq?0:i}" data-inv="1"`}><span class="shth">${itemThumb(o,k,i)}</span><b>${esc(tierName(o,k,i))}</b><small>${eq?(PK?'✓ 함께하는 중':'✓ 장착 중'):ro?'':PK?'누르면 데려가기':'누르면 장착'}</small>${eq&&!ro?'<i class="ivx">빼기</i>':''}</button>`}).join('')}</div>`;
+    if(PK)b+=invDolls(o,ro)}
+    if(!ALLK.some(k=>k==='pet'&&Array.from({length:tmax(k)},(_,i)=>i+1).some(i=>owns(o,k,i)||(!sh&&i<=T[k]))))b+=invDolls(o,ro);n+=Object.keys(((S.members[o]||{}).doll||{}).own||{}).length;
   return(`<div class="shw"><div><small>${ro?'가진 돈':'내 돈'}</small><b class="${W.bal<0?'neg':''}">${won(W.bal)}</b></div><div><small>모은 물건</small><b>${n}개</b></div><div><small>경험치 1당</small><b>${won(W.rate)}</b></div></div>${n?b:`<p class="empty">아직 가진 물건이 없어요.</p>`}${ro?'':`<div class="acts end"><button class="btn pri" data-act="shSeg" data-v="shop">상점 가기</button></div>`}`);
 }
+/* 내 물건: 뽑은 인형도 펫처럼 여기서 데려가기/빼기 */
+function invDolls(o,ro){const d=(S.members[o]||{}).doll||{},own=d.own||{},ks=Object.keys(own).sort((a,b)=>(a[0]===b[0]?+a.slice(1)-+b.slice(1):a[0]==='d'?-1:1));if(!ks.length)return'';
+  ks.forEach(k=>dollLoad(k,ok=>{if(ok&&!DIMG[k].day){dollCut(k);if(document.querySelector('.ivg'))schedule()}}));
+  return`<p class="lbl" style="margin:12px 2px 6px">뽑은 인형 · ${ks.length}개</p><div class="ivg">${ks.map(k=>{const i=dIdx(k),eq=petIsOut(o,i);return`<button class="${eq?'eq':''}"${ro?' disabled':''} data-act="petOut" data-i="${i}"><span class="shth"><img src="${dollThumb(k)}" alt="" style="width:40px;height:40px;object-fit:contain"></span><b>${esc(dollName(k))}</b><small>${eq?'✓ 함께하는 중':ro?'':'누르면 데려가기'}</small>${eq&&!ro?'<i class="ivx">빼기</i>':''}</button>`}).join('')}</div>`}
 function invSheet(o){if(myPage(o))return goShop('inv');o=o&&S.members[o]?o:S.me;openSheet(`${shh(`${esc(mname(o))} 님의 물건`)}${invHTML(o)}`)}
 /* 꾸미기 상점: 코스를 고르면 단계별 물건의 모양과 가격. 사면 바로 장착, 가진 물건은 바꿔 끼울 수 있어요 */
 function shopHTML(sel,o,pv){
@@ -4613,9 +4634,9 @@ function shopHTML(sel,o,pv){
   const pi=pv>=1&&pv<=tmax(k)?pv:0,nr=nextRank(L);
   let rows='';
   const ord=Array.from({length:tmax(k)},(_,i)=>i+1).sort((a,b)=>PRICE[k][a-1]-PRICE[k][b-1]||a-b);
-  for(const i of ord){const pr=PRICE[k][i-1],own=owns(o,k,i)||(!shopOf(o)&&i<=T[k]),eq=T[k]===i,short=pr-W.bal;
+  for(const i of ord){const pr=PRICE[k][i-1],own=owns(o,k,i)||(!shopOf(o)&&i<=T[k]),eq=k==='pet'?petIsOut(o,i):T[k]===i,short=pr-W.bal;
     let btn='';
-    if(!ro){if(eq)btn=`<button class="btn sm" data-act="shEq" data-v="${k}" data-i="0">해제</button>`;else if(own)btn=`<button class="btn sm" data-act="shEq" data-v="${k}" data-i="${i}">장착</button>`;else if(short>0)btn=`<span class="shl">${won(short)} 부족</span>`;else btn=`<button class="btn pri sm" data-act="shBuy" data-v="${k}" data-i="${i}">구매</button>`}
+    if(!ro){if(k==='pet'&&own)btn=`<button class="btn sm${eq?'':' pri'}" data-act="petOut" data-i="${i}">${eq?'빼기':'데려가기'}</button>`;else if(eq)btn=`<button class="btn sm" data-act="shEq" data-v="${k}" data-i="0">빼기</button>`;else if(own)btn=`<button class="btn sm" data-act="shEq" data-v="${k}" data-i="${i}">장착</button>`;else if(short>0)btn=`<span class="shl">${won(short)} 부족</span>`;else btn=`<button class="btn pri sm" data-act="shBuy" data-v="${k}" data-i="${i}">구매</button>`}
     else btn=eq?'<span class="tag ok">장착 중</span>':own?'<span class="tag">보유</span>':'';
     const rr=rarOf(k,i);rows+=`<div class="shi r${rr}${own?' own':''}${eq?' eq':''}${!own&&short>0?' lk':''}${pi===i?' pv':''}"><button class="shm" data-act="shPv" data-v="${k}" data-i="${i}" data-o="${esc(o)}"><span class="shth">${itemThumb(o,k,i)}</span><span><b><i class="rtag">${RAR[rr]}</i>${esc(tierName(o,k,i))}</b><small>${esc(TRACKS[k].t[i-1][1])}</small>${k==='car'?vehShopLine(i):k==='home'?houseShopLine(i):k==='fit'?outfitShopLine(i):k==='trip'?tripShopLine(i):k==='pet'?petShopLine(i):''}<em>${own?(eq?'장착 중':'보유 중'):won(pr)}</em></span></button>${btn}</div>`}
   const nOwn=Array.from({length:tmax(k)},(_,i)=>owns(o,k,i+1)).filter(Boolean).length;
@@ -4656,7 +4677,7 @@ function shopBuy(k,i){
   const o=S.me,m=S.members[o];if(!m||!TRACKS[k]||!(i>=1&&i<=tmax(k))||!canAct())return;migrateShop();
   if(owns(o,k,i))return toast('이미 가진 물건이에요.');const pr=PRICE[k][i-1],W=walletOf(o);
   if(W.bal<pr){sfx('nope');return toast(`${won(pr-W.bal)}이 부족해요.`)}
-  sfx('bubble');confirmSheet(`${jo('‘'+tierName(o,k,i)+'’','을','를')} ${won(pr)}에 살까요? 사고 나면 ${won(W.bal-pr)} 남아요.`,'구매',()=>{const m2=S.members[o],sh=shopOf(o)||{own:{},eq:{}};put('members/'+o,{...m2,...(k==='pet'&&m2.doll?{doll:{...m2.doll,eq:''}}:{}),shop:{own:{...sh.own,[k+':'+i]:{p:pr,at:Date.now(),v:2}},eq:{...sh.eq,[k]:i}}});RC={};sfx('buy');revealSheet(k,i)});
+  sfx('bubble');confirmSheet(`${jo('‘'+tierName(o,k,i)+'’','을','를')} ${won(pr)}에 살까요? 사고 나면 ${won(W.bal-pr)} 남아요.`,'구매',()=>{const m2=S.members[o],sh=shopOf(o)||{own:{},eq:{}};const po=k==='pet'?petOuts(o):null;put('members/'+o,{...m2,...(po&&po.length<PET_MAX?{pets:[...po,i].map(petKey)}:{}),shop:{own:{...sh.own,[k+':'+i]:{p:pr,at:Date.now(),v:2}},eq:{...sh.eq,[k]:k==='pet'&&po&&po.length>=PET_MAX?(sh.eq.pet||0):i}}});if(po&&po.length>=PET_MAX)setTimeout(()=>toast(`펫이 이미 ${PET_MAX}마리라 집에서 기다려요. 내 물건에서 바꿔 데려갈 수 있어요.`),900);RC={};sfx('buy');revealSheet(k,i)});
 }
 function shopEquip(k,i,inv){
   const o=S.me,m=S.members[o];if(!m||!TRACKS[k]||!canAct())return;migrateShop();const sh=shopOf(o)||{own:{},eq:{}};
@@ -5700,7 +5721,7 @@ function wShake(){const w=walkInit(),P=headPoopsOf(S.me);if(!P.length||!canAct()
   setTimeout(()=>{w.act='';cleanPoop(P.map(v=>v.id));wPaint();posSend(1);schedule()},700)}
 function wActs(force){const box=document.getElementById('wact');if(!box)return;const h=wActHTML();if(force||box.__k!==h){box.__k=h;box.innerHTML=h}}
 /* ---------- 펫: 마당을 혼자 돌아다니다 멈춰서 한마디씩 해요 ---------- */
-const PET={map:null};let petRaf=0,petTo=0;
+let PET={map:null};const PETS=[];let petRaf=0,petTo=0;
 const PET_Q=['천 리 길도 한 걸음부터','티끌 모아 태산','시작이 반이다','낙숫물이 댓돌을 뚫는다','느려도 황소걸음','급할수록 돌아가라','구슬이 서 말이라도 꿰어야 보배','고생 끝에 낙이 온다','쇠뿔도 단김에 빼라','시간은 금이다','실패는 성공의 어머니','아는 것이 힘이다','습관은 제2의 천성이다','오늘 할 일을 내일로 미루지 마라','멈추지만 않으면 느려도 괜찮아','넘어질 때마다 일어서면 그게 이기는 거야','건강한 몸에 건강한 마음','작은 일을 잘하는 사람이 큰 일도 잘해','물방울이 바위를 뚫는다','내일은 내일의 해가 뜬다','일찍 자고 일찍 일어나면 몸이 좋아진다','할 수 있다고 믿으면 반은 온 거야'];
 const PET_SND={'🐜':['영차영차','부스럭부스럭','설탕 냄새 난다!','개미는 오늘도 일한다'],'🐠':['뻐끔뻐끔','어… 나 뭐 하려고 했지?','방금 그거 뭐였더라','뽀글뽀글'],'🐹':['찍찍!','볼 빵빵!','해바라기씨 숨겨 놨지롱','쳇바퀴 돌리고 싶다'],'🦜':['갓생! 갓생!','따라 해! 따라 해!','안녕! 안녕!','루틴! 루틴!'],'🦔':['쀼잇!','가시 조심~','동글동글','나 사실 착해'],'🐧':['뒤뚱뒤뚱','에어컨 켜 줘…','물고기 먹고 싶다','미끄럼 타자!'],'🦙':['음메… 아니 퉤!','침 안 뱉을게… 아마','털 깎지 마!','훗'],'🐉':['크아앙!','불 뿜을까?','보물 지키는 중','먹이는 루틴이다!']};
 const PET_RND=['배고프다…','킁킁… 이거 무슨 냄새지?','나 방금 철학했어','졸려… zzz','산책 가자!','저기 구름 맛있겠다','우주의 비밀을 알아냈는데 까먹었어','뿌우~','히히','나도 레벨업 하고 싶다','간식 사 줘','흥얼흥얼 ♪','!','?','물 마셨어?','기지개 쭉~','오늘 하늘 예쁘다','가만히 있으면 반은 간다… 맞나?'];
@@ -5713,42 +5734,47 @@ const petSay=()=>{const o=PET.map;if(!o)return'';const pick=a=>a[Math.floor(Math
   else C.push('어? 손님이다!',`${mname(o)} 어디 갔지?`);
   const W=skyNow();if(W.tod==='night')C.push('벌써 밤이야. 자러 가자');if(W.tod==='morning')C.push('좋은 아침!');if(W.season==='winter')C.push('으 추워…');
   if(R<.3)return'[오늘의 한마디]\n'+q;if(R<.55)return pick(ptOf(PET.i).say||PET_RND);if(R<.78&&C.length)return pick(C);return pick(PET_RND)};
-function petInit(o){const pi=petIx(o),t=pi>1000?[dollName(pi),'',0,pi>2000?'🧵':'🧸']:pi&&TRACKS.pet.t[pi-1];if(!t){if(PET.map===o)PET.map=null;return false}
-  if(PET.map!==o||PET.i!==pi)Object.assign(PET,{map:o,i:pi,e:t[2]||'🐾',jz:0,air:0,spd:0,x:WLAY.pet[0],y:WLAY.pet[1],tx:0,ty:0,mode:'idle',dir:1,next:performance.now()+1200+Math.random()*1500,say:'',sayT:0,lastSay:0,lt:0});
-  return true}
+/* 펫은 3마리까지 함께 다녀요: PETS[j] 하나하나가 펫 상태, PET은 지금 다루는 펫 */
+function petInit(o){const L=petOuts(o);if(!L.length){if(PETS.length&&PETS[0].map===o){PETS.length=0;PET={map:null}}return false}
+  const now=performance.now(),OFF=[[0,0],[-48,14],[46,10]];
+  L.forEach((pi,j)=>{const p=PETS[j];if(p&&p.map===o&&p.i===pi)return;const t=pi>1000?[dollName(pi),'',0,pi>2000?'🧵':'🧸']:TRACKS.pet.t[pi-1]||['','',0,'🐾'];
+    PETS[j]={j,map:o,i:pi,e:t[2]||'🐾',jz:0,air:0,spd:0,x:Math.min(WWD-30,Math.max(30,WLAY.pet[0]+OFF[j][0])),y:Math.min(WY1-6,WLAY.pet[1]+OFF[j][1]),tx:0,ty:0,mode:'idle',dir:j%2?-1:1,next:now+1200+Math.random()*1500+j*700,say:'',sayT:0,lastSay:0,lt:0}});
+  PETS.length=L.length;if(!PETS.includes(PET))PET=PETS[0];return true}
+const petEl=p=>document.getElementById('wpet'+((p||PET).j||0));
 /* 줄바꿈 말풍선(한 줄 11자 정도, 최대 3줄) */
 function petLines(t){const out=[];for(const ln of String(t).split('\n')){let cur='';for(const wd of ln.split(' ')){if(!cur)cur=wd;else if((cur+' '+wd).length<=11)cur+=' '+wd;else{out.push(cur);cur=wd}}if(cur)out.push(cur)}return out.slice(0,4)}
 function petBubbleSVG(txt,px){const L=petLines(txt),w=Math.max(36,Math.max(...L.map(x=>x.length))*10+14),h=L.length*13+9,top=-42-h;let x0=-Math.round(w/2);if(px!=null){if(px+x0<4)x0=Math.min(-12,4-px);if(px+x0+w>WWD-4)x0=Math.max(12-w,WWD-4-px-w)}
   return`<g class="pbub pebub" shape-rendering="crispEdges"><path class="pbo" d="M${x0+2} ${top}h${w-4}v2h2v${h-4}h-2v2H5v2h-2v2h-2v2h-2v-2h-2v-2h-2v-2H${x0+2}v-2h-2V${top+2}h2Z"/><path class="pbi" d="M${x0+2} ${top+2}h${w-4}v${h-4}H${x0+2}Z"/><path class="pbs" d="M${x0+2} ${top+h-4}h${w-4}v2H${x0+2}Z"/>${L.map((l,i)=>`<text class="pxt" x="0" y="${top+14+i*13}" text-anchor="middle">${esc(l)}</text>`).join('')}</g>`}
-function petBubble(){return PET.map&&PET.say&&performance.now()<PET.sayT?`<g id="wpbI" transform="translate(${PET.x.toFixed(1)} ${PET.y.toFixed(1)})">${petBubbleSVG(PET.say,PET.x)}</g>`:''}
-function petSVG(o){if(!petInit(o))return'';const nt=isNt(),i=PET.i,fly=PDR[i]&&PDR[i][3].fly,nm=petName(o,i),so=pxPet(i,0,nt),sc=pxPet(i,1,nt),sl=nt&&PET.mode!=='walk';
-  return`<g id="wpet" class="ptap${performance.now()-(PET.stomp||0)<520?' psq':''}${PET.mode==='walk'?' pwalk':''}${fly?' pfly':''}${sl?' psleep':''}" data-act="petPoke" role="button" aria-label="펫 쓰다듬기" data-z="${PET.y.toFixed(1)}" transform="translate(${PET.x.toFixed(1)} ${PET.y.toFixed(1)})"><circle class="hit" cx="0" cy="-16" r="22"/>${pxShadow(0,0,Math.min(18,so.w*.55))}<g class="pjz"><g class="pfl" transform="scale(${PET.dir<0?-1:1} 1)"><g class="pbob"><g class="peo">${pxAt(so,0,fly?-10:0)}</g><g class="pec">${pxAt(sc,0,fly?-10:0)}</g></g></g></g><g class="pzz"><text class="pxt" x="8" y="-${so.h*2+4}">z</text><text class="pxt" x="13" y="-${so.h*2+10}">Z</text></g>${nm?`<text class="pxt pnmt" x="0" y="12" text-anchor="middle">${esc(nm)}</text>`:''}</g>`}
+function petBubble(){const now=performance.now();return PETS.map(p=>p.map&&p.say&&now<p.sayT?`<g id="wpbI${p.j}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})">${petBubbleSVG(p.say,p.x)}</g>`:'').join('')}
+function petSVGs(o){if(!petInit(o))return[];const cur=PET,out=PETS.map(p=>{PET=p;return[p.y,petSVG1(o)]});PET=cur;return out}
+function petSVG(o){return petSVGs(o).map(x=>x[1]).join('')}
+function petSVG1(o){const nt=isNt(),i=PET.i,fly=PDR[i]&&PDR[i][3].fly,nm=petName(o,i),so=pxPet(i,0,nt),sc=pxPet(i,1,nt),sl=nt&&PET.mode!=='walk';
+  return`<g id="wpet${PET.j}" data-pj="${PET.j}" class="wpet ptap${performance.now()-(PET.stomp||0)<520?' psq':''}${PET.mode==='walk'?' pwalk':''}${fly?' pfly':''}${sl?' psleep':''}" data-act="petPoke" role="button" aria-label="펫 쓰다듬기" data-z="${PET.y.toFixed(1)}" transform="translate(${PET.x.toFixed(1)} ${PET.y.toFixed(1)})"><circle class="hit" cx="0" cy="-16" r="22"/>${pxShadow(0,0,Math.min(18,so.w*.55))}<g class="pjz"><g class="pfl" transform="scale(${PET.dir<0?-1:1} 1)"><g class="pbob"><g class="peo">${pxAt(so,0,fly?-10:0)}</g><g class="pec">${pxAt(sc,0,fly?-10:0)}</g></g></g></g><g class="pzz"><text class="pxt" x="8" y="-${so.h*2+4}">z</text><text class="pxt" x="13" y="-${so.h*2+10}">Z</text></g>${nm?`<text class="pxt pnmt" x="0" y="12" text-anchor="middle">${esc(nm)}</text>`:''}</g>`}
 /* 펫 밟기: 뛰어내리다 펫 머리 위면 통! 튀어 오르고 펫은 납작해졌다 돌아와요 */
-function petStompAt(w,pz,nz){if(!PET.map||PET.map!==w.map||PET.air||!document.getElementById('wpet'))return false;const top=PET.i>1000?30:22;
-  if(pz<top-1||nz>top||eD(w.x,w.y,{x:PET.x,y:PET.y,rx:20,ry:14})>=1)return false;
-  w.jz=top;w.jv=Math.max(260,Math.abs(w.jv)*.78);w.air=true;sfx('squeak');PET.stomp=performance.now();const el=document.getElementById('wpet');if(el){el.classList.remove('psq');void el.getBoundingClientRect();el.classList.add('psq');setTimeout(()=>el.classList.remove('psq'),520)}
+function petStompAt(w,pz,nz){const P=PETS.find(p=>p.map===w.map&&!p.air&&petEl(p)&&pz>=(p.i>1000?30:22)-1&&nz<=(p.i>1000?30:22)&&eD(w.x,w.y,{x:p.x,y:p.y,rx:20,ry:14})<1);if(!P)return false;PET=P;const top=PET.i>1000?30:22;
+  w.jz=top;w.jv=Math.max(260,Math.abs(w.jv)*.78);w.air=true;sfx('squeak');PET.stomp=performance.now();const el=petEl();if(el){el.classList.remove('psq');void el.getBoundingClientRect();el.classList.add('psq');setTimeout(()=>el.classList.remove('psq'),520)}
   const L=PET.i>2000?['솜 빠진다 솜!','짝퉁이라 더 약해요…','찌그러짐 +1','환불도 안 되는데!']:PET.i>1000?['아얏! 밟지 마~','트램펄린 아니라구!','으앙 납작해졌어','진품은 소중히!']:['아야!','꾹! 밟혔다','나도 점프할래!','트램펄린 아니야!'];
   PET.say=L[Math.floor(Math.random()*L.length)];PET.lastSay=performance.now();PET.sayT=PET.lastSay+2400;const b=document.getElementById('wpb');if(b)b.innerHTML=petBubble();posSend(1);return true}
 function petTalk(force){const now=performance.now();if(!force&&now-PET.lastSay<5000)return;const t=petSay();if(!t)return;if(!force&&S.tab==='home')sfx('pet',{k:.85+(hsh(PET.e.codePointAt(0)%97)*.4)});PET.say=t;PET.lastSay=now;PET.sayT=now+(t.length>14?4800:3200);
   const b=document.getElementById('wpb');if(b)b.innerHTML=petBubble();if(PET.mode==='idle')PET.next=Math.max(PET.next,PET.sayT+300)}
-function petPoke(){if(!PET.map)return;const now=performance.now();if(PET.pk&&now-PET.pk<2600){PET.pk=0;return petSheet()}PET.pk=now;sfx('squeak');PET.mode='idle';PET.next=now+2800;const el=document.getElementById('wpet');if(el){el.classList.remove('psleep');el.classList.remove('phop');void el.getBBox;el.classList.add('phop');setTimeout(()=>el.classList.remove('phop'),500)}
+function petPoke(j){if(j!=null&&PETS[j])PET=PETS[j];if(!PET.map)return;const now=performance.now();if(PET.pk&&now-PET.pk<2600){PET.pk=0;return petSheet()}PET.pk=now;sfx('squeak');PET.mode='idle';PET.next=now+2800;const el=petEl();if(el){el.classList.remove('psleep');el.classList.remove('phop');void el.getBBox;el.classList.add('phop');setTimeout(()=>el.classList.remove('phop'),500)}
   if(!PET.tk||now-PET.tk>1800){PET.tk=now;setTimeout(()=>petTrick(ptOf(PET.i).sp[1],pCtx()),120)}else petTalk(1);petStart()}
 function petPick(){const gb=LP(PET.map,'gb'),td=LP(PET.map,'td'),nearB=(x,y)=>(Math.abs(x-gb[0])<86&&Math.abs(y-gb[1])<22)||(Math.abs(x-td[0])<92&&Math.abs(y-td[1])<20);
   for(let k=0;k<8;k++){const x=Math.min(WWD-30,Math.max(30,PET.x+(Math.random()*2-1)*170)),y=Math.min(WY1-6,Math.max(WY0+30,PET.y+(Math.random()*2-1)*50));if(!nearB(x,y)||k===7){PET.tx=x;PET.ty=y;return}}}
-function petPaint(){const el=document.getElementById('wpet');if(!el)return;el.setAttribute('transform',`translate(${PET.x.toFixed(1)} ${PET.y.toFixed(1)})`);el.setAttribute('data-z',PET.y.toFixed(1));const jz=el.querySelector('.pjz');if(jz)jz.setAttribute('transform',PET.jz?`translate(0 ${(-PET.jz).toFixed(1)})`:'');
+function petPaint(){const el=petEl();if(!el)return;el.setAttribute('transform',`translate(${PET.x.toFixed(1)} ${PET.y.toFixed(1)})`);el.setAttribute('data-z',PET.y.toFixed(1));const jz=el.querySelector('.pjz');if(jz)jz.setAttribute('transform',PET.jz?`translate(0 ${(-PET.jz).toFixed(1)})`:'');
   el.classList.toggle('pwalk',PET.mode==='walk');el.classList.toggle('psleep',isNt()&&PET.mode!=='walk'&&!PET.air&&!(PET.pk&&performance.now()-PET.pk<4000));const f=el.querySelector('.pfl');if(f)f.setAttribute('transform',`scale(${PET.dir<0?-1:1} 1)`);
-  const b=document.getElementById('wpbI');if(b){if(PET.say&&performance.now()<PET.sayT)b.setAttribute('transform',`translate(${PET.x.toFixed(1)} ${PET.y.toFixed(1)})`);else{PET.say='';b.remove()}}}
-function petStart(){if(petRaf||petTo||!PET.map||!document.getElementById('wpet'))return;PET.lt=0;petRaf=requestAnimationFrame(petLoop)}
-function petLoop(ts){petRaf=0;petTo=0;if(S.tab!=='home'||document.hidden||!document.getElementById('wpet')||!PET.map)return;
-  const dt=PET.lt?Math.min(.05,(ts-PET.lt)/1000):0;PET.lt=ts;
-  if(PET.air){PET.jv-=900*dt;PET.jz=Math.max(0,(PET.jz||0)+PET.jv*dt);if(PET.jz<=0&&PET.jv<0){PET.jz=0;PET.air=0}}
-  if(PET.mode==='walk'){const ex=PET.tx-PET.x,ey=PET.ty-PET.y,d=Math.hypot(ex,ey),sp=(PET.spd||36)*dt;if(Math.abs(ex)>1)PET.dir=ex<0?-1:1;
-    if(d<=sp||d<1){PET.x=PET.tx;PET.y=PET.ty;PET.mode='idle';PET.spd=0;PET.next=ts+1400+Math.random()*2600;if(Math.random()<.62)petTalk()}else{PET.x+=ex/d*sp;PET.y+=ey/d*sp}
-    if(!PET.zt||ts-PET.zt>250){PET.zt=ts;wZ()}}
-  else if(ts>=PET.next){petPick();PET.mode='walk'}
-  petPaint();
-  if(PET.mode==='walk'||PET.air)petRaf=requestAnimationFrame(petLoop);
-  else{const wake=Math.min(PET.next,PET.say?PET.sayT+20:Infinity);PET.lt=0;petTo=setTimeout(()=>{petTo=0;petRaf=requestAnimationFrame(petLoop)},Math.max(30,wake-ts))}}
+  const b=document.getElementById('wpbI'+PET.j);if(b){if(PET.say&&performance.now()<PET.sayT)b.setAttribute('transform',`translate(${PET.x.toFixed(1)} ${PET.y.toFixed(1)})`);else{PET.say='';b.remove()}}}
+function petStart(){if(petRaf||petTo||!PETS.length||!petEl(PETS[0]))return;for(const p of PETS)p.lt=0;petRaf=requestAnimationFrame(petLoop)}
+function petLoop(ts){petRaf=0;petTo=0;if(S.tab!=='home'||document.hidden||!PETS.length||!petEl(PETS[0]))return;const cur=PET;let any=false,wake=Infinity;
+  for(const p of PETS){PET=p;if(!petEl())continue;const dt=PET.lt?Math.min(.05,(ts-PET.lt)/1000):0;PET.lt=ts;
+    if(PET.air){PET.jv-=900*dt;PET.jz=Math.max(0,(PET.jz||0)+PET.jv*dt);if(PET.jz<=0&&PET.jv<0){PET.jz=0;PET.air=0}}
+    if(PET.mode==='walk'){const ex=PET.tx-PET.x,ey=PET.ty-PET.y,d=Math.hypot(ex,ey),sp=(PET.spd||36)*dt;if(Math.abs(ex)>1)PET.dir=ex<0?-1:1;
+      if(d<=sp||d<1){PET.x=PET.tx;PET.y=PET.ty;PET.mode='idle';PET.spd=0;PET.next=ts+1400+Math.random()*2600;if(Math.random()<(PET.j?.3:.62))petTalk()}else{PET.x+=ex/d*sp;PET.y+=ey/d*sp}
+      if(!PET.zt||ts-PET.zt>250){PET.zt=ts;wZ()}}
+    else if(ts>=PET.next){petPick();PET.mode='walk'}
+    petPaint();if(PET.mode==='walk'||PET.air)any=true;else wake=Math.min(wake,PET.next,PET.say?PET.sayT+20:Infinity)}
+  PET=PETS.includes(cur)?cur:PETS[0];
+  if(any)petRaf=requestAnimationFrame(petLoop);else{for(const p of PETS)p.lt=0;petTo=setTimeout(()=>{petTo=0;petRaf=requestAnimationFrame(petLoop)},Math.max(30,wake-ts))}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(petStart,300)});
 /* ---------- 말풍선: 친구 집 마당에 풍선을 띄워 두면, 눌러서 답장해요. 6시간 뒤 사라져요 ---------- */
 const CHAT_TTL=6*36e5;
@@ -6437,7 +6463,7 @@ function wPunch(){const w=walkInit(),now=performance.now();if(S.tab!=='home'||w.
   if(POSE.has(w.act)){w.act=''}const f=w.face||1,z=w.jz||0;w.pu_t=now;w.pdir=f;w.pu=Date.now();w.pt='';
   let hit='';
   if(FW.map===w.map&&FW.f&&document.getElementById('fwalker')){const dx=(FW.x-w.x)*f,dy=Math.abs(FW.y-w.y),dz=Math.abs((FW.jz||0)-z);if(dx>2&&dx<54&&dy<22&&dz<46)hit='fw'}
-  if(!hit&&PET.map===w.map&&document.getElementById('wpet')){const dx=(PET.x-w.x)*f,dy=Math.abs(PET.y-w.y);if(dx>0&&dx<48&&dy<22&&z<24)hit='pet'}
+  if(!hit)for(const p of PETS){if(p.map!==w.map||!petEl(p))continue;const dx=(p.x-w.x)*f,dy=Math.abs(p.y-w.y);if(dx>0&&dx<48&&dy<22&&z<24){hit='pet';PET=p;break}}
   let ob=null;if(!hit){const px=w.x+f*30;ob=wObs(w.map).filter(q=>q.k!=='fw').find(q=>eD(px,w.y,{x:q.x,y:q.y,rx:q.rx+6,ry:q.ry+10})<1&&z<q.h)}
   if(hit==='fw'){w.pt=FW.f;FW.hu_t=now;FW.x=Math.min(WWD-8,Math.max(8,FW.x+f*22));if(!FW.air){FW.air=true;FW.jv=170;FW.jz=(FW.jz||0)+.01}sfx('hit');fxHit(w.x+f*34,w.y-46-z,1)}
   else if(hit==='pet'){sfx('hit');setTimeout(()=>sfx('squeak'),90);fxHit(PET.x,PET.y-18);PET.tx=Math.min(WWD-30,Math.max(30,PET.x+f*70));PET.ty=PET.y;PET.mode='walk';PET.dir=f;PET.say='아야! 왜 때려!';PET.sayT=now+1600;PET.lastSay=now;const b=document.getElementById('wpb');if(b)b.innerHTML=petBubble();petStart()}
@@ -7104,7 +7130,8 @@ document.addEventListener('click',e=>{
     case'goTodo':{vs(S.me).sel=today();setTab('today');setTimeout(()=>{const e=document.querySelector('[data-sec=d-todo]');if(e)e.scrollIntoView({behavior:'smooth',block:'center'})},120);break}
     case'wPoop':wPoop();break;
     case'wShake':wShake();break;
-    case'petPoke':petPoke();break;
+    case'petPoke':petPoke(+(el.closest('[data-pj]')||el).dataset.pj||0);break;
+    case'petOut':petOutToggle(+el.dataset.i);break;
     case'qSave':qSave(el);break;
     case'qEdit':S.qEdit=el.dataset.d;qRe();break;
     case'qList':qListSheet();break;
