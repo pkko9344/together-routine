@@ -488,6 +488,46 @@ input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and
 @keyframes popIn{0%{transform:translateY(26px) scale(.72);opacity:0}55%{opacity:1}100%{transform:none;opacity:1}}
 @keyframes popDown{to{transform:translateY(70vh) scale(.94);opacity:0}}
 
+
+/* ========== 인형뽑기 ========== */
+.dm .dmbar{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 6px;font-size:13px}.dm .dmtk b{color:#e0457b;font-size:16px}
+#dmsv{display:block;width:100%;max-width:330px;margin:0 auto;filter:drop-shadow(0 4px 0 rgba(42,24,56,.25))}
+#dmsv .dmttl{font:900 21px/1 inherit;fill:#2a1838;letter-spacing:2px}#dmsv .dmlb{font:800 10px/1 inherit;fill:#2a1838}#dmsv .dmlb.w{fill:#fff}
+#dmsv .dmbl{fill:#fff6b0;stroke:#2a1838;stroke-width:1;animation:dmbl .9s steps(1) infinite}#dmsv .dmbl.b{animation-delay:.45s}
+@keyframes dmbl{0%{fill:#fff6b0}50%{fill:#ff7aa2}}
+.dmctl{display:flex;justify-content:center;align-items:center;gap:14px;margin:12px 0 6px}
+.dmmv{width:54px;height:54px;border-radius:50%;border:3px solid #2a1838;background:#7fd3ff;font-size:20px;color:#2a1838;box-shadow:0 4px 0 #2a1838;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.dmmv:active{transform:translateY(3px);box-shadow:0 1px 0 #2a1838}
+.dmgo{min-width:110px;height:58px;border-radius:29px;border:3px solid #2a1838;background:#ff5a5a;color:#fff;font:900 19px/1 inherit;box-shadow:0 5px 0 #2a1838;cursor:pointer}
+.dmgo:active{transform:translateY(4px);box-shadow:0 1px 0 #2a1838}.dmgo:disabled{background:#c9c3cf;color:#fff;box-shadow:0 3px 0 #8f8796}
+.dm button:disabled{opacity:.75}.dmnt{text-align:center;margin:4px 0 0}
+.dmr .dmst{position:relative;height:230px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:14px;background:radial-gradient(circle at 50% 55%,#fff8e6,#ffe3ee 70%)}
+.dmr.fake .dmst{background:radial-gradient(circle at 50% 55%,#f4f4f8,#dfe2ea 70%)}
+.dmcap{position:absolute;width:96px;height:96px;animation:dmsh .9s ease-in-out}
+.dmcap .ct,.dmcap .cb{position:absolute;left:0;width:96px;height:48px;border:4px solid #2a1838;box-sizing:border-box}
+.dmcap .ct{top:0;border-radius:48px 48px 0 0;background:var(--c);border-bottom-width:2px;animation:dmct .55s 1s cubic-bezier(.3,0,.6,1) forwards}
+.dmcap .cb{top:48px;border-radius:0 0 48px 48px;background:#fbf9ff;border-top-width:2px;animation:dmcb .45s 1.05s ease-in forwards}
+@keyframes dmsh{0%,100%{transform:rotate(0)}15%{transform:rotate(-14deg)}30%{transform:rotate(12deg)}45%{transform:rotate(-10deg)}60%{transform:rotate(8deg) scale(1.04)}80%{transform:rotate(-3deg) scale(1.08)}}
+@keyframes dmct{to{transform:translate(-40px,-110px) rotate(-50deg);opacity:0}}@keyframes dmcb{to{transform:translate(30px,90px) rotate(30deg);opacity:0}}
+.dmdoll{position:relative;max-width:150px;max-height:170px;image-rendering:pixelated;transform:scale(0);animation:dmpop .65s 1.05s cubic-bezier(.2,1.6,.4,1) forwards;filter:drop-shadow(0 6px 0 rgba(42,24,56,.18))}
+@keyframes dmpop{to{transform:scale(1)}}
+.dmrays{position:absolute;width:420px;height:420px;opacity:0;background:repeating-conic-gradient(#ffe066 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:dmray 1s 1.05s forwards,dmspin 8s linear infinite}
+@keyframes dmray{to{opacity:.55}}@keyframes dmspin{to{transform:rotate(360deg)}}
+.dmcf{position:absolute;left:50%;top:55%}.dmcf i{position:absolute;width:7px;height:10px;border-radius:2px;opacity:0;animation:dmcf 1.3s var(--d) 1.1s ease-out forwards}
+@keyframes dmcf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 160px)) rotate(var(--r))}}
+.dmok{position:absolute;top:14px;padding:4px 14px;border-radius:20px;background:#ffd54a;border:3px solid #2a1838;font:900 18px/1.2 inherit;color:#2a1838;opacity:0;animation:dmin .4s 1.4s cubic-bezier(.2,1.6,.4,1) forwards}
+.dmstamp{position:absolute;right:28px;top:30px;padding:4px 12px;border:4px solid #e0283a;border-radius:8px;color:#e0283a;font:900 30px/1.1 inherit;letter-spacing:2px;background:rgba(255,255,255,.75);opacity:0;animation:dmstp .32s 1.7s cubic-bezier(.5,0,.6,1.4) forwards}
+@keyframes dmstp{0%{opacity:0;transform:scale(2.8) rotate(-4deg)}100%{opacity:1;transform:scale(1) rotate(-14deg)}}
+@keyframes dmin{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
+.dmtx{text-align:center;margin-top:10px;opacity:0;animation:dmfd .4s 1.9s forwards}.dmtx b{display:block;font-size:18px}.dmtx small{color:#c0532e;font-weight:700}.dmtx p{margin:4px 0 0;color:#6f6559}
+.dmbt{opacity:0;animation:dmfd .4s 2s forwards}@keyframes dmfd{to{opacity:1}}
+.dbx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.dbi{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 8px;border:2px solid #eadfcd;border-radius:12px;background:#fff;font:inherit;cursor:pointer}
+.dbi img{width:56px;height:56px;object-fit:contain;image-rendering:pixelated}.dbi b{font-size:12px}.dbi small{font-size:10.5px;color:#8a7f72}
+.dbi.real{border-color:#ffd54a;background:#fffbe8}.dbi.on{outline:3px solid #ff5a5a}
+.dmban{display:flex;gap:10px;align-items:center;margin:12px 0 2px;padding:10px 12px;border:3px solid #2a1838;border-radius:14px;background:linear-gradient(90deg,#ffe3ee,#fff6d0);box-shadow:0 4px 0 #2a1838}
+.dmban .dmbi{font-size:28px}.dmban>div{flex:1;min-width:0}.dmban small{display:block;font-size:11.5px;color:#6f6559}.dmbb{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+@media (prefers-reduced-motion:reduce){.dmcap{display:none}.dmdoll{transform:none}.dmtx,.dmbt,.dmok,.dmstamp{opacity:1}}
 /* ========== 오늘의 질문 ========== */
 .card.qa{background:linear-gradient(#fffaf0,#fff);}
 .card.qa>.qbox{padding:0 14px 14px}.qbox small svg,.qbox .qlk svg{width:13px;height:13px;vertical-align:-2px;margin-right:2px}.qli .qbox{padding:0}
@@ -1610,7 +1650,7 @@ pet:[['출근개미','9시 출근, 6시 퇴근은 꿈',3,'🐜'],['잊어붕어'
   ['해달별','해도 달도 별도 사랑해',1500,'🦦'],['코알라뷰','I 코알라 뷰 ♡',1800,'🐨'],['변장 요원 구리','가면 쓰고 손 씻는 변장 요원',2500,'🦝'],['저금통 꿀꿀이','배에 동전 구멍 있음',700,'🐷'],['솜사탕 양','솜사탕 맛 양털(먹으면 안 돼요)',1000,'🐑'],['기밀 다람쥐','기밀문서(도토리) 숨기는 중',900,'🐿️'],
   ['거북목','폰 오래 보면 너처럼 돼',350,'🐢'],['해파티','물속 파티는 해파티',3000,'🪼'],['웃상 아홀로','아홀로 있어도 웃상',4000,'🦎'],['카피 바라봄','카피를 바라봄, 멍때리기 장인',5000,'🦫'],['얼음땡 곰','얼음! 땡! 놀이 챔피언',6000,'🐻‍❄️'],['판다 판다','대나무 판다, 판다가 판다',10000,'🐼'],
   ['다들려우','귀가 커서 다 들려우',12000,'🦊'],['암호 부엉','암호도 퀴즈도 다 풀어요',15000,'🦉'],['고래고래','기쁘면 고래고래 소리 질러요',20000,'🐳'],['유니콘 기업 대표','몸값 1조, 이마에 뿔',40000,'🦄'],['구미당겨','구미가 당기는 아홉 꼬리 둔갑 요원',50000,'🦊'],['불사조 핫팩','한겨울 손난로 대신',70000,'🐦‍🔥'],
-  ['해태 경비원','우리 집 24시 경비원',80000,'🦁'],['몽글 구름양','하늘 산책 중인 몽글 구름',100000,'☁️'],['우주 직구 택배','우주에서 직구로 왔어요',200000,'👽'],['별다줄','리뷰 별 다섯 개 줄게',300000,'⭐'],['후드득','주인이 직접 디자인한 민트 곰귀 후드 친구',2026,'🧸']],
+  ['해태 경비원','우리 집 24시 경비원',80000,'🦁'],['몽글 구름양','하늘 산책 중인 몽글 구름',100000,'☁️'],['우주 직구 택배','우주에서 직구로 왔어요',200000,'👽'],['별다줄','리뷰 별 다섯 개 줄게',300000,'⭐']],
 
 
 
@@ -1661,7 +1701,7 @@ const shopOf=o=>{const s=(S.members[o]||{}).shop;return s&&typeof s==='object'?{
 const owns=(o,k,i)=>{const s=shopOf(o);return!!(s&&s.own[k+':'+i])};
 /* 장면에 보이는 것: 상점에서 장착한 물건 (상점 이전 기록은 예전 성장 코스 단계) */
 const tiers=o=>memo('tr'+o,()=>{const T={};for(const k in TRACKS)T[k]=0;const s=shopOf(o);if(s){for(const k of ALLK){const i=+s.eq[k]|0;if(i>0&&i<=tmax(k)&&s.own[k+':'+i])T[k]=i}return T}const L=prof(o).L;for(const k of growOf(o).h.slice(0,L-1))if(ALLK.includes(k)&&T[k]<TRACKS[k].t.length)T[k]++;return T});
-const spentOf=o=>{const s=shopOf(o);let n=0;if(s)for(const[q,v]of Object.entries(s.own)){if(!ALLK.includes(q.split(':')[0]))continue;/* 숨긴 상품에 쓴 돈은 돌려받아요 */const p=Math.max(0,+(v&&v.p)||0);n+=v&&v.v>=2?p:p/2}return Math.round(n)};
+const spentOf=o=>{const s=shopOf(o);let n=0;if(s)for(const[q,v]of Object.entries(s.own)){{const[ck,ci]=q.split(':');if(!ALLK.includes(ck)||!(+ci<=tmax(ck)))continue}/* 숨기거나 없앤 상품에 쓴 돈은 돌려받아요 */const p=Math.max(0,+(v&&v.p)||0);n+=v&&v.v>=2?p:p/2}return Math.round(n)};
 const walletOf=o=>memo('wl'+o,()=>{const p=prof(o),sp=spentOf(o);return{earn:Math.round(p.money),spent:sp,bal:Math.round(p.money)-sp,wage:wageOf(p.L),rate:wonRate(p.L)}});
 const ptsOf=o=>Math.max(0,prof(o).L-1-growOf(o).h.length);
 const tmax=k=>TRACKS[k].t.length;
@@ -2682,7 +2722,7 @@ function sceneSVG(o,opt){
   if(!TT)V.guests.forEach((x,i)=>{const gx=i?62:100,gt=tiers(x.from);g+=sh(gx,239,13)+`<g transform="translate(${gx} 239)">${pxCharSVG(x.from,{night:nt,T:gt,pic:picOf(x.from),cid:`hp-${uid}-g${i}`,frames:['wave']})}</g><text class="pxt vnm2" x="${gx}" y="252" text-anchor="middle">${esc(mname(x.from).slice(0,6))}</text>`});
   /* 하늘 소품(산 물건) */
   if(T.sky){const e=TRACKS.sky.t[T.sky-1][2];g+=(WD?(T.sky>=6?[[360,26,30]]:[[110,40,14],[300,84,12],[470,24,14],[628,76,12]]):T.sky>=6?[[118,52,18]]:[[118,50,12],[238,92,10],[30,150,10]]).map(([x,y,sz])=>`<g class="fly">${pxAt(pxEmoji(e,sz,nt),x,y)}</g>`).join('')}
-  if(!TT){const E2=(k,x,y,sz,cls)=>{const sp=EM(k,sz);return sp?sh(x,y,sz*.8)+pxAt(sp,x,y,cls):''};g+=E2('deco',46,253,12)+E2('ride',330,253,13)+E2('hobby',130,247,12);if(T.pet){const sp=pxPet(T.pet,0,nt);g+=sh(152,248,8)+pxAt(sp,152,248,'pet','',Math.min(1,22/sp.h))}}
+  if(!TT){const E2=(k,x,y,sz,cls)=>{const sp=EM(k,sz);return sp?sh(x,y,sz*.8)+pxAt(sp,x,y,cls):''};g+=E2('deco',46,253,12)+E2('ride',330,253,13)+E2('hobby',130,247,12);if(petIx(o)){const sp=pxPet(petIx(o),0,nt);g+=sh(152,248,8)+pxAt(sp,152,248,'pet','',Math.min(1,22/sp.h))}}
   if(!opt.noMe&&!TT&&!away)g+=sh(176,237,15)+`<g transform="translate(176 237)">${pxCharSVG(o,{night:nt,T,shoes:trip>=1,pic:opt.only?null:picOf(o),cid:`hp-${uid}-m`,frames:[opt.only?'st':pose==='stand'?'st':pose]})}</g>`;
   if(pose==='cheer'&&!TT&&!away)g+=`<g class="spk2" shape-rendering="crispEdges"><path d="M146 150h2v4h4v2h-4v4h-2v-4h-4v-2h4zM204 140h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></g>`;
   /* 큰 화면(홈): 앞마당 */
@@ -3672,15 +3712,6 @@ pdr(39,26,22,(x,w,h,cl,nt)=>{pE(x,13,10,8,6,'#cfeeff');pC(x,13,9,5,'#8fe08a');pR
 pdr(40,20,20,(x,w,h,cl,nt)=>{const c=EMI('#ffe27a');const P=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?4:9;P.push([10+Math.cos(a)*r,11+Math.sin(a)*r])}pP(x,P,c);pE(x,3,8,3,2,'#e6f3ff');pE(x,17,8,3,2,'#e6f3ff');pEy(x,8,12,10,cl);pBl(x,7,12,13);pMw(x,10,14)},{fly:1});
 
 /* 스펙: st=[귀여움, 똑똑함, 활발함] · sp=[재롱, 종류] · say=혼잣말 */
-/* 41 후드득 — 사용자가 직접 디자인한 민트 곰귀 후드·방울 리본(얼굴은 새로 그림) */
-pdr(41,28,30,(x,w,h,cl)=>{const M='#a8e6de',Md='#7fcfc5',Ml='#d6f7f1',PK2='#ff9db8',G='#74d6a0',Gd='#3fa877';
-  /* 손(뒤)·몸·발 */pE(x,4,21,2.6,3.2,M);pD(x,3,22,PK2);pE(x,14,23,8.5,6,M);pE(x,14,25,7,3.4,Ml);for(let a=6;a<=22;a+=2)pC(x,a,28,1.3,Ml);pE(x,9.5,29,2.8,1.1,'#fff1d8');pE(x,18.5,29,2.8,1.1,'#fff1d8');
-  /* 흔드는 손 */pE(x,24,15,2.6,3.4,M);pC(x,24.4,12.6,1.2,Ml);pD(x,25,14,PK2);
-  /* 귀 */for(const ex of[5,23]){pC(x,ex,4,3.6,M);pC(x,ex,4.4,1.9,PK2)}
-  /* 후드(몽글 테두리) */pE(x,14,11,11,9.5,Md);pE(x,14,11,10.2,8.8,M);for(let k=0;k<16;k++){const a=k/16*Math.PI*2;pC(x,Math.round(14+Math.cos(a)*9.2),Math.round(11+Math.sin(a)*7.8),1.4,k%2?Ml:M)}pR(x,13,2,2,1,PK2);
-  /* 얼굴 */pE(x,14,12,7.2,6.2,Ml);pE(x,14,12.4,6.2,5.2,'#ffecd9');pR(x,9,8,3,1,'#fff7ee');
-  pEy(x,10,16,11,cl);pBl(x,8,18,14);pMw(x,14,14,'#c0532e');
-  /* 리본 + 방울 */pP(x,[[14,19],[10,17],[10,21]],G);pP(x,[[14,19],[18,17],[18,21]],G);pR(x,13,18,2,2,Gd);pL(x,13,20,11,24,Gd);pL(x,15,20,17,24,Gd);pC(x,11,25,2.2,G);pC(x,17,25,2.2,G);pD(x,10,24,'#c9f7dd');pD(x,16,24,'#c9f7dd')});
 const PETX={
   1:{sr:'job',st:[3, 4, 5],sp:['야근 영차','ant'],say:["월급날 언제예요", "9시 출근 6시 퇴근은 꿈", "야근 영차영차", "설탕 냄새 난다! (출장)"]},
   2:{sr:'pun',st:[3, 1, 2],sp:['뻐끔 잊기','fish'],say:["뻐끔뻐끔", "어… 나 뭐 하려고 했지?", "방금 그거 뭐였더라", "잊어붕어~"]},
@@ -3722,11 +3753,10 @@ const PETX={
   38:{sr:'rib',st:[5, 3, 3],sp:['몽글 비','cloudsheep'],say:["구름 비 뿌려 줄게", "몽글몽글", "하늘 산책", "구름 위에서 왔어"]},
   39:{sr:'job',st:[4, 5, 4],sp:['우주 택배','alien'],say:["띵동~ 우주 택배요", "직구는 3광년 걸려요", "삐리리", "지구 좋아"]},
   40:{sr:'pun',st:[5, 5, 5],sp:['별 다섯 개','star'],say:["리뷰 별 다섯 개!", "★★★★★", "소원 빌어 봐", "반짝반짝"]},
-  41:{sr:'rib',st:[5, 4, 5],sp:['방울 흔들','pompom'],say:["후드득~ 비 와도 끄떡없어", "후드 쓰면 하나도 안 추워", "방울 흔들흔들", "나 만든 사람 최고!"]},
 };
 /* 시리즈: 출근 동물 · 리본 파스텔 · 비밀 요원 · 말장난 */
 const PSR={job:'💼 출근 동물',rib:'🎀 리본 파스텔',spy:'🕶️ 비밀 요원',pun:'😆 말장난'};
-const ptOf=i=>PETX[i]||PETX[1];
+const ptOf=i=>i>1000?dollX(i):(PETX[i]||PETX[1]);
 /* 소품: 리본·선글라스·넥타이·모자·제빵사 모자·중절모 */
 const pRib=(x,a,b,c)=>{pP(x,[[a,b],[a-3.5,b-2],[a-3.5,b+2]],c);pP(x,[[a,b],[a+3.5,b-2],[a+3.5,b+2]],c);pR(x,a-1,b-1,2,2,dk(c,.18));pD(x,a-3,b-1,lt(c,.4))};
 const pSg=(x,a,b,y)=>{pR(x,a-1,y-1,4,3,'#1f1f24');pR(x,b-1,y-1,4,3,'#1f1f24');pR(x,a+3,y,b-a-4,1,'#1f1f24');pD(x,a,y-1,'#9fb8ff');pD(x,b,y-1,'#9fb8ff')};
@@ -3740,14 +3770,15 @@ const PACC={1:x=>pTie(x,17,12,'#2f5bea'),9:x=>pTie(x,8,11,'#e2302e'),7:x=>pCap(x
 function pxPetD(i,cl,nt){const d=PDR[i]||PDR[1],ac=PACC[i];return pxMake('pet:'+i+':'+(cl?1:0)+':'+(nt?1:0),d[0],d[1],(x,w,h)=>{d[2](x,w,h,cl,nt);if(ac)ac(x)},{night:nt?2:0})}
 /* 펫 이름: 주인이 붙인 이름(펫마다 따로) */
 const petName=(o,i)=>{const n=(((S.members[o]||{}).pnm)||{})[i];return n?String(n).slice(0,8):''};
-function petRename(){const o=S.me,i=tiers(o).pet;if(!i)return;const el=document.getElementById('pnmIn'),v=String(el&&el.value||'').trim().slice(0,8),m=S.members[o];if(!m||!canAct())return;
+function petRename(){const o=S.me,i=petIx(o);if(!i)return;const el=document.getElementById('pnmIn'),v=String(el&&el.value||'').trim().slice(0,8),m=S.members[o];if(!m||!canAct())return;
   sfx('ding2');put('members/'+o,{...m,pnm:{...(m.pnm||{}),[i]:v}});RC={};schedule();closeSheet();toast(v?`이제 이름은 ‘${v}’!`:'이름을 지웠어요.')}
 /* 재롱: 펫 기준점 */
 function pCtx(){if(!PET.map||!document.getElementById('wpet'))return null;return{o:PET.map,x:PET.x,y:PET.y,w:30,h:40,f:PET.dir||1,el:document.querySelector('#wpet .pbob'),me:false}}
 function petMove(dx,ms){PET.tx=Math.min(WWD-30,Math.max(30,PET.x+dx));PET.ty=PET.y;PET.mode='walk';PET.spd=Math.abs(dx)/(ms/1000);petStart()}
 function petTrick(k,c){if(!c)return;const E=(a,u,v,o)=>vEmo(c,u,v,a,0,o||{});
   switch(k){
-    case'pompom':sfx('sparkle');vMove(c,'vx-bounce',900);vSpark(c,.1,.55,8,'#74d6a0',0,16);vSpark(c,0,1,6,'#ff9db8',180,20);vTx(c,'후드득~ 방울 흔들흔들!',0,1.6,'sm',100);break;
+    case'dollR':sfx('sparkle');vMove(c,'vx-bounce',900);vSpark(c,.1,.5,10,'#ffd54a',0,18);vTx(c,'✨ 진품 인증!',0,1.6,'sm',100);break;
+    case'dollF':sfx('squeak');vMove(c,'vx-shake',700);vPuff(c,.2,.45,6,'#ffffff');{const L=['솜이 삐져나왔다…','바느질 터짐 주의','택: Made in 어딘가'];vTx(c,L[Math.floor(Math.random()*L.length)],0,1.6,'sm',100)};break;
     case'ant':E(['🍬'],0,1.2,{up:6,sz:9,ms:1600});vTx(c,'야근 영차영차…',0,1.6,'sm',100);break;
     case'spy':sfx('sparkle');vMove(c,'vx-spin',700);vSpark(c,.5,.8,6,'#ffffff',300,10);vTx(c,'작전 개시. 매운맛으로 🌶️',0,1.5,'sm',200);break;
     case'coin':sfx('v_coins');E(['🪙'],0,1.8,{up:-20,sz:9,ms:900});vLater(700,()=>vTx(c,'꿀꿀! 저금 완료',0,1.5,'sm',0));break;
@@ -3796,17 +3827,17 @@ function petTrick(k,c){if(!c)return;const E=(a,u,v,o)=>vEmo(c,u,v,a,0,o||{});
 /* 펫 점프(재롱용) */
 function oPetHop(n,f){let k=0;const go=()=>{PET.jz=0;PET.jv=(f||.7)*240;PET.air=1;petStart();if(++k<n)setTimeout(go,420)};go()}
 /* 펫 정보 카드 · 시트 */
-function petSpecHTML(o,i){const P=ptOf(i),rr=rarOf('pet',i),sp=pxPet(i,0,0),sc=Math.min(6,Math.floor(150/Math.max(sp.w,sp.h))),nm=petName(o,i);
+function petSpecHTML(o,i){const P=ptOf(i),rr=i>2000?0:i>1000?3:rarOf('pet',i),sp=pxPet(i,0,0),sc=Math.min(6,Math.floor(150/Math.max(sp.w,sp.h))),nm=petName(o,i);
   return`<div class="vcard r${rr}"><div class="vimg"><img src="${sp.u}" alt="" width="${sp.w*sc}" height="${sp.h*sc}"></div>${nm?`<p class="pnm">이름 · <b>${esc(nm)}</b></p>`:''}
 <p class="pnm">${PSR[P.sr]||''}</p><div class="vst">${statBar('귀여움',P.st[0],'bc')}${statBar('똑똑함',P.st[1],'be')}${statBar('활발함',P.st[2],'bs')}</div><p class="vspl">✨ 재롱 <b>${esc(P.sp[0])}</b> · 펫을 누르면 해요</p></div>`}
-function petSheet(){const o=PET.map||S.me,i=tiers(o).pet;if(!i)return;const mine=o===S.me,nm=petName(o,i);
-  openSheet(`${shh(esc(nm||tierName(o,'pet',i)))}<p class="note" style="margin-top:2px">${esc(tierName(o,'pet',i))} · ${esc(TRACKS.pet.t[i-1][1])}${mine?'':` · ${esc(mname(o))} 님의 펫`}</p>${petSpecHTML(o,i)}
+function petSheet(){const o=PET.map||S.me,i=petIx(o);if(!i)return;const mine=o===S.me,nm=petName(o,i),dl=i>1000,tn=dl?dollName(i):tierName(o,'pet',i);
+  openSheet(`${shh(esc(nm||tn))}<p class="note" style="margin-top:2px">${esc(tn)} · ${esc(dl?(i>2000?'인형뽑기에서 나온 어딘가 2% 부족한 짝퉁':'인형뽑기에서 20% 확률로 나온 진품'):TRACKS.pet.t[i-1][1])}${mine?'':` · ${esc(mname(o))} 님의 펫`}</p>${petSpecHTML(o,i)}
 ${mine?`<div class="pnmr"><input id="pnmIn" maxlength="8" placeholder="펫 이름 짓기 (8자까지)" value="${esc(nm)}" enterkeyhint="done"><button type="button" class="btn sm pri" data-act="petName">저장</button></div>`:''}`)}
 function petShopLine(i){const P=ptOf(i);return`<i class="vmini">${vMiniBar('귀여움',P.st[0],'c')}${vMiniBar('똑똑함',P.st[1],'e')}${vMiniBar('활발함',P.st[2],'s')}</i><i class="vspx">${PSR[P.sr]||''} · ✨ ${esc(P.sp[0])}${(PDR[i]&&PDR[i][3].fly)?' · 둥실둥실':''}</i>`}
 /* ========== 파일에서 불러오는 펫 그림 ==========
    저장소에 직접 올린 그림 파일을 그 펫의 모습으로 써요(상점에서 사야 생겨요).
    파일이 아직 없거나 못 열면 원래 도트 그림을 써요. 흰 배경은 가장자리부터 지우고, 내용만 잘라 줄여요. */
-const PETFILE={41:{f:'pet41.png',h:30}};
+const PETFILE={};/* 예: {42:{f:'pet42.png',h:30}} */
 const PFC={};/* i → {st:'load'|'ok'|'no', day, nt} */
 function petFileLoad(i){const P=PETFILE[i];if(!P||PFC[i])return;const c=PFC[i]={st:'load'};const im=new Image();
   im.onload=()=>{try{const o=petFileCut(im);if(!o){c.st='no';return}const L=P.h/o.height;
@@ -3814,7 +3845,7 @@ function petFileLoad(i){const P=PETFILE[i];if(!P||PFC[i])return;const c=PFC[i]={
       c.day=mk(null);c.nt=mk([.7,.72,.9]);c.st='ok';RC={};schedule();if(S.sheetRefresh)S.sheetRefresh()}catch(e){c.st='no'}};
   im.onerror=()=>{c.st='no'};im.src=P.f}
 /* 흰 배경 지우기 → 내용만 자르기 → 128px 안으로 줄이기 */
-function petFileCut(im){let w=im.naturalWidth,h=im.naturalHeight;const k=Math.min(1,1400/Math.max(w,h));w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k));
+function petFileCut(im){let w=im.naturalWidth,h=im.naturalHeight;const k=Math.min(1,640/Math.max(w,h));w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k));
   const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.drawImage(im,0,0,w,h);const D=x.getImageData(0,0,w,h),a=D.data;
   const cs=[0,w-1,(h-1)*w,(h-1)*w+w-1].map(p=>[a[p*4],a[p*4+1],a[p*4+2],a[p*4+3]]).filter(c=>c[3]>200);
   if(cs.length){const R=cs.reduce((s,c)=>[s[0]+c[0]/cs.length,s[1]+c[1]/cs.length,s[2]+c[2]/cs.length],[0,0,0]),T=48*48*3,near=p=>{const dr=a[p*4]-R[0],dg=a[p*4+1]-R[1],db=a[p*4+2]-R[2];return a[p*4+3]<30||dr*dr+dg*dg+db*db<T};
@@ -3826,8 +3857,118 @@ function petFileCut(im){let w=im.naturalWidth,h=im.naturalHeight;const k=Math.mi
   const ow=Math.max(1,Math.round(sw*s)),oh=Math.max(1,Math.round(sh*s)),o=document.createElement('canvas');o.width=ow;o.height=oh;const ox=o.getContext('2d');ox.imageSmoothingQuality='high';ox.drawImage(src,sx,sy,sw,sh,0,0,ow,oh);
   const E=ox.getImageData(0,0,ow,oh),e=E.data;for(let p=3;p<e.length;p+=4)e[p]=e[p]>=110?255:0;ox.putImageData(E,0,0);return o}
 /* 펫 그림: 파일이 준비됐으면 그 그림, 아니면 도트 그림 */
-function pxPet(i,cl,nt){const c=PFC[i];if(c&&c.st==='ok')return nt?c.nt:c.day;if(PETFILE[i]&&!c)petFileLoad(i);return pxPetD(i,cl,nt)}
+function pxPet(i,cl,nt){if(i>1000)return dollSp(i,nt)||pxCapsule(i,nt);const c=PFC[i];if(c&&c.st==='ok')return nt?c.nt:c.day;if(PETFILE[i]&&!c)petFileLoad(i);return pxPetD(i,cl,nt)}
 for(const i in PETFILE)petFileLoad(+i);
+/* ========== 인형뽑기(캡슐 인형 펫) ==========
+   그림 파일: 저장소 맨 위에 doll1.png, doll2.png … (진품) / fakedoll1.png, fakedoll2.png … (짝퉁)
+   번호는 1부터 빠짐없이. 기계를 열 때 몇 개 있는지 차례로 확인해요.
+   뽑기권: 오늘 약속을 다 지킨 날(오늘 n/n)마다 1장. 진품 20% · 짝퉁 80%.
+   저장: members/{uid}.doll = {used, own:{d3:{n,at}, f2:{n,at}}, eq:'d3'|'', last:{k,at}}
+   펫 번호: 진품 n호 = 1000+n, 짝퉁 n호 = 2000+n */
+const DOLL_START='2026-12-15',DOLL_REAL=.2,DOLL_H=30;
+const DOLLS={real:0,fake:0,done:{real:false,fake:false},go:false};
+const DIMG={};/* 'd3' → {im, st:'ok'|'no'|'load', day, nt} */
+const dKey=i=>(i>2000?'f':'d')+(i%1000);
+const dIdx=k=>(k[0]==='f'?2000:1000)+(+k.slice(1));
+const dFile=k=>(k[0]==='f'?'fakedoll':'doll')+k.slice(1)+'.png';
+const dReal=k=>k[0]==='d';
+function dollName(i){const k=typeof i==='string'?i:dKey(i);return(dReal(k)?'진품 인형 ':'짝퉁 인형 ')+k.slice(1)+'호'}
+PSR.doll='🎰 진품 인형';PSR.fake='🧵 짝퉁 인형';
+function dollX(i){const f=i>2000,n=i%1000,h=a=>hsh(n*31+a);
+  return f?{sr:'fake',st:[2+Math.floor(h(1)*3),1+Math.floor(h(2)*2),2+Math.floor(h(3)*3)],sp:['어설픈 춤','dollF'],say:['진품… 맞아요(아마도)','바느질이 좀 삐뚤지?','정품보다 싸게 모십니다','짝퉁이라도 사랑해 줘','원산지는 비밀이야','택은 절대 보지 마']}
+    :{sr:'doll',st:[5,4+Math.floor(h(1)*2),4+Math.floor(h(2)*2)],sp:['진품 인증','dollR'],say:['진품 인증 완료 ✨','20% 확률을 뚫고 왔어!','나 뽑느라 고생했지?','택 아직 붙어 있다구','반짝반짝 진품 광택']}}
+/* 지금 데리고 다니는 펫 번호(인형을 골랐으면 인형, 아니면 상점 펫) */
+function petIx(o){const d=(S.members[o]||{}).doll;if(d&&d.eq&&d.own&&d.own[d.eq])return dIdx(d.eq);return tiers(o).pet}
+/* ---------- 그림 불러오기 ---------- */
+function dollLoad(k,cb){let c=DIMG[k];if(c){if(cb){if(c.st==='load')(c.cbs=c.cbs||[]).push(cb);else cb(c.st==='ok')}return}
+  c=DIMG[k]={st:'load',cbs:cb?[cb]:[]};const im=new Image();im.onload=()=>{c.im=im;c.st='ok';const L=c.cbs;c.cbs=[];L.forEach(f=>f(true))};im.onerror=()=>{c.st='no';const L=c.cbs;c.cbs=[];L.forEach(f=>f(false))};im.src=dFile(k)}
+function dollCut(k){const c=DIMG[k];if(!c||c.st!=='ok')return null;if(c.day)return c;try{const o=petFileCut(c.im);if(!o){c.st='no';return null}const L=DOLL_H/o.height;
+    const mk=f=>{const cv=document.createElement('canvas');cv.width=o.width;cv.height=o.height;const x=cv.getContext('2d');x.drawImage(o,0,0);if(f){const D=x.getImageData(0,0,o.width,o.height),a=D.data;for(let p=0;p<a.length;p+=4){a[p]*=f[0];a[p+1]*=f[1];a[p+2]*=f[2]}x.putImageData(D,0,0)}return{u:cv.toDataURL('image/png'),w:o.width*L,h:o.height*L+1,pic:1}};
+    c.day=mk(null);c.nt=mk([.7,.72,.9]);return c}catch(e){c.st='no';return null}}
+/* 화면에 쓸 인형 스프라이트(아직이면 불러오고 null) */
+function dollSp(i,nt){const k=dKey(i),c=DIMG[k];if(c&&c.day)return nt?c.nt:c.day;if(!c)dollLoad(k,ok=>{if(ok)setTimeout(()=>{if(dollCut(k)){RC={};schedule();if(S.sheetRefresh)S.sheetRefresh()}},0)});else if(c.st==='ok'&&!c.day){if(dollCut(k))return nt?c.nt:c.day}return null}
+const dollThumb=k=>{const c=DIMG[k];return c&&c.day?c.day.u:pxCapsule(dIdx(k),0).u};
+/* 그림이 없을 때 보이는 캡슐 */
+function pxCapsule(i,nt){const f=i>2000;return pxMake('cap:'+(f?1:0)+':'+(nt?1:0),16,17,x=>{const T=f?'#9aa7b8':'#ff8fb1',Td=f?'#7a8698':'#e86b93';
+  pC(x,8,9,7.5,'#f6f4fb');x.save();x.beginPath();x.rect(0,0,16,9);x.clip();pC(x,8,9,7.5,T);x.restore();pR(x,1,8,14,1.4,Td);pR(x,4,4,2,1,'#ffffffcc');pR(x,3,5,1,2,'#ffffffaa');pR(x,7,12,2,2,f?'#c7ccd6':'#ffd54a')},{night:nt?2:0})}
+/* ---------- 뽑기권 ---------- */
+function dollEarn(o){return memo('dle'+o,()=>{let n=0,d=DOLL_START;const t=today();for(let i=0;i<500&&d<=t;i++,d=add(d,1)){const s=stat(o,d);if(s.n>0&&s.rate===1)n++}return n})}
+function dollTix(){if(!S.me)return 0;const d=(S.members[S.me]||{}).doll||{};return Math.max(0,dollEarn(S.me)-(+d.used||0))}
+/* 몇 호까지 있는지 확인(기계를 열 때 한 번) */
+function dollProbe(){if(DOLLS.go)return;DOLLS.go=true;for(const kind of['real','fake']){const pre=kind==='real'?'d':'f';let n=0;const next=()=>{if(n>=99){DOLLS.done[kind]=true;return dmRefresh()}dollLoad(pre+(n+1),ok=>{if(ok){n++;DOLLS[kind]=n;next()}else{DOLLS.done[kind]=true;dmRefresh()}})};next()}}
+const dollReady=()=>DOLLS.done.real&&DOLLS.done.fake;
+function dollRoll(){const R=DOLLS.real,F=DOLLS.fake;if(!R&&!F)return null;let real=Math.random()<DOLL_REAL;if(!R)real=false;if(!F)real=true;return(real?'d':'f')+(1+Math.floor(Math.random()*(real?R:F)))}
+function dollCommit(k){const m=S.members[S.me];if(!m)return false;const d=m.doll||{},own={...(d.own||{})},prev=own[k];own[k]={n:((prev&&prev.n)||0)+1,at:(prev&&prev.at)||Date.now()};
+  put('members/'+S.me,{...m,doll:{...d,used:(+d.used||0)+1,own,last:{k,at:Date.now()}}});RC={};return!prev}
+function dollEq(k){const m=S.members[S.me];if(!m||!canAct())return;const d=m.doll||{};if(k&&!(d.own||{})[k])return;put('members/'+S.me,{...m,doll:{...d,eq:k||''}});RC={};sfx(k?'pet':'pop');
+  toast(k?`${dollName(k)}${dReal(k)?'':'(짝퉁)'}랑 함께해요!`:'상점 펫으로 돌아왔어요.');closeSheet();schedule()}
+/* ---------- 기계 ---------- */
+const DM={x:200,L0:14,L:14,a:0,sw:0,busy:false,caps:[],held:null,CH:52,hold:0,raf:0,t:0};
+function dmCaps(){const P=['#ff8fb1','#7fd3ff','#ffd54a','#9be89b','#c9a0ff','#ff9f68'],C=[];let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;
+  [[226,96,7],[206,109,6],[187,124,5],[170,150,3]].forEach(([y,x0,n])=>{for(let j=0;j<n;j++)C.push({x:x0+j*26+(r()-.5)*5,y:y+(r()-.5)*3,r:(r()-.5)*50,c:P[Math.floor(r()*P.length)]})});return C}
+const dmCapSVG=(c,i)=>`<g class="dmc" id="dmc${i}" transform="translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) rotate(${c.r.toFixed(0)})"><circle r="11" fill="#fbf9ff" stroke="#2a1838" stroke-width="2"/><path d="M-11 0A11 11 0 0 1 11 0Z" fill="${c.c}" stroke="#2a1838" stroke-width="2"/><path d="M-7-4q2-4 6-5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".85"/></g>`;
+function dmSVG(){if(!DM.caps.length)DM.caps=dmCaps();let b='';for(let i=0;i<16;i++){const x=34+i*15.5;b+=`<circle class="dmbl${i%2?' b':''}" cx="${x}" cy="27" r="3"/><circle class="dmbl${i%2?'':' b'}" cx="${x}" cy="63" r="3"/>`}
+  return`<svg id="dmsv" viewBox="0 0 300 330" role="img" aria-label="인형뽑기 기계">
+<rect x="8" y="14" width="284" height="310" rx="18" fill="#ff8fb1" stroke="#2a1838" stroke-width="3"/><rect x="14" y="20" width="272" height="298" rx="14" fill="none" stroke="#ffc2d4" stroke-width="3"/>
+<rect x="24" y="22" width="252" height="46" rx="10" fill="#ffe066" stroke="#2a1838" stroke-width="3"/>${b}<text x="150" y="52" text-anchor="middle" class="dmttl">인형뽑기</text>
+<rect x="24" y="74" width="252" height="170" rx="6" fill="#dff3ff" stroke="#2a1838" stroke-width="3"/>
+<rect x="28" y="150" width="46" height="90" fill="#bfe3f7" stroke="#2a1838" stroke-width="2"/><text x="51" y="166" text-anchor="middle" class="dmlb">출구</text><rect x="32" y="232" width="38" height="8" fill="#2a1838"/>
+<g id="dmpile">${DM.caps.map(dmCapSVG).join('')}</g>
+<rect x="28" y="78" width="244" height="6" rx="3" fill="#9aa1b2" stroke="#2a1838" stroke-width="1.5"/>
+<g id="dmcar" transform="translate(${DM.x} 80)"><rect x="-14" y="0" width="28" height="11" rx="3" fill="#c9ced8" stroke="#2a1838" stroke-width="2"/><line id="dmcab" x1="0" y1="11" x2="0" y2="${11+DM.L}" stroke="#555b6a" stroke-width="2.4"/>
+<g id="dmcl" transform="translate(0 ${11+DM.L})"><g id="dmarmL" transform="rotate(22 -5 8)"><path d="M-5 8L-13 22L-8 30" fill="none" stroke="#2a1838" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-5 8L-13 22L-8 30" fill="none" stroke="#c9ced8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="dmarmR" transform="rotate(-22 5 8)"><path d="M5 8L13 22L8 30" fill="none" stroke="#2a1838" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 8L13 22L8 30" fill="none" stroke="#c9ced8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<rect x="-9" y="0" width="18" height="10" rx="3" fill="#e3e6ee" stroke="#2a1838" stroke-width="2"/><circle cx="0" cy="5" r="2" fill="#ff8fb1"/></g></g>
+<path d="M26 78L60 78L26 120Z" fill="#fff" opacity=".35"/><path d="M90 78L110 78L40 240L26 240L26 200Z" fill="#fff" opacity=".18"/>
+<rect x="24" y="250" width="252" height="62" rx="10" fill="#ffb3c8" stroke="#2a1838" stroke-width="3"/><rect x="34" y="258" width="72" height="46" rx="6" fill="#2a1838"/><rect x="38" y="262" width="64" height="20" rx="4" fill="#4a3a5a"/><text x="70" y="298" text-anchor="middle" class="dmlb w">경품</text>
+<circle cx="236" cy="281" r="15" fill="#ff5a5a" stroke="#2a1838" stroke-width="3"/><circle cx="232" cy="277" r="4" fill="#fff" opacity=".6"/><rect x="150" y="268" width="40" height="26" rx="5" fill="#fff6d6" stroke="#2a1838" stroke-width="2"/><rect x="166" y="272" width="8" height="18" rx="2" fill="#2a1838"/>
+<g id="dmfall"></g></svg>`}
+function dmSet(){const car=document.getElementById('dmcar');if(!car)return;car.setAttribute('transform',`translate(${DM.x.toFixed(1)} 80)`);const cab=document.getElementById('dmcab');cab.setAttribute('y2',(11+DM.L).toFixed(1));
+  const cl=document.getElementById('dmcl');cl.setAttribute('transform',`translate(${(DM.sw||0).toFixed(1)} ${(11+DM.L).toFixed(1)})`);
+  const aL=22-30*DM.a,aR=-aL;document.getElementById('dmarmL').setAttribute('transform',`rotate(${aL.toFixed(1)} -5 8)`);document.getElementById('dmarmR').setAttribute('transform',`rotate(${aR.toFixed(1)} 5 8)`);
+  if(DM.held){const c=DM.held,e=document.getElementById('dmc'+c.i);c.x=DM.x+(DM.sw||0);c.y=80+11+DM.L+24;if(e)e.setAttribute('transform',`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) rotate(${c.r.toFixed(0)})`)}}
+function dmHTML(){const n=dollTix(),rd=dollReady(),none=rd&&!DOLLS.real&&!DOLLS.fake;
+  return`${shh('🎰 인형뽑기')}<div class="dm"><div class="dmbar"><span class="dmtk">🎟️ 뽑기권 <b>${n}</b>장</span><span class="mu">진품 20% · 짝퉁 80%</span></div>${dmSVG()}
+<div class="dmctl"><button type="button" class="dmmv" data-d="-1" aria-label="왼쪽으로">◀</button><button type="button" class="dmgo" data-act="dmGo"${n&&rd&&!none?'':' disabled'}>${!rd?'준비 중…':none?'인형 없음':n?'뽑기!':'뽑기권 없음'}</button><button type="button" class="dmmv" data-d="1" aria-label="오른쪽으로">▶</button></div>
+<p class="note dmnt">${none?'아직 인형 그림이 없어요. 저장소에 doll1.png, fakedoll1.png 파일을 올리면 뽑을 수 있어요.':n?'◀ ▶로 집게를 옮기고 뽑기를 눌러요.':'오늘 약속을 다 지킨 날마다 뽑기권이 1장 생겨요.'}</p>
+<div class="acts end"><button type="button" class="btn sm" data-act="dollBox">📦 보관함</button><button type="button" class="btn sm" data-act="x">닫기</button></div></div>`}
+function dollMachine(){if(!S.me)return;dollProbe();DM.busy=false;DM.held=null;DM.caps=dmCaps();DM.L=DM.L0;DM.a=0;DM.sw=0;DM.x=200;openSheet(dmHTML(),{pop:true});dmBind();sfx('coin')}
+function dmRefresh(){if(DM.busy)return;const s=document.querySelector('#sheet .dm');if(!s)return;const x=DM.x;openSheet(dmHTML(),{pop:true});DM.x=x;dmSet();dmBind()}
+function dmBind(){for(const b of document.querySelectorAll('#sheet .dmmv')){const d=+b.dataset.d;const go=e=>{e.preventDefault();if(DM.busy)return;DM.hold=d;DM.t=performance.now();dmLoop();sfx('tick')};const stop=()=>{DM.hold=0};
+    b.addEventListener('pointerdown',go);b.addEventListener('pointerup',stop);b.addEventListener('pointerleave',stop);b.addEventListener('pointercancel',stop);b.addEventListener('contextmenu',e=>e.preventDefault())}
+  dmSet()}
+function dmLoop(){cancelAnimationFrame(DM.raf);const st=now=>{if(!DM.hold||DM.busy||!document.getElementById('dmcar'))return;const dt=Math.min(50,now-DM.t);DM.t=now;DM.x=Math.max(90,Math.min(262,DM.x+DM.hold*dt*.13));dmSet();DM.raf=requestAnimationFrame(st)};DM.raf=requestAnimationFrame(st)}
+const dmTw=(ms,f,ez)=>new Promise(r=>{const t0=performance.now(),e=ez||(t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2);const st=now=>{const t=Math.min(1,(now-t0)/ms);f(e(t));if(t<1&&document.getElementById('dmcar'))requestAnimationFrame(st);else r()};requestAnimationFrame(st)});
+const dmWait=ms=>new Promise(r=>setTimeout(r,ms));
+function dmLock(on){const ov=document.querySelector('#sheet .ov');if(ov){if(on)ov.removeAttribute('data-act');else ov.setAttribute('data-act','close')}for(const b of document.querySelectorAll('#sheet .dm button'))b.disabled=!!on}
+async function dmGo(){if(DM.busy||!canAct())return;if(!dollTix()){sfx('nope');return toast('뽑기권이 없어요. 오늘 약속을 다 지키면 1장!')}if(!dollReady())return toast('기계 준비 중이에요…');
+  const k=dollRoll();if(!k)return toast('아직 인형 그림이 없어요.');DM.busy=true;DM.hold=0;dmLock(true);const isNew=dollCommit(k);DM.res={k,isNew};dollLoad(k,ok=>{if(ok)setTimeout(()=>dollCut(k),0)});
+  const tk=document.querySelector('#sheet .dmtk b');if(tk)tk.textContent=dollTix();sfx('coin');await dmWait(260);
+  /* 집게 아래 가장 가까운 캡슐 */let best=null,bd=1e9;DM.caps.forEach((c,i)=>{c.i=i;const d=Math.abs(c.x-DM.x)+(c.y<200?-4:0);if(d<bd&&!c.gone){bd=d;best=c}});const c=best;
+  const L1=c.y-80-11-24;sfx('strain');await dmTw(950,t=>{DM.L=DM.L0+(L1-DM.L0)*t;dmSet()});
+  sfx('pick');await dmTw(280,t=>{DM.a=t;dmSet()});const cx0=c.x,cy0=c.y;await dmTw(160,t=>{const e=document.getElementById('dmc'+c.i);c.x=cx0+(DM.x-cx0)*t;c.y=cy0+(80+11+DM.L+24-cy0)*t;if(e)e.setAttribute('transform',`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) rotate(${c.r.toFixed(0)})`)});
+  DM.held=c;const pile=document.getElementById('dmpile'),ce=document.getElementById('dmc'+c.i);if(pile&&ce)pile.appendChild(ce);
+  sfx('strain');await dmTw(950,t=>{DM.L=L1+(DM.L0-L1)*t;dmSet()});
+  await dmTw(520,t=>{DM.sw=Math.sin(t*Math.PI*4)*5*(1-t);dmSet()},t=>t);DM.sw=0;
+  const x0=DM.x;sfx('tick');await dmTw(Math.abs(x0-DM.CH)*4.5+350,t=>{DM.x=x0+(DM.CH-x0)*t;dmSet()});await dmWait(180);
+  sfx('drop');await dmTw(240,t=>{DM.a=1-t;dmSet()});DM.held=null;c.gone=1;const fy=c.y;await dmTw(420,t=>{c.y=fy+(236-fy)*t;const e=document.getElementById('dmc'+c.i);if(e)e.setAttribute('transform',`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) rotate(${(c.r+t*160).toFixed(0)})`)},t=>t*t);
+  sfx('thud');const e=document.getElementById('dmc'+c.i);if(e)e.style.opacity='0';const door=document.querySelector('#dmsv rect[x="38"][y="262"]');if(door)door.setAttribute('fill','#ffe066');await dmWait(420);
+  DM.capC=c.c;dmReveal()}
+function dmReveal(){const{k,isNew}=DM.res,real=dReal(k),c=dollCut(k),own=(((S.members[S.me]||{}).doll||{}).own||{})[k],n=own?own.n:1,img=c&&c.day?c.day.u:dFile(k),tix=dollTix();
+  let cf='';if(real)for(let i=0;i<18;i++)cf+=`<i style="--x:${(Math.random()*220-110).toFixed(0)}px;--y:${(-60-Math.random()*120).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg;--d:${(Math.random()*.25).toFixed(2)}s;background:${['#ff8fb1','#ffd54a','#7fd3ff','#9be89b','#c9a0ff'][i%5]}"></i>`;
+  openSheet(`${shh('🎁 두근두근 캡슐 오픈')}<div class="dmr ${real?'real':'fake'}"><div class="dmst">${real?'<div class="dmrays"></div>':''}<div class="dmcap" style="--c:${DM.capC||'#ff8fb1'}"><i class="ct"></i><i class="cb"></i></div><img class="dmdoll" src="${img}" alt="${esc(dollName(k))}">${real?`<div class="dmcf">${cf}</div><div class="dmok">진품!</div>`:'<div class="dmstamp">짝퉁</div>'}</div>
+<div class="dmtx"><b>${esc(dollName(k))}</b><small>${isNew?'✨ 새로 모은 인형':`또 나왔어요 · ${n}개째`}</small><p>${real?'20% 확률을 뚫었어요!':'진품일 줄 알았는데… 그래도 귀엽죠?'}</p></div>
+<div class="acts end dmbt"><button type="button" class="btn sm pri" data-act="dollEq" data-k="${k}">펫으로 데려가기</button>${tix?`<button type="button" class="btn sm" data-act="dollMachine">한 번 더 (${tix}장)</button>`:''}<button type="button" class="btn sm" data-act="x">닫기</button></div></div>`,{pop:true,modal:true});
+  sfx('shake');setTimeout(()=>sfx('popb'),1000);if(real){setTimeout(()=>sfx('v_fanfare'),1150);setTimeout(()=>sfx('sparkle'),1500)}else{setTimeout(()=>sfx('stamp'),1700);setTimeout(()=>sfx('oof'),1950)}
+  setTimeout(()=>{const h=document.querySelector('#sheet .dmr')&&document.querySelector('#sheet .shh h3');if(h)h.textContent=real?'🎉 진품이다!':'🧵 이건… 짝퉁';},real?1300:1750);setTimeout(()=>{DM.busy=false;const ov=document.querySelector('#sheet .ov');if(ov&&document.querySelector('#sheet .dmr'))ov.setAttribute('data-act','close');RC={};schedule()},2100)}
+/* ---------- 보관함 ---------- */
+function dollBox(){dollProbe();const d=(S.members[S.me]||{}).doll||{},own=d.own||{},ks=Object.keys(own).sort((a,b)=>(a[0]===b[0]?+a.slice(1)-+b.slice(1):a[0]==='d'?-1:1));ks.forEach(k=>{dollLoad(k,ok=>{if(ok&&!DIMG[k].day){dollCut(k);if(document.querySelector('#sheet .dbx'))dollBox()}})});
+  const nr=ks.filter(dReal).length,nf=ks.length-nr,rd=dollReady();
+  openSheet(`${shh('📦 인형 보관함')}<p class="note" style="margin-top:2px">진품 ${nr}${rd?'/'+DOLLS.real:''}종 · 짝퉁 ${nf}${rd?'/'+DOLLS.fake:''}종 모았어요</p>
+<div class="dbx">${ks.length?ks.map(k=>{const on=d.eq===k;return`<button type="button" class="dbi${dReal(k)?' real':' fake'}${on?' on':''}" data-act="dollEq" data-k="${on?'':k}"><img src="${dollThumb(k)}" alt=""><b>${esc(dollName(k))}</b><small>${on?'함께하는 중 · 누르면 해제':'×'+own[k].n+' · 데려가기'}</small></button>`}).join(''):'<p class="mu">아직 뽑은 인형이 없어요.</p>'}</div>
+<div class="acts end" style="margin-top:12px">${d.eq?'<button type="button" class="btn sm" data-act="dollEq" data-k="">상점 펫으로 돌아가기</button>':''}<button type="button" class="btn sm pri" data-act="dollMachine">🎰 기계로</button></div>`)}
+/* 상점 펫 칸 위 배너 */
+function dollBanner(){const n=dollTix();return`<div class="dmban"><span class="dmbi">🎰</span><div><b>인형뽑기</b><small>오늘 약속을 다 지킨 날마다 1장 · 진품 20%</small></div><span class="dmbb"><button type="button" class="btn sm pri" data-act="dollMachine">뽑기권 ${n}장</button><button type="button" class="btn xs" data-act="dollBox">보관함</button></span></div>`}
 /* ---------- 홈: 막대 인간과 성장 코스 ---------- */
 /* 지금 시각 → 하늘 (새벽·아침·낮·노을·저녁·밤), 지금 달 → 계절 */
 function skyNow(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,m=d.getMonth()+1;
@@ -4184,7 +4325,7 @@ function shopHTML(sel,o,pv){
 <div class="shw"><div><small>${ro?'가진 돈':'내 돈'}</small><b class="${W.bal<0?'neg':''}">${won(W.bal)}</b></div><div><small>경험치 1당</small><b>${won(W.rate)}</b></div><div><small>출석 용돈</small><b>${won(W.wage)}</b></div></div>
 ${!ro?`<p class="note" style="margin:0">레벨이 오를수록 경험치 1당 버는 돈과 출석 용돈이 늘어요. 비싼 물건은 레벨을 올려야 금방 모여요.</p>`:''}
 <div class="shtabs noswipe">${ALLK.map(x=>`<button class="${x===k?'on':''}" data-act="gSel" data-v="${x}" data-o="${esc(o)}">${T[x]&&TRACKS[x].t[T[x]-1][2]?`<span class="emj">${TRACKS[x].t[T[x]-1][2]}</span>`:TIC(x)}<b>${TRACKS[x].n}</b></button>`).join('')}</div>
-<p class="lbl" style="margin:10px 2px 0">${TRACKS[k].n} · ${nOwn}/${tmax(k)}개 보유</p>
+${k==='pet'&&!ro?dollBanner():''}<p class="lbl" style="margin:10px 2px 0">${TRACKS[k].n} · ${nOwn}/${tmax(k)}개 보유</p>
 <div class="shl2">${rows}</div>`);
 }
 /* 내 꾸미기 화면은 따로 한 페이지, 친구 것은 시트로 구경 */
@@ -4217,11 +4358,11 @@ function shopBuy(k,i){
   const o=S.me,m=S.members[o];if(!m||!TRACKS[k]||!(i>=1&&i<=tmax(k))||!canAct())return;migrateShop();
   if(owns(o,k,i))return toast('이미 가진 물건이에요.');const pr=PRICE[k][i-1],W=walletOf(o);
   if(W.bal<pr){sfx('nope');return toast(`${won(pr-W.bal)}이 부족해요.`)}
-  sfx('bubble');confirmSheet(`${jo('‘'+tierName(o,k,i)+'’','을','를')} ${won(pr)}에 살까요? 사고 나면 ${won(W.bal-pr)} 남아요.`,'구매',()=>{const m2=S.members[o],sh=shopOf(o)||{own:{},eq:{}};put('members/'+o,{...m2,shop:{own:{...sh.own,[k+':'+i]:{p:pr,at:Date.now(),v:2}},eq:{...sh.eq,[k]:i}}});RC={};sfx('buy');revealSheet(k,i)});
+  sfx('bubble');confirmSheet(`${jo('‘'+tierName(o,k,i)+'’','을','를')} ${won(pr)}에 살까요? 사고 나면 ${won(W.bal-pr)} 남아요.`,'구매',()=>{const m2=S.members[o],sh=shopOf(o)||{own:{},eq:{}};put('members/'+o,{...m2,...(k==='pet'&&m2.doll?{doll:{...m2.doll,eq:''}}:{}),shop:{own:{...sh.own,[k+':'+i]:{p:pr,at:Date.now(),v:2}},eq:{...sh.eq,[k]:i}}});RC={};sfx('buy');revealSheet(k,i)});
 }
 function shopEquip(k,i,inv){
   const o=S.me,m=S.members[o];if(!m||!TRACKS[k]||!canAct())return;migrateShop();const sh=shopOf(o)||{own:{},eq:{}};
-  if(i&&!sh.own[k+':'+i])return;put('members/'+o,{...S.members[o],shop:{own:sh.own,eq:{...sh.eq,[k]:i}}});RC={};toast(i?`${tierName(o,k,i)} 장착!`:`${TRACKS[k].n} 장착을 해제했어요.`);if(S.tab==='shop')schedule();else if(inv)invSheet(o);else growSheet(k,o);
+  if(i&&!sh.own[k+':'+i])return;put('members/'+o,{...S.members[o],...(k==='pet'&&S.members[o].doll?{doll:{...S.members[o].doll,eq:''}}:{}),shop:{own:sh.own,eq:{...sh.eq,[k]:i}}});RC={};toast(i?`${tierName(o,k,i)} 장착!`:`${TRACKS[k].n} 장착을 해제했어요.`);if(S.tab==='shop')schedule();else if(inv)invSheet(o);else growSheet(k,o);
 }
 /* 칭호: 레벨 칭호(자동) + 모으는 칭호(조건 달성 → 하나 골라 이름 옆에) */
 function titleHTML(o){
@@ -4303,7 +4444,7 @@ function viewHome(me0){
   h+=`<button class="hpill tdy" data-act="goToday"><b>오늘 ${s.n?`${s.done}/${s.n}`:'0'}</b>${s.n&&s.done<s.n?'하러 가기':s.n?'완료!':'약속 만들기'}</button><button class="hpill" data-act="grow"><span class="emj">🛍️</span>상점${atF?'':` <b>${won(Wl.bal)}</b>`}</button></div>`;
   /* 알림: 콕 찌르기, 놀러 온 친구, 똥 */
   {const nd=atF?'':nudgeCard(),fp=fPres(),ub=balloonsAt(S.me).filter(b=>b.unread).length,N=[];
-    if(!atF){if(V.guests.length)N.push(`<span>${esc(V.guests.map(x=>mname(x.from)).join(', '))} 님이 우리 집에 와 있어요</span>`);if(ub)N.push(`<span>🎈 새 말풍선 ${ub}개</span>`);if(V.poops.length)N.push(`<span class="warn">${I.poop}똥 ${V.poops.length}개 · 걸어가서 치워요</span>`);if(qTodo())N.push(`<button type="button" class="hnq" data-act="qGo">💬 오늘의 질문이 도착했어요 ›</button>`)}
+    if(!atF){if(V.guests.length)N.push(`<span>${esc(V.guests.map(x=>mname(x.from)).join(', '))} 님이 우리 집에 와 있어요</span>`);if(ub)N.push(`<span>🎈 새 말풍선 ${ub}개</span>`);if(V.poops.length)N.push(`<span class="warn">${I.poop}똥 ${V.poops.length}개 · 걸어가서 치워요</span>`);if(qTodo())N.push(`<button type="button" class="hnq" data-act="qGo">💬 오늘의 질문이 도착했어요 ›</button>`);{const dt=dollTix();if(dt)N.push(`<button type="button" class="hnq" data-act="dollMachine">🎰 인형뽑기 ${dt}번 할 수 있어요 ›</button>`)}}
     else if(fp&&fp.live&&fp.map===S.me)N.push(`<span>${esc(mname(o))} 님은 지금 우리 집에 가 있어요</span>`);
     else if(fp&&fp.away&&fp.id===o)N.push(`<span>${esc(mname(o))} 님은 지금 외출 중이에요</span>`);
     const nt=N.length?`<div class="hn">${N.join('')}</div>`:'';if(nd||nt)h+=`<div class="hmid">${nd}${nt}</div>`}
@@ -5273,8 +5414,8 @@ const petSay=()=>{const o=PET.map;if(!o)return'';const pick=a=>a[Math.floor(Math
   else C.push('어? 손님이다!',`${mname(o)} 어디 갔지?`);
   const W=skyNow();if(W.tod==='night')C.push('벌써 밤이야. 자러 가자');if(W.tod==='morning')C.push('좋은 아침!');if(W.season==='winter')C.push('으 추워…');
   if(R<.3)return'[오늘의 한마디]\n'+q;if(R<.55)return pick(ptOf(PET.i).say||PET_RND);if(R<.78&&C.length)return pick(C);return pick(PET_RND)};
-function petInit(o){const T=tiers(o),t=T.pet&&TRACKS.pet.t[T.pet-1];if(!t){if(PET.map===o)PET.map=null;return false}
-  if(PET.map!==o||PET.i!==T.pet)Object.assign(PET,{map:o,i:T.pet,e:t[2]||'🐾',jz:0,air:0,spd:0,x:WLAY.pet[0],y:WLAY.pet[1],tx:0,ty:0,mode:'idle',dir:1,next:performance.now()+1200+Math.random()*1500,say:'',sayT:0,lastSay:0,lt:0});
+function petInit(o){const pi=petIx(o),t=pi>1000?[dollName(pi),'',0,pi>2000?'🧵':'🧸']:pi&&TRACKS.pet.t[pi-1];if(!t){if(PET.map===o)PET.map=null;return false}
+  if(PET.map!==o||PET.i!==pi)Object.assign(PET,{map:o,i:pi,e:t[2]||'🐾',jz:0,air:0,spd:0,x:WLAY.pet[0],y:WLAY.pet[1],tx:0,ty:0,mode:'idle',dir:1,next:performance.now()+1200+Math.random()*1500,say:'',sayT:0,lastSay:0,lt:0});
   return true}
 /* 줄바꿈 말풍선(한 줄 11자 정도, 최대 3줄) */
 function petLines(t){const out=[];for(const ln of String(t).split('\n')){let cur='';for(const wd of ln.split(' ')){if(!cur)cur=wd;else if((cur+' '+wd).length<=11)cur+=' '+wd;else{out.push(cur);cur=wd}}if(cur)out.push(cur)}return out.slice(0,4)}
@@ -6664,6 +6805,10 @@ document.addEventListener('click',e=>{
     case'qList':qListSheet();break;
     case'qGo':{const v=vs(S.me);v.jopen=false;v.month=today().slice(0,7);setTab('journal');break}
     case'petName':petRename();break;
+    case'dollMachine':dollMachine();break;
+    case'dollBox':dollBox();break;
+    case'dollEq':dollEq(el.dataset.k||'');break;
+    case'dmGo':dmGo();break;
     case'petSheetGo':{const w=walkInit();PET.map=PET.map||S.me;if(!PET.map||PET.map!==S.me)PET.map=S.me;petSheet();break}
     case'qSlip':closeSheet();onCheck(S.me,el.dataset.d,el.dataset.r);break;
     case'wHome':{const w=walkInit();if(w.zone==='trip')tripLeave();if(w.map!==S.me)wGo(S.me,nbBack(w.map));break}
