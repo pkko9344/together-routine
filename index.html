@@ -1140,7 +1140,10 @@ button.gl{width:100%;text-align:left}.gl .glh{align-items:center}.gl .meter i{ba
 .gcl{display:flex;gap:10px;align-items:center}.gcl>div{display:grid;gap:2px}.gcl .mu{font-size:12.5px}
 .gcph{width:64px;height:64px;border-radius:12px;overflow:hidden;border:1px solid var(--ln);display:grid;place-items:center;font-size:10px;color:var(--mu);background:var(--bg);flex:none}.gcph img{width:100%;height:100%;object-fit:cover}
 
-/* 결재함 */
+/* 결재함 */.acl{display:grid;gap:6px}.acl>div{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:var(--bg)}.acl .emj{font-size:19px;text-align:center}.acl b{display:block;font-size:14px}.acl small{display:block;font-size:11.5px;color:var(--mu);line-height:1.35}.acl em{font-style:normal;font-weight:700;font-size:13px;color:var(--pri)}.acl i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--mu);min-width:30px;text-align:right}.acl>div.on{opacity:.5}
+.scn .cnc{cursor:pointer}.scn .cnc .hit{fill:transparent}.scn .cnt{fill:#fff6b0}
+@media (prefers-reduced-motion:no-preference){.scn .cnb{animation:cnb .7s steps(3) infinite alternate}.scn .cnt{animation:cnt 1.4s steps(2) infinite}}@keyframes cnb{to{transform:translateY(-5px)}}@keyframes cnt{50%{opacity:0}}
+
 .bnav .badge.num{width:auto;height:auto;min-width:17px;padding:2px 5px;top:4px;right:calc(50% - 22px);border-radius:999px;font-size:10px;font-weight:800;line-height:13px;color:#fff;text-align:center}
 .aph{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px}.aph .cap{font-size:16px;margin-top:2px}.aph .btn small{display:block;margin-top:1px}
 .sm2{font-size:12.5px;line-height:1.5}
@@ -1528,7 +1531,7 @@ body{background:light-dark(#f3ecdf,#141218)}
 .bnav button.on{color:#2a1838}.bnav button.on::before{background:var(--pxy);border:2px solid var(--pxb);border-radius:10px;inset:5px 14%}
 .sh{border:2px solid var(--pxb);border-bottom:0;border-radius:18px 18px 0 0;background:var(--pxp)}
 .sh::before{background:var(--pxb);opacity:.35;border-radius:2px}
-.toast{border:2px solid #000;border-radius:10px;font-family:Galmuri11,Pretendard,sans-serif}
+.toast{width:max-content;border:2px solid #000;border-radius:10px;font-family:Galmuri11,Pretendard,sans-serif}
 .meter{border:1.5px solid var(--pxb);border-radius:3px!important;box-shadow:none}.meter i{border-radius:0!important}
 
 /* 칭호·내 물건: 도트 배지 */
@@ -1555,7 +1558,7 @@ body.kbp .sh.pop{max-height:calc(var(--vvh,100vh) - 20px)}
 /* 알림(토스트): 살짝 튀어 오르게 */
 .toast{transition:opacity .22s,transform .38s cubic-bezier(.2,1.5,.4,1)!important;transform:translate(-50%,18px) scale(.92)!important}
 .toast.on{transform:translate(-50%,0) scale(1)!important}
-body[data-tab=home]:not(.sho) .toast{bottom:auto;top:calc(var(--hdr,52px) + 180px)}
+body[data-tab=home]:not(.sho) .toast{bottom:auto;top:calc(var(--hdr,52px) + 242px)}
 body.kbp .toast{bottom:auto;top:calc(var(--vvt,0px) + var(--vvh,100vh) - 64px)}
 /* 탭 바꿀 때 내용이 부드럽게 올라와요 */
 #main.tin>*{animation:tin .34s cubic-bezier(.2,.8,.3,1) both}
@@ -2001,19 +2004,26 @@ function bestStreak(o){return memo('bs'+o,()=>{let best=0,run=0;const t=today();
 /* 하루 집중 시간: 약속에 넣은 분 + 약속 없이 기록한 자유 집중 */
 const dayMin=x=>{if(!x)return 0;let m=x.c&&typeof x.c==='object'?Object.values(x.c).reduce((a,c)=>a+(+(c&&c.min)||0),0):0;if(Array.isArray(x.fs))for(const f of x.fs)if(f&&!f.rid)m+=+f.m||0;return m};
 /* 경험치
-   · 약속으로 받는 하루 경험치(친구 결재 후 반영): 약속 하나 10 (여러 번 체크는 비율만큼), 사진 인증 3, 모두 지키면 10, 집중 5분 1(하루 20까지) → 하루 최대 60
+   · 약속으로 받는 하루 경험치(친구 결재 후 반영): 약속 하나 10 (여러 번 체크는 비율만큼), 사진 인증 3, 모두 지키면 10, 집중 5분 1(하루 20까지) → 하루 최대 80(12/14까지는 60)
    · 친구가 승인하지 않아도 다음 날 오후 3시가 지나면 자동 반영. 친구가 '재인증 요청'한 약속은 다시 인증할 때까지 빠져요
    · 못 지킨 약속은 하루가 지나면 하나에 -5 (여러 번 체크는 못 한 비율만큼, 주 N회는 주가 끝날 때 모자란 횟수만큼, 하루 최대 -30)
    · 출석 5 (7일 연속 보너스 20), 하루 정리·일기 15, 목표 준비 단계 10, 목표 달성은 친구가 정한 만큼 */
-const XP_DAY_CAP=60,XP_MISS=5,XP_MISS_CAP=30,PEN_FROM='2026-12-10';
-const XPR=[['약속 하나 지키기 (여러 번 체크는 비율만큼)',10],['사진으로 인증하기',3],['그날 약속 모두 지키기 (보너스)',10],['집중 타이머 5분마다 (하루 최대 20)',1],['약속으로 받는 경험치 하루 최대',60,'cap'],['못 지킨 약속 하나 (하루 최대 -30)',-5],['출석 (그날 약속 하나라도 지키면 자동)',5],['7일 연속 출석 (보너스)',20],['하루 정리·일기 쓰기 (그날 밤 11시까지)',15],['긴 일기 보너스 (본문 100자 이상)',10],['오늘의 질문 답하기 (그날 밤 11시까지)',10],['목표 준비 단계 하나 체크',10],['목표 달성 (친구가 정한 만큼)','친구가 정함'],['똥 방치 (하루 지나면 1개당 매일)',-15]];
+const XP_DAY_CAP=80,capOf=d=>d>=PAY_UP?XP_DAY_CAP:60,XP_MISS=5,XP_MISS_CAP=30,PEN_FROM='2026-12-10';
+const XPR=[['약속 하나 지키기 (여러 번 체크는 비율만큼)',10],['사진으로 인증하기',3],['그날 약속 모두 지키기 (보너스)',10],['집중 타이머 5분마다 (하루 최대 20)',1],['약속으로 받는 경험치 하루 최대',80,'cap'],['활동 보상 하루 최대 (똥 싸기·치우기, 여행지·놀러 가기 등, 결재 없이 바로)',40,'cap'],['못 지킨 약속 하나 (하루 최대 -30)',-5],['출석 (그날 약속 하나라도 지키면 자동)',5],['7일 연속 출석 (보너스)',20],['하루 정리·일기 쓰기 (그날 밤 11시까지)',15],['긴 일기 보너스 (본문 100자 이상)',10],['오늘의 질문 답하기 (그날 밤 11시까지)',10],['목표 준비 단계 하나 체크',10],['목표 달성 (친구가 정한 만큼)','친구가 정함'],['똥 방치 (하루 지나면 1개당 매일)',-15]];
+/* 활동 보상: 돌아다니며 하는 일마다 바로 들어오는 경험치(친구 결재 없음). [아이콘, 이름, XP, 하루 몇 번]
+   기록은 그날 기록(days)의 ac 칸에: ac.poop=횟수 …, ac.cn={주운 돈 자리:만 원} */
+const ACT_CAP=40,ACTS={clean:['🧹','우리 집 똥 치우기',3,5],poop:['💩','친구 집에 똥 싸기',2,5],trip:['✈️','여행지에서 특수 동작',5,3],visit:['🏠','친구 집 놀러 가기',3,2],talk:['🎈','말풍선 남기기·답장',2,3],act:['✨','옷·차 특수 동작',2,3]};
+const acOf=(o,d)=>{const a=(dayDoc(o,d)||{}).ac;return a&&typeof a==='object'?a:{}};
+const acN=(a,k)=>Math.min(ACTS[k][3],Math.max(0,+a[k]|0));
+const acXp=(o,d)=>{const a=acOf(o,d);let n=0;for(const k in ACTS)n+=acN(a,k)*ACTS[k][2];return Math.min(ACT_CAP,n)};
+const acWon=(o,d)=>{const c=acOf(o,d).cn;if(!c||typeof c!=='object')return 0;let n=0;for(const v of Object.values(c).slice(0,24))n+=Math.min(30,Math.max(0,+v||0));return Math.round(n*100)/100};
 const cDate=r=>+r.createdAt?ds(new Date(+r.createdAt)):r.start;
 /* 친구가 '재인증 요청'을 남긴 뒤 다시 인증(체크·사진)하지 않은 약속 */
 function retried(o,d,r){const sp=stampOf(cmOf(`chk:${o}_${d}_${r.id}`),o);if(!sp||sp.stamp!=='retry')return false;const c=chk(o,d,r.id)||{};return!(+c.at>+sp.at)}
 function dayXp(o,d){return memo('dx'+o+d,()=>{if(d>today())return{x:0,raw:0,base:0,ph:0,bonus:0,fm:0,nph:0,rt:0};let base=0,ph=0,nph=0,rt=0;
   for(const r of dueOf(o,d)){if(retried(o,d,r)){rt++;continue}const f=frac(o,d,r);base+=10*f;const c=chk(o,d,r.id);if(f>0&&c&&c.ph){ph+=3;nph++}}
   const s=stat(o,d),bonus=s.n&&s.rate===1&&!rt?10:0,fm=Math.min(20,Math.floor(dayMin(dayDoc(o,d))/5)),raw=Math.round(base+ph+bonus+fm);
-  return{x:Math.min(XP_DAY_CAP,raw),raw,base:Math.round(base),ph,bonus,fm,nph,rt}})}
+  return{x:Math.min(capOf(d),raw),raw,base:Math.round(base),ph,bonus,fm,nph,rt}})}
 /* 자동 반영 시각: 다음 날 오후 3시 */
 const autoAt=d=>{const x=pd(add(d,1));x.setHours(15,0,0,0);return x.getTime()};
 function dayCredit(o,d){return memo('dc'+o+d,()=>{const X=dayXp(o,d),ap=apOf('d_'+o+'_'+d),auto=Date.now()>=autoAt(d),got=auto?X.x:ap?Math.min(X.x,Math.max(0,+ap.xp||0)):0;return{...X,got,wait:X.x-got,auto,ap}})}
@@ -2029,7 +2039,7 @@ function prof(o){return memo('pf'+o,()=>{const t=today(),f=firstDate();let xp=0,
   for(let d=f;d<=t;d=add(d,1)){const s=stat(o,d),C=dayCredit(o,d),P=dayPen(o,d);done+=s.done;xp+=C.got-P.pen+(gx[d]||0);const rt_=wonRate(lvOf(Math.max(0,xp)),d);money+=(C.got+(gx[d]>0?gx[d]:0))*rt_;wait+=C.wait;penT+=P.pen;if(s.n&&s.rate===1)pd_++;
     const x=dayDoc(o,d);if(x&&(x.att||(d>=ATT_AUTO&&s.done>0))){const ax=ar%7===6?25:5;xp+=5;att++;ar++;if(ar%7===0)xp+=20;money+=ax*rt_+wageOf(lvOf(Math.max(0,xp)),d)}else if(d<t)ar=0;
     if(x){if(x.c)for(const c of Object.values(x.c))if(c&&c.ph&&st(c)==='done')photos++;
-    fmin+=dayMin(x)}{const J=jRew(o,d),jx=J.j+J.l+J.q;if(J.has)jd++;if(jx){xp+=jx;money+=jx*wonRate(lvOf(Math.max(0,xp)),d)}}
+    fmin+=dayMin(x)}{const J=jRew(o,d),jx=J.j+J.l+J.q;if(J.has)jd++;if(jx){xp+=jx;money+=jx*wonRate(lvOf(Math.max(0,xp)),d)}const A=acXp(o,d);if(A){xp+=A;money+=A*wonRate(lvOf(Math.max(0,xp)),d)}money+=acWon(o,d)}
     while(xp>=lvNeed(nl)){reach[nl]=d;nl++}}
   let ok=0;for(const[k,L]of Object.entries(S.cm))if(k.startsWith('chk:'+o+'_'))for(const c of L)if(c.stamp==='ok'&&c.owner!==o)ok++;
   let pw=0;for(let ws=wkStart(f);add(ws,6)<t;ws=add(ws,7)){const R=range(o,ws,add(ws,6));if(R.n&&R.rate===1)pw++}
@@ -2227,7 +2237,7 @@ function viewAp(emb){
   h+=`<section class="card aph"><div><p class="lbl">결재함</p><p class="cap">${A.n?`결재할 일 <b>${A.n}건</b>${A.xp?` · 하루 기록 합계 <b>+${A.xp} XP</b>`:''}`:'지금은 결재할 일이 없어요'}</p><p class="mu sm2">친구가 승인하지 않아도 다음 날 오후 3시가 지나면 하루 기록은 자동 반영돼요.</p></div>${A.days.length>1&&S.canWrite?`<button class="btn pri" data-act="apAll">하루 기록 모두 승인<small>+${A.xp} XP</small></button>`:''}</section>`;
   if(A.days.length){h+=`<p class="aplbl">하루 기록 ${A.days.length}</p>`;
     for(const x of A.days){const C=x.C,br=[C.base?'약속 '+C.base:'',C.ph?'사진 '+C.ph:'',C.bonus?'모두 지킴 '+C.bonus:'',C.fm?'집중 '+C.fm:''].filter(Boolean).join(' · ');
-      h+=`<section class="card apd"><div class="apdh">${av(x.o,'sm')}<b>${esc(mname(x.o))}</b><span class="mu">${x.d===t?'오늘':'어제'} · ${md(x.d)}</span><span class="sp"></span><b class="apx">+${C.wait} XP</b></div><div class="apr">${apItems(x.o,x.d)}</div><p class="mu sm2">${br}${C.got?` · 이미 승인 ${C.got}`:''}${C.raw>C.x?` · 하루 최대 ${XP_DAY_CAP}`:''} · ${apWhen(x.d)} 자동 반영</p><div class="acts end"><button class="btn sm" data-act="apOpen" data-o="${esc(x.o)}" data-d="${x.d}">기록 자세히</button>${S.canWrite?`<button class="btn pri sm" data-act="apDay" data-o="${esc(x.o)}" data-d="${x.d}">승인 +${C.wait}</button>`:''}</div></section>`}}
+      h+=`<section class="card apd"><div class="apdh">${av(x.o,'sm')}<b>${esc(mname(x.o))}</b><span class="mu">${x.d===t?'오늘':'어제'} · ${md(x.d)}</span><span class="sp"></span><b class="apx">+${C.wait} XP</b></div><div class="apr">${apItems(x.o,x.d)}</div><p class="mu sm2">${br}${C.got?` · 이미 승인 ${C.got}`:''}${C.raw>C.x?` · 하루 최대 ${capOf(x.d)}`:''} · ${apWhen(x.d)} 자동 반영</p><div class="acts end"><button class="btn sm" data-act="apOpen" data-o="${esc(x.o)}" data-d="${x.d}">기록 자세히</button>${S.canWrite?`<button class="btn pri sm" data-act="apDay" data-o="${esc(x.o)}" data-d="${x.d}">승인 +${C.wait}</button>`:''}</div></section>`}}
   if(A.goals.length){h+=`<p class="aplbl">목표 달성 인증 ${A.goals.length}</p>`;
     for(const{g,G}of A.goals)h+=`<section class="card apd"><div class="apdh">${av(g.owner,'sm')}<b>${esc(mname(g.owner))}</b><span class="mu">목표 달성 인증</span></div><div class="gcl">${G.cl&&G.cl.ph?imgTag(G.cl.ph,'gcph'):''}<div><b>${esc(g.title)}</b><span class="mu">${G.cl?md(ds(new Date(+G.cl.at)))+' 인증':''} · 보상 ${G.xp?G.xp+' XP':'미정 (승인하면 100 XP)'}</span></div></div>${S.canWrite?`${rwChips(g,G)}<div class="acts end"><button class="btn sm" data-act="gOpen" data-id="${esc(g.id)}">목표 보기</button><button class="btn warn sm" data-act="gJudge" data-id="${esc(g.id)}" data-v="0">반려</button><button class="btn pri sm" data-act="gJudge" data-id="${esc(g.id)}" data-v="1">승인 +${G.xp||100}</button></div>`:''}</section>`}
   if(A.rw.length){h+=`<p class="aplbl">달성 보상 정하기 ${A.rw.length}</p>`;
@@ -2246,7 +2256,7 @@ function viewAp(emb){
 /* 하루 요약 카드의 경험치 줄: 내 화면은 받을 XP·결재 상태·깎인 XP, 친구 화면은 결재(승인) 버튼 */
 function apWhen(d){const t=today();return d===t?'내일 오후 3시':d===add(t,-1)?'오늘 오후 3시':md(add(d,1))+' 오후 3시'}
 function xpLine(o,d,ro){
-  const t=today();if(d>t)return'';const C=dayCredit(o,d),P=dayPen(o,d),Pl=d===t?dayPen(o,d,1):{pen:0},f=ro?S.me:fidNow(),fn=f?esc(mname(f)):'친구',cap=C.raw>C.x?` · 하루 최대 ${XP_DAY_CAP}`:'',rt=C.rt?` · 재인증 대기 ${C.rt}개 제외`:'';
+  const t=today();if(d>t)return'';const C=dayCredit(o,d),P=dayPen(o,d),Pl=d===t?dayPen(o,d,1):{pen:0},f=ro?S.me:fidNow(),fn=f?esc(mname(f)):'친구',cap=C.raw>C.x?` · 하루 최대 ${capOf(d)}`:'',rt=C.rt?` · 재인증 대기 ${C.rt}개 제외`:'';
   const parts=[];
   if(ro){
     if(C.x){if(C.wait&&!C.auto)parts.push(`<div class="xpl ap"><div><b>결재 요청 +${C.wait} XP</b><span>${[C.base?'약속 '+C.base:'',C.ph?'사진 '+C.ph:'',C.bonus?'모두 지킴 '+C.bonus:'',C.fm?'집중 '+C.fm:''].filter(Boolean).join(' · ')}${C.got?` (이미 승인 ${C.got})`:''}${cap}${rt}<br>승인하면 ${esc(mname(o))} 님에게 들어가요 · ${apWhen(d)} 자동 반영</span></div>${S.canWrite?`<button class="btn pri sm" data-act="apDay" data-o="${esc(o)}" data-d="${d}">승인</button>`:''}</div>`);
@@ -2258,6 +2268,7 @@ function xpLine(o,d,ro){
     if(C.got)parts.push(`<div class="xpl ok"><b>+${C.got} XP 받음</b><span>${C.ap&&+C.ap.xp>=C.got?esc(nmV(C.ap.by))+' 님이 승인':'자동 반영'}${C.wait?'':cap}${C.wait?'':rt}</span></div>`);
     if(P.pen)parts.push(`<div class="xpl neg"><b>−${P.pen} XP</b><span>못 지킨 약속 ${P.miss}개</span></div>`);
     else if(Pl.pen)parts.push(`<div class="xpl warn"><span>남은 약속을 오늘 못 지키면 내일 <b>−${Pl.pen} XP</b></span></div>`);
+    {const A=acXp(o,d),m=acWon(o,d);if(A||m)parts.push(`<div class="xpl ok"><b>${A?`+${A} XP`:won(m)}</b><span>활동 보상${A&&m?` · 주운 돈 ${won(m)}`:A?'':' · 마당에서 주운 돈'}</span></div>`)}
     if(C.rt&&!C.x)parts.push(`<div class="xpl warn"><span>친구가 재인증을 요청한 약속 ${C.rt}개는 다시 인증(체크·사진)할 때까지 경험치에서 빠져요</span></div>`);
     if(!parts.length&&dueOf(o,d).length&&d>=PEN_FROM)parts.push(`<div class="xpl"><span>약속을 지키면 경험치를 받아요 · 하루 최대 ${XP_DAY_CAP} XP</span></div>`);
   }
@@ -2894,6 +2905,7 @@ function sceneSVG(o,opt){
       if(S.walk&&S.walk.map===o)Z.push([S.walk.y,walkerSVG(o)]);
       pl('portal',portalSVG(o,PORX,PORY));pl('gb',goalBoard(o));pl('td',todoBoard(o));
       for(const[k,svg]of PL){const r=lyWrap(o,k,svg);if(r)Z.push(r)}
+      if(o===S.me)for(const c of coinsNow())Z.push([c.y,cnSVG(c)]);
       const fw=fwalkerSVG(o,pose);if(fw)Z.push([FW.y,fw]);
       const BL=balloonsAt(o).slice().sort((a,b)=>wcl(a.pos.wy)-wcl(b.pos.wy));for(const B of BL)Z.push([wcl(B.pos.wy),balloonBase(B)]);
       g+=`<g id="wz">${Z.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')}</g>`;
@@ -3293,7 +3305,7 @@ function vehFx(k,c){if(!c)return;const V=vehOf(c.i),nm=mname(c.o).slice(0,4),now
     default:vehHornFx(c)}}
 /* 누르면: 효과 + 친구 화면에도 보이게 알려요 */
 function vehDo(o,k){const c=vehCtx(o);if(!c){if(k==='hn')sfx('hn_'+vehOf(tiers(o).car||1).hn);return}if(k==='hn')vehHornFx(c);else vehFx(k,c);
-  if(o===S.me&&S.canWrite){const w=S.walk;w.vk=k;w.vt=Date.now();posSend(1)}}
+  if(o===S.me&&S.canWrite){const w=S.walk;w.vk=k;w.vt=Date.now();posSend(1)}if(o===S.me&&k!=='hn')acGain('act')}
 /* 친구가 경적·특수 기능을 썼어요(내가 그 자리에 있으면 같이 보여요) */
 function vehRemote(fp){const w=S.walk;if(!w||S.tab!=='home'||document.hidden)return;if(String(fp.vk||'').startsWith('h:'))return houseRemote(fp);if(String(fp.vk||'').startsWith('o:'))return outfitRemote(fp);if(String(fp.vk||'').startsWith('t:'))return tripRemote(fp);const c=vehCtx(fp.id);if(!c)return;if(fp.vk==='hn')vehHornFx(c);else vehFx(fp.vk,c)}
 /* 세워 둔 차를 주먹으로 치면 도난 경보! */
@@ -3750,7 +3762,7 @@ function outfitFx(k,c){if(!c)return;const w=S.walk;
     default:vTx(c,'✨',0,1.1)}}
 /* 누르면: 효과 + 친구 화면에도 */
 function outfitDo(){if(Date.now()<(S.oCd||0))return;const o=S.me,i=fitOf(o);if(!i){toast('옷을 사 입으면 특수 동작이 생겨요.');return}const k=ouOf(i).sp[1],c=oCtx(o);if(!c){toast(S.walk&&S.walk.ride?'차에서 내린 다음 해요.':'마당에서 할 수 있어요.');return}outfitFx(k,c);S.oCd=k==='hop'?0:Date.now()+1400;
-  if(S.canWrite){const w=S.walk;w.vk='o:'+k;w.vt=Date.now();posSend(1)}}
+  if(S.canWrite){const w=S.walk;w.vk='o:'+k;w.vt=Date.now();posSend(1)}acGain('act')}
 function outfitRemote(fp){const k=String(fp.vk||'').slice(2),c=oCtx(fp.id);if(c)outfitFx(k,c)}
 /* 정보 카드: 크게 서 있는 모습 + 걷는 모습 */
 function outfitSpecHTML(o,i){const S_=ouOf(i),rr=rarOf('fit',i),A={fo:S_.f,face:1,shoes:1},s1=pxChar(A,'st',0),s2=pxChar(A,'w1',0),s3=pxChar(A,'cheer',0);
@@ -4865,16 +4877,16 @@ function maybeAtt(){
 function visitAct(kind,fid,text,pos){
   if(!canAct()||!fid||fid===S.me||!S.members[fid])return;const fal=allowOf(fid);if(kind==='poop'&&!fal.poop)return toast(`${mname(fid)} 님이 똥 싸기를 막아 뒀어요.`);if((kind==='visit'||kind==='talk')&&!fal.visit)return toast(`${mname(fid)} 님이 놀러 오기를 꺼 뒀어요.`);const t=today(),mine=Object.entries(S.visits||{}).filter(([,v])=>v&&v.from===S.me&&v.to===fid);
   if(kind==='poop'){const q=poopQ();if(!q.left)return toast(`5번 다 쌌어요. ${q.next}에 다시 충전돼요!`);
-    const P=pos&&pos.wx!=null?{x:Math.round(pos.wx/WWD*1000)/1000,wx:pos.wx,wy:pos.wy,...(pos.wz?{wz:pos.wz,wb:pos.wb}:{}),...(pos.on?{on:pos.on}:{})}:{x:Math.round(Math.random()*1000)/1000};put('visits/'+nid(),{from:S.me,to:fid,date:t,kind:'poop',...P,at:Date.now()});const mm=S.members[S.me];if(mm)put('members/'+S.me,{...mm,pq:{w:q.w,n:q.used+1}});return toast(pos&&pos.on==='head'?`뿌직! ${mname(fid)} 님 머리 위에 쌌어요.`:pos&&pos.wz?'뿌직! 물건 위에 싸고 왔어요.':pos?'뿌직! 여기에 싸고 왔어요.':`${mname(fid)} 님 캐릭터 옆에 똥을 싸고 왔어요.`)}
+    const P=pos&&pos.wx!=null?{x:Math.round(pos.wx/WWD*1000)/1000,wx:pos.wx,wy:pos.wy,...(pos.wz?{wz:pos.wz,wb:pos.wb}:{}),...(pos.on?{on:pos.on}:{})}:{x:Math.round(Math.random()*1000)/1000};put('visits/'+nid(),{from:S.me,to:fid,date:t,kind:'poop',...P,at:Date.now()});const mm=S.members[S.me];if(mm)put('members/'+S.me,{...mm,pq:{w:q.w,n:q.used+1}});acGain('poop');return toast(pos&&pos.on==='head'?`뿌직! ${mname(fid)} 님 머리 위에 쌌어요.`:pos&&pos.wz?'뿌직! 물건 위에 싸고 왔어요.':pos?'뿌직! 여기에 싸고 왔어요.':`${mname(fid)} 님 캐릭터 옆에 똥을 싸고 왔어요.`)}
   if(kind==='leave'){for(const[id,v]of mine)if((v.kind==='visit'||v.kind==='talk')&&v.date===t)put('visits/'+id,null);return toast('집으로 돌아왔어요.')}
-  if(kind==='visit'){put('visits/'+nid(),{from:S.me,to:fid,date:t,kind:'visit',at:Date.now()});return toast(`${mname(fid)} 님 집에 놀러 왔어요.`)}
+  if(kind==='visit'){put('visits/'+nid(),{from:S.me,to:fid,date:t,kind:'visit',at:Date.now()});acGain('visit');return toast(`${mname(fid)} 님 집에 놀러 왔어요.`)}
   if(kind==='talk'){const tx=String(text||'').trim().slice(0,30);if(!tx)return toast('할 말을 적어 주세요.');put('visits/'+nid(),{from:S.me,to:fid,date:t,kind:'talk',text:tx,at:Date.now()});closeSheet();return toast('말풍선을 남겼어요. 오늘 하루 보여요.')}
 }
 function cleanPoop(one){
   const P=poopsOf(S.me).filter(v=>!one||(Array.isArray(one)?one.includes(v.id):v.id===one));if(!P.length||!canAct())return;
   const lost=Math.min(POOP_TOT,P.reduce((a,v)=>a+poopPen(v),0)),m=S.members[S.me];
   for(const v of P)put('visits/'+v.id,null);sfx('sparkle');
-  if(lost&&m)put('members/'+S.me,{...m,fameLoss:Math.max(0,+m.fameLoss||0)+lost});RC={};
+  if(lost&&m)put('members/'+S.me,{...m,fameLoss:Math.max(0,+m.fameLoss||0)+lost});RC={};acGain('clean',P.length);
   toast(lost?`똥 ${P.length}개를 치웠어요. 방치하는 동안 명성 ${lost} XP가 날아갔어요…`:`똥 ${P.length}개 치움! 깨끗해졌어요.`);
 }
 /* ---------- 프로필 사진 ---------- */
@@ -4900,7 +4912,7 @@ function viewHome(me0){
   h+=`<button class="hpill tdy fxbump${s.n&&s.done>=s.n?' all':''}" data-act="${s.due?'qkOpen':'goToday'}"><b>오늘 <span data-cnt="${s.done}">${s.done}</span>/${s.n}</b>${s.n&&s.done<s.n?(dayClosed(today())?'마감':'체크하기'):s.n?'완료 ✓':'약속 만들기'}${s.n?`<span class="hpb"><i style="width:${pctN(s.rate)}%"></i></span>`:''}</button><button class="hpill" data-act="grow"><span class="emj">🛍️</span>상점${atF?'':` <b>${won(Wl.bal)}</b>`}</button></div>`;
   /* 알림: 콕 찌르기, 놀러 온 친구, 똥 */
   {const nd=atF?'':nudgeCard(),fp=fPres(),ub=balloonsAt(S.me).filter(b=>b.unread).length,N=[];
-    if(!atF){if(V.guests.length)N.push(`<span>${esc(V.guests.map(x=>mname(x.from)).join(', '))} 님이 우리 집에 와 있어요</span>`);if(ub)N.push(`<span>🎈 새 말풍선 ${ub}개</span>`);if(V.poops.length)N.push(`<span class="warn">${I.poop}똥 ${V.poops.length}개 · 걸어가서 치워요</span>`);if(qTodo())N.push(`<button type="button" class="hnq" data-act="qGo">💬 오늘의 질문이 도착했어요 ›</button>`);{const dt=dollTix();if(dt)N.push(`<button type="button" class="hnq" data-act="dollMachine">🎰 인형뽑기 ${dt}번 할 수 있어요 ›</button>`)}}
+    if(!atF){if(V.guests.length)N.push(`<span>${esc(V.guests.map(x=>mname(x.from)).join(', '))} 님이 우리 집에 와 있어요</span>`);if(ub)N.push(`<span>🎈 새 말풍선 ${ub}개</span>`);if(V.poops.length)N.push(`<span class="warn">${I.poop}똥 ${V.poops.length}개 · 걸어가서 치워요</span>`);if(qTodo())N.push(`<button type="button" class="hnq" data-act="qGo">💬 오늘의 질문이 도착했어요 ›</button>`);{const dt=dollTix();if(dt)N.push(`<button type="button" class="hnq" data-act="dollMachine">🎰 인형뽑기 ${dt}번 할 수 있어요 ›</button>`)}if(S.canWrite){const ax=acXp(S.me,t),cn=coinsNow().length;if(ax<ACT_CAP||cn)N.push(`<button type="button" class="hnq" data-act="acSheet">🎁 활동 ${ax}/${ACT_CAP}${cn?` · 💰 ${cn}개 떨어짐`:''} ›</button>`)}}
     else if(fp&&fp.live&&fp.map===S.me)N.push(`<span>${esc(mname(o))} 님은 지금 우리 집에 가 있어요</span>`);
     else if(fp&&fp.away&&fp.id===o)N.push(`<span>${esc(mname(o))} 님은 지금 외출 중이에요</span>`);
     const nt=N.length?`<div class="hn">${N.join('')}</div>`:'';if(nd||nt)h+=`<div class="hmid">${nd}${nt}</div>`}
@@ -5792,7 +5804,7 @@ function wTick(ts){
     if(w.zone==='trip')w.x=Math.min(WWD-8,Math.max(8,w.x));
     else{if(w.x>WWD-8){if(nbEdge(w,'r'))return;w.x=WWD-8}
     if(w.x<8){if(nbEdge(w,'l'))return;w.x=8}}
-    if(moving&&tripCheck(w))return}
+    if(moving&&tripCheck(w))return;if(moving)cnPick(w)}
   /* 맞아서 밀려나는 중 */
   if(w.kb&&dt){kbStep(w,dt,ob0.filter(q=>(w.jz||0)<q.h-3));if(!w.kb)posSend(1)}
   const was=w.mv;w.mv=moving;if(w.ride)engSet(moving);
@@ -5971,7 +5983,7 @@ function chatSend(f){
   if(!canAct())return;const to=f.dataset.to,re=f.dataset.re||'',inp=f.querySelector('[name=t]'),tx=String(inp&&inp.value||'').trim().slice(0,40);
   if(!tx)return toast('할 말을 적어 주세요.');if(!S.members[to]||to===S.me)return;if(!allowOf(to).visit)return toast(`${mname(to)} 님이 말풍선을 꺼 뒀어요.`);
   const w=walkInit();let P;if(w.map===to)P={wx:Math.round(Math.min(WWD-30,Math.max(30,w.x+(w.x>WWD-80?-40:40)))),wy:Math.round(Math.min(WY1-6,Math.max(WY0+24,w.y-2)))};else P=bSpot(to);
-  const id=nid();put('chats/'+id,{from:S.me,to,text:tx,at:Date.now(),re,...P});chatSeenSet(re||id);sfx('balloon');
+  const id=nid();put('chats/'+id,{from:S.me,to,text:tx,at:Date.now(),re,...P});chatSeenSet(re||id);sfx('balloon');acGain('talk');
   if(re){inp.value='';toast(`답장했어요. ${mname(to)} 님 마당에 풍선이 떴어요.`)}else{closeSheet();toast(w.map===to?'풍선을 띄웠어요. 6시간 동안 떠 있어요.':`${mname(to)} 님 집 마당에 풍선을 띄웠어요.`)}
 }
 function chatPop(tid){const t=chatThreads()[tid];if(!t||!canAct())return;sfx('popb');for(const m of t.msgs)put('chats/'+m.id,null);closeSheet();toast('펑! 풍선을 터뜨렸어요.')}
@@ -6588,7 +6600,7 @@ function tripFx(k,c){if(!c)return;const E=(arr,u,v,o)=>vEmo(c,u,v,arr,0,o||{});
     default:vTx(c,'✨',0,1.1)}}
 /* 누르면: 내 화면 효과 + 친구 화면에도 */
 function tripDo(){if(Date.now()<(S.tCd||0))return;const w=S.walk,d=w&&w.zone==='trip'?tripDest(w.map):null;if(!d)return;const c=chCtx(S.me);if(!c)return;
-  tripFx(d.T.sp[1],c);S.tCd=Date.now()+1600;if(S.canWrite){w.vk='t:'+d.T.sp[1];w.vt=Date.now();posSend(1)}}
+  tripFx(d.T.sp[1],c);S.tCd=Date.now()+1600;if(S.canWrite){w.vk='t:'+d.T.sp[1];w.vt=Date.now();posSend(1)}acGain('trip')}
 function tripRemote(fp){const k=String(fp.vk||'').slice(2),c=chCtx(fp.id);if(c)tripFx(k,c)}
 /* 정보 카드 */
 function tripSpecHTML(i){const T=trOf(i),rr=rarOf('trip',i),g=T.grav&&T.grav<1,sp=trSpr(T.pc,0),sk=(T.sky&&T.sky.t)||'day',
@@ -6682,6 +6694,49 @@ document.addEventListener('pointermove',e=>{const L=S.lay,D=L&&L.drag;if(!D||D.i
   L.draft[D.k]=[nx,ny];D.el.setAttribute('transform',`translate(${(nx-d[0]).toFixed(1)} ${(ny-d[1]).toFixed(1)})`);D.el.setAttribute('data-z',ny.toFixed(1))},{passive:false});
 const layUp=e=>{const L=S.lay,D=L&&L.drag;if(!D||D.id!==e.pointerId)return;L.drag=null;if(D.el)D.el.classList.remove('lydrag');if(D.k)sfx('drop');if(D.k&&D.mv){wZ();RC={};schedule()}};
 document.addEventListener('pointerup',layUp);document.addEventListener('pointercancel',layUp);
+/* ========== 활동 보상 · 마당에 떨어지는 돈 ========== */
+/* 그날 기록의 ac 칸만 고쳐 저장. 아직 기록을 다 못 불러왔으면 절대 쓰지 않아요(빈 기록으로 덮으면 약속 체크가 날아가요).
+   '보상 도착' 팝업은 자는 동안 들어온 것만 알리면 되니, 방금 눈앞에서 받은 만큼은 이미 본 걸로 쳐요 */
+function acPut(mut){const d=today();if(!S.db||!S.me||!S.canWrite||!dayReady(d))return null;
+  const k=S.me+'_'+d,old=S.days[k],cur=old?JSON.parse(JSON.stringify(old)):{owner:S.me,date:d,c:{}};if(!cur.ac||typeof cur.ac!=='object')cur.ac={};
+  const V=()=>{RC={};return{x:Math.round(prof(S.me).xp),e:Math.round(walletOf(S.me).earn*100)/100}},a=V();mut(cur.ac);put('days/'+k,cur);
+  const b=V(),dx=b.x-a.x,de=Math.round((b.e-a.e)*100)/100,o=rwLoad();if(o&&o.me===S.me)rwSave({...o,xp:o.xp+dx,earn:Math.round((o.earn+de)*100)/100});return{dx,de}}
+const acEl=()=>S.tab==='home'&&document.getElementById('walker')||document.querySelector('.lvc');
+function acGain(k,n){const A=ACTS[k],d=today();if(!A||acN(acOf(S.me,d),k)>=A[3])return;const was=acXp(S.me,d),r=acPut(ac=>{ac[k]=Math.min(A[3],acN(ac,k)+Math.max(1,n|0))});if(!r)return;
+  if(r.dx>0){sfx('coin');fxFloat(acEl(),`+${r.dx} XP · +${won(r.de)}`)}
+  if(was<ACT_CAP&&acXp(S.me,d)>=ACT_CAP)setTimeout(()=>{sfx('sparkle');toast(`오늘 활동 경험치 ${ACT_CAP} XP를 다 모았어요! 마당 돈은 계속 주울 수 있어요.`)},1500)}
+/* 마당 돈: 3시간(0·3·6…21시)마다 내 마당에 3개. 자리와 금액은 날짜·시간대로 정해져서 어느 폰에서 열어도 같아요 */
+const CN_N=3,cnSlot=()=>Math.floor(new Date().getHours()/3),cnNext=()=>{const h=(cnSlot()+1)*3;return h>=24?'자정':h+'시'};
+const strH=t=>{let n=7;for(const c of t)n=Math.imul(n,31)+c.charCodeAt(0)|0;return n};
+/* 금액(만 원): 동전 5천~1만 5천 · 지폐 2만~3만 · 돈봉투 8만 · 돈가방 30만 */
+const cnVal=s=>{const r=hsh(s+991),q=hsh(s+992);return r<.65?(5+Math.floor(q*11))/10:r<.93?2+Math.floor(q*3)/2:r<.99?8:30};
+const cnKind=v=>v>=30?3:v>=8?2:v>=2?1:0;
+function coinsNow(){return memo('cnl',()=>{const d=today();if(!S.me||!S.canWrite||!dayReady(d)||layOn())return[];const sl=cnSlot(),got=acOf(S.me,d).cn||{},L=[],all=[],ob=wObsOf(S.me),B=[LP(S.me,'td'),LP(S.me,'gb')],pt=LP(S.me,'portal');
+  for(let i=0;i<CN_N;i++){const id=sl+'_'+i,s=strH(S.me+'|'+d+'|'+id);let x=0,y=0;
+    /* 물건·게시판 뒤·포탈·다른 돈과 겹치지 않는 자리 */
+    for(let t=0;t<40;t++){x=Math.round(44+hsh(s+t*7)*(WWD-88));y=Math.round(250+hsh(s+t*7+1)*112);
+      if(ob.some(q=>eD(x,y,{x:q.x,y:q.y,rx:q.rx+16,ry:q.ry+12})<1)||B.some(p=>Math.abs(x-p[0])<104&&y<p[1]+8&&y>p[1]-96)||Math.abs(x-pt[0])<44&&Math.abs(y-pt[1])<50||all.some(c=>Math.hypot(c.x-x,c.y-y)<70))continue;break}
+    const c={id,x,y,v:cnVal(s)};all.push(c);if(!(id in got))L.push(c)}
+  return L})}
+function pxCash(k,night){return k===0?pxMake('cn0',9,9,x=>{pC(x,4.5,4.5,4.4,'#e8a317');pC(x,4.5,4.5,3.4,'#ffd23f');pR(x,3,2,1,5,'#fff1a8');pR(x,4,3,2,3,'#e8a317')},{night})
+  :k===1?pxMake('cn1',14,8,x=>{pR(x,0,0,14,8,'#4f9d6e');pR(x,1,1,12,6,'#9fe0b4');pC(x,7,4,2.2,'#4f9d6e');pR(x,2,2,1,1,'#4f9d6e');pR(x,11,5,1,1,'#4f9d6e')},{night})
+  :k===2?pxMake('cn2',14,13,x=>{pR(x,2,0,10,6,'#4f9d6e');pR(x,3,1,8,5,'#9fe0b4');pR(x,6,1,2,3,'#4f9d6e');pR(x,0,4,14,9,'#f7e3b0');pR(x,0,4,14,1,'#fff6d8');pP(x,[[0,4],[14,4],[7,9]],'#e3c47c');pR(x,6,8,2,2,'#c9962f')},{night})
+  :pxMake('cn3',16,13,x=>{pR(x,5,0,6,3,'#6b4428');pR(x,6,1,4,2,'#c98f5a');pR(x,0,3,16,10,'#8a5a32');pR(x,0,3,16,1,'#b07a46');pR(x,0,7,16,1,'#5a3b22');pR(x,7,6,2,3,'#ffd23f');pR(x,2,2,3,1,'#7bd389');pR(x,11,2,3,1,'#7bd389')},{night})}
+/* 밤에도 어둡게 칠하지 않아서 눈에 띄어요 */
+const cnSVG=c=>`<g id="cn-${c.id}" class="cnc k${cnKind(c.v)}" data-act="cnGo" data-id="${c.id}" data-z="${c.y}" role="button" aria-label="떨어진 돈 줍기" transform="translate(${c.x} ${c.y})"><rect class="hit" x="-20" y="-32" width="40" height="40"/>${pxShadow(0,0,9)}<g class="cnb">${pxAt(pxCash(cnKind(c.v),0),0,-3)}</g><path class="cnt" d="M10 -24h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></g>`;
+/* 누르면 그쪽으로 걸어가요. 지나가다 닿으면 바로 주워요 */
+function cnGo(id){const c=coinsNow().find(x=>x.id===id),w=walkInit();if(!c||w.map!==S.me||w.zone==='trip')return;if(Math.hypot(c.x-w.x,c.y-w.y)<6)return cnPick(w);w.stk=0;w.tg={x:c.x,y:wcl(c.y)};wStart()}
+function cnPick(w){if(w.map!==S.me||w.zone==='trip'||(!w.ride&&(w.jz||0)>34))return;for(const c of coinsNow()){if(Math.abs(c.x-w.x)>=22||Math.abs(c.y-w.y)>=15)continue;
+    const r=acPut(ac=>{ac.cn={...(ac.cn&&typeof ac.cn==='object'?ac.cn:{}),[c.id]:c.v}});if(!r)return;const el=document.getElementById('cn-'+c.id);if(el)el.remove();
+    const k=cnKind(c.v),W=acEl();sfx(k>=2?'reward':'coin');if(k>=2){fxBurst(W,{n:k>2?26:16,d:k>2?80:56});toast(k>2?`대박! 돈가방을 주웠어요. +${won(c.v)}`:`돈봉투를 주웠어요! +${won(c.v)}`)}fxFloat(W,'+'+won(c.v));
+    if(!coinsNow().length)setTimeout(()=>toast(`마당 돈을 다 주웠어요. ${cnNext()}에 또 떨어져요.`),k>=2?2600:700);return}}
+/* 오늘의 활동 창 */
+function acBody(){const d=today(),a=acOf(S.me,d),x=acXp(S.me,d),m=acWon(S.me,d),c=coinsNow().length,tr=TRACKS.trip&&tiers(S.me).trip;
+  return`<div class="qkh${x>=ACT_CAP?' all':''}"><div class="qkn"><b>${x}</b><small>/ ${ACT_CAP} XP</small></div><div class="qkm"><p>${x>=ACT_CAP?'오늘 활동 경험치를 다 모았어요':'돌아다닐수록 쌓여요'}</p><span class="qkb"><i style="width:${Math.round(x/ACT_CAP*100)}%"></i></span></div></div>
+<div class="acl">${Object.entries(ACTS).map(([k,A])=>{const n=acN(a,k);return`<div class="${n>=A[3]?'on':''}"><span class="emj">${A[0]}</span><span><b>${A[1]}</b>${k==='trip'&&!tr?'<small>여행을 사거나, 친구네 포탈로도 갈 수 있어요</small>':''}</span><em>+${A[2]} XP</em><i>${n}/${A[3]}</i></div>`}).join('')}
+<div class="${c?'':'on'}"><span class="emj">💰</span><span><b>마당에 떨어진 돈 줍기</b><small>3시간마다 3개 · 다음은 ${cnNext()}<br>${m?`오늘 ${won(m)} 주웠어요`:'5,000원부터 가끔은 30만 원까지'}</small></span><em></em><i>${c}개 남음</i></div></div>
+<p class="note" style="margin-top:10px">친구 결재 없이 바로 들어오고, 경험치 1당 ${won(wonRate(prof(S.me).L))}씩 돈도 같이 벌어요. 매일 자정에 다시 시작해요.</p>`}
+function acSheet(){if(!S.me)return;openSheet(`${shh('🎁 오늘의 활동')}<div id="acb">${acBody()}</div>`,{refresh(){const b=$('#acb');if(b)setHTML(b,acBody())}})}
 /* ========== 루틴 지키기: 마당의 '오늘 약속' 게시판 · 하루 정리 · 시드는 마당 ========== */
 const RBX=212,RBY=266;
 /* --- 오늘 약속 목록(안 한 것 → 시간 순, 쉼, 한 것) --- */
@@ -6799,7 +6854,7 @@ function fxBurst(el,o){o=o||{};const r=fxRect(el);if(!r||fxCalm())return;const L
   g.innerHTML=h;L.appendChild(g);setTimeout(()=>g.remove(),950)}
 /* 위로 떠오르는 글씨(+10 XP 같은) */
 function fxFloat(el,txt,cls){const r=fxRect(el);if(!r)return;const L=fxLayer(),t=document.createElement('div');
-  t.className='fxf'+(cls?' '+cls:'');t.textContent=txt;t.style.left=(r.left+r.width/2)+'px';t.style.top=r.top+'px';L.appendChild(t);setTimeout(()=>t.remove(),1400)}
+  t.className='fxf'+(cls?' '+cls:'');t.textContent=txt;t.style.left=(r.left+r.width/2)+'px';t.style.top=r.top+'px';L.appendChild(t);const hw=t.offsetWidth/2+6,cx=r.left+r.width/2;t.style.left=Math.max(hw,Math.min(innerWidth-hw,cx))+'px';setTimeout(()=>t.remove(),1400)}
 /* 화면 가득 색종이 비 */
 function fxConfetti(n){if(fxCalm())return;const L=fxLayer(),g=document.createElement('div');g.className='fxc';n=n||64;let h='';
   for(let i=0;i<n;i++){const w=6+Math.random()*6;h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${w.toFixed(0)}px;height:${(w*.5).toFixed(0)}px;background:${FXC[i%FXC.length]};--dx:${((Math.random()*2-1)*90).toFixed(0)}px;--rot:${Math.round(360+Math.random()*720)}deg;animation-duration:${(1700+Math.random()*1500).toFixed(0)}ms;animation-delay:${(Math.random()*500).toFixed(0)}ms"></i>`}
@@ -7378,6 +7433,8 @@ document.addEventListener('click',e=>{
     case'outfit':outfitSheet(o);break;
     case'tripInfo':tripInfo();break;
     case'tSp':closeSheet();tripDo();break;
+    case'cnGo':cnGo(id);break;
+    case'acSheet':acSheet();break;
     case'vGoTrip':closeSheet();setTab('home');setTimeout(()=>{const w=walkInit();if(w.map!==S.me)wGo(S.me,300);setTimeout(tripGo,500)},350);break;
     case'oSp':closeSheet();outfitDo();break;
     case'hLight':case'hBell':case'hSp':houseAct(a,o);break;
