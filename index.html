@@ -1622,6 +1622,11 @@ body.kb .sh.pop{max-height:calc(var(--vvh,100vh) - 20px)}
 .sum1.all .s1b i{background:linear-gradient(90deg,#f0b429,#ffd84d)}
 .s1l{font-size:12px;color:var(--mu);font-weight:600}.sum1.all .s1l{color:#b7791f}
 
+/* 마감 시계 */
+.dlc{display:inline-flex;align-items:center;gap:3px;justify-self:start;font-size:11.5px;font-weight:700;color:var(--mu);background:var(--bg);border-radius:99px;padding:3px 9px;margin-top:2px}
+.dlc.hot{color:#d9480f;background:#fff0e6;animation:dlh 1.6s ease-in-out infinite}.dlc.end{color:#fff;background:#868e96}
+@keyframes dlh{50%{transform:scale(1.04)}}
+
 #fbgate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);padding:24px}
 #fbgate[hidden]{display:none}
 #fbgate .fbg{width:min(360px,100%);display:grid;justify-items:center;gap:10px;text-align:center}
@@ -1821,7 +1826,7 @@ const walletOf=o=>memo('wl'+o,()=>{const p=prof(o),sp=spentOf(o),earn=Math.round
 const GIFTS=[{id:'g1',won:100,tix:3,sub:'모두에게 100만 원이랑 뽑기권 3장!'}];
 let GIFT_BUSY=false;function giftMig(){if(GIFT_BUSY||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m||!m.wb||m.wb.v!==2)return;const got=m.gift||{},G=GIFTS.filter(g=>!got[g.id]);if(!G.length)return;
   GIFT_BUSY=true;const won=G.reduce((a,g)=>a+(g.won||0),0),tix=G.reduce((a,g)=>a+(g.tix||0),0),d=m.doll||{},gift={...got};G.forEach(g=>gift[g.id]=Date.now());
-  put('members/'+S.me,{...m,wb:{...m.wb,e:Math.round(((+m.wb.e||0)-won)*100)/100},doll:{...d,used:(+d.used||0)-tix},gift});RC={};schedule();const show=()=>{if(typeof rwOpen!=='undefined'&&rwOpen||document.hidden)return setTimeout(show,800);rwShow({dx:0,de:won,tix,R:[],title:'🎁 선물 도착!',sub:G.map(g=>g.sub||'').filter(Boolean).join(' · ')||'모두에게 주는 선물이에요'})};setTimeout(()=>{GIFT_BUSY=false;show()},900)}
+  put('members/'+S.me,{...m,wb:{...m.wb,e:Math.round(((+m.wb.e||0)-won)*100)/100},doll:d.v===2?{...d,bt:(+d.bt||0)+tix}:{...d,used:(+d.used||0)-tix},gift});RC={};schedule();const show=()=>{if(typeof rwOpen!=='undefined'&&rwOpen||document.hidden)return setTimeout(show,800);rwShow({dx:0,de:won,tix,R:[],title:'🎁 선물 도착!',sub:G.map(g=>g.sub||'').filter(Boolean).join(' · ')||'모두에게 주는 선물이에요'})};setTimeout(()=>{GIFT_BUSY=false;show()},900)}
 let WB_DONE=false;function walletMig(){if(WB_DONE||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m)return;if(m.wb&&m.wb.v===2){WB_DONE=true;return}
   if(!(rwReady()&&S.ready.journal))return;WB_DONE=true;RC={};const p=prof(S.me),sp=spentOf(S.me);put('members/'+S.me,{...m,wb:{v:2,e:Math.round(p.money*100)/100,s:sp,d:today(),at:Date.now()}});RC={}}
 const ptsOf=o=>Math.max(0,prof(o).L-1-growOf(o).h.length);
@@ -1923,6 +1928,17 @@ function jdoc(o,d){if(o===S.me&&PJ()){const p=S.pj[d];if(p)return p}else if(o!==
 const jPub=(o,d)=>o===S.me&&PJ()?!!(S.pj[d]&&S.pj[d].pub):!!S.journal[o+'_'+d];
 const jLocked=(o,d)=>o!==S.me&&!jdoc(o,d)&&!!(dayDoc(o,d)||{}).jw;
 /* 출석 */
+/* ---------- 하루 마감: 밤 11시. 그날 약속 체크·일기/질문 보상·인형뽑기는 11시까지 ---------- */
+const DL_H=23,RW_START='2026-12-15';
+const nowH=()=>new Date().getHours();
+const dayClosed=d=>d<today()||(d===today()&&nowH()>=DL_H);
+const wtOk=(ts,d)=>{if(!ts)return false;const x=new Date(+ts);return ds(x)===d&&x.getHours()<DL_H};
+/* 마감까지 남은 시간 글자 */
+function dlLeft(){if(nowH()>=DL_H)return'마감됐어요';const n=new Date(),e=new Date(n);e.setHours(DL_H,0,0,0);const m=Math.round((e-n)/6e4);if(m<=0)return'마감됐어요';if(m>180)return'밤 11시 마감';const h=Math.floor(m/60);return`마감까지 ${h?h+'시간 ':''}${m%60}분`}
+/* 일기·질문 보상: 그날 밤 11시 전에 처음 쓴 것만. j 일기 15, l 긴 일기 보너스 10, q 오늘의 질문 10 */
+function jRew(o,d){const x=dayDoc(o,d)||{},mine=o===S.me?(S.pj||{})[d]:null,has=!!(x.jw||jHas(x)||(mine&&jHas(mine)));
+  if(d<RW_START)return{has,j:has?15:0,l:0,q:0};
+  const j=x.jt?(wtOk(x.jt,d)?15:0):(d===RW_START&&has?15:0);return{has,j,l:has&&wtOk(x.jl,d)?10:0,q:wtOk(x.qa,d)?10:0}}
 const ATT_AUTO='2026-12-15';/* 이날부터 출석 버튼 대신: 약속을 하나라도 지키면 자동 출석 */
 const attOf=(o,d)=>!!(dayDoc(o,d)||{}).att||(d>=ATT_AUTO&&stat(o,d).done>0);
 function attStreak(o){let d=today();if(!attOf(o,d))d=add(d,-1);let n=0;while(attOf(o,d)&&n<400){n++;d=add(d,-1)}return n}
@@ -1976,7 +1992,7 @@ const dayMin=x=>{if(!x)return 0;let m=x.c&&typeof x.c==='object'?Object.values(x
    · 못 지킨 약속은 하루가 지나면 하나에 -5 (여러 번 체크는 못 한 비율만큼, 주 N회는 주가 끝날 때 모자란 횟수만큼, 하루 최대 -30)
    · 출석 5 (7일 연속 보너스 20), 하루 정리·일기 15, 목표 준비 단계 10, 목표 달성은 친구가 정한 만큼 */
 const XP_DAY_CAP=60,XP_MISS=5,XP_MISS_CAP=30,PEN_FROM='2026-12-10';
-const XPR=[['약속 하나 지키기 (여러 번 체크는 비율만큼)',10],['사진으로 인증하기',3],['그날 약속 모두 지키기 (보너스)',10],['집중 타이머 5분마다 (하루 최대 20)',1],['약속으로 받는 경험치 하루 최대',60,'cap'],['못 지킨 약속 하나 (하루 최대 -30)',-5],['출석 (그날 약속 하나라도 지키면 자동)',5],['7일 연속 출석 (보너스)',20],['하루 정리·일기 쓰기',15],['목표 준비 단계 하나 체크',10],['목표 달성 (친구가 정한 만큼)','친구가 정함'],['똥 방치 (하루 지나면 1개당 매일)',-15]];
+const XPR=[['약속 하나 지키기 (여러 번 체크는 비율만큼)',10],['사진으로 인증하기',3],['그날 약속 모두 지키기 (보너스)',10],['집중 타이머 5분마다 (하루 최대 20)',1],['약속으로 받는 경험치 하루 최대',60,'cap'],['못 지킨 약속 하나 (하루 최대 -30)',-5],['출석 (그날 약속 하나라도 지키면 자동)',5],['7일 연속 출석 (보너스)',20],['하루 정리·일기 쓰기 (그날 밤 11시까지)',15],['긴 일기 보너스 (본문 100자 이상)',10],['오늘의 질문 답하기 (그날 밤 11시까지)',10],['목표 준비 단계 하나 체크',10],['목표 달성 (친구가 정한 만큼)','친구가 정함'],['똥 방치 (하루 지나면 1개당 매일)',-15]];
 const cDate=r=>+r.createdAt?ds(new Date(+r.createdAt)):r.start;
 /* 친구가 '재인증 요청'을 남긴 뒤 다시 인증(체크·사진)하지 않은 약속 */
 function retried(o,d,r){const sp=stampOf(cmOf(`chk:${o}_${d}_${r.id}`),o);if(!sp||sp.stamp!=='retry')return false;const c=chk(o,d,r.id)||{};return!(+c.at>+sp.at)}
@@ -1999,7 +2015,7 @@ function prof(o){return memo('pf'+o,()=>{const t=today(),f=firstDate();let xp=0,
   for(let d=f;d<=t;d=add(d,1)){const s=stat(o,d),C=dayCredit(o,d),P=dayPen(o,d);done+=s.done;xp+=C.got-P.pen+(gx[d]||0);const rt_=wonRate(lvOf(Math.max(0,xp)));money+=(C.got+(gx[d]>0?gx[d]:0))*rt_;wait+=C.wait;penT+=P.pen;if(s.n&&s.rate===1)pd_++;
     const x=dayDoc(o,d);if(x&&(x.att||(d>=ATT_AUTO&&s.done>0))){const ax=ar%7===6?25:5;xp+=5;att++;ar++;if(ar%7===0)xp+=20;money+=ax*rt_+wageOf(lvOf(Math.max(0,xp)))}else if(d<t)ar=0;
     if(x){if(x.c)for(const c of Object.values(x.c))if(c&&c.ph&&st(c)==='done')photos++;
-    fmin+=dayMin(x)}if((x&&(x.jw||jHas(x)))||(o===S.me&&jHas((S.pj||{})[d]))){jd++;xp+=15;money+=15*wonRate(lvOf(Math.max(0,xp)))}
+    fmin+=dayMin(x)}{const J=jRew(o,d),jx=J.j+J.l+J.q;if(J.has)jd++;if(jx){xp+=jx;money+=jx*wonRate(lvOf(Math.max(0,xp)))}}
     while(xp>=lvNeed(nl)){reach[nl]=d;nl++}}
   let ok=0;for(const[k,L]of Object.entries(S.cm))if(k.startsWith('chk:'+o+'_'))for(const c of L)if(c.stamp==='ok'&&c.owner!==o)ok++;
   let pw=0;for(let ws=wkStart(f);add(ws,6)<t;ws=add(ws,7)){const R=range(o,ws,add(ws,6));if(R.n&&R.rate===1)pw++}
@@ -2144,7 +2160,7 @@ function viewToday(o,ro){
   const v=vs(o),d=v.sel,t=today(),s=stat(o,d),fut=d>t,ws=wkStart(d),we=add(ws,6),wr=range(o,ws,we<t?we:t),m1=d.slice(0,8)+'01',p=pctN(s.rate),C=175.9,f=ro?S.me:fidNow();
   let h=`<div data-swipe="${esc(o)}">${dnav(o)}${wstrip(o)}`;
   /* 요약: 링 + 지킨 개수 + 핵심 숫자 4개를 한 카드 가로로 */
-  h+=`<section class="card sum1 fxbump${s.n&&s.done>=s.n&&!fut?' all':''}"><div class="s1t"><div class="ring"><svg viewBox="0 0 64 64"><circle class="rbg" cx="32" cy="32" r="28"/><circle class="rfg" cx="32" cy="32" r="28" stroke-dasharray="${C}" stroke-dashoffset="${(C*(1-(fut?0:p/100))).toFixed(1)}" transform="rotate(-90 32 32)"/></svg><b>${fut||!s.due?'—':`<span data-cnt="${p}">${p}</span><small>%</small>`}</b></div><div class="s1m"><p class="lbl">${d===t?'오늘의':'이날의'} 수행률</p><p class="cap">${!s.due?'정해진 약속이 없어요':fut?`약속 ${s.due}개가 예정돼 있어요`:s.n&&s.done>=s.n?`약속 ${s.n}개를 <b>모두</b> 지켰어요 🎉`:`약속 ${s.n}개 중 <b><span data-cnt="${s.done}">${s.done}</span>개</b>를 지켰어요`}</p>${!fut&&s.n?`<span class="s1b"><i style="width:${p}%"></i></span><small class="s1l">${s.done>=s.n?'오늘 할 약속 끝! 친구 결재를 기다려요':`${s.n-s.done}개 남았어요${d===t?' · 체크하면 +10 XP':''}`}</small>`:''}</div></div>
+  h+=`<section class="card sum1 fxbump${s.n&&s.done>=s.n&&!fut?' all':''}"><div class="s1t"><div class="ring"><svg viewBox="0 0 64 64"><circle class="rbg" cx="32" cy="32" r="28"/><circle class="rfg" cx="32" cy="32" r="28" stroke-dasharray="${C}" stroke-dashoffset="${(C*(1-(fut?0:p/100))).toFixed(1)}" transform="rotate(-90 32 32)"/></svg><b>${fut||!s.due?'—':`<span data-cnt="${p}">${p}</span><small>%</small>`}</b></div><div class="s1m"><p class="lbl">${d===t?'오늘의':'이날의'} 수행률</p><p class="cap">${!s.due?'정해진 약속이 없어요':fut?`약속 ${s.due}개가 예정돼 있어요`:s.n&&s.done>=s.n?`약속 ${s.n}개를 <b>모두</b> 지켰어요 🎉`:`약속 ${s.n}개 중 <b><span data-cnt="${s.done}">${s.done}</span>개</b>를 지켰어요`}</p>${!fut&&s.n?`<span class="s1b"><i style="width:${p}%"></i></span><small class="s1l">${s.done>=s.n?(d===t?'오늘 할 약속 끝! 친구 결재를 기다려요':'모두 지킨 날이에요'):d<t?`${s.n-s.done}개 못 지켰어요 · 마감된 날`:dayClosed(d)?`${s.n-s.done}개 남은 채로 마감됐어요`:`${s.n-s.done}개 남았어요 · 체크하면 +10 XP`}</small>${d===t&&!(s.done>=s.n)?`<span class="dlc${dayClosed(d)?' end':nowH()>=21?' hot':''}">⏰ ${dlLeft()}</span>`:''}`:''}</div></div>
 ${xpLine(o,d,ro)}<div class="s1s"><span><small>금주 누적</small><b>${wr.rate==null?'—':pctN(wr.rate)+'%'}</b></span><span><small>연속 100%</small><b>${streak(o)}일</b></span><span><small>이달 기록</small><b>${recCount(o,m1,d<t?d:t)}일</b></span>${f?`<span><small>함께 연속</small><b class="fl">${I.flame}${duo(ro?f:o,ro?o:f).cur}일</b></span>`:`<span><small>직급</small><b>${esc(rankOf(prof(o).L))}</b></span>`}</div>
 ${!ro&&f&&d===t&&duo(o,f).fr!==true&&S.canWrite&&allowOf(f).nudge?`<div class="s1n"><span class="mu">${esc(mname(f))} 님이 아직 오늘 약속을 다 못 채웠어요</span><button class="btn xs" data-act="nudge" data-id="${esc(f)}">${I.poke}콕 찌르기</button></div>`:''}</section>`;
   const up=evOf(o).filter(e=>e.date>=t&&e.date<=add(t,60)).slice(0,8);
@@ -2166,12 +2182,12 @@ ${!ro&&f&&d===t&&duo(o,f).fr!==true&&S.canWrite&&allowOf(f).nudge?`<div class="s
   return h;
 }
 function item(o,d,r,ro){
-  const c=chk(o,d,r.id)||{},q=isQuit(r),s=rs(o,d,r),mu=isMulti(r),SP=rSteps(r),sd=sdOf(c,SP.length),nd=sd.filter(Boolean).length,rt=retried(o,d,r),slip=q&&s==='slip',key=`chk:${o}_${d}_${r.id}`,cms=cmV(key),stp=stampOf(cms,o),open=S.open[key],fut=d>today(),busy=S.busy[d+'_'+r.id],run=o===S.me&&S.timer&&S.timer.rid===r.id;
+  const c=chk(o,d,r.id)||{},q=isQuit(r),s=rs(o,d,r),mu=isMulti(r),SP=rSteps(r),sd=sdOf(c,SP.length),nd=sd.filter(Boolean).length,rt=retried(o,d,r),slip=q&&s==='slip',key=`chk:${o}_${d}_${r.id}`,cms=cmV(key),stp=stampOf(cms,o),open=S.open[key],fut=d>today(),lk=!ro&&!fut&&dayClosed(d)&&!rt,busy=S.busy[d+'_'+r.id],run=o===S.me&&S.timer&&S.timer.rid===r.id;
   const meta=[r.time?`<b>${esc(r.time)}</b>`:'',s==='miss'?'<span class="q ms">못 함</span>':'',mu?`<span class="stpn${nd===SP.length?' ok':''}">${nd}/${SP.length} · ${Math.round(nd/SP.length*100)}%</span>`:'',isQuit(r)?`<span class="q">${I.shield}끊기</span>`:'',isFlex(r)?`주 ${wnOf(r)}회 · 이번 주 ${flexCount(o,r,wkStart(d)).c}/${wnOf(r)}`:esc(repTxt(r)),q&&d<=today()?(slip?'<span class="tag warn">했어요 · 연속 기록 끊김</span>':`<span class="qok">${d<today()?`참음 · ${qStreak(o,r,d)}일째`:`참는 중 · ${qStreak(o,r,d)+1}일째 · 자정이 지나면 성공`}</span>`):'',r.mins||c.min?`<span class="cc">${I.timer}${c.min|0}${r.mins?'/'+r.mins:''}분</span>`:'',run?'<span class="tag ok">집중 중</span>':'',s==='rest'?'<span class="tag">휴식</span>':'',s==='excl'?'<span class="tag">제외</span>':'',stp?`<span class="tag ${stp.stamp==='ok'?'ok':'warn'}">${stp.stamp==='ok'?'인정받음':rt?'재인증 요청 · XP 보류':'재인증함'}</span>`:'',r.photo&&!c.ph?'<span>사진 인증</span>':'',c.note?`<span class="nt">${esc(c.note)}</span>`:'',cms.length?`<span class="cc">${I.chat}${cms.length}</span>`:''].filter(Boolean).join('<i class="dot"></i>');
-  let h=`<div class="it${s==='done'&&!q?' done':''}${mu?' mu':''}${q?' qt'+(slip?' slip':''):''}${s==='rest'||s==='excl'?' off':''}${open?' op':''}">${q?`<span class="qic${slip?' on':s==='done'?' ok':''}" aria-hidden="true">${slip?'<b>✕</b>':I.shield}</span>`:mu?`<button class="cb stc${s==='done'?' on':''}${nd&&s!=='done'?' part':''}" data-act="tog" data-k="${esc(key)}" style="--p:${Math.round(nd/SP.length*100)}" aria-label="${esc(r.title)} ${nd}/${SP.length} 체크 · 눌러서 펼치기"><b>${s==='done'?I.check:`${nd}<small>/${SP.length}</small>`}</b></button>`:`<button class="cb${s==='done'?' on':''}${busy?' busy':''}" data-act="ck" data-o="${esc(o)}" data-d="${d}" data-r="${esc(r.id)}"${ro||fut?' disabled':''} aria-label="${esc(r.title)} ${s==='done'?'완료됨':'완료 체크'}">${I.check}</button>`}<button class="ti" data-act="tog" data-k="${esc(key)}" aria-expanded="${!!open}"><b>${esc(r.title)}</b><span class="meta">${meta}</span></button>${(s==='done'||(mu&&nd)||s==='rest'?imgTag(c.ph,'thumb'):'')||'<span></span>'}${ro?'<span></span>':`<button class="more" data-act="menu" data-d="${d}" data-r="${esc(r.id)}" aria-label="더보기">${I.dots}</button>`}</div>`;
+  let h=`<div class="it${s==='done'&&!q?' done':''}${mu?' mu':''}${q?' qt'+(slip?' slip':''):''}${s==='rest'||s==='excl'?' off':''}${open?' op':''}">${q?`<span class="qic${slip?' on':s==='done'?' ok':''}" aria-hidden="true">${slip?'<b>✕</b>':I.shield}</span>`:mu?`<button class="cb stc${s==='done'?' on':''}${nd&&s!=='done'?' part':''}" data-act="tog" data-k="${esc(key)}" style="--p:${Math.round(nd/SP.length*100)}" aria-label="${esc(r.title)} ${nd}/${SP.length} 체크 · 눌러서 펼치기"><b>${s==='done'?I.check:`${nd}<small>/${SP.length}</small>`}</b></button>`:`<button class="cb${s==='done'?' on':''}${busy?' busy':''}" data-act="ck" data-o="${esc(o)}" data-d="${d}" data-r="${esc(r.id)}"${ro||fut||lk?' disabled':''} aria-label="${esc(r.title)} ${s==='done'?'완료됨':'완료 체크'}">${I.check}</button>`}<button class="ti" data-act="tog" data-k="${esc(key)}" aria-expanded="${!!open}"><b>${esc(r.title)}</b><span class="meta">${meta}</span></button>${(s==='done'||(mu&&nd)||s==='rest'?imgTag(c.ph,'thumb'):'')||'<span></span>'}${ro?'<span></span>':`<button class="more" data-act="menu" data-d="${d}" data-r="${esc(r.id)}" aria-label="더보기">${I.dots}</button>`}</div>`;
   if(!open)return h;
   h+='<div class="xp">';
-  if(mu)h+=`<div class="stps">${SP.map((t_,i)=>ro||fut?`<span class="${sd[i]?'on':''}"><i>${I.check}</i>${esc(t_)}</span>`:`<button type="button" class="${sd[i]?'on':''}" data-act="stp" data-d="${d}" data-r="${esc(r.id)}" data-i="${i}"${S.busy[d+'_'+r.id]?' disabled':''}><i>${I.check}</i>${esc(t_)}</button>`).join('')}</div>`;
+  if(mu)h+=`<div class="stps">${SP.map((t_,i)=>ro||fut||lk?`<span class="${sd[i]?'on':''}"><i>${I.check}</i>${esc(t_)}</span>`:`<button type="button" class="${sd[i]?'on':''}" data-act="stp" data-d="${d}" data-r="${esc(r.id)}" data-i="${i}"${S.busy[d+'_'+r.id]?' disabled':''}><i>${I.check}</i>${esc(t_)}</button>`).join('')}</div>`;
   if(!ro&&!fut)h+=`<div class="acts">${q?'':`<button class="btn sm" data-act="photo" data-d="${d}" data-r="${esc(r.id)}">${I.cam} ${c.ph&&(s==='done'||(mu&&nd))?'사진 바꾸기':'사진 인증'}</button>`}${d===today()&&!isQuit(r)?`<button class="btn sm" data-act="tmFor" data-r="${esc(r.id)}">${I.timer} ${run?'타이머 보기':'타이머'}</button>`:''}<button class="btn sm" data-act="stx" data-d="${d}" data-r="${esc(r.id)}" data-v="rest">${s==='rest'?'휴식 취소':'휴식'}</button></div><input type="text" id="nt-${esc(key)}" data-chg="note" data-d="${d}" data-r="${esc(r.id)}" value="${esc(c.note||'')}" placeholder="한 줄 기록 (예: 5km 달림, 40쪽 읽음)" maxlength="80">`;
   else if(ro&&S.me&&S.canWrite&&(s==='done'||(mu&&nd)))h+=`<div class="acts"><button class="btn sm ok" data-act="stamp" data-k="${esc(key)}" data-v="ok">인정</button><button class="btn sm warn" data-act="stamp" data-k="${esc(key)}" data-v="retry">재인증 요청</button></div>`;
   else if(ro&&s!=='done'&&!(mu&&nd))h+=`<p class="mu" style="font-size:13px">${s==='rest'?'휴식으로 정했어요.':s==='excl'?'제외했어요.':fut?'아직 예정된 약속이에요.':'아직 체크하지 않았어요.'}</p>`;
@@ -4156,7 +4172,15 @@ function pxCapsule(i,nt){const f=i>2000;return pxMake('cap:'+(f?1:0)+':'+(nt?1:0
   pC(x,8,9,7.5,'#f6f4fb');x.save();x.beginPath();x.rect(0,0,16,9);x.clip();pC(x,8,9,7.5,T);x.restore();pR(x,1,8,14,1.4,Td);pR(x,4,4,2,1,'#ffffffcc');pR(x,3,5,1,2,'#ffffffaa');pR(x,7,12,2,2,f?'#c7ccd6':'#ffd54a')},{night:nt?2:0})}
 /* ---------- 뽑기권 ---------- */
 function dollEarn(o){return memo('dle'+o,()=>{let n=0,d=DOLL_START;const t=today();for(let i=0;i<500&&d<=t;i++,d=add(d,1)){const s=stat(o,d);if(s.n>0&&s.rate===1)n++}return n})}
-function dollTix(){if(!S.me)return 0;const d=(S.members[S.me]||{}).doll||{};return Math.max(0,dollEarn(S.me)-(+d.used||0))}
+/* 뽑기권 = 선물 등으로 받은 보너스(bt, 안 사라짐) + 오늘 약속을 다 지키면 생기는 1장(그날 밤 11시까지만) */
+const dollDayDone=()=>{const s=stat(S.me,today());return s.n>0&&s.rate===1};
+const dollShut=()=>nowH()>=DL_H;
+function dollDaily(){const d=(S.members[S.me]||{}).doll||{};return d.v===2&&!dollShut()&&dollDayDone()&&d.dd!==today()?1:0}
+function dollTix(){if(!S.me)return 0;const d=(S.members[S.me]||{}).doll||{};if(d.v!==2)return Math.max(0,dollEarn(S.me)-(+d.used||0));return Math.max(0,+d.bt||0)+dollDaily()}
+/* 예전 방식(쌓이는 뽑기권) → 새 방식으로 한 번 옮겨요: 남은 뽑기권은 보너스로, 오늘 딴 1장은 오늘 것으로 */
+let DOLL_MIG=false;function dollMig(){if(DOLL_MIG||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m||!m.wb||m.wb.v!==2)return;const d=m.doll||{};if(d.v===2){DOLL_MIG=true;return}
+  if(!dayReady(today())||!S.ready.routines)return;DOLL_MIG=true;const T=Math.max(0,dollEarn(S.me)-(+d.used||0)),tc=dollDayDone();
+  put('members/'+S.me,{...m,doll:{...d,v:2,bt:tc?Math.max(0,T-1):T,dd:tc&&T<1?today():''}});RC={}}
 /* 몇 호까지 있는지 확인(기계를 열 때 한 번) */
 /* 몇 호까지 있는지: 파일을 받지 않고(HEAD) 1,2,4,8…로 넘겨 보며 찾아요. 지난 결과는 기억해 두고 바로 써요 */
 async function dollCount(pre){const ex=async n=>{try{const r=await fetch(dFile(pre+n),{method:'HEAD',cache:'no-store'});return r.ok}catch(e){return null}};
@@ -4167,7 +4191,9 @@ function dollProbe(){if(DOLLS.go)return;DOLLS.go=true;const c=String(LS.get('dol
 const dollReady=()=>DOLLS.done.real&&DOLLS.done.fake;
 function dollRoll(){const R=DOLLS.real,F=DOLLS.fake;if(!R&&!F)return null;let real=Math.random()<DOLL_REAL;if(!R)real=false;if(!F)real=true;return(real?'d':'f')+(1+Math.floor(Math.random()*(real?R:F)))}
 function dollCommit(k){const m=S.members[S.me];if(!m)return false;const d=m.doll||{},own={...(d.own||{})},prev=own[k];own[k]={n:((prev&&prev.n)||0)+1,at:(prev&&prev.at)||Date.now()};
-  put('members/'+S.me,{...m,doll:{...d,used:(+d.used||0)+1,own,last:{k,at:Date.now()}}});RC={};return!prev}
+  /* 오늘 것(사라지는 뽑기권)부터 써요 */
+  const tk=d.v!==2?{}:dollDaily()?{dd:today()}:{bt:Math.max(0,(+d.bt||0)-1)};
+  put('members/'+S.me,{...m,doll:{...d,...tk,used:(+d.used||0)+1,own,last:{k,at:Date.now()}}});RC={};return!prev}
 function dollEq(k){if(!k)return;const i=dIdx(k);if(petIsOut(S.me,i)){toast(`${dollName(k)}는 벌써 함께하고 있어요.`);return}petOutToggle(i);if(petIsOut(S.me,i)&&!document.querySelector('#sheet .dbx')){closeSheet();schedule()}}
 /* ---------- 보관함 ---------- */
 function dollBox(){dollProbe();const d=(S.members[S.me]||{}).doll||{},own=d.own||{},ks=Object.keys(own).sort((a,b)=>(a[0]===b[0]?+a.slice(1)-+b.slice(1):a[0]==='d'?-1:1));ks.forEach(k=>{dollLoad(k,ok=>{if(ok&&!DIMG[k].day){dollCut(k);if(document.querySelector('#sheet .dbx'))dollBox()}})});
@@ -4176,7 +4202,7 @@ function dollBox(){dollProbe();const d=(S.members[S.me]||{}).doll||{},own=d.own|
 <div class="dbx">${ks.length?ks.map(k=>{const on=petIsOut(S.me,dIdx(k));return`<button type="button" class="dbi${dReal(k)?' real':' fake'}${on?' on':''}" data-act="petOut" data-i="${dIdx(k)}"><img src="${dollThumb(k)}" alt=""><b>${esc(dollName(k))}</b><small>${on?'함께하는 중 · 누르면 빼기':'×'+own[k].n+' · 데려가기'}</small></button>`}).join(''):'<p class="mu">아직 뽑은 인형이 없어요.</p>'}</div>
 <p class="note" style="margin-top:8px">펫은 상점 펫·인형 합쳐서 ${PET_MAX}마리까지 함께 다녀요 (지금 ${petOuts(S.me).length}마리)</p><div class="acts end" style="margin-top:8px"><button type="button" class="btn sm pri" data-act="dollMachine">🎰 기계로</button></div>`)}
 /* 상점 펫 칸 위 배너 */
-function dollBanner(){const n=dollTix();return`<div class="dmban"><span class="dmbi">🎰</span><div><b>인형뽑기</b><small>오늘 약속을 다 지킨 날마다 1장 · 진품일까 짝퉁일까?</small></div><span class="dmbb"><button type="button" class="btn sm pri" data-act="dollMachine">뽑기권 ${n}장</button><button type="button" class="btn xs" data-act="dollBox">보관함</button></span></div>`}
+function dollBanner(){const n=dollTix();return`<div class="dmban"><span class="dmbi">🎰</span><div><b>인형뽑기</b><small>${dollShut()?'밤 11시 마감 · 자정에 다시 열어요':dollDaily()?'⏰ 오늘 뽑기권은 밤 11시에 사라져요':'오늘 약속 다 지키면 1장 · 밤 11시 마감'}</small></div><span class="dmbb"><button type="button" class="btn sm pri" data-act="dollMachine">뽑기권 ${n}장</button><button type="button" class="btn xs" data-act="dollBox">보관함</button></span></div>`}
 /* ========== 인형뽑기 기계(입체 캔버스) ==========
    기계 안은 3D 좌표(x 좌우 -50~50, y 높이 0~72, z 깊이 0 앞~60 뒤)로 놓고 원근으로 그려요.
    캡슐은 광택 구슬, 집게는 세 발 금속 집게(흔들림 물리), 출구로 떨어뜨리면 공개 화면으로 넘어가요. */
@@ -4298,8 +4324,8 @@ function m3Mount(){const cv=document.getElementById('m3cv');if(!cv)return;M3.cv=
 function dmHTML(){const n=dollTix(),rd=dollReady(),none=rd&&!DOLLS.real&&!DOLLS.fake;
   return`${shh('🎰 인형뽑기')}<div class="dm"><canvas id="m3cv" class="m3cv" aria-label="인형뽑기 기계"></canvas>
 <div class="m3ctl"><div class="m3pad"><button type="button" class="u" data-z="1" aria-label="안쪽으로">▲</button><button type="button" class="l" data-x="-1" aria-label="왼쪽으로">◀</button><button type="button" class="r" data-x="1" aria-label="오른쪽으로">▶</button><button type="button" class="d" data-z="-1" aria-label="앞쪽으로">▼</button></div>
-<button type="button" class="m3go" data-act="dmGo"${n&&rd&&!none?'':' disabled'}><b>${!rd?'준비 중':none?'인형 없음':n?'뽑기!':'뽑기권 없음'}</b>${n?`<small>뽑기권 ${n}장</small>`:''}</button></div>
-<p class="note dmnt">${none?'아직 인형 그림이 없어요. 저장소에 doll1.png, fakedoll1.png 파일을 올려 주세요.':n?'갖고 싶은 인형 바로 위로 집게를 옮기고 뽑기! 진품인지 짝퉁인지는 뽑아 봐야 알아요.':'오늘 약속을 다 지킨 날마다 뽑기권이 1장 생겨요.'}</p>
+<button type="button" class="m3go" data-act="dmGo"${n&&rd&&!none&&!dollShut()?'':' disabled'}><b>${dollShut()?'오늘 마감':!rd?'준비 중':none?'인형 없음':n?'뽑기!':'뽑기권 없음'}</b>${n?`<small>뽑기권 ${n}장</small>`:''}</button></div>
+<p class="note dmnt">${dollShut()?'밤 11시에 문을 닫았어요. 자정이 지나면 다시 열려요. 받아 둔 보너스 뽑기권은 그대로 있어요.':none?'아직 인형 그림이 없어요. 저장소에 doll1.png, fakedoll1.png 파일을 올려 주세요.':n?'갖고 싶은 인형 바로 위로 집게를 옮기고 뽑기! 진품인지 짝퉁인지는 뽑아 봐야 알아요.':'오늘 약속을 다 지키면 뽑기권이 1장 생겨요. 그날 밤 11시까지 써야 해요.'}</p>
 <div class="acts end"><button type="button" class="btn sm" data-act="dollBox">📦 보관함</button><button type="button" class="btn sm" data-act="x">닫기</button></div></div>`}
 function dollMachine(){if(!S.me)return;dollProbe();M3.busy=false;M3.held=null;M3.fall=null;M3.caps=m3Pile();M3.L=4;M3.open=1;M3.x=14;M3.z=34;M3.px=14;M3.pz=34;M3.swx=M3.swz=M3.swvx=M3.swvz=0;
   openSheet(dmHTML(),{pop:true});m3Mount();sfx('coin');musStart()}
@@ -4309,7 +4335,7 @@ const m3Wait=ms=>new Promise(r=>setTimeout(r,ms));
 function dmLock(on){const ov=document.querySelector('#sheet .ov');if(ov){if(on)ov.removeAttribute('data-act');else ov.setAttribute('data-act','close')}for(const b of document.querySelectorAll('#sheet .dm button'))b.disabled=!!on}
 function dollRollCh(ch){const R=DOLLS.real,F=DOLLS.fake,fk=[3*ch-2,3*ch-1,3*ch].filter(n=>n>=1&&n<=F);let real=Math.random()<DOLL_REAL;if(!fk.length)real=true;if(ch>R)real=false;
   return real?'d'+ch:'f'+fk[Math.floor(Math.random()*fk.length)]}
-async function dmGo(){if(M3.busy||!canAct())return;if(!dollTix()){sfx('nope');return toast('뽑기권이 없어요. 오늘 약속을 다 지키면 1장!')}if(!dollReady())return toast('기계 준비 중이에요…');
+async function dmGo(){if(M3.busy||!canAct())return;if(dollShut()){sfx('nope');return toast('인형뽑기는 밤 11시에 마감했어요. 자정에 다시 열려요!')}if(!dollTix()){sfx('nope');return toast('뽑기권이 없어요. 오늘 약속을 밤 11시 전에 다 지키면 1장!')}if(!dollReady())return toast('기계 준비 중이에요…');
   M3.busy=true;M3.hold={x:0,z:0};dmLock(true);MUS.mode='s';musStart();sfx('coin');M3.flash=.6;await m3Wait(300);
   /* 집게 바로 아래 인형(가까우면서 높은 것) */let c=null,bd=1e9;for(const q of M3.caps){if(q.gone)continue;const d=Math.hypot(q.x-M3.x,q.z-M3.z);if(d<9.5){const sc=d-q.y*.3;if(sc<bd){bd=sc;c=q}}}
   const topY=c?c.y+c.h*.62:8,L1=Math.max(6,Math.min(44,52-(topY+16.5)));sfx('strain');await m3Tw(1150,t=>{M3.L=4+(L1-4)*t});await m3Wait(140);sfx('pick');
@@ -4868,7 +4894,7 @@ function viewHome(me0){
   h+=`<div class="hrw noswipe">`;
   if(atF)h+=`<button class="hpill" data-act="tab" data-tab="friend"><b>${esc(mname(o).slice(0,4))} ${fs.n?`${fs.done}/${fs.n}`:'—'}</b>수첩 ›</button>`;
   if(ev&&!atF)h+=`<button class="hpill" data-act="evOpen" data-id="${esc(ev.id)}"><b style="color:${kc(ev.kind)}">${ddl(ev.date)}</b><span class="evt">${esc(ev.title)}</span></button>`;
-  h+=`<button class="hpill tdy fxbump${s.n&&s.done>=s.n?' all':''}" data-act="${s.due?'qkOpen':'goToday'}"><b>오늘 <span data-cnt="${s.done}">${s.done}</span>/${s.n}</b>${s.n&&s.done<s.n?'체크하기':s.n?'완료 ✓':'약속 만들기'}${s.n?`<span class="hpb"><i style="width:${pctN(s.rate)}%"></i></span>`:''}</button><button class="hpill" data-act="grow"><span class="emj">🛍️</span>상점${atF?'':` <b>${won(Wl.bal)}</b>`}</button></div>`;
+  h+=`<button class="hpill tdy fxbump${s.n&&s.done>=s.n?' all':''}" data-act="${s.due?'qkOpen':'goToday'}"><b>오늘 <span data-cnt="${s.done}">${s.done}</span>/${s.n}</b>${s.n&&s.done<s.n?(dayClosed(today())?'마감':'체크하기'):s.n?'완료 ✓':'약속 만들기'}${s.n?`<span class="hpb"><i style="width:${pctN(s.rate)}%"></i></span>`:''}</button><button class="hpill" data-act="grow"><span class="emj">🛍️</span>상점${atF?'':` <b>${won(Wl.bal)}</b>`}</button></div>`;
   /* 알림: 콕 찌르기, 놀러 온 친구, 똥 */
   {const nd=atF?'':nudgeCard(),fp=fPres(),ub=balloonsAt(S.me).filter(b=>b.unread).length,N=[];
     if(!atF){if(V.guests.length)N.push(`<span>${esc(V.guests.map(x=>mname(x.from)).join(', '))} 님이 우리 집에 와 있어요</span>`);if(ub)N.push(`<span>🎈 새 말풍선 ${ub}개</span>`);if(V.poops.length)N.push(`<span class="warn">${I.poop}똥 ${V.poops.length}개 · 걸어가서 치워요</span>`);if(qTodo())N.push(`<button type="button" class="hnq" data-act="qGo">💬 오늘의 질문이 도착했어요 ›</button>`);{const dt=dollTix();if(dt)N.push(`<button type="button" class="hnq" data-act="dollMachine">🎰 인형뽑기 ${dt}번 할 수 있어요 ›</button>`)}}
@@ -4899,7 +4925,9 @@ async function savePhoto(file,d,r){
   const p=nid();await S.db.doc('photos/'+p).set({owner:S.me,date:d,rid:r||'',data:url,at:Date.now()});S.photo[p]=url;return{p};
 }
 let upT=null;
-function pickPhoto(d,r,si){if(!canAct())return;if(!dayReady(d))return toast('기록을 불러오는 중이에요. 잠시 후 다시 눌러 주세요.');upT={d,r,si:si==null?null:si};const f=$('#file');f.value='';f.click()}
+/* 마감된 날은 체크·사진 인증을 못 해요(친구가 재인증을 요청한 건 예외) */
+function dlLock(d,r){const R=S.routines[r];if(!dayClosed(d)||(R&&retried(S.me,d,R)))return false;sfx('nope');toast(d===today()?'오늘 체크는 밤 11시에 마감됐어요. 내일 다시 힘내요!':'지난 날은 마감돼서 바꿀 수 없어요.');return true}
+function pickPhoto(d,r,si){if(!canAct())return;if(r&&dlLock(d,r))return;if(!dayReady(d))return toast('기록을 불러오는 중이에요. 잠시 후 다시 눌러 주세요.');upT={d,r,si:si==null?null:si};const f=$('#file');f.value='';f.click()}
 function pickGoalPhoto(id){if(!canAct())return;upT={goal:id};const f=$('#file');f.value='';f.click()}
 /* 더 이상 쓰지 않는 사진 문서는 지워서 저장 공간을 아껴요 */
 function dropPh(ph){if(ph&&typeof ph==='object'&&typeof ph.p==='string'&&ph.p&&S.db){delete S.photo[ph.p];S.db.doc('photos/'+ph.p).delete().catch(()=>{})}}
@@ -4946,6 +4974,7 @@ function writeDay(d,mut){
 }
 function onCheck(o,d,r){
   const ckEl=S.ckEl;S.ckEl=null;if(o!==S.me)return;const R=S.routines[r],c=chk(o,d,r);
+  if(!isQuit(R)&&dlLock(d,r))return Promise.resolve(false);
   if(isQuit(R)){const was=st(c)==='slip';sfx(was?'undo':'slip');return writeDay(d,doc=>{const x=doc.c[r]||{};doc.c[r]={...x,s:was?'':'slip',at:Date.now()}}).then(ok=>{if(ok)toast(was?'취소했어요. 다시 참는 중!':'기록했어요. 괜찮아요, 내일 다시 시작해요.');return ok})}
   if(isMulti(R)){const k='chk:'+o+'_'+d+'_'+r;S.open[k]=!S.open[k];sfx('bubble');schedule();return Promise.resolve(true)}
   if(st(c)==='done'){const ph=c&&c.ph;sfx('undo');return writeDay(d,doc=>{const x={...doc.c[r],s:''};delete x.ph;doc.c[r]=x}).then(ok=>{if(ok){if(ph)dropPh(ph);toast(ph?'체크를 풀고 인증 사진도 지웠어요.':'체크를 풀었어요.')}return ok})}
@@ -4956,7 +4985,7 @@ function onCheck(o,d,r){
 }
 /* 여러 번 체크하는 약속의 단계 하나 켜고 끄기 */
 function toggleStep(d,r,i){
-  const ckEl=S.ckEl;S.ckEl=null;const R=S.routines[r];if(!R||R.owner!==S.me||!isMulti(R)||!canAct())return;const SP=rSteps(R),n=SP.length;if(!(i>=0&&i<n))return;
+  const ckEl=S.ckEl;S.ckEl=null;const R=S.routines[r];if(!R||R.owner!==S.me||!isMulti(R)||!canAct())return;if(dlLock(d,r))return;const SP=rSteps(R),n=SP.length;if(!(i>=0&&i<n))return;
   const c=chk(S.me,d,r)||{},sd=sdOf(c,n),on=!sd[i];
   if(on&&R.photo&&!c.ph){toast('사진 인증이 필요한 약속이에요. 사진을 골라 주세요.');return pickPhoto(d,r,i)}
   sd[i]=on;const k=sd.filter(Boolean).length,all=k===n,ph=!k&&c.ph;sfx(on?(all?'ding':'ding2'):'undo');
@@ -5027,7 +5056,9 @@ function writeJ(d,mut){
 }
 function syncJ(d,cur){
   const has=jHas(cur),pub=!!cur.pub&&has,pk='journal/'+S.me+'_'+d;
-  if(dayReady(d))writeDay(d,doc=>{for(const f of JF)delete doc[f];if(has)doc.jw=1;else delete doc.jw;if(pub)doc.jp=1;else delete doc.jp});
+  /* jt 처음 쓴 시각, jl 본문 100자를 처음 넘긴 시각(보상은 그날 밤 11시 전이어야 해요) */
+  const lg=String(cur.body!=null?cur.body:(cur.memo||'')).replace(/\s/g,'').length>=100;
+  if(dayReady(d))writeDay(d,doc=>{for(const f of JF)delete doc[f];if(has){if(!doc.jt)doc.jt=doc.jw&&d===RW_START?+pd(d)+432e5:Date.now();doc.jw=1;if(lg&&!doc.jl)doc.jl=Date.now()}else{delete doc.jw;delete doc.jt;delete doc.jl}if(pub)doc.jp=1;else delete doc.jp});
   if(pub)put(pk,{owner:S.me,date:d,title:cur.title||'',body:cur.body!=null?cur.body:(cur.memo||''),kept:cur.kept||'',learn:cur.learn||'',mood:cur.mood||'',score:cur.score|0,photos:Array.isArray(cur.photos)?cur.photos:[],upd:Date.now()});
   else if(S.journal[S.me+'_'+d])put(pk,null);
 }
@@ -5371,7 +5402,7 @@ function afterData(){
   if(S.ready.members){clearTimeout(S.slowT);S.slow=false;resolveMe()}
   if(S.me&&S.ready.routines&&!S.tmTried){S.tmTried=true;tmLoad()}
   if(S.me)migrateJ();
-  maybeQuote();schedule();rwSoon();wrapSoon();if(qPopWant)qPopSoon();walletMig();giftMig();try{sndWatch()}catch(e){}
+  maybeQuote();qaMig();dollMig();schedule();rwSoon();wrapSoon();if(qPopWant)qPopSoon();walletMig();giftMig();try{sndWatch()}catch(e){}
   if(S.ready.members&&S.me)ehSync();
 }
 function sub(name,q,map){
@@ -5517,7 +5548,10 @@ function qSave(el){const box=el.closest('.qbox');if(!box||!canAct())return;const
   const a=String(ta&&ta.value||'').trim().slice(0,1000);if(!a){toast('한 줄이라도 적어 주세요.');ta&&ta.focus();return}const pub=!pb||pb.checked,k=qKey(q.i,q.r),now=Date.now();
   const doc={i:q.i,r:q.r,d,a,pub,upd:now};if(PJ())put(PJ()+'q_'+k,doc);
   if(pub||!PJ())put('qa/'+S.me+'_'+k,{owner:S.me,i:q.i,r:q.r,d,a:pub?a:'',hid:!pub,upd:now});else if((S.qa||{})[S.me+'_'+k])put('qa/'+S.me+'_'+k,null);
+  if(dayReady(d)&&!(dayDoc(S.me,d)||{}).qa)writeDay(d,doc=>{if(!doc.qa)doc.qa=now});
   S.qEdit='';sfx('ding2');toast(pub?'답했어요! 친구 답도 열렸어요.':'나만 보기로 저장했어요.');qRe()}
+/* 업데이트 전에 오늘 질문에 답했으면 답한 시각을 하루 기록에 옮겨 둬요(보상용) */
+let QA_MIG='';function qaMig(){const t=today();if(QA_MIG===t||!S.me||!S.canWrite||!dayReady(t))return;const q=qOf(t);if(!q)return;const me=qMine(q.i,q.r);if(!me)return;QA_MIG=t;if(!(dayDoc(S.me,t)||{}).qa&&me.d===t&&wtOk(me.upd,t))writeDay(t,doc=>{if(!doc.qa)doc.qa=me.upd})}
 /* 카드: 질문 → 내 답(또는 쓰기) → 친구 답 */
 function qBox(o,d,ro,compact){const q=qOf(d);if(!q)return'';const mine=o===S.me,k=qKey(q.i,q.r),me=qMine(q.i,q.r),ed=mine&&(S.qEdit===d||(!me&&!compact));let h='';
   h+=`<p class="qt"><span class="qno">Q.${q.no}${q.r>1?` · ${q.r}번째`:''}</span>${esc(q.t)}</p>`;
@@ -6689,8 +6723,7 @@ function witherSky(o,nt){const lv=witherLv(o);if(lv<3)return'';return`<g class="
 /* --- 하루 정리: 밤(21시 이후)에 오늘, 다음 날 오전엔 어제 안 고른 약속을 했음/못 함/쉼으로 정해요 --- */
 const WRAP={pick:{},d:''};
 function wrapTodo(d){return dueOf(S.me,d).filter(r=>!isQuit(r)&&!isFlex(r)&&!st(chk(S.me,d,r.id)))}
-function wrapDay(){const t=today(),h=new Date().getHours();if(h>=21&&wrapTodo(t).length&&LS.get('wrap.'+t)!=='done')return t;
-  const y=add(t,-1);if(h<12&&dayReady(y)&&wrapTodo(y).length&&LS.get('wrap.'+y)!=='done')return y;return''}
+function wrapDay(){const t=today(),h=new Date().getHours();if(h>=21&&h<DL_H&&wrapTodo(t).length&&LS.get('wrap.'+t)!=='done')return t;return''}
 let wrapT=0;function wrapSoon(){clearTimeout(wrapT);wrapT=setTimeout(wrapCheck,2600)}
 function wrapCheck(){if(!S.me||!S.canWrite||document.hidden||document.body.classList.contains('sho')||(typeof rwOpen!=='undefined'&&rwOpen)||(S.lay&&S.lay.on))return;
   if(!['members','routines'].every(k=>S.ready[k])||!(WIN.base&&WIN.base.ready))return;const d=wrapDay();if(!d)return;
@@ -6700,10 +6733,10 @@ function wrapOpen(d){WRAP.d=d;WRAP.pick={};LS.set('wrapL.'+d,String(Date.now()))
 function wrapBody(){const d=WRAP.d,L=wrapTodo(d);return L.map(r=>{const p=WRAP.pick[r.id]||'',ph=r.photo;return`<div class="wrr"><p class="wrt">${esc(r.title)}${r.time?`<small> · ${esc(r.time)}</small>`:''}</p><div class="wrb">
 <button type="button" class="wbx ok${p==='done'?' on':''}" data-act="${ph?'wrapPh':'wrapPk'}" data-r="${esc(r.id)}" data-v="done">${ph?'📷 사진 인증':'✅ 했음'}</button><button type="button" class="wbx no${p==='miss'?' on':''}" data-act="wrapPk" data-r="${esc(r.id)}" data-v="miss">❌ 못 함</button><button type="button" class="wbx rs${p==='rest'?' on':''}" data-act="wrapPk" data-r="${esc(r.id)}" data-v="rest">😴 쉼</button></div></div>`}).join('')}
 function wrapHTML(){const d=WRAP.d,isT=d===today(),n=wrapTodo(d).length;
-  return`${shh(isT?'오늘 하루 정리':'어제 하루 정리')}<p class="mu" style="margin:4px 0 12px">${isT?'자기 전에':'어제'} 체크 안 한 약속이 ${n}개 있어요. 하나씩 골라 주세요. 그냥 넘기면 ‘못 함’으로 남아요.</p><div id="wrapb">${wrapBody()}</div>
+  return`${shh(isT?'오늘 하루 정리':'어제 하루 정리')}<p class="mu" style="margin:4px 0 12px">밤 11시 마감 전에 체크 안 한 약속이 ${n}개 있어요. 하나씩 골라 주세요. 그냥 넘기면 ‘못 함’으로 남아요.</p><div id="wrapb">${wrapBody()}</div>
 <div class="wrf"><button type="button" class="btn" data-act="wrapLater">나중에</button><button type="button" class="btn pri" data-act="wrapDone">다 골랐어요</button></div>`}
 function wrapPk(r,v){WRAP.pick[r]=WRAP.pick[r]===v?'':v;sfx(v==='done'?'ding2':v==='miss'?'undo':'pop');const b=document.getElementById('wrapb');if(b)b.innerHTML=wrapBody()}
-function wrapSave(fill){const d=WRAP.d,L=wrapTodo(d),P={...WRAP.pick};if(fill)for(const r of L)if(!P[r.id])P[r.id]='miss';const ks=Object.keys(P).filter(k=>P[k]);if(!ks.length)return Promise.resolve(true);
+function wrapSave(fill){if(dayClosed(WRAP.d)){toast('밤 11시에 마감됐어요. 내일 다시 힘내요!');closeSheet();return Promise.resolve(false)}const d=WRAP.d,L=wrapTodo(d),P={...WRAP.pick};if(fill)for(const r of L)if(!P[r.id])P[r.id]='miss';const ks=Object.keys(P).filter(k=>P[k]);if(!ks.length)return Promise.resolve(true);
   return writeDay(d,doc=>{for(const k of ks){const R=S.routines[k],c=doc.c[k]||{},v=P[k],x={...c,s:v,at:Date.now()};if(v==='done'&&R&&isMulti(R))x.sd=rSteps(R).map(()=>true);doc.c[k]=x}}).then(ok=>{if(ok){const n=v=>ks.filter(k=>P[k]===v).length;toast(`정리 완료 · 했음 ${n('done')} · 못 함 ${n('miss')} · 쉼 ${n('rest')}`)}return ok})}
 function wrapDone(){const d=WRAP.d;wrapSave(true).then(ok=>{if(!ok)return;LS.set('wrap.'+d,'done');sfx('sparkle');closeSheet();RC={};schedule();setTimeout(wrapSoon,600)})}
 function wrapLater(){LS.set('wrapL.'+WRAP.d,String(Date.now()));closeSheet()}
@@ -6713,10 +6746,10 @@ setInterval(wrapSoon,5*6e4);
 /* ========== 보상 도착: 경험치·돈이 확정되면 열었을 때 '팡!' 터지며 알려 줘요 ========== */
 const RWK='tr_rw_v1';let rwT=0,rwOpen=false;
 function rwReady(){return!!(S.me&&S.canWrite!==undefined&&['members','routines','goals','comments','visits','approvals'].every(k=>S.ready[k])&&WIN.base&&WIN.base.ready&&S.ready.pj)}
-function rwSnap(){const p=prof(S.me),w=walletOf(S.me),t=today(),D={},G={};
-  for(let i=0;i<21;i++){const d=add(t,-i),c=dayCredit(S.me,d);if(c.got)D[d]=c.got}
+function rwSnap(){const p=prof(S.me),w=walletOf(S.me),t=today(),D={},G={},J={};
+  for(let i=0;i<21;i++){const d=add(t,-i),c=dayCredit(S.me,d);if(c.got)D[d]=c.got;const r=jRew(S.me,d);if(r.j||r.l||r.q)J[d]=[r.j,r.l,r.q]}
   for(const g of gOf(S.me)){const s=gState(g);if(s.st==='done')G[g.id]=s.xp||0}
-  return{me:S.me,xp:Math.round(p.xp),earn:Math.round(w.earn*100)/100,L:p.L,D,G,at:Date.now()}}
+  return{me:S.me,xp:Math.round(p.xp),earn:Math.round(w.earn*100)/100,L:p.L,D,G,J,at:Date.now()}}
 const rwLoad=()=>{try{return JSON.parse(localStorage.getItem(RWK)||'null')}catch(e){return null}};
 const rwSave=v=>{try{localStorage.setItem(RWK,JSON.stringify(v))}catch(e){}};
 /* 데이터가 다 들어온 뒤 잠깐 기다렸다가 비교해요(불러오는 도중에 늘어난 걸로 착각하지 않게) */
@@ -6728,6 +6761,8 @@ function rwCheck(){if(!rwReady()||document.hidden||rwOpen)return;const now=rwSna
   const R=[];
   for(const[d,g]of Object.entries(now.D)){const o=(old.D||{})[d]||0;if(g>o){const c=dayCredit(S.me,d);R.push({t:`${md(d)} 하루 기록`,v:g-o,by:c.ap&&!c.auto?`${c.ap.by&&S.members[c.ap.by]?mname(c.ap.by):fn} 님 결재`:'자동 확인'})}}
   for(const[id,x]of Object.entries(now.G))if(!(id in(old.G||{}))){const g=(S.goals||{})[id];const gb=(apOf('g_'+id)||{}).by;R.push({t:`목표 ‘${g&&g.title?String(g.title).slice(0,12):'목표'}’ 달성`,v:x,by:`${gb&&S.members[gb]?mname(gb):fn} 님 승인`})}
+  const oJ=old.J||now.J,JN=['일기 쓰기','긴 일기 보너스','오늘의 질문 답하기'];
+  for(const[d,a]of Object.entries(now.J||{})){const b=oJ[d]||[0,0,0];a.forEach((v,i)=>{if(v>(b[i]||0))R.push({t:`${md(d)} ${JN[i]}`,v:v-(b[i]||0),by:'바로 지급'})})}
   rwSave(now);rwShow({dx:Math.max(0,dx),de:Math.max(0,de),up:now.L>old.L?now.L:0,R})}
 function rwShow(r){const el=document.getElementById('rwfx');if(!el)return;rwOpen=true;
   const coin=pxMake('rwcoin',9,9,x=>{pC(x,4.5,4.5,4.4,'#e8a317');pC(x,4.5,4.5,3.4,'#ffd23f');pR(x,3,2,1,5,'#fff1a8');pR(x,4,3,2,3,'#e8a317')},{}),
@@ -6776,21 +6811,23 @@ function fxDone(el,all,xp){try{if(navigator.vibrate&&navigator.userActivation&&n
 
 /* ========== 홈에서 바로 체크: '오늘 n/m' 버튼 → 오늘 약속 팝업 ========== */
 function qkBody(){const o=S.me,d=today(),L=dueOf(o,d),s=stat(o,d),p=s.n?pctN(s.rate):0,left=Math.max(0,s.n-s.done),all=s.n&&s.done>=s.n;
-  let h=`<div class="qkh fxbump${all?' all':''}"><div class="qkn"><b data-cnt="${s.done}">${s.done}</b><small>/ ${s.n}</small></div><div class="qkm"><p>${!s.due?'오늘은 정해진 약속이 없어요':all?'오늘 약속을 모두 지켰어요! 🎉':`${left}개 남았어요 · 하나씩 눌러서 체크`}</p><span class="qkb"><i style="width:${p}%"></i></span></div></div><div class="qkl">`;
+  let h=`<div class="qkh fxbump${all?' all':''}"><div class="qkn"><b data-cnt="${s.done}">${s.done}</b><small>/ ${s.n}</small></div><div class="qkm"><p>${!s.due?'오늘은 정해진 약속이 없어요':all?'오늘 약속을 모두 지켰어요! 🎉':dayClosed(d)?`${left}개 남은 채로 마감됐어요`:`${left}개 남았어요 · 하나씩 눌러서 체크`}</p>${all?'':`<small class="dlc${dayClosed(d)?' end':nowH()>=21?' hot':''}">⏰ ${dlLeft()}</small>`}<span class="qkb"><i style="width:${p}%"></i></span></div></div><div class="qkl">`;
   if(!L.length)h+=`<p class="empty">‘+ 약속 추가’로 첫 약속을 만들어 보세요.</p>`;
-  for(const r of L){const c=chk(o,d,r.id)||{},st_=rs(o,d,r),q=isQuit(r),mu=isMulti(r),SP=mu?rSteps(r):[],sd=mu?sdOf(c,SP.length):[],nd=sd.filter(Boolean).length,busy=S.busy[d+'_'+r.id],done=st_==='done',off=st_==='rest'||st_==='excl';
+  for(const r of L){const c=chk(o,d,r.id)||{},lk=dayClosed(d)&&!retried(o,d,r),st_=rs(o,d,r),q=isQuit(r),mu=isMulti(r),SP=mu?rSteps(r):[],sd=mu?sdOf(c,SP.length):[],nd=sd.filter(Boolean).length,busy=S.busy[d+'_'+r.id],done=st_==='done',off=st_==='rest'||st_==='excl';
     const meta=[r.time?`<b>${esc(r.time)}</b>`:'',q?(st_==='slip'?'연속 기록 끊김':`참는 중 · ${qStreak(o,r,d)+1}일째`):'',mu?`${nd}/${SP.length}`:'',r.photo&&!c.ph?'📷 사진 인증':'',off?'쉬는 날':''].filter(Boolean).join(' · ');
     h+=`<div class="qkr${done&&!q?' on':''}${off?' off':''}${q?' qt':''}">`;
     if(q)h+=`<span class="qkc qq${st_==='slip'?' slip':''}">${st_==='slip'?'<b>✕</b>':I.shield}</span>`;
     else if(mu)h+=`<span class="qkc st${done?' on':''}" style="--p:${SP.length?Math.round(nd/SP.length*100):0}">${done?I.check:`<b>${nd}</b>`}</span>`;
-    else h+=`<button type="button" class="qkc${done?' on':''}${busy?' busy':''}" data-act="ck" data-o="${esc(o)}" data-d="${d}" data-r="${esc(r.id)}"${off||!canAct()?' disabled':''} aria-label="${esc(r.title)} ${done?'체크 풀기':'완료 체크'}">${I.check}</button>`;
+    else h+=`<button type="button" class="qkc${done?' on':''}${busy?' busy':''}" data-act="ck" data-o="${esc(o)}" data-d="${d}" data-r="${esc(r.id)}"${off||lk||!canAct()?' disabled':''} aria-label="${esc(r.title)} ${done?'체크 풀기':'완료 체크'}">${I.check}</button>`;
     h+=`<div class="qkt"><b>${esc(r.title)}</b>${meta?`<small>${meta}</small>`:''}</div></div>`;
-    if(mu)h+=`<div class="qks">${SP.map((t_,i)=>`<button type="button" class="${sd[i]?'on':''}" data-act="stp" data-d="${d}" data-r="${esc(r.id)}" data-i="${i}"${busy||!canAct()?' disabled':''}><i>${I.check}</i>${esc(t_)}</button>`).join('')}</div>`}
+    if(mu)h+=`<div class="qks">${SP.map((t_,i)=>`<button type="button" class="${sd[i]?'on':''}" data-act="stp" data-d="${d}" data-r="${esc(r.id)}" data-i="${i}"${busy||lk||!canAct()?' disabled':''}><i>${I.check}</i>${esc(t_)}</button>`).join('')}</div>`}
   return h+'</div>'}
 function qkOpen(){if(!S.me)return;sfx('bubble');
   openSheet(`${shh('오늘의 약속')}<div id="qkb">${qkBody()}</div><div class="acts end qka"><button type="button" class="btn sm" data-act="qkFull">하루 탭에서 자세히</button>${canAct()?`<button type="button" class="btn sm" data-act="qkNew"><b>+</b> 약속 추가</button>`:''}</div>`,{pop:true,refresh(){const b=$('#qkb');if(b)setHTML(b,qkBody())}});
   requestAnimationFrame(fxAfter)}
 
+/* 밤 11시·자정을 넘기면 화면을 다시 그려요(체크 잠금, 마감 시계) */
+let dlKey='';setInterval(()=>{const k=today()+'|'+(nowH()>=DL_H)+'|'+(nowH()>=21)+'|'+Math.floor(new Date().getMinutes()/5);if(k!==dlKey){const first=!dlKey;dlKey=k;if(!first&&S.me){RC={};schedule()}}},20000);
 /* ========== 화면 전환·키보드 ========== */
 let fxTab='';
 function fxTabIn(){const m=$('#main');if(!m||S.tab===fxTab)return;const first=!fxTab;fxTab=S.tab;if(first||fxCalm()||S.tab==='home')return;m.classList.remove('tin');void m.offsetWidth;m.classList.add('tin');clearTimeout(m.__tt);m.__tt=setTimeout(()=>m.classList.remove('tin'),600)}
