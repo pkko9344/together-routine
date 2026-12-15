@@ -545,6 +545,8 @@ input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and
 @keyframes psq{0%{transform:scale(1.35,.45)}45%{transform:scale(.88,1.15)}100%{transform:none}}
 .dmtx .dmfx{font-size:12px;color:#e0283a;font-weight:700;margin-top:4px}
 .ivg button{position:relative}.ivg .ivx{position:absolute;top:4px;right:4px;font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:#e0457b;border:2px solid #2a1838;border-radius:8px;padding:0 5px;line-height:16px}
+#rwfx .rwn.tix{color:#e0457b}#rwfx .rwsub{margin:-2px 0 8px;font-size:13px;font-weight:700;color:#6f6559;text-align:center}
+#rwfx .rwcard{min-width:270px;padding:22px 24px 16px;border-width:4px;border-radius:18px;box-shadow:0 7px 0 #2a1838}#rwfx .rwt{font-size:21px}#rwfx .rwn{font-size:40px;margin:2px 0}#rwfx .rwh{margin-top:10px}
 /* ========== 오늘의 질문 ========== */
 .card.qa{background:linear-gradient(#fffaf0,#fff);}
 .card.qa>.qbox{padding:0 14px 14px}.qbox small svg,.qbox .qlk svg{width:13px;height:13px;vertical-align:-2px;margin-right:2px}.qli .qbox{padding:0}
@@ -1726,10 +1728,10 @@ const spentSince=(o,at)=>{const s=shopOf(o);let n=0;if(s)for(const[q,v]of Object
 const walletOf=o=>memo('wl'+o,()=>{const p=prof(o),sp=spentOf(o),earn=Math.round(p.money*100)/100,wb=(S.members[o]||{}).wb,ok=!!(wb&&wb.v===2);
   return{earn,spent:sp,bal:ok?Math.round(((earn-(+wb.e||0))-spentSince(o,+wb.at||0))*100)/100:0,wage:wageOf(p.L),rate:wonRate(p.L),wb:ok}});
 /* 선물: 앱을 열면 한 번씩 받아요(id마다 한 번). won은 만 원 단위 */
-const GIFTS=[{id:'g1',won:100,tix:3,msg:'🎁 선물 도착! 100만 원 + 뽑기권 3장'}];
+const GIFTS=[{id:'g1',won:100,tix:3,sub:'모두에게 100만 원이랑 뽑기권 3장!'}];
 let GIFT_BUSY=false;function giftMig(){if(GIFT_BUSY||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m||!m.wb||m.wb.v!==2)return;const got=m.gift||{},G=GIFTS.filter(g=>!got[g.id]);if(!G.length)return;
   GIFT_BUSY=true;const won=G.reduce((a,g)=>a+(g.won||0),0),tix=G.reduce((a,g)=>a+(g.tix||0),0),d=m.doll||{},gift={...got};G.forEach(g=>gift[g.id]=Date.now());
-  put('members/'+S.me,{...m,wb:{...m.wb,e:Math.round(((+m.wb.e||0)-won)*100)/100},doll:{...d,used:(+d.used||0)-tix},gift});RC={};setTimeout(()=>{GIFT_BUSY=false;sfx('reward');toast(G.map(g=>g.msg).join(' · '));schedule()},400)}
+  put('members/'+S.me,{...m,wb:{...m.wb,e:Math.round(((+m.wb.e||0)-won)*100)/100},doll:{...d,used:(+d.used||0)-tix},gift});RC={};schedule();const show=()=>{if(typeof rwOpen!=='undefined'&&rwOpen||document.hidden)return setTimeout(show,800);rwShow({dx:0,de:won,tix,R:[],title:'🎁 선물 도착!',sub:G.map(g=>g.sub||'').filter(Boolean).join(' · ')||'모두에게 주는 선물이에요'})};setTimeout(()=>{GIFT_BUSY=false;show()},900)}
 let WB_DONE=false;function walletMig(){if(WB_DONE||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m)return;if(m.wb&&m.wb.v===2){WB_DONE=true;return}
   if(!(rwReady()&&S.ready.journal))return;WB_DONE=true;RC={};const p=prof(S.me),sp=spentOf(S.me);put('members/'+S.me,{...m,wb:{v:2,e:Math.round(p.money*100)/100,s:sp,d:today(),at:Date.now()}});RC={}}
 const ptsOf=o=>Math.max(0,prof(o).L-1-growOf(o).h.length);
@@ -6626,11 +6628,11 @@ function rwShow(r){const el=document.getElementById('rwfx');if(!el)return;rwOpen
   let P='';for(let i=0;i<30;i++){const a=i/30*Math.PI*2+(i%3)*.2,dist=110+(i*37)%90,img=i%3?coin.u:star.u;
     P+=`<i style="--dx:${(Math.cos(a)*dist).toFixed(0)}px;--dy:${(Math.sin(a)*dist-40).toFixed(0)}px;--r:${(i*47)%360}deg;--d:${(i%5)*40}ms;background-image:url(${img})"></i>`}
   const rows=r.R.slice(0,4).map(x=>`<li><span>${esc(x.t)}</span><b>+${x.v} XP</b><small>${esc(x.by)}</small></li>`).join('')+(r.R.length>4?`<li class="more"><span>외 ${r.R.length-4}건</span></li>`:'');
-  const big=[r.dx?`<div class="rwn xp">+${r.dx}<small> XP</small></div>`:'',r.de?`<div class="rwn won">+${won(r.de)}</div>`:''].join('');
-  el.innerHTML=`<div class="rwbg"></div><div class="rwring"></div><div class="rwp">${P}</div><div class="rwcard" role="alertdialog" aria-label="보상 도착"><p class="rwt">${r.up?`레벨 업! Lv.${r.up}`:'보상 도착!'}</p>${big}${rows?`<ul class="rwl">${rows}</ul>`:''}<p class="rwh">탭해서 닫기</p></div>`;
+  const big=[r.dx?`<div class="rwn xp">+${r.dx}<small> XP</small></div>`:'',r.de?`<div class="rwn won">+${won(r.de)}</div>`:'',r.tix?`<div class="rwn tix">+🎟️ ${r.tix}<small> 장</small></div>`:''].join('');
+  el.innerHTML=`<div class="rwbg"></div><div class="rwring"></div><div class="rwp">${P}</div><div class="rwcard" role="alertdialog" aria-label="보상 도착"><p class="rwt">${r.title?esc(r.title):r.up?`레벨 업! Lv.${r.up}`:'보상 도착!'}</p>${r.sub?`<p class="rwsub">${esc(r.sub)}</p>`:''}${big}${rows?`<ul class="rwl">${rows}</ul>`:''}<p class="rwh">탭해서 닫기</p></div>`;
   el.classList.remove('off');void el.offsetWidth;el.classList.add('on');sfx(r.up?'levelup':'reward');
   try{if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate([30,40,60])}catch(e){}
-  clearTimeout(el._t);el._t=setTimeout(rwClose,r.R.length>1||r.up?7000:5000)}
+  clearTimeout(el._t);el._t=setTimeout(rwClose,r.title||r.R.length>1||r.up?7000:5000)}
 function rwClose(){const el=document.getElementById('rwfx');if(!el||!el.classList.contains('on'))return;clearTimeout(el._t);el.classList.remove('on');el.classList.add('off');rwOpen=false;
   for(const s of document.querySelectorAll('.lvc,.hpill.grow'))s.classList.add('rwpulse');setTimeout(()=>{for(const s of document.querySelectorAll('.rwpulse'))s.classList.remove('rwpulse')},1600);setTimeout(()=>{if(!el.classList.contains('on'))el.innerHTML=''},400)}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#rwfx'))rwClose()},true);
