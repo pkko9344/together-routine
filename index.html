@@ -3895,7 +3895,12 @@ function pxCapsule(i,nt){const f=i>2000;return pxMake('cap:'+(f?1:0)+':'+(nt?1:0
 function dollEarn(o){return memo('dle'+o,()=>{let n=0,d=DOLL_START;const t=today();for(let i=0;i<500&&d<=t;i++,d=add(d,1)){const s=stat(o,d);if(s.n>0&&s.rate===1)n++}return n})}
 function dollTix(){if(!S.me)return 0;const d=(S.members[S.me]||{}).doll||{};return Math.max(0,dollEarn(S.me)-(+d.used||0))}
 /* 몇 호까지 있는지 확인(기계를 열 때 한 번) */
-function dollProbe(){if(DOLLS.go)return;DOLLS.go=true;for(const kind of['real','fake']){const pre=kind==='real'?'d':'f';let n=0;const next=()=>{if(n>=99){DOLLS.done[kind]=true;return dmRefresh()}dollLoad(pre+(n+1),ok=>{if(ok){n++;DOLLS[kind]=n;next()}else{DOLLS.done[kind]=true;dmRefresh()}})};next()}}
+/* 몇 호까지 있는지: 파일을 받지 않고(HEAD) 1,2,4,8…로 넘겨 보며 찾아요. 지난 결과는 기억해 두고 바로 써요 */
+async function dollCount(pre){const ex=async n=>{try{const r=await fetch(dFile(pre+n),{method:'HEAD',cache:'no-store'});return r.ok}catch(e){return null}};
+  const f1=await ex(1);if(f1===null)return null;if(!f1)return 0;let lo=1,hi=2;for(;;){const v=await ex(hi);if(v===null)return null;if(!v||hi>=512)break;lo=hi;hi*=2}
+  while(hi-lo>1){const m=(lo+hi)>>1,v=await ex(m);if(v===null)return null;if(v)lo=m;else hi=m}return lo}
+function dollProbe(){if(DOLLS.go)return;DOLLS.go=true;const c=String(LS.get('dollN')||'').split(',').map(Number);if(c.length===2&&c.every(x=>x>=0)){DOLLS.real=c[0];DOLLS.fake=c[1];DOLLS.done.real=DOLLS.done.fake=true}
+  Promise.all([dollCount('d'),dollCount('f')]).then(([a,b])=>{if(a===null||b===null){setTimeout(()=>{DOLLS.go=false},30e3);DOLLS.done.real=DOLLS.done.fake=true;dmRefresh();return}DOLLS.real=a;DOLLS.fake=b;DOLLS.done.real=DOLLS.done.fake=true;LS.set('dollN',a+','+b);dmRefresh();if(document.querySelector('#sheet .dbx'))dollBox()})}
 const dollReady=()=>DOLLS.done.real&&DOLLS.done.fake;
 function dollRoll(){const R=DOLLS.real,F=DOLLS.fake;if(!R&&!F)return null;let real=Math.random()<DOLL_REAL;if(!R)real=false;if(!F)real=true;return(real?'d':'f')+(1+Math.floor(Math.random()*(real?R:F)))}
 function dollCommit(k){const m=S.members[S.me];if(!m)return false;const d=m.doll||{},own={...(d.own||{})},prev=own[k];own[k]={n:((prev&&prev.n)||0)+1,at:(prev&&prev.at)||Date.now()};
