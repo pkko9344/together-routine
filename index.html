@@ -487,6 +487,16 @@ input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and
 @keyframes shDown{to{transform:translateY(105%)}}
 @keyframes popIn{0%{transform:translateY(26px) scale(.72);opacity:0}55%{opacity:1}100%{transform:none;opacity:1}}
 @keyframes popDown{to{transform:translateY(70vh) scale(.94);opacity:0}}
+
+/* ========== 내 그림 펫 ========== */
+.pip{display:flex;gap:12px;align-items:flex-end;margin:10px 0}
+.pipb{flex:1;min-height:150px;display:flex;align-items:center;justify-content:center;border:2px solid #eadfcd;border-radius:12px;background:repeating-conic-gradient(#f3ede2 0 25%,#fffaf0 0 50%) 0 0/16px 16px}
+.pipb img{max-width:140px;max-height:140px;image-rendering:auto}
+.pipy{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 10px;border-radius:12px;background:linear-gradient(#cfe8ff,#e8f6e0);font-size:11px;color:#5a6b5a}
+.pipo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.pimr{display:flex;gap:10px;align-items:center;margin-top:12px;padding:10px;border:2px dashed #e6d8c2;border-radius:12px;background:#fffdf7}
+.pimr>img{width:40px;height:40px;object-fit:contain}.pimr>div{flex:1;min-width:0}.pimr small{display:block;color:#8a7f72;font-size:11.5px;margin-top:2px}
+.pimb{display:flex;flex-direction:column;gap:4px}
 /* ========== 오늘의 질문 ========== */
 .card.qa{background:linear-gradient(#fffaf0,#fff);}
 .card.qa>.qbox{padding:0 14px 14px}.qbox small svg,.qbox .qlk svg{width:13px;height:13px;vertical-align:-2px;margin-right:2px}.qli .qbox{padding:0}
@@ -1696,7 +1706,7 @@ const TABL={home:['홈',I.home],today:['하루',I.check2],sum:['정리',I.cal],j
 const FSUB=[['today','하루'],['goal','목표'],['sum','정리'],['journal','일기']];
 
 const S={db:null,user:null,sample:null,assets:null,me:null,pid:null,canWrite:true,noDb:false,slow:false,err:'',
-  members:{},routines:{},goals:{},events:{},days:{},comments:{},approvals:{},todos:{},chats:{},pos:{},quotes:{},weeks:{},nudges:{},visits:{},pj:{},pq:{},qa:{},journal:{},timer:null,tmTried:false,ready:{},cm:{},
+  members:{},routines:{},goals:{},events:{},days:{},comments:{},approvals:{},todos:{},chats:{},pos:{},quotes:{},weeks:{},nudges:{},visits:{},pj:{},pq:{},qa:{},pimg:{},journal:{},timer:null,tmTried:false,ready:{},cm:{},
   tab:(h=>h==='week'||h==='stats'?'sum':TABS.includes(h)||h==='shop'?h:'home')(location.hash.slice(1)),fsub:'today',fid:null,V:{},
   open:{},drafts:{},photo:{},photoLd:{},busy:{},asked:false,qTried:false,qBusy:false,sheetRefresh:null,fr:null};
 const vs=o=>S.V[o]||(S.V[o]={sel:today(),month:today().slice(0,7),cat:'all',seg:'week',jopen:false});
@@ -2681,7 +2691,7 @@ function sceneSVG(o,opt){
   if(!TT)V.guests.forEach((x,i)=>{const gx=i?62:100,gt=tiers(x.from);g+=sh(gx,239,13)+`<g transform="translate(${gx} 239)">${pxCharSVG(x.from,{night:nt,T:gt,pic:picOf(x.from),cid:`hp-${uid}-g${i}`,frames:['wave']})}</g><text class="pxt vnm2" x="${gx}" y="252" text-anchor="middle">${esc(mname(x.from).slice(0,6))}</text>`});
   /* 하늘 소품(산 물건) */
   if(T.sky){const e=TRACKS.sky.t[T.sky-1][2];g+=(WD?(T.sky>=6?[[360,26,30]]:[[110,40,14],[300,84,12],[470,24,14],[628,76,12]]):T.sky>=6?[[118,52,18]]:[[118,50,12],[238,92,10],[30,150,10]]).map(([x,y,sz])=>`<g class="fly">${pxAt(pxEmoji(e,sz,nt),x,y)}</g>`).join('')}
-  if(!TT){const E2=(k,x,y,sz,cls)=>{const sp=EM(k,sz);return sp?sh(x,y,sz*.8)+pxAt(sp,x,y,cls):''};g+=E2('deco',46,253,12)+E2('ride',330,253,13)+E2('hobby',130,247,12);if(T.pet){const sp=pxPet(T.pet,0,nt);g+=sh(152,248,8)+pxAt(sp,152,248,'pet','',Math.min(1,22/sp.h))}}
+  if(!TT){const E2=(k,x,y,sz,cls)=>{const sp=EM(k,sz);return sp?sh(x,y,sz*.8)+pxAt(sp,x,y,cls):''};g+=E2('deco',46,253,12)+E2('ride',330,253,13)+E2('hobby',130,247,12);if(T.pet){const sp=pxPetO(o,T.pet,0,nt);g+=sh(152,248,8)+pxAt(sp,152,248,'pet','',Math.min(1,22/sp.h))}}
   if(!opt.noMe&&!TT&&!away)g+=sh(176,237,15)+`<g transform="translate(176 237)">${pxCharSVG(o,{night:nt,T,shoes:trip>=1,pic:opt.only?null:picOf(o),cid:`hp-${uid}-m`,frames:[opt.only?'st':pose==='stand'?'st':pose]})}</g>`;
   if(pose==='cheer'&&!TT&&!away)g+=`<g class="spk2" shape-rendering="crispEdges"><path d="M146 150h2v4h4v2h-4v4h-2v-4h-4v-2h4zM204 140h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></g>`;
   /* 큰 화면(홈): 앞마당 */
@@ -3795,13 +3805,59 @@ function petTrick(k,c){if(!c)return;const E=(a,u,v,o)=>vEmo(c,u,v,a,0,o||{});
 /* 펫 점프(재롱용) */
 function oPetHop(n,f){let k=0;const go=()=>{PET.jz=0;PET.jv=(f||.7)*240;PET.air=1;petStart();if(++k<n)setTimeout(go,420)};go()}
 /* 펫 정보 카드 · 시트 */
-function petSpecHTML(o,i){const P=ptOf(i),rr=rarOf('pet',i),sp=pxPet(i,0,0),sc=Math.min(6,Math.floor(150/Math.max(sp.w,sp.h))),nm=petName(o,i);
+function petSpecHTML(o,i){const P=ptOf(i),rr=rarOf('pet',i),sp=pxPetO(o,i,0,0),sc=Math.min(6,Math.floor(150/Math.max(sp.w,sp.h))),nm=petName(o,i);
   return`<div class="vcard r${rr}"><div class="vimg"><img src="${sp.u}" alt="" width="${sp.w*sc}" height="${sp.h*sc}"></div>${nm?`<p class="pnm">이름 · <b>${esc(nm)}</b></p>`:''}
 <p class="pnm">${PSR[P.sr]||''}</p><div class="vst">${statBar('귀여움',P.st[0],'bc')}${statBar('똑똑함',P.st[1],'be')}${statBar('활발함',P.st[2],'bs')}</div><p class="vspl">✨ 재롱 <b>${esc(P.sp[0])}</b> · 펫을 누르면 해요</p></div>`}
 function petSheet(){const o=PET.map||S.me,i=tiers(o).pet;if(!i)return;const mine=o===S.me,nm=petName(o,i);
   openSheet(`${shh(esc(nm||tierName(o,'pet',i)))}<p class="note" style="margin-top:2px">${esc(tierName(o,'pet',i))} · ${esc(TRACKS.pet.t[i-1][1])}${mine?'':` · ${esc(mname(o))} 님의 펫`}</p>${petSpecHTML(o,i)}
-${mine?`<div class="pnmr"><input id="pnmIn" maxlength="8" placeholder="펫 이름 짓기 (8자까지)" value="${esc(nm)}" enterkeyhint="done"><button type="button" class="btn sm pri" data-act="petName">저장</button></div>`:''}`)}
+${mine?`<div class="pnmr"><input id="pnmIn" maxlength="8" placeholder="펫 이름 짓기 (8자까지)" value="${esc(nm)}" enterkeyhint="done"><button type="button" class="btn sm pri" data-act="petName">저장</button></div>${S.canWrite?pimgRow(i):''}`:''}`)}
 function petShopLine(i){const P=ptOf(i);return`<i class="vmini">${vMiniBar('귀여움',P.st[0],'c')}${vMiniBar('똑똑함',P.st[1],'e')}${vMiniBar('활발함',P.st[2],'s')}</i><i class="vspx">${PSR[P.sr]||''} · ✨ ${esc(P.sp[0])}${(PDR[i]&&PDR[i][3].fly)?' · 둥실둥실':''}</i>`}
+/* ========== 내 그림으로 펫 모습 바꾸기 ==========
+   사용자가 직접 올린 그림을 그 펫의 모습으로 써요. 저장: pimg/{uid} = {owner,i(펫 번호),img(PNG),sz,on,upd}
+   흰 배경은 가장자리부터 지우고, 내용만 잘라서 작게 줄여 저장해요(약 128px). */
+const PIC={},PISZ={s:22,m:28,l:36};
+function pimgDoc(o){const d=(S.pimg||{})[o];return d&&d.img&&d.on!==false?d:null}
+/* 그 펫에 쓸 내 그림 스프라이트(불러오는 중이면 null → 원래 그림) */
+function petPicOf(o,i,nt){const d=pimgDoc(o);if(!d||+d.i!==+i)return null;const key=d.upd+':'+d.sz;let c=PIC[o];
+  if(!c||c.k!==key){c=PIC[o]={k:key,ready:false};const im=new Image();im.onload=()=>{if(PIC[o]!==c)return;const H=PISZ[d.sz]||PISZ.m,w=im.naturalWidth,h=im.naturalHeight,L=H/h;
+      const mk=f=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.drawImage(im,0,0);if(f){const D=x.getImageData(0,0,w,h),a=D.data;for(let p=0;p<a.length;p+=4){a[p]*=f[0];a[p+1]*=f[1];a[p+2]*=f[2]}x.putImageData(D,0,0)}return{u:cv.toDataURL('image/png'),w:w*L,h:h*L+1,pic:1}};
+      c.day=mk(null);c.nt=mk([.7,.72,.9]);c.ready=true;RC={};schedule()};im.src=d.img}
+  return c.ready?(nt?c.nt:c.day):null}
+function pxPetO(o,i,cl,nt){return petPicOf(o,i,nt)||pxPet(i,cl,nt)}
+/* ---------- 고르기 → 다듬기 → 미리보기 ---------- */
+let PIT=null;/* {src:Image, i, bg, flip, sz, out} */
+function pimgPick(i){if(!canAct())return;const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+  inp.onchange=()=>{const f=inp.files&&inp.files[0];if(!f)return;if(f.size>15e6)return toast('그림 파일이 너무 커요(15MB까지).');const u=URL.createObjectURL(f),im=new Image();
+    im.onload=()=>{PIT={src:im,i:+i,bg:true,flip:false,sz:'m'};pimgRun();URL.revokeObjectURL(u)};im.onerror=()=>{toast('그림을 열 수 없어요.');URL.revokeObjectURL(u)};im.src=u};
+  inp.click()}
+function pimgRun(){if(!PIT)return;const im=PIT.src;let w=im.naturalWidth,h=im.naturalHeight;const k=Math.min(1,1400/Math.max(w,h));w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k));
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.drawImage(im,0,0,w,h);const D=x.getImageData(0,0,w,h),a=D.data;
+  if(PIT.bg){/* 네 귀퉁이 색을 배경으로 보고, 가장자리에서 이어진 비슷한 색만 지워요 */const cs=[0,w-1,(h-1)*w,(h-1)*w+w-1].map(p=>[a[p*4],a[p*4+1],a[p*4+2],a[p*4+3]]).filter(c=>c[3]>200);
+    if(cs.length){const R=cs.reduce((s,c)=>[s[0]+c[0]/cs.length,s[1]+c[1]/cs.length,s[2]+c[2]/cs.length],[0,0,0]),T=48*48*3,near=p=>{const dr=a[p*4]-R[0],dg=a[p*4+1]-R[1],db=a[p*4+2]-R[2];return a[p*4+3]<30||dr*dr+dg*dg+db*db<T};
+      const seen=new Uint8Array(w*h),st=[];const push=p=>{if(!seen[p]&&near(p)){seen[p]=1;st.push(p)}};for(let X=0;X<w;X++){push(X);push((h-1)*w+X)}for(let Y=0;Y<h;Y++){push(Y*w);push(Y*w+w-1)}
+      while(st.length){const p=st.pop();a[p*4+3]=0;const X=p%w;if(X>0)push(p-1);if(X<w-1)push(p+1);if(p>=w)push(p-w);if(p<w*(h-1))push(p+w)}}}
+  /* 내용만 잘라내기 */let x0=w,y0=h,x1=-1,y1=-1;for(let Y=0;Y<h;Y++)for(let X=0;X<w;X++)if(a[(Y*w+X)*4+3]>24){if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y}
+  if(x1<0){PIT.out=null;return pimgSheet()}x.putImageData(D,0,0);
+  const cw=x1-x0+1,ch=y1-y0+1;let s=Math.min(1,128/Math.max(cw,ch));let src=cv,sx=x0,sy=y0,sw=cw,sh=ch;
+  /* 반씩 줄여서 깔끔하게 */while(s<.5){const t=document.createElement('canvas');t.width=Math.ceil(sw/2);t.height=Math.ceil(sh/2);const tx=t.getContext('2d');tx.imageSmoothingQuality='high';tx.drawImage(src,sx,sy,sw,sh,0,0,t.width,t.height);src=t;sx=0;sy=0;sw=t.width;sh=t.height;s=Math.min(1,128/Math.max(sw,sh))}
+  const ow=Math.max(1,Math.round(sw*s)),oh=Math.max(1,Math.round(sh*s)),o=document.createElement('canvas');o.width=ow;o.height=oh;const ox=o.getContext('2d');ox.imageSmoothingQuality='high';
+  if(PIT.flip){ox.translate(ow,0);ox.scale(-1,1)}ox.drawImage(src,sx,sy,sw,sh,0,0,ow,oh);ox.setTransform(1,0,0,1,0,0);
+  const E=ox.getImageData(0,0,ow,oh),e=E.data;for(let p=3;p<e.length;p+=4)e[p]=e[p]>=110?255:0;ox.putImageData(E,0,0);PIT.out=o.toDataURL('image/png');pimgSheet()}
+function pimgSheet(){if(!PIT)return;const P=PIT,H=PISZ[P.sz]*2,on=(k,v)=>P[k]===v?' on':'';
+  openSheet(`${shh('내 그림으로 펫 모습 바꾸기')}<p class="note" style="margin-top:2px">${esc(tierName(S.me,'pet',P.i))}의 모습으로 써요. 친구 화면에서도 이렇게 보여요.</p>
+<div class="pip">${P.out?`<div class="pipb"><img src="${P.out}" alt="미리보기"></div><div class="pipy"><img src="${P.out}" alt="" style="height:${H}px"><span>마당에서 크기</span></div>`:'<p class="mu">그림에서 내용을 찾지 못했어요. 배경 지우기를 꺼 보세요.</p>'}</div>
+<div class="pipo"><button type="button" class="chip${P.bg?' on':''}" data-act="pimgOpt" data-v="bg">흰 배경 지우기</button><button type="button" class="chip${P.flip?' on':''}" data-act="pimgOpt" data-v="flip">좌우 뒤집기</button></div>
+<div class="pipo"><span class="mu">크기</span><button type="button" class="chip${on('sz','s')}" data-act="pimgOpt" data-v="sz" data-s="s">작게</button><button type="button" class="chip${on('sz','m')}" data-act="pimgOpt" data-v="sz" data-s="m">보통</button><button type="button" class="chip${on('sz','l')}" data-act="pimgOpt" data-v="sz" data-s="l">크게</button></div>
+<div class="acts end" style="margin-top:12px"><button type="button" class="btn sm" data-act="x">취소</button><button type="button" class="btn sm pri" data-act="pimgSave"${P.out?'':' disabled'}>이 모습으로 저장</button></div>`)}
+function pimgOpt(el){if(!PIT)return;const v=el.dataset.v;if(v==='sz'){PIT.sz=el.dataset.s;return pimgSheet()}PIT[v]=!PIT[v];pimgRun()}
+function pimgSave(){if(!PIT||!PIT.out||!canAct())return;if(PIT.out.length>600e3)return toast('그림이 너무 복잡해요. 다른 그림으로 해 볼까요?');
+  S.pimg=S.pimg||{};put('pimg/'+S.me,{owner:S.me,i:PIT.i,img:PIT.out,sz:PIT.sz,on:true,upd:Date.now()});const i=PIT.i;PIT=null;sfx('ding2');toast('펫 모습을 바꿨어요!');RC={};closeSheet();schedule();setTimeout(()=>{if(PET.map===S.me)petSheet()},500)}
+function pimgToggle(){const d=(S.pimg||{})[S.me];if(!d||!canAct())return;S.pimg=S.pimg||{};put('pimg/'+S.me,{...d,on:d.on===false,upd:Date.now()});RC={};toast(d.on===false?'내 그림 모습으로 바꿨어요.':'원래 모습으로 돌렸어요.');setTimeout(petSheet,80)}
+function pimgDel(){const d=(S.pimg||{})[S.me];if(!d||!canAct())return;S.pimg=S.pimg||{};put('pimg/'+S.me,null);delete PIC[S.me];RC={};toast('올린 그림을 지웠어요.');setTimeout(petSheet,80)}
+/* 펫 창에 넣는 줄 */
+function pimgRow(i){const d=(S.pimg||{})[S.me],here=d&&d.img&&+d.i===+i;
+  return`<div class="pimr">${here?`<img src="${d.img}" alt="">`:''}<div><b>🖼️ 내 그림으로 모습 바꾸기</b><small>${here?(d.on===false?'올린 그림이 있어요 · 지금은 원래 모습':'내 그림 모습 쓰는 중'):d&&d.img?`지금은 ${esc(tierName(S.me,'pet',d.i))}에 쓰는 중 · 여기로 옮길 수 있어요`:'직접 그린 그림을 올리면 그 모습으로 바뀌어요'}</small></div>
+<span class="pimb"><button type="button" class="btn xs pri" data-act="pimgPick" data-i="${i}">${here?'바꾸기':'그림 올리기'}</button>${here?`<button type="button" class="btn xs" data-act="pimgToggle">${d.on===false?'켜기':'끄기'}</button><button type="button" class="btn xs" data-act="pimgDel">지우기</button>`:''}</span></div>`}
 /* ---------- 홈: 막대 인간과 성장 코스 ---------- */
 /* 지금 시각 → 하늘 (새벽·아침·낮·노을·저녁·밤), 지금 달 → 계절 */
 function skyNow(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,m=d.getMonth()+1;
@@ -4820,6 +4876,7 @@ async function init(){
   subPos();
   sub('journal',db.collection('journal'),'journal');
   sub('qa',db.collection('qa').orderBy('upd','desc').limit(800),'qa');
+  sub('pimg',db.collection('pimg'),'pimg');
   subPJ();
   needWin();
 }
@@ -5255,7 +5312,7 @@ function petLines(t){const out=[];for(const ln of String(t).split('\n')){let cur
 function petBubbleSVG(txt,px){const L=petLines(txt),w=Math.max(36,Math.max(...L.map(x=>x.length))*10+14),h=L.length*13+9,top=-42-h;let x0=-Math.round(w/2);if(px!=null){if(px+x0<4)x0=Math.min(-12,4-px);if(px+x0+w>WWD-4)x0=Math.max(12-w,WWD-4-px-w)}
   return`<g class="pbub pebub" shape-rendering="crispEdges"><path class="pbo" d="M${x0+2} ${top}h${w-4}v2h2v${h-4}h-2v2H5v2h-2v2h-2v2h-2v-2h-2v-2h-2v-2H${x0+2}v-2h-2V${top+2}h2Z"/><path class="pbi" d="M${x0+2} ${top+2}h${w-4}v${h-4}H${x0+2}Z"/><path class="pbs" d="M${x0+2} ${top+h-4}h${w-4}v2H${x0+2}Z"/>${L.map((l,i)=>`<text class="pxt" x="0" y="${top+14+i*13}" text-anchor="middle">${esc(l)}</text>`).join('')}</g>`}
 function petBubble(){return PET.map&&PET.say&&performance.now()<PET.sayT?`<g id="wpbI" transform="translate(${PET.x.toFixed(1)} ${PET.y.toFixed(1)})">${petBubbleSVG(PET.say,PET.x)}</g>`:''}
-function petSVG(o){if(!petInit(o))return'';const nt=isNt(),i=PET.i,fly=PDR[i]&&PDR[i][3].fly,nm=petName(o,i),so=pxPet(i,0,nt),sc=pxPet(i,1,nt),sl=nt&&PET.mode!=='walk';
+function petSVG(o){if(!petInit(o))return'';const nt=isNt(),i=PET.i,fly=PDR[i]&&PDR[i][3].fly,nm=petName(o,i),so=pxPetO(o,i,0,nt),sc=pxPetO(o,i,1,nt),sl=nt&&PET.mode!=='walk';
   return`<g id="wpet" class="ptap${PET.mode==='walk'?' pwalk':''}${fly?' pfly':''}${sl?' psleep':''}" data-act="petPoke" role="button" aria-label="펫 쓰다듬기" data-z="${PET.y.toFixed(1)}" transform="translate(${PET.x.toFixed(1)} ${PET.y.toFixed(1)})"><circle class="hit" cx="0" cy="-16" r="22"/>${pxShadow(0,0,Math.min(18,so.w*.55))}<g class="pjz"><g class="pfl" transform="scale(${PET.dir<0?-1:1} 1)"><g class="pbob"><g class="peo">${pxAt(so,0,fly?-10:0)}</g><g class="pec">${pxAt(sc,0,fly?-10:0)}</g></g></g></g><g class="pzz"><text class="pxt" x="8" y="-${so.h*2+4}">z</text><text class="pxt" x="13" y="-${so.h*2+10}">Z</text></g>${nm?`<text class="pxt pnmt" x="0" y="12" text-anchor="middle">${esc(nm)}</text>`:''}</g>`}
 function petTalk(force){const now=performance.now();if(!force&&now-PET.lastSay<5000)return;const t=petSay();if(!t)return;if(!force&&S.tab==='home')sfx('pet',{k:.85+(hsh(PET.e.codePointAt(0)%97)*.4)});PET.say=t;PET.lastSay=now;PET.sayT=now+(t.length>14?4800:3200);
   const b=document.getElementById('wpb');if(b)b.innerHTML=petBubble();if(PET.mode==='idle')PET.next=Math.max(PET.next,PET.sayT+300)}
@@ -6638,6 +6695,11 @@ document.addEventListener('click',e=>{
     case'qList':qListSheet();break;
     case'qGo':{const v=vs(S.me);v.jopen=false;v.month=today().slice(0,7);setTab('journal');break}
     case'petName':petRename();break;
+    case'pimgPick':pimgPick(el.dataset.i);break;
+    case'pimgOpt':pimgOpt(el);break;
+    case'pimgSave':pimgSave();break;
+    case'pimgToggle':pimgToggle();break;
+    case'pimgDel':pimgDel();break;
     case'petSheetGo':{const w=walkInit();PET.map=PET.map||S.me;if(!PET.map||PET.map!==S.me)PET.map=S.me;petSheet();break}
     case'qSlip':closeSheet();onCheck(S.me,el.dataset.d,el.dataset.r);break;
     case'wHome':{const w=walkInit();if(w.zone==='trip')tripLeave();if(w.map!==S.me)wGo(S.me,nbBack(w.map));break}
