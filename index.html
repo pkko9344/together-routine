@@ -1826,7 +1826,7 @@ const walletOf=o=>memo('wl'+o,()=>{const p=prof(o),sp=spentOf(o),earn=Math.round
 const GIFTS=[{id:'g1',won:100,tix:3,sub:'모두에게 100만 원이랑 뽑기권 3장!'}];
 let GIFT_BUSY=false;function giftMig(){if(GIFT_BUSY||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m||!m.wb||m.wb.v!==2)return;const got=m.gift||{},G=GIFTS.filter(g=>!got[g.id]);if(!G.length)return;
   GIFT_BUSY=true;const won=G.reduce((a,g)=>a+(g.won||0),0),tix=G.reduce((a,g)=>a+(g.tix||0),0),d=m.doll||{},gift={...got};G.forEach(g=>gift[g.id]=Date.now());
-  put('members/'+S.me,{...m,wb:{...m.wb,e:Math.round(((+m.wb.e||0)-won)*100)/100},doll:d.v===2?{...d,bt:(+d.bt||0)+tix}:{...d,used:(+d.used||0)-tix},gift});RC={};schedule();const show=()=>{if(typeof rwOpen!=='undefined'&&rwOpen||document.hidden)return setTimeout(show,800);rwShow({dx:0,de:won,tix,R:[],title:'🎁 선물 도착!',sub:G.map(g=>g.sub||'').filter(Boolean).join(' · ')||'모두에게 주는 선물이에요'})};setTimeout(()=>{GIFT_BUSY=false;show()},900)}
+  put('members/'+S.me,{...m,wb:{...m.wb,e:Math.round(((+m.wb.e||0)-won)*100)/100},doll:{...d,used:(+d.used||0)-tix},gift});RC={};schedule();const show=()=>{if(typeof rwOpen!=='undefined'&&rwOpen||document.hidden)return setTimeout(show,800);rwShow({dx:0,de:won,tix,R:[],title:'🎁 선물 도착!',sub:G.map(g=>g.sub||'').filter(Boolean).join(' · ')||'모두에게 주는 선물이에요'})};setTimeout(()=>{GIFT_BUSY=false;show()},900)}
 let WB_DONE=false;function walletMig(){if(WB_DONE||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m)return;if(m.wb&&m.wb.v===2){WB_DONE=true;return}
   if(!(rwReady()&&S.ready.journal))return;WB_DONE=true;RC={};const p=prof(S.me),sp=spentOf(S.me);put('members/'+S.me,{...m,wb:{v:2,e:Math.round(p.money*100)/100,s:sp,d:today(),at:Date.now()}});RC={}}
 const ptsOf=o=>Math.max(0,prof(o).L-1-growOf(o).h.length);
@@ -1962,7 +1962,7 @@ const wnOf=r=>Math.min(7,Math.max(1,(r&&r.rep&&r.rep.wn)|0||3));
 const isQuit=r=>!!(r&&r.quit);
 /* 실제 상태: 끊을 습관은 ‘했어요(slip)’를 누르지 않으면 그날은 참은 것(완료). 오늘은 참는 중, 날이 지나면 확정 */
 /* 끊기 습관: 그날이 다 지나야(자정) 성공으로 쳐요. 오늘은 아직 '참는 중' */
-const rs=(o,d,r)=>{const s=st(chk(o,d,r.id));if(!isQuit(r))return s==='slip'?'':s;if(s==='slip'||s==='rest'||s==='excl')return s;return d<today()?'done':''};
+const rs=(o,d,r)=>{const s=st(chk(o,d,r.id));if(!isQuit(r))return s==='slip'?'':s;if(s==='slip'||s==='rest'||s==='excl')return s;return dayClosed(d)?'done':''};
 const active=(r,d)=>isDate(r.start)&&d>=r.start&&!(r.end&&d>r.end);
 /* 주 N회 약속은 하는 날만 집계하고, 지난주가 끝났을 때 모자란 횟수만 '못 지킨 약속'으로 더한다 */
 /* 여러 번 체크하는 약속(예: 식단 → 아침·점심·저녁): 약속에 steps 이름 목록, 그날 기록은 c.sd[i] (모두 체크하면 s='done') */
@@ -4172,15 +4172,8 @@ function pxCapsule(i,nt){const f=i>2000;return pxMake('cap:'+(f?1:0)+':'+(nt?1:0
   pC(x,8,9,7.5,'#f6f4fb');x.save();x.beginPath();x.rect(0,0,16,9);x.clip();pC(x,8,9,7.5,T);x.restore();pR(x,1,8,14,1.4,Td);pR(x,4,4,2,1,'#ffffffcc');pR(x,3,5,1,2,'#ffffffaa');pR(x,7,12,2,2,f?'#c7ccd6':'#ffd54a')},{night:nt?2:0})}
 /* ---------- 뽑기권 ---------- */
 function dollEarn(o){return memo('dle'+o,()=>{let n=0,d=DOLL_START;const t=today();for(let i=0;i<500&&d<=t;i++,d=add(d,1)){const s=stat(o,d);if(s.n>0&&s.rate===1)n++}return n})}
-/* 뽑기권 = 선물 등으로 받은 보너스(bt, 안 사라짐) + 오늘 약속을 다 지키면 생기는 1장(그날 밤 11시까지만) */
-const dollDayDone=()=>{const s=stat(S.me,today());return s.n>0&&s.rate===1};
-const dollShut=()=>nowH()>=DL_H;
-function dollDaily(){const d=(S.members[S.me]||{}).doll||{};return d.v===2&&!dollShut()&&dollDayDone()&&d.dd!==today()?1:0}
-function dollTix(){if(!S.me)return 0;const d=(S.members[S.me]||{}).doll||{};if(d.v!==2)return Math.max(0,dollEarn(S.me)-(+d.used||0));return Math.max(0,+d.bt||0)+dollDaily()}
-/* 예전 방식(쌓이는 뽑기권) → 새 방식으로 한 번 옮겨요: 남은 뽑기권은 보너스로, 오늘 딴 1장은 오늘 것으로 */
-let DOLL_MIG=false;function dollMig(){if(DOLL_MIG||!S.me||!S.canWrite)return;const m=S.members[S.me];if(!m||!m.wb||m.wb.v!==2)return;const d=m.doll||{};if(d.v===2){DOLL_MIG=true;return}
-  if(!dayReady(today())||!S.ready.routines)return;DOLL_MIG=true;const T=Math.max(0,dollEarn(S.me)-(+d.used||0)),tc=dollDayDone();
-  put('members/'+S.me,{...m,doll:{...d,v:2,bt:tc?Math.max(0,T-1):T,dd:tc&&T<1?today():''}});RC={}}
+/* 뽑기권: 약속을 다 지킨 날마다 1장(참음 약속은 밤 11시에 성공으로 정리돼요), 안 사라지고 쌓여요 */
+function dollTix(){if(!S.me)return 0;const d=(S.members[S.me]||{}).doll||{};return Math.max(0,dollEarn(S.me)-(+d.used||0))}
 /* 몇 호까지 있는지 확인(기계를 열 때 한 번) */
 /* 몇 호까지 있는지: 파일을 받지 않고(HEAD) 1,2,4,8…로 넘겨 보며 찾아요. 지난 결과는 기억해 두고 바로 써요 */
 async function dollCount(pre){const ex=async n=>{try{const r=await fetch(dFile(pre+n),{method:'HEAD',cache:'no-store'});return r.ok}catch(e){return null}};
@@ -4191,9 +4184,7 @@ function dollProbe(){if(DOLLS.go)return;DOLLS.go=true;const c=String(LS.get('dol
 const dollReady=()=>DOLLS.done.real&&DOLLS.done.fake;
 function dollRoll(){const R=DOLLS.real,F=DOLLS.fake;if(!R&&!F)return null;let real=Math.random()<DOLL_REAL;if(!R)real=false;if(!F)real=true;return(real?'d':'f')+(1+Math.floor(Math.random()*(real?R:F)))}
 function dollCommit(k){const m=S.members[S.me];if(!m)return false;const d=m.doll||{},own={...(d.own||{})},prev=own[k];own[k]={n:((prev&&prev.n)||0)+1,at:(prev&&prev.at)||Date.now()};
-  /* 오늘 것(사라지는 뽑기권)부터 써요 */
-  const tk=d.v!==2?{}:dollDaily()?{dd:today()}:{bt:Math.max(0,(+d.bt||0)-1)};
-  put('members/'+S.me,{...m,doll:{...d,...tk,used:(+d.used||0)+1,own,last:{k,at:Date.now()}}});RC={};return!prev}
+  put('members/'+S.me,{...m,doll:{...d,used:(+d.used||0)+1,own,last:{k,at:Date.now()}}});RC={};return!prev}
 function dollEq(k){if(!k)return;const i=dIdx(k);if(petIsOut(S.me,i)){toast(`${dollName(k)}는 벌써 함께하고 있어요.`);return}petOutToggle(i);if(petIsOut(S.me,i)&&!document.querySelector('#sheet .dbx')){closeSheet();schedule()}}
 /* ---------- 보관함 ---------- */
 function dollBox(){dollProbe();const d=(S.members[S.me]||{}).doll||{},own=d.own||{},ks=Object.keys(own).sort((a,b)=>(a[0]===b[0]?+a.slice(1)-+b.slice(1):a[0]==='d'?-1:1));ks.forEach(k=>{dollLoad(k,ok=>{if(ok&&!DIMG[k].day){dollCut(k);if(document.querySelector('#sheet .dbx'))dollBox()}})});
@@ -4202,7 +4193,7 @@ function dollBox(){dollProbe();const d=(S.members[S.me]||{}).doll||{},own=d.own|
 <div class="dbx">${ks.length?ks.map(k=>{const on=petIsOut(S.me,dIdx(k));return`<button type="button" class="dbi${dReal(k)?' real':' fake'}${on?' on':''}" data-act="petOut" data-i="${dIdx(k)}"><img src="${dollThumb(k)}" alt=""><b>${esc(dollName(k))}</b><small>${on?'함께하는 중 · 누르면 빼기':'×'+own[k].n+' · 데려가기'}</small></button>`}).join(''):'<p class="mu">아직 뽑은 인형이 없어요.</p>'}</div>
 <p class="note" style="margin-top:8px">펫은 상점 펫·인형 합쳐서 ${PET_MAX}마리까지 함께 다녀요 (지금 ${petOuts(S.me).length}마리)</p><div class="acts end" style="margin-top:8px"><button type="button" class="btn sm pri" data-act="dollMachine">🎰 기계로</button></div>`)}
 /* 상점 펫 칸 위 배너 */
-function dollBanner(){const n=dollTix();return`<div class="dmban"><span class="dmbi">🎰</span><div><b>인형뽑기</b><small>${dollShut()?'밤 11시 마감 · 자정에 다시 열어요':dollDaily()?'⏰ 오늘 뽑기권은 밤 11시에 사라져요':'오늘 약속 다 지키면 1장 · 밤 11시 마감'}</small></div><span class="dmbb"><button type="button" class="btn sm pri" data-act="dollMachine">뽑기권 ${n}장</button><button type="button" class="btn xs" data-act="dollBox">보관함</button></span></div>`}
+function dollBanner(){const n=dollTix();return`<div class="dmban"><span class="dmbi">🎰</span><div><b>인형뽑기</b><small>오늘 약속을 다 지킨 날마다 1장 · 진품일까 짝퉁일까?</small></div><span class="dmbb"><button type="button" class="btn sm pri" data-act="dollMachine">뽑기권 ${n}장</button><button type="button" class="btn xs" data-act="dollBox">보관함</button></span></div>`}
 /* ========== 인형뽑기 기계(입체 캔버스) ==========
    기계 안은 3D 좌표(x 좌우 -50~50, y 높이 0~72, z 깊이 0 앞~60 뒤)로 놓고 원근으로 그려요.
    캡슐은 광택 구슬, 집게는 세 발 금속 집게(흔들림 물리), 출구로 떨어뜨리면 공개 화면으로 넘어가요. */
@@ -4324,8 +4315,8 @@ function m3Mount(){const cv=document.getElementById('m3cv');if(!cv)return;M3.cv=
 function dmHTML(){const n=dollTix(),rd=dollReady(),none=rd&&!DOLLS.real&&!DOLLS.fake;
   return`${shh('🎰 인형뽑기')}<div class="dm"><canvas id="m3cv" class="m3cv" aria-label="인형뽑기 기계"></canvas>
 <div class="m3ctl"><div class="m3pad"><button type="button" class="u" data-z="1" aria-label="안쪽으로">▲</button><button type="button" class="l" data-x="-1" aria-label="왼쪽으로">◀</button><button type="button" class="r" data-x="1" aria-label="오른쪽으로">▶</button><button type="button" class="d" data-z="-1" aria-label="앞쪽으로">▼</button></div>
-<button type="button" class="m3go" data-act="dmGo"${n&&rd&&!none&&!dollShut()?'':' disabled'}><b>${dollShut()?'오늘 마감':!rd?'준비 중':none?'인형 없음':n?'뽑기!':'뽑기권 없음'}</b>${n?`<small>뽑기권 ${n}장</small>`:''}</button></div>
-<p class="note dmnt">${dollShut()?'밤 11시에 문을 닫았어요. 자정이 지나면 다시 열려요. 받아 둔 보너스 뽑기권은 그대로 있어요.':none?'아직 인형 그림이 없어요. 저장소에 doll1.png, fakedoll1.png 파일을 올려 주세요.':n?'갖고 싶은 인형 바로 위로 집게를 옮기고 뽑기! 진품인지 짝퉁인지는 뽑아 봐야 알아요.':'오늘 약속을 다 지키면 뽑기권이 1장 생겨요. 그날 밤 11시까지 써야 해요.'}</p>
+<button type="button" class="m3go" data-act="dmGo"${n&&rd&&!none?'':' disabled'}><b>${!rd?'준비 중':none?'인형 없음':n?'뽑기!':'뽑기권 없음'}</b>${n?`<small>뽑기권 ${n}장</small>`:''}</button></div>
+<p class="note dmnt">${none?'아직 인형 그림이 없어요. 저장소에 doll1.png, fakedoll1.png 파일을 올려 주세요.':n?'갖고 싶은 인형 바로 위로 집게를 옮기고 뽑기! 진품인지 짝퉁인지는 뽑아 봐야 알아요.':'오늘 약속을 다 지키면 뽑기권이 1장 생겨요. 참음 약속은 밤 11시에 성공으로 정리돼요.'}</p>
 <div class="acts end"><button type="button" class="btn sm" data-act="dollBox">📦 보관함</button><button type="button" class="btn sm" data-act="x">닫기</button></div></div>`}
 function dollMachine(){if(!S.me)return;dollProbe();M3.busy=false;M3.held=null;M3.fall=null;M3.caps=m3Pile();M3.L=4;M3.open=1;M3.x=14;M3.z=34;M3.px=14;M3.pz=34;M3.swx=M3.swz=M3.swvx=M3.swvz=0;
   openSheet(dmHTML(),{pop:true});m3Mount();sfx('coin');musStart()}
@@ -4335,7 +4326,7 @@ const m3Wait=ms=>new Promise(r=>setTimeout(r,ms));
 function dmLock(on){const ov=document.querySelector('#sheet .ov');if(ov){if(on)ov.removeAttribute('data-act');else ov.setAttribute('data-act','close')}for(const b of document.querySelectorAll('#sheet .dm button'))b.disabled=!!on}
 function dollRollCh(ch){const R=DOLLS.real,F=DOLLS.fake,fk=[3*ch-2,3*ch-1,3*ch].filter(n=>n>=1&&n<=F);let real=Math.random()<DOLL_REAL;if(!fk.length)real=true;if(ch>R)real=false;
   return real?'d'+ch:'f'+fk[Math.floor(Math.random()*fk.length)]}
-async function dmGo(){if(M3.busy||!canAct())return;if(dollShut()){sfx('nope');return toast('인형뽑기는 밤 11시에 마감했어요. 자정에 다시 열려요!')}if(!dollTix()){sfx('nope');return toast('뽑기권이 없어요. 오늘 약속을 밤 11시 전에 다 지키면 1장!')}if(!dollReady())return toast('기계 준비 중이에요…');
+async function dmGo(){if(M3.busy||!canAct())return;if(!dollTix()){sfx('nope');return toast('뽑기권이 없어요. 오늘 약속을 다 지키면 1장! (참음은 밤 11시에 정리)')}if(!dollReady())return toast('기계 준비 중이에요…');
   M3.busy=true;M3.hold={x:0,z:0};dmLock(true);MUS.mode='s';musStart();sfx('coin');M3.flash=.6;await m3Wait(300);
   /* 집게 바로 아래 인형(가까우면서 높은 것) */let c=null,bd=1e9;for(const q of M3.caps){if(q.gone)continue;const d=Math.hypot(q.x-M3.x,q.z-M3.z);if(d<9.5){const sc=d-q.y*.3;if(sc<bd){bd=sc;c=q}}}
   const topY=c?c.y+c.h*.62:8,L1=Math.max(6,Math.min(44,52-(topY+16.5)));sfx('strain');await m3Tw(1150,t=>{M3.L=4+(L1-4)*t});await m3Wait(140);sfx('pick');
@@ -4926,7 +4917,7 @@ async function savePhoto(file,d,r){
 }
 let upT=null;
 /* 마감된 날은 체크·사진 인증을 못 해요(친구가 재인증을 요청한 건 예외) */
-function dlLock(d,r){const R=S.routines[r];if(!dayClosed(d)||(R&&retried(S.me,d,R)))return false;sfx('nope');toast(d===today()?'오늘 체크는 밤 11시에 마감됐어요. 내일 다시 힘내요!':'지난 날은 마감돼서 바꿀 수 없어요.');return true}
+function dlLock(d,r){const R=S.routines[r];if(!dayClosed(d)||(R&&retried(S.me,d,R)))return false;sfx('nope');toast(d===today()?(R&&isQuit(R)?'밤 11시에 마감돼서 오늘 참음은 성공으로 정리됐어요.':'오늘 체크는 밤 11시에 마감됐어요. 내일 다시 힘내요!'):'지난 날은 마감돼서 바꿀 수 없어요.');return true}
 function pickPhoto(d,r,si){if(!canAct())return;if(r&&dlLock(d,r))return;if(!dayReady(d))return toast('기록을 불러오는 중이에요. 잠시 후 다시 눌러 주세요.');upT={d,r,si:si==null?null:si};const f=$('#file');f.value='';f.click()}
 function pickGoalPhoto(id){if(!canAct())return;upT={goal:id};const f=$('#file');f.value='';f.click()}
 /* 더 이상 쓰지 않는 사진 문서는 지워서 저장 공간을 아껴요 */
@@ -4974,7 +4965,7 @@ function writeDay(d,mut){
 }
 function onCheck(o,d,r){
   const ckEl=S.ckEl;S.ckEl=null;if(o!==S.me)return;const R=S.routines[r],c=chk(o,d,r);
-  if(!isQuit(R)&&dlLock(d,r))return Promise.resolve(false);
+  if(dlLock(d,r))return Promise.resolve(false);
   if(isQuit(R)){const was=st(c)==='slip';sfx(was?'undo':'slip');return writeDay(d,doc=>{const x=doc.c[r]||{};doc.c[r]={...x,s:was?'':'slip',at:Date.now()}}).then(ok=>{if(ok)toast(was?'취소했어요. 다시 참는 중!':'기록했어요. 괜찮아요, 내일 다시 시작해요.');return ok})}
   if(isMulti(R)){const k='chk:'+o+'_'+d+'_'+r;S.open[k]=!S.open[k];sfx('bubble');schedule();return Promise.resolve(true)}
   if(st(c)==='done'){const ph=c&&c.ph;sfx('undo');return writeDay(d,doc=>{const x={...doc.c[r],s:''};delete x.ph;doc.c[r]=x}).then(ok=>{if(ok){if(ph)dropPh(ph);toast(ph?'체크를 풀고 인증 사진도 지웠어요.':'체크를 풀었어요.')}return ok})}
@@ -5402,7 +5393,7 @@ function afterData(){
   if(S.ready.members){clearTimeout(S.slowT);S.slow=false;resolveMe()}
   if(S.me&&S.ready.routines&&!S.tmTried){S.tmTried=true;tmLoad()}
   if(S.me)migrateJ();
-  maybeQuote();qaMig();dollMig();schedule();rwSoon();wrapSoon();if(qPopWant)qPopSoon();walletMig();giftMig();try{sndWatch()}catch(e){}
+  maybeQuote();qaMig();schedule();dlSettle();rwSoon();wrapSoon();if(qPopWant)qPopSoon();walletMig();giftMig();try{sndWatch()}catch(e){}
   if(S.ready.members&&S.me)ehSync();
 }
 function sub(name,q,map){
@@ -6827,7 +6818,11 @@ function qkOpen(){if(!S.me)return;sfx('bubble');
   requestAnimationFrame(fxAfter)}
 
 /* 밤 11시·자정을 넘기면 화면을 다시 그려요(체크 잠금, 마감 시계) */
-let dlKey='';setInterval(()=>{const k=today()+'|'+(nowH()>=DL_H)+'|'+(nowH()>=21)+'|'+Math.floor(new Date().getMinutes()/5);if(k!==dlKey){const first=!dlKey;dlKey=k;if(!first&&S.me){RC={};schedule()}}},20000);
+let dlKey='';setInterval(()=>{const k=today()+'|'+(nowH()>=DL_H)+'|'+(nowH()>=21)+'|'+Math.floor(new Date().getMinutes()/5);if(k!==dlKey){const first=!dlKey;dlKey=k;if(!first&&S.me){RC={};schedule();setTimeout(dlSettle,1500)}}},20000);
+/* 밤 11시 하루 마감: 참음 약속이 성공으로 정리되면서 오늘을 다 지켰으면 축하해요 */
+function dlSettle(){const t=today();if(!S.me||!S.canWrite||nowH()<DL_H||!S.ready.routines||!dayReady(t)||LS.get('dlc.'+t))return;if(typeof rwOpen!=='undefined'&&rwOpen||document.hidden||$('#sheet .ov'))return setTimeout(dlSettle,3000);
+  const L=dueOf(S.me,t),s=stat(S.me,t);LS.set('dlc.'+t,'1');if(!L.some(isQuit)||!(s.n&&s.rate===1))return;
+  sfx('sparkle');fxConfetti(80);rwShow({title:'하루 마감! 🎉',big:`${s.n}/${s.n}`,sub:'참음까지 오늘 약속을 모두 지켰어요 · 뽑기권 1장 생겼어요 · 친구가 결재하면 경험치가 들어와요',R:[]})}
 /* ========== 화면 전환·키보드 ========== */
 let fxTab='';
 function fxTabIn(){const m=$('#main');if(!m||S.tab===fxTab)return;const first=!fxTab;fxTab=S.tab;if(first||fxCalm()||S.tab==='home')return;m.classList.remove('tin');void m.offsetWidth;m.classList.add('tin');clearTimeout(m.__tt);m.__tt=setTimeout(()=>m.classList.remove('tin'),600)}
