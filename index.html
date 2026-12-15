@@ -1110,6 +1110,8 @@ button.gl{width:100%;text-align:left}.gl .glh{align-items:center}.gl .meter i{ba
 .jpub{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px}.jpub .mu{font-size:11.5px}
 .jx .pv{display:inline-grid;place-items:center;color:var(--mu)}.jx .pv svg.i{width:14px;height:14px}.jx .pv.on{color:light-dark(#3f8a5c,#8fd1a8)}
 .jm .mu svg.i,.empty.lk svg.i{width:14px;height:14px;vertical-align:-2px;margin-right:3px}
+:root{--rec:light-dark(#7a4fd0,#b79bff);--recb:light-dark(#efe7ff,#2b2342)}
+.tag.rec{background:var(--rec);color:light-dark(#fff,#1d1430);font-weight:700}.it.rcm,.qkr.rcm{background:var(--recb);box-shadow:inset 4px 0 0 var(--rec);border-radius:12px;padding-left:12px;padding-right:8px}.it.rcm{margin:4px 0;border-top-color:transparent}.it.rcm .ti>b,.qkr.rcm .qkt>b,.wrr.rcm .wrt,.mxg .nm.rcm{color:var(--rec)}.it.rcm .cb.on,.qkr.rcm .qkc.on{background:var(--rec)!important;border-color:var(--rec)!important}.rct{font-style:normal;font-weight:700;color:var(--rec)}.add.rca{color:var(--rec);font-weight:700}
 .setlk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.setlk button{display:grid;gap:2px;justify-items:start;text-align:left;padding:10px 12px;border:2px solid var(--pxb);border-radius:10px;background:var(--pxp);box-shadow:0 3px 0 var(--pxb);color:inherit}.setlk b{font-size:14.5px}.setlk b i{font-style:normal;font-size:11.5px;background:#ff6b5e;color:#fff;border-radius:9px;padding:1px 7px;margin-left:2px}.setlk small{font-size:12px;color:var(--mu)}
 .pnl{display:grid;gap:12px;margin-top:10px}.pnl.pop{max-height:max(180px,calc(100vh - 400px));max-height:max(180px,calc(100dvh - 400px));overflow:auto;overscroll-behavior:contain;border-radius:12px}.pnp{background:var(--bg);border-radius:12px;padding:12px 14px}.pnp h4{margin:2px 0 8px;font-size:15.5px}.pnd{font-size:12px;font-weight:700;color:var(--pri);margin:0}.pnp ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}.pnp li{font-size:13.5px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 #sgf{margin-top:10px}#sgf .sgk{grid-auto-columns:minmax(0,1fr)}#sgf textarea{width:100%;margin-top:8px;min-height:96px}.sgh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 8px;min-height:32px}.sgr{position:relative;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:8px}.sgr.fin{opacity:.62}.sgm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;font-size:12.5px}.sgm small{color:var(--mu)}.sgst{margin-left:auto;font-style:normal;font-weight:700;font-size:12px;color:var(--mu)}.sgst.see{color:#c98a00}.sgst.done{color:#2f9e5b}.sgt{margin:6px 0 0;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.sgb{display:flex;gap:6px;margin-top:8px}.sgx{margin-top:6px;font-size:12px;color:var(--mu);text-decoration:underline;padding:4px 0}
@@ -1421,7 +1423,7 @@ body[data-tab=home]{overflow:hidden;overscroll-behavior:none}body[data-tab=home]
 .meter{box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}.meter i{background-image:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 60%)}
 /* 입력칸 */
 input[type=text],input[type=number],input:not([type]),textarea,select{border-radius:12px;box-shadow:inset 0 2px 3px color-mix(in srgb,var(--ink) 7%,transparent)}
-.sht h3{white-space:nowrap}.sec-h .add{white-space:nowrap;padding:0 6px}.sec-h{gap:4px}.sht{min-width:0;flex:none}
+.sht h3{white-space:nowrap}.sec-h .add{white-space:nowrap;padding:0 5px;flex:none;gap:3px}.sec-h .add>*{flex:none}@media(max-width:390px){.sec-h .add.tmb span{display:none}}.sec-h{gap:4px}.sht{min-width:0;flex:none}
 .toast{border-radius:16px;box-shadow:0 12px 26px rgba(0,0,0,.28);font-weight:600}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pri)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 22%,transparent),inset 0 2px 3px color-mix(in srgb,var(--ink) 7%,transparent)}
 
@@ -2206,7 +2208,7 @@ ${!ro&&f&&d===t&&duo(o,f).fr!==true&&S.canWrite&&allowOf(f).nudge?`<div class="s
   for(const r of F)body+=item(o,d,r,ro);
   body+='</div>';
   if(ro&&L.length)body+='<p class="ro-note">약속을 누르면 사진·기록을 보고 댓글이나 인정 도장을 남길 수 있어요.</p>';
-  h+=sec('d-list',d===t?'오늘의 약속':md(d)+'의 약속',body,{cnt:`${s.done}/${s.n||L.length}`,extra:ro?'':`${d===t?`<button class="add tmb" data-act="tmOpen" aria-label="집중 타이머">${I.timer}<span>타이머</span></button>`:''}<button class="add" data-act="rtNew"><b>+</b>추가</button>`});
+  h+=sec('d-list',d===t?'오늘의 약속':md(d)+'의 약속',body,{cnt:`${s.done}/${s.n||L.length}`,extra:ro?rcBtn(o):`${d===t?`<button class="add tmb" data-act="tmOpen" aria-label="집중 타이머">${I.timer}<span>타이머</span></button>`:''}<button class="add" data-act="rtNew"><b>+</b>추가</button>`});
   h+=todoSec(o,d,ro);
   h+='</div><div>';
   h+=dayNote(o,d,ro);
@@ -2215,8 +2217,8 @@ ${!ro&&f&&d===t&&duo(o,f).fr!==true&&S.canWrite&&allowOf(f).nudge?`<div class="s
 }
 function item(o,d,r,ro){
   const c=chk(o,d,r.id)||{},q=isQuit(r),s=rs(o,d,r),mu=isMulti(r),SP=rSteps(r),sd=sdOf(c,SP.length),nd=sd.filter(Boolean).length,rt=retried(o,d,r),slip=q&&s==='slip',key=`chk:${o}_${d}_${r.id}`,cms=cmV(key),stp=stampOf(cms,o),open=S.open[key],fut=d>today(),lk=!ro&&!fut&&dayClosed(d)&&!rt,busy=S.busy[d+'_'+r.id],run=o===S.me&&S.timer&&S.timer.rid===r.id;
-  const meta=[r.time?`<b>${esc(r.time)}</b>`:'',s==='miss'?'<span class="q ms">못 함</span>':'',mu?`<span class="stpn${nd===SP.length?' ok':''}">${nd}/${SP.length} · ${Math.round(nd/SP.length*100)}%</span>`:'',isQuit(r)?`<span class="q">${I.shield}끊기</span>`:'',isFlex(r)?`주 ${wnOf(r)}회 · 이번 주 ${flexCount(o,r,wkStart(d)).c}/${wnOf(r)}`:esc(repTxt(r)),q&&d<=today()?(slip?'<span class="tag warn">했어요 · 연속 기록 끊김</span>':`<span class="qok">${d<today()?`참음 · ${qStreak(o,r,d)}일째`:`참는 중 · ${qStreak(o,r,d)+1}일째 · 자정이 지나면 성공`}</span>`):'',r.mins||c.min?`<span class="cc">${I.timer}${c.min|0}${r.mins?'/'+r.mins:''}분</span>`:'',run?'<span class="tag ok">집중 중</span>':'',s==='rest'?'<span class="tag">휴식</span>':'',s==='excl'?'<span class="tag">제외</span>':'',stp?`<span class="tag ${stp.stamp==='ok'?'ok':'warn'}">${stp.stamp==='ok'?'인정받음':rt?'재인증 요청 · XP 보류':'재인증함'}</span>`:'',r.photo&&!c.ph?'<span>사진 인증</span>':'',c.note?`<span class="nt">${esc(c.note)}</span>`:'',cms.length?`<span class="cc">${I.chat}${cms.length}</span>`:''].filter(Boolean).join('<i class="dot"></i>');
-  let h=`<div class="it${s==='done'&&!q?' done':''}${mu?' mu':''}${q?' qt'+(slip?' slip':''):''}${s==='rest'||s==='excl'?' off':''}${open?' op':''}">${q?`<span class="qic${slip?' on':s==='done'?' ok':''}" aria-hidden="true">${slip?'<b>✕</b>':I.shield}</span>`:mu?`<button class="cb stc${s==='done'?' on':''}${nd&&s!=='done'?' part':''}" data-act="tog" data-k="${esc(key)}" style="--p:${Math.round(nd/SP.length*100)}" aria-label="${esc(r.title)} ${nd}/${SP.length} 체크 · 눌러서 펼치기"><b>${s==='done'?I.check:`${nd}<small>/${SP.length}</small>`}</b></button>`:`<button class="cb${s==='done'?' on':''}${busy?' busy':''}" data-act="ck" data-o="${esc(o)}" data-d="${d}" data-r="${esc(r.id)}"${ro||fut||lk?' disabled':''} aria-label="${esc(r.title)} ${s==='done'?'완료됨':'완료 체크'}">${I.check}</button>`}<button class="ti" data-act="tog" data-k="${esc(key)}" aria-expanded="${!!open}"><b>${esc(r.title)}</b><span class="meta">${meta}</span></button>${(s==='done'||(mu&&nd)||s==='rest'?imgTag(c.ph,'thumb'):'')||'<span></span>'}${ro?'<span></span>':`<button class="more" data-act="menu" data-d="${d}" data-r="${esc(r.id)}" aria-label="더보기">${I.dots}</button>`}</div>`;
+  const meta=[rcTag(r),r.time?`<b>${esc(r.time)}</b>`:'',s==='miss'?'<span class="q ms">못 함</span>':'',mu?`<span class="stpn${nd===SP.length?' ok':''}">${nd}/${SP.length} · ${Math.round(nd/SP.length*100)}%</span>`:'',isQuit(r)?`<span class="q">${I.shield}끊기</span>`:'',isFlex(r)?`주 ${wnOf(r)}회 · 이번 주 ${flexCount(o,r,wkStart(d)).c}/${wnOf(r)}`:esc(repTxt(r)),q&&d<=today()?(slip?'<span class="tag warn">했어요 · 연속 기록 끊김</span>':`<span class="qok">${d<today()?`참음 · ${qStreak(o,r,d)}일째`:`참는 중 · ${qStreak(o,r,d)+1}일째 · 자정이 지나면 성공`}</span>`):'',r.mins||c.min?`<span class="cc">${I.timer}${c.min|0}${r.mins?'/'+r.mins:''}분</span>`:'',run?'<span class="tag ok">집중 중</span>':'',s==='rest'?'<span class="tag">휴식</span>':'',s==='excl'?'<span class="tag">제외</span>':'',stp?`<span class="tag ${stp.stamp==='ok'?'ok':'warn'}">${stp.stamp==='ok'?'인정받음':rt?'재인증 요청 · XP 보류':'재인증함'}</span>`:'',r.photo&&!c.ph?'<span>사진 인증</span>':'',c.note?`<span class="nt">${esc(c.note)}</span>`:'',cms.length?`<span class="cc">${I.chat}${cms.length}</span>`:''].filter(Boolean).join('<i class="dot"></i>');
+  let h=`<div class="it${r.by?' rcm':''}${s==='done'&&!q?' done':''}${mu?' mu':''}${q?' qt'+(slip?' slip':''):''}${s==='rest'||s==='excl'?' off':''}${open?' op':''}">${q?`<span class="qic${slip?' on':s==='done'?' ok':''}" aria-hidden="true">${slip?'<b>✕</b>':I.shield}</span>`:mu?`<button class="cb stc${s==='done'?' on':''}${nd&&s!=='done'?' part':''}" data-act="tog" data-k="${esc(key)}" style="--p:${Math.round(nd/SP.length*100)}" aria-label="${esc(r.title)} ${nd}/${SP.length} 체크 · 눌러서 펼치기"><b>${s==='done'?I.check:`${nd}<small>/${SP.length}</small>`}</b></button>`:`<button class="cb${s==='done'?' on':''}${busy?' busy':''}" data-act="ck" data-o="${esc(o)}" data-d="${d}" data-r="${esc(r.id)}"${ro||fut||lk?' disabled':''} aria-label="${esc(r.title)} ${s==='done'?'완료됨':'완료 체크'}">${I.check}</button>`}<button class="ti" data-act="tog" data-k="${esc(key)}" aria-expanded="${!!open}"><b>${esc(r.title)}</b><span class="meta">${meta}</span></button>${(s==='done'||(mu&&nd)||s==='rest'?imgTag(c.ph,'thumb'):'')||'<span></span>'}${ro?(r.by===S.me&&S.canWrite?`<button class="more" data-act="rcMenu" data-id="${esc(r.id)}" aria-label="추천한 습관 고치기">${I.dots}</button>`:'<span></span>'):`<button class="more" data-act="menu" data-d="${d}" data-r="${esc(r.id)}" aria-label="더보기">${I.dots}</button>`}</div>`;
   if(!open)return h;
   h+='<div class="xp">';
   if(mu)h+=`<div class="stps">${SP.map((t_,i)=>ro||fut||lk?`<span class="${sd[i]?'on':''}"><i>${I.check}</i>${esc(t_)}</span>`:`<button type="button" class="${sd[i]?'on':''}" data-act="stp" data-d="${d}" data-r="${esc(r.id)}" data-i="${i}"${S.busy[d+'_'+r.id]?' disabled':''}><i>${I.check}</i>${esc(t_)}</button>`).join('')}</div>`;
@@ -2330,11 +2332,11 @@ function sumWeek(o,ro){
   let mx='';
   if(!RS.length)mx='<p class="empty">이번 주에 해당하는 약속이 없어요.</p>';
   else{mx=`<div class="mx noswipe"><div class="mxg"><span></span>${days.map(d=>`<span class="h${d===t?' td':''}">${DOW[pd(d).getDay()]}<b>${pd(d).getDate()}</b></span>`).join('')}`;
-    for(const r of RS){mx+=`<span class="nm">${isQuit(r)?I.shield:''}<span>${esc(r.title)}</span>${isFlex(r)?`<small>${flexCount(o,r,ws).c}/${wnOf(r)}</small>`:''}</span>`;
+    for(const r of RS){mx+=`<span class="nm${r.by?' rcm':''}">${isQuit(r)?I.shield:''}<span>${esc(r.title)}</span>${isFlex(r)?`<small>${flexCount(o,r,ws).c}/${wnOf(r)}</small>`:''}</span>`;
       for(const d of days){if(!due(r,d)){mx+='<span class="mc na"></span>';continue}const s=rs(o,d,r),lab=s==='done'?I.check:s==='slip'?'✕':s==='rest'?'휴':s==='excl'?'–':'';const cls=`mc${s==='done'?' done':''}${s==='slip'?' slip':''}${s==='rest'||s==='excl'?' off':''}`;
         mx+=!ro&&d<=t?`<button class="${cls}" data-act="ck" data-o="${esc(o)}" data-d="${d}" data-r="${esc(r.id)}" aria-label="${esc(r.title)} ${md(d)}">${lab}</button>`:`<span class="${cls}">${lab}</span>`}}
     mx+='</div></div>'}
-  h+=sec('w-mx','약속 체크표',mx,{cnt:RS.length,extra:ro?'':`<button class="add" data-act="rtNew"><b>+</b>추가</button>`});
+  h+=sec('w-mx','약속 체크표',mx,{cnt:RS.length,extra:ro?rcBtn(o):`<button class="add" data-act="rtNew"><b>+</b>추가</button>`});
   const wkey=o+'_'+ws,W=S.weeks[wkey]||{},pk='wk:'+wkey;
   const pb=`<div class="plan">${ro?`<p class="ptxt">${W.plan?esc(W.plan):'<span class="mu">아직 이번 주 작전을 적지 않았어요.</span>'}</p>`:`<textarea id="pl-${ws}" data-plan="${ws}" rows="3" placeholder="이번 주 꼭 해낼 것, 지난주에서 바꿀 점" maxlength="600">${esc(W.plan||'')}</textarea>`}<div class="acts"><button class="btn sm" data-act="tog" data-k="${esc(pk)}">${I.chat}댓글${cmOf(pk).length?' '+cmOf(pk).length:''}</button></div>${S.open[pk]?thread(pk):''}</div>`;
   h+=sec('w-plan','이번 주 작전',pb);
@@ -4664,6 +4666,7 @@ function bellItems(){
   out.push(...frBell());
   out.push(...qBell());
   out.push(...sgBell());
+  out.push(...rcBell());
   /* 결재: 친구 하루 기록·목표 인증 승인 요청, 내 결재 결과 */
   for(const p of others())for(const d of[add(t,-1),t]){const C=dayCredit(p.id,d);if(C.wait&&!C.auto){const x=dayDoc(p.id,d);out.push({at:Math.max(+(x&&x.upd)||0,+(C.ap&&C.ap.at)||0)||autoAt(add(d,-1)),from:p.id,text:`${d===t?'오늘':'어제'} 하루 결재를 기다려요 · +${C.wait} XP`,go:{t:'friend',o:p.id,d}})}}
   for(const a of Object.values(S.approvals||{})){if(!a||hd.includes(a.by))continue;
@@ -4806,6 +4809,7 @@ function setTitle(id){const m=S.members[S.me];if(!m||!canAct())return;const b=BA
    업데이트할 때마다 맨 위에 한 덩어리 추가: id 는 겹치지 않게(날짜+글자), n 은 한 줄씩.
    건의함에서 온 걸 처리했으면 done:['건의 번호'] 를 넣으면 보낸 사람에게 '반영됐어요'로 떠요 */
 const PATCH=[
+{id:'20261216c',d:'2026-12-16',t:'친구에게 습관 추천',n:['💜 친구 탭의 약속 목록에서 ‘+ 추천’을 누르면 친구 약속에 습관을 바로 넣을 수 있어요. 친구 한 명당 2개까지예요.','🎨 추천받은 습관은 보라색으로 보여요. 체크하고 경험치 받는 건 다른 약속과 똑같아요.','✏️ 넣은 사람은 언제든 고치거나 뺄 수 있고, 받은 사람도 수정·삭제할 수 있어요.']},
 {id:'20261216b',d:'2026-12-16',t:'활동 보상을 단순하게',n:['💰 마당에 떨어지던 돈을 없앴어요. 이미 주운 돈은 그대로예요.','🎁 활동 보상은 여행지 특수 동작, 똥 치우기, 똥 싸기, 친구와 소통(말풍선·답장) 네 가지만 남겼어요.','📉 활동으로 버는 돈을 3분의 1로 줄였어요. 경험치는 그대로예요.','✨ 보상을 받으면 캐릭터한테서 작은 동전이 톡 터져요.']},
 {id:'20261216a',d:'2026-12-16',t:'건의함과 패치노트',n:['📮 건의함이 생겼어요. 설정에서 버그나 바라는 기능을 보내면, 확인했는지·반영됐는지도 볼 수 있어요.','📋 업데이트가 있으면 이렇게 팝업으로 알려 드려요. 지난 소식은 설정 → 패치노트에 모여 있어요.']},
 {id:'20261215b',d:'2026-12-15',t:'돌아다니면 벌려요',n:['🎁 활동 보상: 똥 싸기·치우기, 여행지 특수 동작, 놀러 가기, 말풍선, 옷·차 특수 동작으로 하루 최대 40 XP. 결재 없이 바로 들어와요.','💰 3시간마다 내 마당에 돈이 3개씩 떨어져요. 걸어가서 주우면 돼요.','📈 약속 경험치 하루 한도 60 → 80, 벌이는 약 2.4배로 올렸어요.','🕹 앉기·눕기·주먹 버튼을 점프 옆으로 옮기고 크게 했어요. 홈의 꾸미기 버튼도 돌아왔어요.','🐞 말풍선 답장, 콕 찌르기, 일정·목표 댓글이 안 써지던 버그를 고쳤어요.','🐞 선물 받은 뽑기권이 0장으로 보이던 버그를 고쳤어요.']},
@@ -4929,7 +4933,7 @@ function viewHome(me0){
   h+=`<button class="hpill tdy fxbump${s.n&&s.done>=s.n?' all':''}" data-act="${s.due?'qkOpen':'goToday'}"><b>오늘 <span data-cnt="${s.done}">${s.done}</span>/${s.n}</b>${s.n&&s.done<s.n?(dayClosed(today())?'마감':'체크하기'):s.n?'완료 ✓':'약속 만들기'}${s.n?`<span class="hpb"><i style="width:${pctN(s.rate)}%"></i></span>`:''}</button><button class="hpill" data-act="grow"><span class="emj">🛍️</span>상점${atF?'':` <b>${won(Wl.bal)}</b>`}</button></div>`;
   /* 알림: 콕 찌르기, 놀러 온 친구, 똥 */
   {const nd=atF?'':nudgeCard(),fp=fPres(),ub=balloonsAt(S.me).filter(b=>b.unread).length,N=[];
-    if(!atF){if(V.guests.length)N.push(`<span>${esc(V.guests.map(x=>mname(x.from)).join(', '))} 님이 우리 집에 와 있어요</span>`);if(ub)N.push(`<span>🎈 새 말풍선 ${ub}개</span>`);if(V.poops.length)N.push(`<span class="warn">${I.poop}똥 ${V.poops.length}개 · 걸어가서 치워요</span>`);if(qTodo())N.push(`<button type="button" class="hnq" data-act="qGo">💬 오늘의 질문이 도착했어요 ›</button>`);{const dt=dollTix();if(dt)N.push(`<button type="button" class="hnq" data-act="dollMachine">🎰 인형뽑기 ${dt}번 할 수 있어요 ›</button>`)}if(S.canWrite){const ax=acXp(S.me,t);if(ax<ACT_CAP)N.push(`<button type="button" class="hnq" data-act="acSheet">🎁 활동 ${ax}/${ACT_CAP} ›</button>`)}}
+    if(!atF){if(V.guests.length)N.push(`<span>${esc(V.guests.map(x=>mname(x.from)).join(', '))} 님이 우리 집에 와 있어요</span>`);if(ub)N.push(`<span>🎈 새 말풍선 ${ub}개</span>`);if(V.poops.length)N.push(`<span class="warn">${I.poop}똥 ${V.poops.length}개 · 걸어가서 치워요</span>`);if(qTodo())N.push(`<button type="button" class="hnq" data-act="qGo">💬 오늘의 질문이 도착했어요 ›</button>`);{const dt=dollTix();if(dt)N.push(`<button type="button" class="hnq" data-act="dollMachine">🎰 인형뽑기 ${dt}번 할 수 있어요 ›</button>`)}{const rn=rcNew();if(rn.length)N.push(`<button type="button" class="hnq" data-act="rcGo">💜 ${esc(nmV(rn[rn.length-1].by))} 님이 습관을 추천했어요 ›</button>`)}if(S.canWrite){const ax=acXp(S.me,t);if(ax<ACT_CAP)N.push(`<button type="button" class="hnq" data-act="acSheet">🎁 활동 ${ax}/${ACT_CAP} ›</button>`)}}
     else if(fp&&fp.live&&fp.map===S.me)N.push(`<span>${esc(mname(o))} 님은 지금 우리 집에 가 있어요</span>`);
     else if(fp&&fp.away&&fp.id===o)N.push(`<span>${esc(mname(o))} 님은 지금 외출 중이에요</span>`);
     const nt=N.length?`<div class="hn">${N.join('')}</div>`:'';if(nd||nt)h+=`<div class="hmid">${nd}${nt}</div>`}
@@ -4988,13 +4992,13 @@ const PW={};
 function put(path,body){
   const i=path.indexOf('/'),col=path.slice(0,i),id=path.slice(i+1);
   if(col==='data'){const k=path.slice(path.lastIndexOf('/')+1);if(PJ()&&path.startsWith(PJ())&&k.startsWith('j_')){if(body===null)delete S.pj[k.slice(2)];else S.pj[k.slice(2)]=body}if(PJ()&&path.startsWith(PJ())&&k.startsWith('q_')){S.pq=S.pq||{};if(body===null)delete S.pq[k.slice(2)];else S.pq[k.slice(2)]=body}}
-  else if(S[col]&&typeof S[col]==='object'){if(body===null)delete S[col][id];else S[col][id]=body}
+  else if(S[col]&&typeof S[col]==='object'){if(body===null)delete S[col][id];else S[col][id]=body;if(col==='members'||col==='routines')rcMerge()}
   const w=PW[path]||(PW[path]={busy:false,dirty:false,p:null});
   w.body=body;w.dirty=true;schedule();
   if(!w.busy){w.busy=true;w.p=(async()=>{let ok=true;while(w.dirty){w.dirty=false;const b=w.body;try{if(b===null)await S.db.doc(path).delete();else await S.db.doc(path).set(b)}catch(e){ok=false;toast(errMsg(e));break}}delete PW[path];if(!ok)resync(path,col,id);schedule();return ok})()}
   return w.p;
 }
-async function resync(path,col,id){if(col==='data')return;try{const s=await S.db.doc(path).get();if(!S[col])return;if(s.exists)S[col][id]=s.data();else delete S[col][id];schedule()}catch(e){}}
+async function resync(path,col,id){if(col==='data')return;try{const s=await S.db.doc(path).get();if(!S[col])return;if(s.exists)S[col][id]=s.data();else delete S[col][id];if(col==='members'||col==='routines')rcMerge();schedule()}catch(e){}}
 function overlay(col,o){for(const p in PW){const i=p.indexOf('/');if(p.slice(0,i)!==col)continue;const id=p.slice(i+1),b=PW[p].body;if(b===null)delete o[id];else o[id]=b}return o}
 function writeDay(d,mut){
   if(!canAct())return Promise.resolve(false);
@@ -5219,8 +5223,58 @@ function saveRoutine(f){
   if(!title||!isDate(start))return toast('이름과 시작일을 넣어 주세요.');
   if(S.fr.t==='week'&&!S.fr.days.length)return toast('요일을 하나 이상 골라 주세요.');
   if(end&&end<start)return toast('종료일이 시작일보다 빨라요.');
-  saveDoc('routines/'+id,{owner:S.me,title:title.slice(0,40),cat:old?.cat||'life',rep:{t:S.fr.t,days:S.fr.days.slice().sort(),n:Math.min(60,Math.max(2,+fd.get('n')||2)),dom:Math.min(31,Math.max(1,+fd.get('dom')||1)),wn:Math.min(7,Math.max(1,+fd.get('wn')||3))},start,end,time:String(fd.get('time')||''),photo:!!fd.get('photo'),quit:!!S.fr.quit,steps:S.fr.quit?[]:(()=>{const L=String(fd.get('steps')||'').split('\n').map(x=>x.trim().slice(0,20)).filter(Boolean).slice(0,10);return L.length>=2?L:[]})(),mins:Math.min(600,Math.max(0,+fd.get('mins')||0)),goal:String(fd.get('goal')||''),createdAt:old?.createdAt||Date.now()},old?'약속을 고쳤어요.':'약속을 만들었어요.');closeSheet();
+  saveDoc('routines/'+id,{owner:S.me,title:title.slice(0,40),cat:old?.cat||'life',rep:{t:S.fr.t,days:S.fr.days.slice().sort(),n:Math.min(60,Math.max(2,+fd.get('n')||2)),dom:Math.min(31,Math.max(1,+fd.get('dom')||1)),wn:Math.min(7,Math.max(1,+fd.get('wn')||3))},start,end,time:String(fd.get('time')||''),photo:!!fd.get('photo'),quit:!!S.fr.quit,steps:S.fr.quit?[]:(()=>{const L=String(fd.get('steps')||'').split('\n').map(x=>x.trim().slice(0,20)).filter(Boolean).slice(0,10);return L.length>=2?L:[]})(),mins:Math.min(600,Math.max(0,+fd.get('mins')||0)),goal:String(fd.get('goal')||''),...(old?.by?{by:old.by}:{}),createdAt:old?.createdAt||Date.now()},old?'약속을 고쳤어요.':'약속을 만들었어요.');closeSheet();
 }
+/* ========== 친구에게 습관 추천(바로 넣기) ==========
+   넣은 습관은 '넣은 사람' 프로필(members)의 rcs 칸에 적어요: rcs[번호]={to,title,rep,start,end,time,quit,at}. 남의 문서는 안 고쳐요.
+   모든 화면은 rcMerge 가 그걸 받는 사람의 약속으로 끼워 넣어서(S.routines) 보통 약속과 똑같이 체크·계산돼요. by=넣은 사람.
+   받은 사람이 수정·그만하기 하면 같은 번호의 진짜 약속 문서가 생겨 그게 우선이고, 삭제하면 받은 사람 프로필의 rcx 에 번호를 남겨요 */
+const RC_MAX=2,RCV={};
+function rcMerge(){if(!S.routines||!S.members)return;RC={};for(const id in RCV){if(S.routines[id]===RCV[id])delete S.routines[id];delete RCV[id]}
+  for(const[me,m]of Object.entries(S.members)){if(!m||!m.rcs||typeof m.rcs!=='object')continue;
+    for(const[id,x]of Object.entries(m.rcs)){if(!x||!x.title||!isDate(x.start)||!isFr(me,x.to)||((S.members[x.to]||{}).rcx||{})[id])continue;const real=S.routines[id];
+      if(real){if(x.end&&real.by===me&&!(real.end&&real.end<=x.end))S.routines[id]={...real,end:x.end};continue}
+      S.routines[id]=RCV[id]={owner:x.to,title:String(x.title).slice(0,40),cat:'life',rep:x.rep||{t:'daily'},start:x.start,end:x.end||'',time:x.time||'',photo:false,quit:!!x.quit,steps:[],mins:0,goal:'',by:me,createdAt:+x.at||0}}}
+  RC={}}
+const rcTxt=r=>r.by===S.me?'내가 추천':`${nmV(r.by)} 추천`;
+const rcTag=r=>r.by?`<span class="tag rec">💜 ${esc(rcTxt(r))}</span>`:'';
+/* 내가 이 친구에게 넣어서 지금 살아 있는 것 */
+const rcMine=to=>rOf(to).filter(r=>r.by===S.me&&!(r.end&&r.end<today()));
+const rcBtn=o=>S.me&&S.canWrite&&o!==S.me&&isFr(S.me,o)?`<button class="add rca" data-act="rcNew" data-id="${esc(o)}"><b>+</b>추천 ${rcMine(o).length}/${RC_MAX}</button>`:'';
+function rcForm(to,id){if(!canAct()||!isFr(S.me,to))return;const x=id?((S.members[S.me]||{}).rcs||{})[id]:null;if(id&&!x)return;
+  if(!id&&rcMine(to).length>=RC_MAX){sfx('nope');return toast(`${mname(to)} 님에게는 ${RC_MAX}개까지만 추천할 수 있어요. 하나를 빼면 새로 넣을 수 있어요.`)}
+  const t=today(),rp=x?{...(x.rep||{})}:{t:'daily',days:[1,3,5],n:2,dom:pd(t).getDate()},fs=stat(to,t),late=dayClosed(t)||(fs.n>0&&fs.rate===1),old=x&&x.start<t;
+  S.fr={t:rp.t||'daily',days:Array.isArray(rp.days)?rp.days.slice():[1,3,5],quit:!!(x&&x.quit),st:x&&x.start>t?1:late&&!x?1:0};
+  openSheet(`<form id="rcf" data-to="${esc(to)}" data-id="${esc(id||'')}">${shh(id?'추천한 습관 수정':`💜 ${esc(mname(to))}에게 습관 추천`)}
+<p class="note" style="margin-top:2px">저장하면 바로 ${esc(mname(to))} 님 약속에 보라색으로 들어가요.</p>
+<label class="fld"><span>습관 이름</span><input type="text" name="title" required maxlength="40" value="${esc(x?.title||'')}" placeholder="예: 물 2리터 마시기"></label>
+<div class="fld"><span>종류</span><div class="chips"><button type="button" class="chip${S.fr.quit?'':' on'}" data-act="qtype" data-v="0">${I.check}만들 습관</button><button type="button" class="chip${S.fr.quit?' on':''}" data-act="qtype" data-v="1">${I.shield}끊을 습관</button></div></div>
+<div class="fld"><span>반복</span><div class="chips">${Object.entries(REP).filter(([k])=>k!=='once').map(([k,l])=>`<button type="button" class="chip${S.fr.t===k?' on':''}" data-act="rep" data-v="${k}">${l}</button>`).join('')}</div></div>
+<div class="fld" id="fDays"><span>요일</span><div class="chips">${[1,2,3,4,5,6,0].map(i=>`<button type="button" class="chip${S.fr.days.includes(i)?' on':''}" data-act="dow" data-v="${i}">${DOW[i]}</button>`).join('')}</div></div>
+<label class="fld" id="fWn"><span>일주일에 몇 번</span><input type="number" name="wn" min="1" max="7" value="${(rp.wn|0)||3}"></label>
+<label class="fld" id="fN"><span>며칠마다</span><input type="number" name="n" min="2" max="60" value="${rp.n||2}"></label>
+<label class="fld" id="fDom"><span>매월 며칠</span><input type="number" name="dom" min="1" max="31" value="${rp.dom||1}"></label><span id="fEnd" hidden></span><span id="fStartL" hidden></span>
+<label class="fld"><span>시간 (선택)</span><input type="time" name="time" value="${esc(x?.time||'')}"></label>
+${old?'':`<div class="fld"><span>언제부터</span>${late?`<p class="mu sm2" style="margin:0">${dayClosed(t)?'오늘은 마감돼서':'오늘 약속을 이미 다 지켜서'} 내일부터 들어가요.</p>`:`<div class="chips"><button type="button" class="chip${S.fr.st?'':' on'}" data-act="rcSt" data-v="0">오늘부터</button><button type="button" class="chip${S.fr.st?' on':''}" data-act="rcSt" data-v="1">내일부터</button></div>`}</div>`}
+<div class="acts end">${id?`<button type="button" class="btn warn" data-act="rcDel" data-id="${esc(id)}">빼기</button>`:''}<button class="btn pri">${id?'저장':'추천하기'}</button></div></form>`);repVis()}
+function rcSave(f){if(!canAct())return;const fd=new FormData(f),to=f.dataset.to,id=f.dataset.id||'rc'+nid(),m=S.members[S.me],t=today();if(!m||!isFr(S.me,to))return;const rcs={...(m.rcs||{})},old=rcs[id],title=String(fd.get('title')||'').trim().slice(0,40);
+  if(!title)return toast('습관 이름을 적어 주세요.');if(S.fr.t==='week'&&!S.fr.days.length)return toast('요일을 하나 이상 골라 주세요.');
+  if(!old&&rcMine(to).length>=RC_MAX)return toast(`${RC_MAX}개까지만 추천할 수 있어요.`);
+  /* 이미 다 지킨 날에 끼어들어 '다 지킴'을 깨지 않게, 그럴 땐 내일부터 */
+  const fs=stat(to,t),late=dayClosed(t)||(!old&&fs.n>0&&fs.rate===1),start=old&&old.start<t?old.start:(S.fr.st||late)?add(t,1):t;
+  for(const k in rcs)if(((S.members[rcs[k]&&rcs[k].to]||{}).rcx||{})[k])delete rcs[k];/* 친구가 지운 것 정리 */
+  rcs[id]={to,title,rep:{t:S.fr.t,days:S.fr.days.slice().sort(),n:Math.min(60,Math.max(2,+fd.get('n')||2)),dom:Math.min(31,Math.max(1,+fd.get('dom')||1)),wn:Math.min(7,Math.max(1,+fd.get('wn')||3))},start,end:'',time:String(fd.get('time')||''),quit:!!S.fr.quit,at:old?old.at:Date.now()};
+  put('members/'+S.me,{...m,rcs});closeSheet();sfx('ding2');toast(old?'추천한 습관을 고쳤어요.':`${mname(to)} 님 약속에 넣었어요.${start>t?' 내일부터 보여요.':''}`)}
+/* 넣은 사람이 빼기: 지난 기록은 남기고 어제까지로 끝내요(오늘 넣은 건 통째로) */
+function rcDel(id){const m=S.members[S.me],x=m&&m.rcs&&m.rcs[id];if(!canAct()||!x)return;const rcs={...m.rcs},t=today();if(x.start>=t&&RCV[id])delete rcs[id];else rcs[id]={...x,end:add(t,-1)};put('members/'+S.me,{...m,rcs});closeSheet();sfx('undo');toast('추천한 습관을 뺐어요.')}
+function rcMenu(id){const r=S.routines[id];if(!r||r.by!==S.me)return;if(RCV[id])return rcForm(r.owner,id);
+  openSheet(`${shh('💜 '+esc(r.title))}<p class="note">${esc(mname(r.owner))} 님이 직접 고친 습관이라 여기서는 빼기만 할 수 있어요.</p><div class="acts end"><button type="button" class="btn warn" data-act="rcDel" data-id="${esc(id)}">빼기</button></div>`)}
+/* 받은 사람이 삭제 */
+function rcDrop(id){const m=S.members[S.me];if(!canAct()||!m)return;const live=new Set(Object.values(S.members).flatMap(p=>Object.keys((p&&p.rcs)||{}))),rcx={};for(const k in m.rcx||{})if(live.has(k))rcx[k]=m.rcx[k];rcx[id]=Date.now();const real=S.routines[id]&&!RCV[id];put('members/'+S.me,{...m,rcx});if(real)put('routines/'+id,null);toast('약속을 삭제했어요.')}
+/* 하루 안에 새로 받은 추천(아직 안 본 것): 홈 알림줄 */
+const rcNew=()=>S.me?rOf(S.me).filter(r=>r.by&&r.by!==S.me&&seeU(r.by)&&r.createdAt>(+LS.get('rc.seen')||0)&&Date.now()-r.createdAt<864e5):[];
+function rcBell(){const out=[];for(const r of rOf(S.me))if(r.by&&r.by!==S.me&&seeU(r.by))out.push({at:r.createdAt,from:r.by,text:`내 약속에 습관을 추천했어요: ‘${r.title}’ · ${repTxt(r)}`,go:{t:'today',d:r.start}});return out}
+
 function eventForm(id){
   if(!canAct())return;const e=id&&S.events[id];if(id&&(!e||e.owner!==S.me))return;
   S.fr={kind:e?.kind||'exam'};
@@ -5439,7 +5493,7 @@ function afterData(){
   if(S.ready.members&&S.me)ehSync();
 }
 function sub(name,q,map){
-  return q.onSnapshot(s=>{const o={};for(const d of s.docs)o[d.id]=d.data();S[map]=overlay(map,o);if(!s.metadata.fromCache)S.ready[name]=true;if(name==='members')needWin();afterData()},e=>{S.err=e&&e.code||'unavailable';clearTimeout(S.slowT);schedule()});
+  return q.onSnapshot(s=>{const o={};for(const d of s.docs)o[d.id]=d.data();S[map]=overlay(map,o);if(!s.metadata.fromCache)S.ready[name]=true;if(name==='members'||name==='routines')rcMerge();if(name==='members')needWin();afterData()},e=>{S.err=e&&e.code||'unavailable';clearTimeout(S.slowT);schedule()});
 }
 /* 기록(days)은 최근 3개월치를 늘 구독하고, 그 밖의 날짜·달을 볼 때만 그 범위를 따로 구독 */
 const WIN={};
@@ -6788,7 +6842,7 @@ function wrapCheck(){if(!S.me||!S.canWrite||document.hidden||document.body.class
   const later=+LS.get('wrapL.'+d)||0;if(Date.now()-later<36e5)return;wrapOpen(d)}
 /* 한 번 띄우면 1시간 안엔 다시 안 띄워요(닫아도, 나중에 눌러도) */
 function wrapOpen(d){WRAP.d=d;WRAP.pick={};LS.set('wrapL.'+d,String(Date.now()));openSheet(wrapHTML(),{refresh:()=>{const b=document.getElementById('wrapb');if(b&&!b.contains(document.activeElement))b.innerHTML=wrapBody()}});sfx('paper')}
-function wrapBody(){const d=WRAP.d,L=wrapTodo(d);return L.map(r=>{const p=WRAP.pick[r.id]||'',ph=r.photo;return`<div class="wrr"><p class="wrt">${esc(r.title)}${r.time?`<small> · ${esc(r.time)}</small>`:''}</p><div class="wrb">
+function wrapBody(){const d=WRAP.d,L=wrapTodo(d);return L.map(r=>{const p=WRAP.pick[r.id]||'',ph=r.photo;return`<div class="wrr${r.by?' rcm':''}"><p class="wrt">${r.by?'💜 ':''}${esc(r.title)}${r.time?`<small> · ${esc(r.time)}</small>`:''}</p><div class="wrb">
 <button type="button" class="wbx ok${p==='done'?' on':''}" data-act="${ph?'wrapPh':'wrapPk'}" data-r="${esc(r.id)}" data-v="done">${ph?'📷 사진 인증':'✅ 했음'}</button><button type="button" class="wbx no${p==='miss'?' on':''}" data-act="wrapPk" data-r="${esc(r.id)}" data-v="miss">❌ 못 함</button><button type="button" class="wbx rs${p==='rest'?' on':''}" data-act="wrapPk" data-r="${esc(r.id)}" data-v="rest">😴 쉼</button></div></div>`}).join('')}
 function wrapHTML(){const d=WRAP.d,isT=d===today(),n=wrapTodo(d).length;
   return`${shh(isT?'오늘 하루 정리':'어제 하루 정리')}<p class="mu" style="margin:4px 0 12px">밤 11시 마감 전에 체크 안 한 약속이 ${n}개 있어요. 하나씩 골라 주세요. 그냥 넘기면 ‘못 함’으로 남아요.</p><div id="wrapb">${wrapBody()}</div>
@@ -6872,8 +6926,8 @@ function qkBody(){const o=S.me,d=today(),L=dueOf(o,d),s=stat(o,d),p=s.n?pctN(s.r
   let h=`<div class="qkh fxbump${all?' all':''}"><div class="qkn"><b data-cnt="${s.done}">${s.done}</b><small>/ ${s.n}</small></div><div class="qkm"><p>${!s.due?'오늘은 정해진 약속이 없어요':all?'오늘 약속을 모두 지켰어요! 🎉':dayClosed(d)?`${left}개 남은 채로 마감됐어요`:`${left}개 남았어요 · 하나씩 눌러서 체크`}</p>${all?'':`<small class="dlc${dayClosed(d)?' end':nowH()>=21?' hot':''}">⏰ ${dlLeft()}</small>`}<span class="qkb"><i style="width:${p}%"></i></span></div></div><div class="qkl">`;
   if(!L.length)h+=`<p class="empty">‘+ 약속 추가’로 첫 약속을 만들어 보세요.</p>`;
   for(const r of L){const c=chk(o,d,r.id)||{},lk=dayClosed(d)&&!retried(o,d,r),st_=rs(o,d,r),q=isQuit(r),mu=isMulti(r),SP=mu?rSteps(r):[],sd=mu?sdOf(c,SP.length):[],nd=sd.filter(Boolean).length,busy=S.busy[d+'_'+r.id],done=st_==='done',off=st_==='rest'||st_==='excl';
-    const meta=[r.time?`<b>${esc(r.time)}</b>`:'',q?(st_==='slip'?'연속 기록 끊김':`참는 중 · ${qStreak(o,r,d)+1}일째`):'',mu?`${nd}/${SP.length}`:'',r.photo&&!c.ph?'📷 사진 인증':'',off?'쉬는 날':''].filter(Boolean).join(' · ');
-    h+=`<div class="qkr${done&&!q?' on':''}${off?' off':''}${q?' qt':''}">`;
+    const meta=[r.by?`<i class="rct">💜 ${esc(rcTxt(r))}</i>`:'',r.time?`<b>${esc(r.time)}</b>`:'',q?(st_==='slip'?'연속 기록 끊김':`참는 중 · ${qStreak(o,r,d)+1}일째`):'',mu?`${nd}/${SP.length}`:'',r.photo&&!c.ph?'📷 사진 인증':'',off?'쉬는 날':''].filter(Boolean).join(' · ');
+    h+=`<div class="qkr${r.by?' rcm':''}${done&&!q?' on':''}${off?' off':''}${q?' qt':''}">`;
     if(q)h+=`<span class="qkc qq${st_==='slip'?' slip':''}">${st_==='slip'?'<b>✕</b>':I.shield}</span>`;
     else if(mu)h+=`<span class="qkc st${done?' on':''}" style="--p:${SP.length?Math.round(nd/SP.length*100):0}">${done?I.check:`<b>${nd}</b>`}</span>`;
     else h+=`<button type="button" class="qkc${done?' on':''}${busy?' busy':''}" data-act="ck" data-o="${esc(o)}" data-d="${d}" data-r="${esc(r.id)}"${off||lk||!canAct()?' disabled':''} aria-label="${esc(r.title)} ${done?'체크 풀기':'완료 체크'}">${I.check}</button>`;
@@ -7484,7 +7538,12 @@ document.addEventListener('click',e=>{
     case'rtNew':routineForm();break;
     case'rtEdit':routineForm(id);break;
     case'rtEnd':{const r=S.routines[id];if(r&&r.owner===S.me){const end=add(today(),-1);saveDoc('routines/'+id,{...r,end:end<r.start?r.start:end},'약속을 그만뒀어요. 지난 기록은 남아 있어요.');closeSheet()}break}
-    case'rtDel':confirmSheet('약속을 삭제하면 지난 수행률 계산에서도 빠져요. 기록을 남기고 싶다면 ‘그만하기’를 쓰세요.','삭제',()=>delDoc('routines/'+id,'약속을 삭제했어요.'));break;
+    case'rtDel':confirmSheet('약속을 삭제하면 지난 수행률 계산에서도 빠져요. 기록을 남기고 싶다면 ‘그만하기’를 쓰세요.','삭제',()=>(S.routines[id]||{}).by?rcDrop(id):delDoc('routines/'+id,'약속을 삭제했어요.'));break;
+    case'rcNew':rcForm(id);break;
+    case'rcMenu':rcMenu(id);break;
+    case'rcDel':rcDel(id);break;
+    case'rcSt':S.fr.st=+v;for(const b of el.parentNode.children)b.classList.toggle('on',b===el);break;
+    case'rcGo':LS.set('rc.seen',String(Date.now()));vs(S.me).sel=today();setTab('today');break;
     case'rep':S.fr.t=v;for(const b of el.parentNode.children)b.classList.toggle('on',b===el);repVis();break;
     case'dow':{const i=+v,d=S.fr.days,k=d.indexOf(i);if(k<0)d.push(i);else d.splice(k,1);el.classList.toggle('on',k<0);break}
     case'kind':S.fr.kind=v;for(const b of el.parentNode.children)b.classList.toggle('on',b===el);break;
@@ -7546,7 +7605,7 @@ document.addEventListener('click',e=>{
     case'nudgeOk':LS.set('nseen.'+S.me,String(Date.now()));schedule();break;
   }
 });
-document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.classList.contains('tdf'))tdAdd(f);else if(f.id==='tdrf')tdRename(f);else if(f.classList.contains('cf'))sendComment(f.dataset.k);else if(f.id==='rf')saveRoutine(f);else if(f.id==='ef')saveEvent(f);else if(f.id==='gf')saveGoal(f);else if(f.id==='tf')saveRec(f);else if(f.id==='chatf')chatSend(f);else if(f.id==='sgf')sgSend(f);else if(f.id==='vf')visitAct('talk',f.dataset.id,new FormData(f).get('t'));else if(f.id==='mf')saveMember(f);else if(f.id==='nf')sendNudge(f.dataset.id,new FormData(f).get('t'))});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.classList.contains('tdf'))tdAdd(f);else if(f.id==='tdrf')tdRename(f);else if(f.classList.contains('cf'))sendComment(f.dataset.k);else if(f.id==='rf')saveRoutine(f);else if(f.id==='rcf')rcSave(f);else if(f.id==='ef')saveEvent(f);else if(f.id==='gf')saveGoal(f);else if(f.id==='tf')saveRec(f);else if(f.id==='chatf')chatSend(f);else if(f.id==='sgf')sgSend(f);else if(f.id==='vf')visitAct('talk',f.dataset.id,new FormData(f).get('t'));else if(f.id==='mf')saveMember(f);else if(f.id==='nf')sendNudge(f.dataset.id,new FormData(f).get('t'))});
 document.addEventListener('input',e=>{const t=e.target,ds_=t.dataset;if(!ds_)return;
   if(ds_.draft!=null)S.drafts[ds_.draft]=t.value;
   if(ds_.live){const n=document.getElementById(ds_.live);if(n)n.textContent=t.value+'%'}
