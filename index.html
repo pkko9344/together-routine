@@ -1108,6 +1108,18 @@ button.gl{width:100%;text-align:left}.gl .glh{align-items:center}.gl .meter i{ba
 .pubt{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);font-size:12px;font-weight:700;color:var(--mu);white-space:nowrap}.pubt svg.i{width:14px;height:14px}
 .pubt.on{border-color:light-dark(#9fd3b2,#3f6b52);color:light-dark(#3f8a5c,#8fd1a8);background:light-dark(#eef8f1,#1d2a22)}
 .jpub{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px}.jpub .mu{font-size:11.5px}
+.jcol{display:grid;gap:8px;align-content:stretch}.jcol:has(.mbtn){grid-template-rows:48px minmax(60px,1fr)}.hpad .jcol:has(.mbtn) .jbtn{min-height:60px}
+.mbtn{position:relative;width:100%;min-width:0;border-radius:14px;border:2px solid #2a1838;background:#e9ddff;box-shadow:0 3px 0 #2a1838;display:grid;place-items:center;align-content:center;gap:2px;color:#2a1838;font:700 10.5px Galmuri11,Pretendard,sans-serif;padding:0 2px;overflow:hidden;touch-action:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}.mbtn span{font-size:17px;line-height:1}.mbtn b{font-weight:700;position:relative}.mbtn .mcd{position:absolute;inset:0;background:rgba(42,24,56,.42);transform-origin:50% 100%;pointer-events:none}.mbtn.off span,.mbtn.off b{opacity:.65}.mbtn.on{background:#ffd23f}.mbtn.hit{transform:translateY(2px);box-shadow:0 1px 0 #2a1838}
+.mpp{position:absolute;right:5px;top:5px;display:grid;gap:2px}.mpp i{width:6px;height:6px;background:rgba(42,24,56,.25)}.mpp i.on{background:#ff6b5b}
+body.aim #wsvg{cursor:crosshair}body.aim .hero:after{content:'';position:absolute;inset:0;border:4px dashed #ffd23f;pointer-events:none;z-index:3;animation:mvaim .7s steps(2) infinite}@keyframes mvaim{50%{opacity:.35}}
+.mvl{display:grid;gap:8px;margin-top:8px}.mvl .mvrow{display:grid;grid-template-columns:26px 1fr auto;gap:8px;min-height:48px;text-align:left;align-items:center;white-space:normal}.mvrow span{font-size:18px}.mvrow small{font-size:12px;color:var(--mu);font-weight:500}
+.mvsp{margin:8px 0 0;font-size:13.5px;line-height:1.5}.mvsp b{color:#c2410c}.mvsp small{font-size:12px;color:var(--mu)}
+.mvr ellipse{fill:none;stroke:var(--c);stroke-width:4;transform-box:fill-box;transform-origin:center;animation:mvr .44s ease-out forwards}@keyframes mvr{0%{transform:scale(.15);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.mvz path{fill:none;stroke:#fffbe0;stroke-width:4;stroke-linejoin:miter;animation:mvz .4s steps(5) forwards}.mvz path.a{stroke:#ffd23f;stroke-width:11;opacity:.6}@keyframes mvz{0%,40%{opacity:1}25%{opacity:.2}100%{opacity:0}}
+.mvs>path{fill:none;stroke:#e3d0ff;stroke-width:2;stroke-dasharray:4 4;animation:mvf .9s ease-in forwards}.mvs .st{fill:#fff3b0;stroke:#a06bff;stroke-width:1;stroke-dasharray:none;transform-box:fill-box;transform-origin:center;animation:mvst .75s ease-out both}@keyframes mvf{60%{opacity:1}100%{opacity:0}}@keyframes mvst{0%{transform:scale(0)}35%{transform:scale(1.8)}100%{transform:scale(.4);opacity:0}}
+.mvp{fill:var(--c);opacity:.5;transform-box:fill-box;transform-origin:50% 50%;animation:mvp .5s ease-in forwards}@keyframes mvp{0%{transform:scaleX(1.6);opacity:.55}100%{transform:scaleX(0);opacity:.25}}
+.mvd{transform-box:fill-box;transform-origin:50% 50%;animation:mvd .6s ease-in-out both}@keyframes mvd{0%{transform:scale(0,.6)}30%{transform:scale(1.1,1.05)}65%{transform:scale(1)}100%{transform:scale(0,1.1)}}
+.scn .wk.mvin .figw{animation:mvin .24s ease-out}@keyframes mvin{0%{transform:scale(.1,1.6);opacity:.2}60%{transform:scale(1.15,.92);opacity:1}100%{transform:none}}
 .fxpv{position:relative}.fxpv svg{display:block;width:100%;height:auto}.fpn{position:absolute;right:8px;top:8px;width:38px;height:38px;border-radius:12px;border:2px solid #2a1838;background:#fffaf0;font-size:18px;line-height:1}.fxsw{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:700}.fxsw span{flex:1}.fxsw small{display:block;font-size:11.5px;font-weight:400;color:var(--mu)}.fxsw .chip{min-height:36px;font-size:13px}.efl{pointer-events:none}
 .audl{display:grid;gap:7px;margin-top:10px}.audr{display:grid;grid-template-columns:34px minmax(0,1fr) 22px;gap:10px;align-items:center;width:100%;min-height:56px;padding:8px 12px;border:2px solid var(--ln);border-radius:14px;background:var(--bg);text-align:left;color:var(--ink)}.audr>:first-child{justify-self:center}.audr b{font-size:15px}.audr small{display:block;font-size:12px;color:var(--mu);line-height:1.4;word-break:keep-all}.audr i{display:grid;place-items:center;color:light-dark(#3f8a5c,#8fd1a8)}.audr i svg.i{width:20px;height:20px}.audr.on{border-color:light-dark(#5fae82,#4d8a67);background:light-dark(#eef8f1,#1d2a22)}.aui{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--tint)}.aui svg.i{width:18px;height:18px}
 .qwho{margin:8px 0 5px;font-size:12.5px;color:#6f6559}.jx .pv em{font-style:normal;font-size:11px;font-weight:700;margin-left:2px}
@@ -4787,7 +4799,7 @@ function shopHTML(sel,o,pv){
     else btn=eq?`<span class="tag ok">${k==='trip'?'마당에 있음':'장착 중'}</span>`:own?'<span class="tag">보유</span>':'';
     const rr=rarOf(k,i);rows+=`<div class="shi r${rr}${own?' own':''}${eq?' eq':''}${!own&&short>0?' lk':''}${pi===i?' pv':''}"><button class="shm" data-act="shPv" data-v="${k}" data-i="${i}" data-o="${esc(o)}"><span class="shth">${itemThumb(o,k,i)}</span><span><b><i class="rtag">${RAR[rr]}</i>${esc(tierName(o,k,i))}</b><small>${esc(TRACKS[k].t[i-1][1])}</small>${k==='car'?vehShopLine(i):k==='home'?houseShopLine(i):k==='fit'?outfitShopLine(i):k==='trip'?tripShopLine(i):efK(k)?effShopLine(k,i):k==='pet'?petShopLine(i):''}<em>${own?(eq?(k==='trip'?'마당에 있음':'장착 중'):'보유 중'):won(pr)}</em></span></button>${btn}</div>`}
   const nOwn=Array.from({length:tmax(k)},(_,i)=>owns(o,k,i+1)).filter(Boolean).length;
-  return(`${efK(k)?efPv(o,k,pi||(T[k]?0:{step:11,aura:17}[k]))+(pi||T[k]?effSpecHTML(k,pi||T[k]):`<p class="mu sm2" style="margin:8px 2px 0">아래 물건을 누르면 내 캐릭터로 미리 볼 수 있어요. 잔상 하나, 이펙트 하나를 함께 낄 수 있어요.</p>`)+`<div class="fxsw"><span>이 폰에서 이펙트 보기<small>느려지면 꺼 두세요</small></span><button type="button" class="chip${efOff()?'':' on'}" data-act="efSw" data-v="1">켜기</button><button type="button" class="chip${efOff()?' on':''}" data-act="efSw" data-v="0">끄기</button></div>`:`<div class="gsc">${sceneSVG(o,{id:'gs',tv:pi?[k,pi]:null,still:1,noVis:1})}${pi&&pi!==T[k]?`<span class="gnew">미리보기 · ${esc(tierName(o,k,pi))}</span>`:''}</div>`}${k==='fit'&&(pi||T.fit)?outfitSpecHTML(o,pi||T.fit):''}${k==='pet'&&(pi||T.pet)?`${petSpecHTML(o,pi||T.pet)}${!ro&&T.pet&&(pi||T.pet)===T.pet?'<div class="vbts"><button class="btn sm" data-act="petSheetGo">✏️ 이름 짓기</button></div>':''}`:''}${k==='trip'&&(pi||T.trip)?`${tripSpecHTML(pi||T.trip)}${!ro&&tripsOf(o).includes(pi||T.trip)?`<div class="vbts"><button class="btn sm pri" data-act="vGoTrip" data-i="${pi||T.trip}">🌀 ${esc(tierName(o,k,pi||T.trip))} 가기</button></div>`:''}`:''}${k==='home'&&(pi||T.home)?`${houseSpecHTML(o,pi||T.home)}<div class="vbts"><button class="btn sm" data-act="hBellTry" data-i="${pi||T.home}">🔔 초인종 들어 보기</button></div>`:''}${k==='car'&&(pi||T.car)?`${vehSpecHTML(o,pi||T.car)}<div class="vbts"><button class="btn sm" data-act="vHornTry" data-i="${pi||T.car}">📯 경적 들어 보기</button>${!ro&&T.car&&(pi||T.car)===T.car?'<button class="btn sm pri" data-act="vGoRide">🚗 마당에서 타기</button>':''}</div>`:''}
+  return(`${efK(k)?efPv(o,k,pi||(T[k]?0:{step:11,aura:17}[k]))+(pi||T[k]?effSpecHTML(k,pi||T[k]):`<p class="mu sm2" style="margin:8px 2px 0">아래 물건을 누르면 내 캐릭터로 미리 볼 수 있어요. 잔상 하나, 이펙트 하나를 함께 낄 수 있고, 잔상마다 이동 기술이 달라요.</p>`)+`<div class="fxsw"><span>이 폰에서 이펙트 보기<small>느려지면 꺼 두세요</small></span><button type="button" class="chip${efOff()?'':' on'}" data-act="efSw" data-v="1">켜기</button><button type="button" class="chip${efOff()?' on':''}" data-act="efSw" data-v="0">끄기</button></div>`:`<div class="gsc">${sceneSVG(o,{id:'gs',tv:pi?[k,pi]:null,still:1,noVis:1})}${pi&&pi!==T[k]?`<span class="gnew">미리보기 · ${esc(tierName(o,k,pi))}</span>`:''}</div>`}${k==='fit'&&(pi||T.fit)?outfitSpecHTML(o,pi||T.fit):''}${k==='pet'&&(pi||T.pet)?`${petSpecHTML(o,pi||T.pet)}${!ro&&T.pet&&(pi||T.pet)===T.pet?'<div class="vbts"><button class="btn sm" data-act="petSheetGo">✏️ 이름 짓기</button></div>':''}`:''}${k==='trip'&&(pi||T.trip)?`${tripSpecHTML(pi||T.trip)}${!ro&&tripsOf(o).includes(pi||T.trip)?`<div class="vbts"><button class="btn sm pri" data-act="vGoTrip" data-i="${pi||T.trip}">🌀 ${esc(tierName(o,k,pi||T.trip))} 가기</button></div>`:''}`:''}${k==='home'&&(pi||T.home)?`${houseSpecHTML(o,pi||T.home)}<div class="vbts"><button class="btn sm" data-act="hBellTry" data-i="${pi||T.home}">🔔 초인종 들어 보기</button></div>`:''}${k==='car'&&(pi||T.car)?`${vehSpecHTML(o,pi||T.car)}<div class="vbts"><button class="btn sm" data-act="vHornTry" data-i="${pi||T.car}">📯 경적 들어 보기</button>${!ro&&T.car&&(pi||T.car)===T.car?'<button class="btn sm pri" data-act="vGoRide">🚗 마당에서 타기</button>':''}</div>`:''}
 <div class="shw"><div><small>${ro?'가진 돈':'내 돈'}</small><b class="${W.bal<0?'neg':''}">${won(W.bal)}</b></div><div><small>경험치 1당</small><b>${won(W.rate)}</b></div><div><small>출석 용돈</small><b>${won(W.wage)}</b></div></div>
 ${!ro?`<p class="note" style="margin:0">레벨이 오를수록 경험치 1당 버는 돈과 출석 용돈이 늘어요. 비싼 물건은 레벨을 올려야 금방 모여요.</p>`:''}
 ${!ro?dollBanner():''}<div class="shtabs noswipe">${ALLK.map(x=>`<button class="${x===k?'on':''}" data-act="gSel" data-v="${x}" data-o="${esc(o)}">${T[x]&&TRACKS[x].t[T[x]-1][2]?`<span class="emj">${TRACKS[x].t[T[x]-1][2]}</span>`:TIC(x)}<b>${TRACKS[x].n}</b></button>`).join('')}</div>
@@ -4848,6 +4860,7 @@ function setTitle(id){const m=S.members[S.me];if(!m||!canAct())return;const b=BA
    업데이트할 때마다 맨 위에 한 덩어리 추가: id 는 겹치지 않게(날짜+글자), n 은 한 줄씩.
    건의함에서 온 걸 처리했으면 done:['건의 번호'] 를 넣으면 보낸 사람에게 '반영됐어요'로 떠요 */
 const PATCH=[
+{id:'20261217e',d:'2026-12-17',t:'잔상마다 이동 기술',n:['👟 이제 잔상을 끼면 걸음이 빨라져요. 네잎클로버는 가끔 행운이 터지고, 별사탕은 통통 튀고, 음표는 걸을수록 빨라져요.','⚡ 버튼으로 쓰는 기술도 있어요. 미끄럼, 꽃바람, 점멸, 무지개다리, 깜짝 등장, 로켓 돌진, 번개 점멸! 잔상을 끼면 홈의 점프 위에 버튼이 생겨요.','🌌 은하수 산책은 누른 자리로, 보석 소나기는 친구 옆이나 여행지까지 순간이동해요.','🪽 날개 이펙트를 끼면 공중에서 또 뛰거나 천천히 내려와요.','👀 상점에서 물건을 누르면 기술을 미리 볼 수 있어요.']},
 {id:'20261217d',d:'2026-12-17',t:'캐릭터 이펙트',n:['👣 상점에 ‘잔상’ 16가지가 생겼어요. 걷거나 뛰면 지나간 자리에 하트, 무지개, 불꽃, 은하수 같은 게 남아요.','✨ ‘이펙트’ 20가지도 생겼어요. 천사 날개, 마법진, 오로라, 불사조처럼 늘 몸에 붙어 있어요.','👀 사기 전에 물건을 누르면 내 캐릭터로 미리 볼 수 있어요. 잔상 하나와 이펙트 하나를 함께 낄 수 있고, 친구 화면에서도 보여요.','📱 폰이 느려지면 상점의 이펙트 화면에서 끌 수 있어요.']},
 {id:'20261217c',d:'2026-12-17',t:'여행지를 여러 곳',n:['🌀 산 여행지를 마당에 6곳까지 함께 놓을 수 있어요. 상점이나 내 물건의 여행에서 ‘마당에 놓기’를 누르면 포탈이 생겨요.','🛠 포탈 자리는 마당의 꾸미기에서 하나씩 옮길 수 있어요.','👀 친구가 어느 여행지에 있는지도 알려 줘요.']},
 {id:'20261217b',d:'2026-12-17',t:'친구마다 따로 공개',n:['👥 친구가 둘 이상이면 일기를 한 명에게만 보여 줄 수 있어요. 일기 위의 공개 버튼을 누르고 고르면 돼요.','💬 오늘의 질문도 답할 때 보여 줄 친구를 고를 수 있어요.','🔒 고르지 않은 친구에게는 ‘나만 보기’와 똑같이 보여요.','⚙️ 새 일기의 기본 공개 범위는 설정에서 정해요. 전에 공개한 일기는 그대로예요.']},
@@ -4984,7 +4997,7 @@ function viewHome(me0){
   h+=`</div>`;
   /* 아래: 조이스틱과 상황 버튼 */
   if(layOn())h+=`<div class="hud hb2 lybar"><div class="lyt"><b>🛠 꾸미기</b><small>끌어서 옮기기</small></div><div class="lybt"><button class="wbt" data-act="layReset"><span class="wbl"><b>기본 배치</b></span></button><button class="wbt" data-act="layCancel"><span class="wbl"><b>취소</b></span></button><button class="wbt hot" data-act="laySave"><span class="wbl"><b>저장</b></span></button></div></div>`;
-  else h+=`<div class="hud hb2"><div class="joy" id="joy" role="application" aria-label="캐릭터 움직이기 조이스틱"><i id="joyk"></i></div><div class="hbr"><div class="wact" id="wact">${wActHTML()}</div><div class="hpad">${actsHTML()}<button class="jbtn" type="button" aria-label="점프"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/><path d="M6 19l6-6 6 6" opacity=".55"/></svg>점프</button></div></div></div>`;
+  else h+=`<div class="hud hb2"><div class="joy" id="joy" role="application" aria-label="캐릭터 움직이기 조이스틱"><i id="joyk"></i></div><div class="hbr"><div class="wact" id="wact">${wActHTML()}</div><div class="hpad">${actsHTML()}<div class="jcol">${mvBtnHTML()}<button class="jbtn" type="button" aria-label="점프"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/><path d="M6 19l6-6 6 6" opacity=".55"/></svg>점프</button></div></div></div></div>`;
   h+=`</section>`;
   return h;
 }
@@ -5738,8 +5751,9 @@ const WSAVE_K='tr_walk_v1',SID=Math.random().toString(36).slice(2,9);
 /* rest=1(앱을 나갈 때): 뛰는 중이면 내려앉을 자리로, 똥 싸기·빗자루질처럼 짧은 동작은 끝난 걸로 */
 function walkState(rest){const w=S.walk;let z=w.air?(w.bz||0):(w.jz||0),bs=w.air?'':(w.base||''),act=w.act||'';
   if(rest){if(!POSE.has(act))act='';if(w.air&&!(w.ride&&vehOf(w.ride).fly)){const q=wObs(w.map).filter(q=>q.h<999&&q.h<=Math.max(w.jz||0,w.bz||0)+1&&onTop(w,q)).sort((a,b)=>b.h-a.h)[0];z=q?q.h:0;bs=q?q.k:''}}
+  const L=rest&&w.lp;if(L){z=0;bs=''}
   const on=bs.startsWith('u:')?bs.slice(2):'',P=on&&FWS[on]&&FWS[on].map===w.map?FWS[on]:null;
-  return{map:w.map,zn:w.zone||'',ti:w.zone==='trip'?w.trp||0:0,x:Math.round(w.x),y:Math.round(w.y),z:Math.round(z),act,pf:w.face||1,rd:w.ride||0,bs,on,ox:on?Math.round(P?w.x-P.x:w.bdx||0):0,oy:on?Math.round(P?w.y-P.y:w.bdy||0):0,sk:w.sk||''}}
+  return{map:w.map,zn:w.zone||'',ti:w.zone==='trip'?w.trp||0:0,x:Math.round(L?L.x1:w.x),y:Math.round(L?L.y1:w.y),z:Math.round(z),act,pf:w.face||1,rd:w.ride||0,bs,on,ox:on?Math.round(P?w.x-P.x:w.bdx||0):0,oy:on?Math.round(P?w.y-P.y:w.bdy||0):0,sk:w.sk||''}}
 /* 모습이 정말 바뀌었을 때만 ca 를 새로(남의 머리에 실려 가는 건 내가 움직인 게 아니에요) */
 function walkTouch(b){const w=S.walk,k=[b.map,b.zn+(b.ti||''),b.on?'':b.x,b.on?'':b.y,b.on?0:b.z,b.act,b.pf,b.rd,b.bs,b.ox,b.oy,b.sk].join();if(w.ck!=null&&w.ck!==k)w.ca=Date.now();w.ck=k;return+w.ca||0}
 function walkSave(){const w=S.walk;if(!w||!S.me||w.pend)return;try{const b=walkState(1);walkTouch(walkState());localStorage.setItem(WSAVE_K,JSON.stringify({me:S.me,...b,zone:b.zn,cam:Math.round(w.cam||0),ca:+w.ca||0,at:Date.now()}))}catch(e){}}
@@ -5748,7 +5762,7 @@ const walkTs=p=>+p.ca||+p.at||0;
 function walkSaved(){let p=null;try{p=JSON.parse(localStorage.getItem(WSAVE_K)||'null')}catch(e){}if(p&&p.me!==S.me)p=null;
   const q=S.pos&&S.pos[S.me];return q&&q.map&&(!p||+q.ca>walkTs(p))?{...q,zone:q.zn||''}:p}
 function walkPut(w,p){w.map=p.map;w.zone=p.zone==='trip'?'trip':'';w.trp=w.zone?+p.ti||tripsOf(p.map)[0]||0:0;w.x=Math.min(WWD-8,Math.max(8,+p.x||216));w.y=wcl(+p.y||350);w.cam=Math.max(0,+p.cam||0);
-  Object.assign(w,{act:'',face:+p.pf<0?-1:1,ride:0,jz:0,bz:0,jv:0,air:false,base:'',tg:null,kb:null,mv:false,sk:String(p.sk||''),skAt:performance.now()-SK_EVERY+2200,ca:walkTs(p),ck:null,hold:0});
+  Object.assign(w,{act:'',face:+p.pf<0?-1:1,ride:0,jz:0,bz:0,jv:0,air:false,base:'',tg:null,kb:null,mv:false,sk:String(p.sk||''),skAt:performance.now()-SK_EVERY+2200,ca:walkTs(p),ck:null,hold:0});mvStop(w);
   if(+p.rd&&w.zone!=='trip'&&tiers(S.me).car===+p.rd){w.ride=+p.rd;if(vehOf(w.ride).fly)w.jz=VFLYZ[w.ride]||60;return}
   if(POSE.has(p.act))w.act=p.act;
   /* 물건·사람 위에 있었으면 그 높이에서 시작해요. 사람 자리는 아직 못 받았을 수 있으니 받을 때까지 안 떨어지게(hold) */
@@ -5758,7 +5772,7 @@ function walkInit(){let w=S.walk;if(!w)w=S.walk={map:S.me,zone:'',x:216,y:350,mv
     if(p&&w.x===216&&w.y===350&&(p.map===S.me||os.includes(p.map))){walkPut(w,p);setTimeout(wStart,400)}}
   if(!w.map||(w.map!==S.me&&!others().some(q=>q.id===w.map))){w.map=S.me;w.zone=''}if(w.zone==='trip'&&!curTrip()){/* 있던 여행지를 주인이 치웠으면 마당으로 */Object.assign(w,{zone:'',trp:0,tg:null,jz:0,base:'',air:false,jv:0,sk:''});fwClear();setTimeout(()=>posSend(1),60)}return w}
 /* 카메라: 캐릭터가 화면 가운데 구역(130~230)을 벗어날 때만 따라가요 */
-const camX=o=>{if(S.lay&&S.lay.on&&o===S.me)return S.lay.cam||0;const w=S.walk;if(!w||w.map!==o)return 0;let c=w.cam||0;const sx=w.x-c;if(sx>230)c=w.x-230;else if(sx<130)c=w.x-130;c=Math.max(0,Math.min(WWD-360,c));w.cam=c;return c};
+const camX=o=>{if(S.lay&&S.lay.on&&o===S.me)return S.lay.cam||0;const w=S.walk;if(!w||w.map!==o)return 0;let c=w.cam||0;const sx=w.x-c;if(sx>230)c=w.x-230;else if(sx<130)c=w.x-130;c=Math.max(0,Math.min(WWD-360,c));w.cam=c;return c+(w.co||0)/* 순간이동한 뒤 화면이 따라오는 중 */};
 const poopXY=v=>{const fx=Math.min(1,Math.max(0,+v.x||0));return{x:v.wx!=null?Math.min(WWD-12,Math.max(12,+v.wx)):24+fx*(WWD-48),y:v.wy!=null?+v.wy:300+Math.round(fx*1000)%22}};
 /* 머리 위 말풍선(오늘 상태) */
 const wBub=txt=>pxBubble(txt,0,-114,'wbub');
@@ -5775,10 +5789,13 @@ function walkerSVG(o){
 }
 /* ---------- 점프: 위로 뛰었다가 중력으로 내려와요. 그림자는 땅에 남아 작아져요 ---------- */
 const JUMP_V=440,GRAV=980;
-const wCls=(w,base)=>{const n=performance.now();return`${base||'wk'}${w.au?' aura':''}${w.ride?' ride'+(vehOf(w.ride).fly?' rfly':''):''}${w.mv&&(!w.air||w.ride)&&!POSE.has(w.act)?' walk':''}${w.act?' '+w.act:''}${w.act==='lie'?((w.face||1)<0?' ll':' lr'):''}${w.pu_t&&n-w.pu_t<280?' punch'+((w.pdir||1)<0?' pl':' pr'):''}${w.hu_t&&n-w.hu_t<480?' hurt':''}${w.air?' air':''}${w.land&&performance.now()-w.land<220?' land':''}${w.stp_t&&performance.now()-w.stp_t<420?' stomped':''}`};
+const wCls=(w,base)=>{const n=performance.now();return`${base||'wk'}${w.au?' aura':''}${w.ride?' ride'+(vehOf(w.ride).fly?' rfly':''):''}${w.mv&&(!w.air||w.ride)&&!POSE.has(w.act)?' walk':''}${w.act?' '+w.act:''}${w.act==='lie'?((w.face||1)<0?' ll':' lr'):''}${w.pu_t&&n-w.pu_t<280?' punch'+((w.pdir||1)<0?' pl':' pr'):''}${w.hu_t&&n-w.hu_t<480?' hurt':''}${w.air?' air':''}${w.land&&performance.now()-w.land<220?' land':''}${w.stp_t&&performance.now()-w.stp_t<420?' stomped':''}${w.bl_t&&n-w.bl_t<240?' mvin':''}`};
 const wShR=w=>w.ride?Math.min(84,(VSZ[w.ride]||[30])[0]*.92):15;
 const wShd=w=>{const q=Math.max(.45,1-(w.jz||0)/(w.ride&&vehOf(w.ride).fly?220:110)),R=wShR(w);return`<ellipse class="wshd" cx="0" cy="1.2" rx="${(R*q).toFixed(2)}" ry="${(3.8*q*(w.ride?1.3:1)).toFixed(2)}" opacity="${(.5+.5*q).toFixed(2)}"/><g class="dust"><ellipse cx="-11" cy="-1" rx="5" ry="2.6"/><ellipse cx="11" cy="-1" rx="5" ry="2.6"/><ellipse cx="0" cy="1" rx="4" ry="2"/></g>`};
-function wJump(){const w=walkInit();if((w.act&&!POSE.has(w.act))||w.air||S.tab!=='home'||!document.getElementById('walker'))return;w.sk='';if(POSE.has(w.act)){w.act='';actsSync()}sfx('jump');w.bz=w.jz||0;w.air=true;w.nj=1;w.jv=JUMP_V*jumpF(S.me);w.jz=(w.jz||0)+.01;w.base='';w.jat=Date.now();posSend(1);wStart()}
+function wJump(){const w=walkInit();if((w.act&&!POSE.has(w.act))||w.lp||S.tab!=='home'||!document.getElementById('walker'))return;
+  /* 날개가 있으면 공중에서 또 뛰어요 */
+  if(w.air&&!w.bn){if(w.ride||(w.nj||1)>=mvP(S.me).j)return;w.nj=(w.nj||1)+1;sfx('jump');w.jv=JUMP_V*.86*jumpF(S.me);w.jat=Date.now();mvTmp(S.me,'<g class="mvr" style="--c:#ffffff"><ellipse cy="0" rx="24" ry="7"/></g>',w.x,w.y-w.jz,460);posSend(1);wStart();return}
+  w.sk='';if(POSE.has(w.act)){w.act='';actsSync()}sfx('jump');if(!w.bn)w.bz=w.jz||0;w.bn=0;w.air=true;w.nj=1;w.jv=JUMP_V*jumpF(S.me);w.jz=(w.jz||0)+.01;w.base='';w.jat=Date.now();posSend(1);wStart()}
 /* 점프 몸 상태 한 칸 진행: 땅에 닿으면 착지 표시 */
 function jStep(j,dt,now){if(!j.air)return false;j.jv-=GRAV*dt;j.jz=Math.max(0,(j.jz||0)+j.jv*dt);if(j.jz<=0&&j.jv<0){j.air=false;j.jz=0;j.jv=0;j.land=now}return true}
 /* ---------- 친구의 실시간 위치 ---------- */
@@ -5813,11 +5830,11 @@ function pObs(j,id){const f=j.face||1,z=j.jz||0,k='u:'+id;if(j.ride){const s=VSE
 function upPos(P){const id=P.on,w=S.walk;if(!id)return null;let b=null;if(id===S.me){if(w&&!w.pend&&w.map===P.map&&w.base!=='u:'+P.f)b=w}else{const Q=FWS[id];if(Q&&Q!==P&&Q.map===P.map&&Q.on!==P.f)b=Q}
   if(!b)return null;const q=pObs(b,id),lim=(v,c,r)=>Math.min(c+r,Math.max(c-r,v));return{x:lim(b.x+(P.ox||0),q.x,q.rx),y:lim(b.y+(P.oy||0),q.y,q.ry),z:q.h}}
 function fGlue(P,now){if(!P.on||P.air)return false;const G=upPos(P);if(!G){P.gl=0;return false}if(now||P.gl||Math.hypot(G.x-P.x,G.y-P.y)+Math.abs(G.z-(P.jz||0))<4){P.gl=1;P.x=P.tx=G.x;P.y=P.ty=G.y;P.jz=P.tz=G.z;return true}P.tx=G.x;P.ty=G.y;P.tz=G.z;return false}
-function fwTake(P,fp){if(P.on!==fp.on)P.gl=0;Object.assign(P,{tx:fp.x,ty:fp.y,tz:fp.z||0,act:fp.act,face:fp.pf||1,on:fp.on||'',ox:fp.ox||0,oy:fp.oy||0,live:fp.live});if(P.sk!==fp.sk){P.sk=fp.sk;P.skAt=performance.now()-(fp.live?0:SK_EVERY-2600)}}
+function fwTake(P,fp){if(P.on!==fp.on)P.gl=0;Object.assign(P,{tx:fp.x,ty:fp.y,tz:fp.z||0,act:fp.act,face:fp.pf||1,on:fp.on||'',ox:fp.ox||0,oy:fp.oy||0,live:fp.live});if(P.sk!==fp.sk){P.sk=fp.sk;P.skAt=performance.now()-(fp.live?0:SK_EVERY-2600)}mvHold(P,fp)}
 /* 이 마당(여행지)에 있는 친구 모두. [겹침 순서, 그림] 묶음으로 돌려줘요 */
 function fwalkersSVG(o,zone,pose){zone=zone||'';const pf=fpWho(),L=[];if(pf)FW=fwOf(pf);
   for(const q of others()){const fp=presOf(q.id),P=fwOf(q.id);if(fp.map!==o||(fp.zn||'')!==zone){if(P.map===o)P.map='';continue}
-    const nw=P.map!==o||Math.hypot(fp.x-P.x,fp.y-P.y)>260;if(nw){P.x=fp.x;P.y=fp.y;P.jz=fp.z||0;P.air=false;P.gl=0}P.map=o;P.ride=fp.rd||0;fwTake(P,fp);if(P.pu0==null){P.pu0=fp.pu;P.jp0=fp.jp;P.stp0=fp.stp;if(P.vt0==null)P.vt0=fp.vt}L.push([P,fp,nw])}
+    const nw=P.map!==o||(!P.lp&&!P.hd&&Math.hypot(fp.x-P.x,fp.y-P.y)>260);if(nw){P.lp=P.hd=null;P.bn=0;P.x=fp.x;P.y=fp.y;P.jz=fp.z||0;P.air=false;P.gl=0}P.map=o;P.ride=fp.rd||0;fwTake(P,fp);if(P.pu0==null){P.pu0=fp.pu;P.jp0=fp.jp;P.stp0=fp.stp;if(P.vt0==null)P.vt0=fp.vt}L.push([P,fp,nw])}
   /* 아래에 있는 사람부터 자리를 잡아요 */
   for(let n=0;n<2;n++)for(const[P,,nw]of L)if(P.on&&(nw||P.gl))fGlue(P,1);
   if(S.walk&&S.walk.hold&&S.posSync)S.walk.hold=0;
@@ -5831,23 +5848,24 @@ function fwalkerSVG(o,P,fp,pose){const f=P.f,T=tiers(f),home=o===f,id=P===FW?'fw
 }
 /* 친구 한 칸 움직이기: 받은 자리·높이로 부드럽게, 뛰면 내려오다 발밑에 있는 것 위에 서요 */
 function fStep(P,dt,ts){const g=tripG()*(ouPa(P.f)==='moon'?.35:1);let fm=false,fj=false;P.px=P.x;P.py=P.y;
+  if(P.lp){mvArc(P,dt);return[true,true]}
   if(!P.air&&fGlue(P)){P.mv=false;return[false,false]}
   if(P.air&&P.on){const G=upPos(P);if(G){P.tx=G.x;P.ty=G.y;P.tz=G.z}}
-  {const ex=P.tx-P.x,ey=P.ty-P.y,d=Math.hypot(ex,ey);if(d>.4){const sp=Math.max(WSPD,d/.7)*dt;if(sp>=d){P.x=P.tx;P.y=P.ty}else{P.x+=ex/d*sp;P.y+=ey/d*sp}fm=true}P.mv=fm&&d>1.2&&!P.act}
-  if(P.air){const pz=P.jz||0;P.jv-=GRAV*g*dt;P.jz=pz+P.jv*dt;if(P.jv<0){let top=P.tz||0;if(!P.on&&!P.ride)for(const q of wObs(P.map,P))if(q.h<999&&q.h<=pz+.5&&q.h>top&&onTop(P,q))top=q.h;if(P.jz<=top){P.jz=P.tz=top;P.air=false;P.jv=0;P.land=ts}}fj=true}
+  {const ex=P.tx-P.x,ey=P.ty-P.y,d=Math.hypot(ex,ey);if(d>.4){const sp=Math.max(WSPD,d/(P.fst>ts?.13:.7))*dt;if(sp>=d){P.x=P.tx;P.y=P.ty}else{P.x+=ex/d*sp;P.y+=ey/d*sp}fm=true}P.mv=fm&&d>1.2&&!P.act}
+  if(P.air){const pz=P.jz||0,mp=mvP(P.f);P.jv=mvFall(mp,P,g,dt);P.jz=pz+P.jv*dt;if(P.jv<0){let top=P.tz||0;if(!P.on&&!P.ride)for(const q of wObs(P.map,P))if(q.h<999&&q.h<=pz+.5&&q.h>top&&onTop(P,q))top=q.h;if(P.jz<=top){const vi=P.jv;P.jz=P.tz=top;P.air=false;P.bn=0;P.jv=0;P.land=ts;mvBnc(mp,P,vi,P.on)}}fj=true}
   else if(Math.abs((P.jz||0)-(P.tz||0))>.5){P.jz=(P.jz||0)+((P.tz||0)-(P.jz||0))*Math.min(1,dt*10);fj=true}else P.jz=P.tz||0;
   return[fm,fj]}
 /* 머리 위 말풍선은 맨 위 층에 따로(풍선·다른 사람에 가리지 않게), 위치는 캐릭터를 따라가요 */
 const bTf=(x,y,dz)=>`translate(${x.toFixed(1)} ${(y-(dz||0)).toFixed(1)}) scale(${wsc(y).toFixed(3)})`;
 function wBubLayer(o){return'';/* 머리 위 '오늘 n/m' 말풍선은 뺐어요(진행 상황은 위쪽 '오늘 n/m' 버튼에) */let h='';if(S.walk&&S.walk.map===o&&o===S.me)h+=`<g id="wbM" transform="${bTf(S.walk.x,S.walk.y)}">${wBub(stTxt(S.me))}</g>`;if(FW.map===o&&FW.f===o)h+=`<g id="wbF" transform="${bTf(FW.x,FW.y)}">${wBub(stTxt(o))}</g>`;return h}
 function fwSync(){let any=false;for(const q of others())any=fwSync1(presOf(q.id))||any;if(any)wStart()}
-function fwSync1(fp){const P=fwOf(fp.id),w=S.walk;
-  if(fp.live){if(P.vt0==null)P.vt0=fp.vt||0;else if(fp.vt&&fp.vt!==P.vt0){P.vt0=fp.vt;if(Date.now()-fp.vt<4000){P.skAt=performance.now();setTimeout(()=>vehRemote(fp),30)}}}
+function fwSync1(fp){const P=fwOf(fp.id),w=S.walk;let mk='';
+  if(fp.live){if(P.vt0==null)P.vt0=fp.vt||0;else if(fp.vt&&fp.vt!==P.vt0){P.vt0=fp.vt;if(Date.now()-fp.vt<4000){P.skAt=performance.now();if(fp.vk.startsWith('m:'))mk=fp.vk;else setTimeout(()=>vehRemote(fp),30)}}}
   if(!P.map||fp.map!==P.map||(fp.zn||'')!==zk(w))return false;
-  fwTake(P,fp);if((P.ride||0)!==(fp.rd||0)){P.ride=fp.rd||0;RC={};schedule()}
+  fwTake(P,fp);if(mk)mvRemote(P,fp,mk);if((P.ride||0)!==(fp.rd||0)){P.ride=fp.rd||0;RC={};schedule()}
   /* 친구가 주먹을 휘둘렀어요(나를 맞혔으면 내가 밀려나요) */
   if(P.pu0==null)P.pu0=fp.pu||0;else if(fp.pu&&fp.pu!==P.pu0){P.pu0=fp.pu;if(Date.now()-fp.pu<3000){P.pu_t=performance.now();P.pdir=fp.pd||1;if(fp.pt===S.me)beHit(fp.pd||1,fp.id);else sfx('punch')}}
-  if(P.jp0==null)P.jp0=fp.jp||0;else if(fp.jp&&fp.jp!==P.jp0){P.jp0=fp.jp;if(Date.now()-fp.jp<2500&&!P.air){P.air=true;P.jv=JUMP_V*jumpF(fp.id);P.jz=(P.jz||0)+.01}}
+  if(P.jp0==null)P.jp0=fp.jp||0;else if(fp.jp&&fp.jp!==P.jp0){P.jp0=fp.jp;if(Date.now()-fp.jp<2500&&!P.lp&&(!P.air||P.bn||mvP(fp.id).j>1)){const up=P.air&&!P.bn;P.air=true;P.bn=0;P.jv=JUMP_V*jumpF(fp.id)*(up?.86:1);P.jz=(P.jz||0)+.01}}
   /* 친구가 내 머리를 밟았어요 */
   if(P.stp0==null)P.stp0=fp.stp||0;
   else if(fp.stp&&fp.stp!==P.stp0){P.stp0=fp.stp;if(Date.now()-fp.stp<4000&&w&&w.map===fp.map&&(!fp.on||fp.on===S.me)){w.stp_t=performance.now();sfx('stomped');toast(`${mname(fp.id)} 님이 내 머리를 밟았어요! 꾹!`)}}
@@ -5948,8 +5966,9 @@ function joyMove(e){let dx=e.clientX-JOY.cx,dy=e.clientY-JOY.cy;const R=40,d=Mat
 function joyKnob(){const k=document.getElementById('joyk');if(k)k.style.transform=`translate(${(JOY.dx*40).toFixed(1)}px,${(JOY.dy*40).toFixed(1)}px)`}
 addEventListener('keydown',e=>{if(S.tab!=='home'||$('#sheet .ov')||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;if({ArrowLeft:1,ArrowRight:1,ArrowUp:1,ArrowDown:1}[e.key]){KEY[e.key]=1;e.preventDefault();wStart()}});
 addEventListener('keyup',e=>{delete KEY[e.key]});
-addEventListener('keydown',e=>{if(e.code==='Space'&&S.tab==='home'&&!$('#sheet .ov')&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test((e.target||{}).tagName||'')){e.preventDefault();wJump()}});
-addEventListener('keydown',e=>{if(S.tab!=='home'||$('#sheet .ov')||e.repeat||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;const k=e.key&&e.key.toLowerCase();if(k==='z'){e.preventDefault();wPunch()}else if(k==='x'){e.preventDefault();wPose('sit')}else if(k==='c'){e.preventDefault();wPose('lie')}});
+addEventListener('keydown',e=>{if(e.code==='Space'&&!(e.repeat&&S.walk&&S.walk.air)&&S.tab==='home'&&!$('#sheet .ov')&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test((e.target||{}).tagName||'')){e.preventDefault();wJump()}});
+addEventListener('keydown',e=>{if(S.tab!=='home'||$('#sheet .ov')||e.repeat||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;const k=e.key&&e.key.toLowerCase();if(k==='z'){e.preventDefault();wPunch()}else if(k==='x'){e.preventDefault();wPose('sit')}else if(k==='c'){e.preventDefault();wPose('lie')}else if(k==='v'||e.code==='KeyV'){e.preventDefault();mvGo()}});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.mbtn');if(!b||e.button>0)return;e.preventDefault();b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),140);mvGo()},{passive:false});
 document.addEventListener('pointerdown',e=>{const j=e.target.closest&&e.target.closest('.jbtn');if(!j)return;e.preventDefault();j.classList.add('on');setTimeout(()=>j.classList.remove('on'),140);wJump()},{passive:false});
 addEventListener('blur',()=>{for(const k in KEY)delete KEY[k];JOY.on=false;JOY.dx=JOY.dy=0;joyKnob()});
 /* 걷기 루프: 화면 전체를 다시 그리지 않고 캐릭터 위치·카메라만 움직여요 */
@@ -5970,13 +5989,14 @@ function wTick(ts){
   let fj=false,fm=false;const gm=tripG()*(ouPa(S.me)==='moon'?.35:1);
   for(const P of fwAll()){const r=fStep(P,dt,ts);fm=fm||r[0];fj=fj||r[1]}
   /* 나: 점프 → 내려오다 발밑에 올라설 곳(친구 머리·가족·물건)이 있으면 그 위에 서요 */
-  const ob0=wObs(w.map);let jumping=false;const fly=!!(w.ride&&vehOf(w.ride).fly),FZ=fly?(VFLYZ[w.ride]||60):0;
-  if(fly&&!w.air){const d=FZ-(w.jz||0);if(Math.abs(d)>.4){w.jz=(w.jz||0)+d*Math.min(1,dt*2.6);jumping=true}else w.jz=FZ}
+  const ob0=wObs(w.map);let jumping=false;if(w.ride&&(w.dsh||w.lp))mvStop(w);const mp=mvP(S.me);const fly=!!(w.ride&&vehOf(w.ride).fly),FZ=fly?(VFLYZ[w.ride]||60):0;
+  if(w.lp){mvArc(w,dt);jumping=true}
+  else if(fly&&!w.air){const d=FZ-(w.jz||0);if(Math.abs(d)>.4){w.jz=(w.jz||0)+d*Math.min(1,dt*2.6);jumping=true}else w.jz=FZ}
   else if(w.air&&fly){w.jv-=GRAV*gm*dt;let nz=(w.jz||0)+w.jv*dt;if(w.jv<0&&nz<=FZ){nz=FZ;w.air=false;w.jv=0}w.jz=nz;jumping=true}
-  else if(w.air){const pz=w.jz||0;w.jv-=GRAV*gm*dt;let nz=pz+w.jv*dt;
+  else if(w.air){const pz=w.jz||0;w.jv=mvFall(mp,w,gm,dt);let nz=pz+w.jv*dt;
     if(w.jv<0&&petStompAt(w,pz,nz)){w.jz=Math.max(0,w.jz);jumping=true}
     else if(w.jv<0){let top=0,base=null;for(const q of ob0){if(q.h>=999||q.h>pz+.5||!onTop(w,q))continue;if(q.h>top){top=q.h;base=q}}
-      if(nz<=top){nz=w.jz=top;/* 보내기 전에 높이부터 맞춰요(친구 화면에서 살짝 떠 보이지 않게) */w.air=false;w.jv=0;w.land=ts;w.base=base?base.k:'';const P=base&&base.u&&FWS[base.u];if(P){w.bdx=w.x-P.x;w.bdy=w.y-P.y;w.stomp=Date.now();P.stp_t=performance.now();sfx('stomp')}else sfx('land');posSend(1)}}
+      if(nz<=top){const vi=w.jv;nz=w.jz=top;w.bn=0;/* 보내기 전에 높이부터 맞춰요(친구 화면에서 살짝 떠 보이지 않게) */w.air=false;w.jv=0;w.land=ts;w.base=base?base.k:'';const P=base&&base.u&&FWS[base.u];if(P){w.bdx=w.x-P.x;w.bdy=w.y-P.y;w.stomp=Date.now();P.stp_t=performance.now();sfx('stomp')}else sfx('land');posSend(1);mvBnc(mp,w,vi,onU(w))}}
     w.jz=Math.max(0,nz);jumping=true}
   else if((w.jz||0)>0){const U=onU(w),P=U&&FWS[U]&&FWS[U].map===w.map?FWS[U]:null;
     /* 사람 위: 그 사람이 움직이면 떨어진 만큼 그대로 붙어 가요 */
@@ -5985,7 +6005,8 @@ function wTick(ts){
     if(q&&onTop(w,q,1.18)){const dz=q.h-w.jz;if(Math.abs(dz)>1.5&&dt){w.jz+=dz*Math.min(1,dt*14);jumping=true}else{if(Math.abs(dz)>.5)setTimeout(()=>posSend(0),0);w.jz=q.h}if(w.base!==q.k){w.base=q.k;const Q=q.u&&FWS[q.u];if(Q){w.bdx=w.x-Q.x;w.bdy=w.y-Q.y}}}
     else if(w.hold&&ts<w.hold&&!P);
     else{w.bz=w.jz;w.air=true;w.jv=0;w.base='';jumping=true}}
-  if(m>.15&&(!w.act||sl)&&dt){const ob=fly?[]:wBlk(w,ob0),SP=WSPD*(w.ride?vehMul(w.ride):1);let nx=w.x+dx*SP*dt,ny=wcl(w.y+dy*SP*.72*dt);
+  const mx=w.x,my=w.y;if(w.dsh&&dt)moving=mvDash(w,dt,ob0);
+  else if(!w.lp&&m>.15&&(!w.act||sl)&&dt){const ob=fly?[]:wBlk(w,ob0),SP=WSPD*(w.ride?vehMul(w.ride):mvSp(w));let nx=w.x+dx*SP*dt,ny=wcl(w.y+dy*SP*.72*dt);
     if(wHit(nx,ny,ob,w.x,w.y)){if(!wHit(nx,w.y,ob,w.x,w.y))ny=w.y;else if(!wHit(w.x,ny,ob,w.x,w.y))nx=w.x;else{nx=w.x;ny=w.y}}
     const md=Math.hypot(nx-w.x,ny-w.y);moving=md>.01;w.x=nx;w.y=ny;
     /* 자박자박: 땅(또는 물건 위)을 걸을 때 일정 거리마다 발소리 */
@@ -5996,13 +6017,15 @@ function wTick(ts){
     else{if(w.x>WWD-8){if(nbEdge(w,'r'))return;w.x=WWD-8}
     if(w.x<8){if(nbEdge(w,'l'))return;w.x=8}}
     if(moving&&tripCheck(w))return}
+  if(mvIce(w,dt,ob0,moving&&m>.15,(w.x-mx)/(dt||1),(w.y-my)/(dt||1)))moving=true;
+  mvAuto(w,dt,moving&&m>.15);if(w.co){w.co*=Math.exp(-dt*9);if(Math.abs(w.co)<.6)w.co=0}
   /* 맞아서 밀려나는 중 */
   if(w.kb&&dt){kbStep(w,dt,wBlk(w,ob0));if(!w.kb)posSend(1)}
   {const P=onU(w)&&FWS[onU(w)];if(P&&P.map===w.map&&(moving||w.kb||w.bdx==null)){w.bdx=w.x-P.x;w.bdy=w.y-P.y}}
   const was=w.mv;w.mv=moving;if(w.ride)engSet(moving);
   wPaint();
   if(moving)posSend(0);else if(was){posSend(1);clearTimeout(S.posSt);S.posSt=setTimeout(()=>posSend(1),1500)}
-  const landing=(w.land&&ts-w.land<240)||(w.stp_t&&ts-w.stp_t<460)||(w.pu_t&&ts-w.pu_t<320)||(w.hu_t&&ts-w.hu_t<520)||!!w.kb||fwAll().some(P=>(P.land&&ts-P.land<240)||(P.stp_t&&ts-P.stp_t<460)||(P.pu_t&&ts-P.pu_t<320)||(P.hu_t&&ts-P.hu_t<520));
+  const landing=!!(w.dsh||w.lp||w.co)||(w.bl_t&&ts-w.bl_t<300)||fwAll().some(P=>P.bl_t&&ts-P.bl_t<300)||(w.land&&ts-w.land<240)||(w.stp_t&&ts-w.stp_t<460)||(w.pu_t&&ts-w.pu_t<320)||(w.hu_t&&ts-w.hu_t<520)||!!w.kb||fwAll().some(P=>(P.land&&ts-P.land<240)||(P.stp_t&&ts-P.stp_t<460)||(P.pu_t&&ts-P.pu_t<320)||(P.hu_t&&ts-P.hu_t<520));
   if(moving||w.tg||JOY.on||Object.keys(KEY).length||fm||jumping||fj||landing)wRaf=requestAnimationFrame(wTick);
 }
 /* 점프 높이만큼 몸을 띄우고 그림자는 작게 */
@@ -7081,15 +7104,191 @@ function efLoop(ts){EF.raf=0;const H=efHosts();if(!H.length){EF.E={};return}
   for(const k in EF.E)if(!H.some(h=>h[0]===k))delete EF.E[k];
   if(!calm)EF.raf=requestAnimationFrame(efLoop)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)efSync()});
+
+/* ========== 이동 기술: 잔상마다 하나씩, 날개 이펙트에는 점프 능력 ==========
+   MVS 는 CAT.step 순서, MVU 는 CAT.aura 번호.
+   sp 걷는 빠르기 · k 버튼으로 쓰는 기술 · cd 다시 쓰기까지(초) · ch 연달아 쓸 수 있는 수 · c 빛깔
+   저절로 되는 것: luck 가끔 행운 · cap 내려오는 빠르기 · bnc 통통 · ramp 걸을수록 빨라짐 · j 공중 점프까지 몇 번 · g 무게 · ice 미끄럼 · cdk 충전 시간 배수 */
+const MVS=[
+ {sp:1.15,e:'👟',n:'가벼운 발',d:'걸음이 조금 빨라져요.'},
+ {sp:1.2,e:'👟',n:'사뿐한 발',d:'걸음이 빨라져요.'},
+ {sp:1.28,e:'💕',n:'설레는 발',d:'걸음이 꽤 빨라져요.'},
+ {sp:1.25,luck:1,e:'🍀',n:'행운의 질주',d:'걷다 보면 가끔 행운이 터져서 훨씬 빨라져요.'},
+ {sp:1.2,cap:105,e:'🫧',n:'둥실 점프',d:'점프하면 비눗방울처럼 천천히 내려와요.'},
+ {sp:1.25,bnc:1,e:'🍬',n:'통통 튀기',d:'점프하면 별사탕처럼 두 번 더 튀어요.'},
+ {sp:1.25,k:'slide',cd:1.4,c:'#4fc4ff',e:'🌊',n:'미끄럼',d:'보는 쪽으로 물살을 타고 쭉 미끄러져요.'},
+ {sp:1.25,k:'wind',cd:2.2,c:'#ff9fc0',e:'🌸',n:'꽃바람',d:'바람을 타고 훅 떠올라 꽃잎처럼 내려앉아요.'},
+ {sp:1.1,ramp:1,e:'🎵',n:'신나는 발',d:'멈추지 않고 걸을수록 점점 빨라져요. 최대 90%까지!'},
+ {sp:1.3,k:'bl',L:120,cd:1.8,c:'#6b3fd0',e:'🌑',n:'점멸',d:'그림자로 사라졌다가 앞에서 쓱 나타나요.'},
+ {sp:1.35,k:'rb',cd:2.4,c:'#ff8f4d',e:'🌈',n:'무지개다리',d:'무지개를 그리며 크게 뛰어넘어요. 집도 게시판도 넘을 수 있어요.'},
+ {sp:1.35,k:'rose',cd:2.6,c:'#ff4d7a',e:'🌹',n:'깜짝 등장',d:'가까운 친구 바로 옆에 장미와 함께 나타나요. 친구가 없으면 아무 데나 뿅!'},
+ {sp:1.45,k:'fire',cd:2.2,c:'#ff8a2e',e:'🚀',n:'로켓 돌진',d:'불을 뿜으며 돌진해요. 친구와 부딪히면 친구가 밀려나요.'},
+ {sp:1.5,k:'zap',L:135,cd:1.7,ch:3,c:'#ffe14d',e:'⚡',n:'번개 점멸',d:'번쩍! 세 번까지 연달아 순간이동해요. 조이스틱 방향으로 가요.'},
+ {sp:1.5,k:'tap',cd:2,c:'#a06bff',e:'🌌',n:'별자리 이동',d:'버튼을 누르고 가고 싶은 곳을 콕 누르면 그 자리로 순간이동해요.'},
+ {sp:1.6,k:'door',cd:2,c:'#5fe0ff',e:'💎',n:'차원문',d:'친구 옆, 친구 집, 여행지까지 어디로든 순간이동해요.'}
+];
+const MVU={
+ 10:{cap:90,e:'🪽',n:'천사의 활공',d:'높이 뛰어도 깃털처럼 천천히 내려와요.'},
+ 11:{j:2,e:'🦇',n:'2단 점프',d:'공중에서 한 번 더 뛸 수 있어요.'},
+ 12:{j:2,cap:130,e:'🧚',n:'파닥 점프',d:'공중에서 한 번 더 뛰고 사뿐히 내려와요.'},
+ 13:{cdk:.6,e:'🔮',n:'마법 충전',d:'잔상의 이동 기술이 훨씬 빨리 충전돼요.'},
+ 17:{j:3,e:'🌈',n:'3단 점프',d:'공중에서 두 번 더 뛸 수 있어요.'},
+ 18:{g:.5,e:'🪐',n:'무중력 점프',d:'달에 온 것처럼 높고 느리게 뛰어요.'},
+ 19:{ice:1,sp:1.15,e:'⛸️',n:'얼음판',d:'조금 빨라지고, 멈춰도 주르륵 미끄러져요.'},
+ 20:{j:3,cap:120,e:'🔥',n:'불사조의 날갯짓',d:'공중에서 두 번 더 뛰고 천천히 내려와요.'}
+};
+const mvPct=s=>`+${Math.round((s-1)*100)}%`;
+const MVP={};
+function mvPx(st,au){const k=(st||0)+'/'+(au||0);if(MVP[k])return MVP[k];const M=MVS[st-1]||{},U=MVU[au]||{};return MVP[k]={cap:Math.min(M.cap||9e3,U.cap||9e3),j:U.j||1,g:U.g||1,bnc:M.bnc||0,ice:U.ice||0,cdk:U.cdk||1,sp:U.sp||1}}
+function mvP(o){if(!o||!S.members[o])return mvPx(0,0);const T=tiers(o);return mvPx(T.step,T.aura)}
+function mvT(o){return o&&S.members[o]?MVS[(tiers(o).step||0)-1]||null:null}
+/* 지금 걷는 빠르기 배수 */
+function mvSp(w){const M=mvT(S.me);let s=M?M.sp:1;if(M&&M.ramp){if(performance.now()-(w.rpT||0)>320)w.rp=0;s+=Math.min(.8,(w.rp||0)*.25)}if(M&&M.luck&&w.lk>0)s*=1.8;return s*mvP(S.me).sp}
+/* 걷는 동안 저절로 되는 것 */
+function mvAuto(w,dt,on){const M=w.ride?null:mvT(S.me);if(!M||!dt)return;
+  if(M.ramp&&on){w.rpT=performance.now();w.rp=Math.min(4,(w.rp||0)+dt)}
+  if(M.luck){if(w.lk>0)w.lk-=dt;else if(on){w.lt=(w.lt||0)+dt;if(w.lt>1){w.lt=0;if(Math.random()<.2){w.lk=2.2;sfx('mvLuck');mvBurst(S.me,4,w.x,w.y-(w.jz||0),12);fxAdd('<text class="pxt vtx sm" text-anchor="middle">행운의 질주!</text>',w.x,w.y-108-(w.jz||0),1300)}}}}}
+/* 떨어지는 빠르기: 날개·비눗방울은 천천히, 은하는 가볍게(탈것은 그대로) */
+function mvFall(P,j,g,dt){if(j.ride)return j.jv-GRAV*g*dt;const v=j.jv-GRAV*g*(g<1?Math.max(P.g,.8):P.g)*dt;return v<0?Math.max(v,Math.min(-P.cap,0)):v}
+/* 통통: 땅에 닿으면 조금 낮게 다시 튀어요(사람 머리 위에서는 안 튀어요) */
+function mvBnc(P,j,vi,on){if(!P.bnc||j.ride||on||vi>-200)return;j.air=true;j.bn=1;j.jv=-vi*.62;j.bz=j.jz||0;j.base='';if(j===S.walk)sfx('mvBoing')}
+/* 얼음판: 손을 떼도 주르륵 */
+function mvIce(w,dt,ob0,on,vx,vy){if(!dt||!mvP(S.me).ice||w.ride||w.act||w.dsh||w.lp||w.kb||w.tg){w.iv=null;return false}
+  if(on){w.iv=[vx,vy];return false}const v=w.iv;if(!v)return false;const k=Math.exp(-dt*3.2);v[0]*=k;v[1]*=k;if(Math.hypot(v[0],v[1])<14){w.iv=null;return false}
+  const nx=Math.min(WWD-8,Math.max(8,w.x+v[0]*dt)),ny=wcl(w.y+v[1]*dt);if(wHit(nx,ny,wBlk(w,ob0),w.x,w.y)){w.iv=null;return false}w.x=nx;w.y=ny;return true}
+function mvStop(w){w.dsh=w.lp=w.iv=null;w.co=0;w.bn=0;w.lk=0}
+
+/* ---------- 쓸 수 있는 횟수와 충전 ---------- */
+const MVC={i:0,n:0,at:0,tm:0};
+const mvCdOf=M=>M.cd*1000*mvP(S.me).cdk;
+function mvCh(M,i){const now=performance.now(),ch=M.ch||1;if(MVC.i!==i)Object.assign(MVC,{i,n:ch,at:0});while(MVC.n<ch&&now>=MVC.at){MVC.n++;MVC.at+=mvCdOf(M)}return MVC.n}
+function mvUse(M,i){if(mvCh(M,i)===(M.ch||1))MVC.at=performance.now()+mvCdOf(M);MVC.n--;mvCdRun()}
+const mvLeft=M=>MVC.n>0?0:Math.max(0,Math.min(1,(MVC.at-performance.now())/mvCdOf(M)));
+function mvCdRun(){clearTimeout(MVC.tm);const i=S.me?tiers(S.me).step:0,M=MVS[i-1];if(!M||!M.k)return;const n=mvCh(M,i),b=document.getElementById('mvb');
+  if(b){b.querySelector('.mcd').style.transform=`scaleY(${mvLeft(M).toFixed(2)})`;b.classList.toggle('off',n<1);b.querySelectorAll('.mpp i').forEach((e,k)=>e.classList.toggle('on',k<n))}if(n<(M.ch||1))MVC.tm=setTimeout(mvCdRun,50)}
+function mvBtnHTML(){const w=S.walk||{},i=S.me?tiers(S.me).step:0,M=MVS[i-1];if(!M||!M.k||w.ride)return'';const n=mvCh(M,i);
+  return`<button type="button" class="mbtn${n<1?' off':''}${S.aim?' on':''}" id="mvb" data-act="wMv" aria-label="이동 기술 ${esc(M.n)}"><i class="mcd" style="transform:scaleY(${mvLeft(M).toFixed(2)})"></i><span>${M.e}</span><b>${esc(M.n)}</b>${M.ch?`<em class="mpp">${Array.from({length:M.ch},(_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</em>`:''}</button>`}
+
+/* ---------- 어디로 갈지 ---------- */
+function mvDir(w){const dx=JOY.dx+((KEY.ArrowRight?1:0)-(KEY.ArrowLeft?1:0)),dy=JOY.dy+((KEY.ArrowDown?1:0)-(KEY.ArrowUp?1:0)),m=Math.hypot(dx,dy);return m>.25?[dx/m,dy/m]:[w.face||1,0]}
+/* 빈 자리 찾기: 집·게시판·사람 안에는 안 떨어져요. 방향(ux,uy)이 있으면 그 줄에서 먼저, 없으면 둘레에서 */
+function mvFree(x,y,ux,uy){const w=S.walk,ob=wObs(w.map).filter(q=>q.h>3&&!(q.b>20)),C=(a,b)=>[Math.min(WWD-12,Math.max(12,a)),wcl(b)],ok=p=>!ob.some(q=>eD(p[0],p[1],q)<1.04);
+  if(ux!=null)for(const a of[0,12,-12,24,-24,36,-36,50,-50,66,-66,-82]){const p=C(x+ux*a,y+uy*a*.72);if(ok(p))return p}
+  for(let r=0;r<170;r+=12)for(let k=0;k<(r?12:1);k++){const a=k*.5236,p=C(x+Math.cos(a)*r,y+Math.sin(a)*r*.6);if(ok(p))return p}return null}
+
+/* ---------- 기술 쓰기 ---------- */
+function mvSend(k){const w=S.walk;w.vk='m:'+k;w.vt=Date.now();posSend(1)}
+function mvCan(w){return S.tab==='home'&&!w.pend&&!w.ride&&!layOn()&&!!document.getElementById('walker')&&!['squat','sweep','shake'].includes(w.act)}
+function mvGo(){const w=walkInit(),i=S.me?tiers(S.me).step:0,M=MVS[i-1];if(!M||!M.k||!mvCan(w))return;if(S.aim)return mvAimOff();if(w.dsh||w.lp)return;
+  if(mvCh(M,i)<1){sfx('nope');return}
+  w.sk='';w.tg=null;w.kb=null;w.iv=null;if(POSE.has(w.act)){w.act='';actsSync()}
+  if(M.k==='tap')return mvAim();if(M.k==='door')return mvDoor();
+  if(MVK[M.k](w,M,i)===false){sfx('nope');return}mvUse(M,i)}
+const MVK={
+ /* 점멸: 보는(미는) 쪽으로 */
+ bl(w,M,i){const[ux,uy]=mvDir(w),p=mvFree(w.x+ux*M.L,w.y+uy*M.L*.72,ux,uy);if(!p||Math.hypot(p[0]-w.x,p[1]-w.y)<16)return false;if(Math.abs(ux)>.2)w.face=ux>0?1:-1;mvBlink(p,i)},
+ zap(w,M,i){return MVK.bl(w,M,i)},
+ /* 깜짝 등장: 가까운 친구 옆(뒤쪽 먼저), 없으면 아무 데나 */
+ rose(w,M,i){const F=fwAll().filter(P=>P.map===w.map&&fwEl(P)&&!P.lp).sort((a,b)=>Math.hypot(a.x-w.x,a.y-w.y)-Math.hypot(b.x-w.x,b.y-w.y))[0];let p;
+   if(F){const sd=Math.hypot(F.x-w.x,F.y-w.y)<64?(w.x>F.x?-1:1):-(F.face||1);p=mvFree(F.x+sd*40,F.y+1,sd,0)}else p=mvFree(rr(40,WWD-40),rr(w.zone==='trip'?WY0T+20:WY0+50,WY1));
+   if(!p)return false;mvBlink(p,i);if(F)w.face=F.x>w.x?1:-1;toast(F?`${mname(F.f)} 님 옆에 깜짝 등장!`:'친구가 없어서… 여긴 어디지?');posSend(1)},
+ slide(w){const[ux,uy]=mvDir(w);w.dsh={ux,uy,L:200,T:.62,t:0,e:0,slide:1};sfx('mvSlide');mvBurst(S.me,7,w.x,w.y-(w.jz||0),10,1);mvSend('ds');wStart()},
+ fire(w){const[ux,uy]=mvDir(w);w.dsh={ux,uy,L:270,T:.36,t:0,e:0};if(w.air)w.jv=Math.max(0,w.jv);sfx('mvDash');mvBurst(S.me,13,w.x-ux*14,w.y-(w.jz||0),14,1);fxDust(w,4);mvSend('ds');wStart()},
+ rb(w,M){return mvLeap(w,'rb',235)},wind(w){return mvLeap(w,'wind',185)}
+};
+function mvLeap(w,k,L){const[ux,uy]=mvDir(w),p=mvFree(w.x+ux*L,w.y+uy*L*.72,ux,uy);if(!p)return false;if(Math.abs(ux)>.2)w.face=ux>0?1:-1;w.dsh=null;w.lp=mvArcOf(k,w.x,w.y,w.jz||0,p[0],p[1]);Object.assign(w,{air:true,jv:0,bz:0,base:'',bdx:null,mv:false,nj:9,bn:0,jat:Date.now()});sfx('mvLeap');mvBurst(S.me,k==='rb'?11:8,w.x,w.y-(w.jz||0),12);mvSend(`lp:${k}:${Math.round(p[0])}:${Math.round(p[1])}`);wStart()}
+const mvArcOf=(k,x0,y0,z0,x1,y1,h)=>({k,x0,y0,z0,x1,y1,h:h||1,t:0,T:k==='rb'?.85:1.5});
+/* 정해진 길로 날기. rb 무지개 모양 · wind 훅 떠올랐다가 살랑살랑 */
+function mvArc(j,dt){const L=j.lp;L.t+=dt;const q=Math.min(1,L.t/L.T);let u=q,h,s=0;
+  if(L.k==='rb')h=540*q*(1-q);else if(q<.25){const p=q/.25;h=118*(1-(1-p)**2);u=p*.28}else{const p=(q-.25)/.75;h=118*(1-p);u=.28+.72*p;s=Math.sin(p*9.4)*9*(1-p)}
+  j.x=L.x0+(L.x1-L.x0)*u+s;j.y=L.y0+(L.y1-L.y0)*u;j.jz=L.z0*(1-q)+h*L.h;j.mv=false;
+  if(q>=1){j.lp=null;j.x=L.x1;j.y=L.y1;j.jz=.01;j.air=true;j.jv=-150;j.bz=0}}
+/* 미끄럼·돌진: 앞에 물건이 있으면 비켜 가고, 정말 막히면 멈춰요 */
+function mvDash(w,dt,ob0){const D=w.dsh;if(w.act||w.ride||w.lp){w.dsh=null;return false}D.t+=dt;const q=Math.min(1,D.t/D.T),e=D.slide?1-(1-q)**2.2:q;let d=(e-D.e)*D.L;D.e=e;const ob=wBlk(w,ob0);if(Math.abs(D.ux)>.2)w.face=D.ux>0?1:-1;
+  while(d>0){const s=Math.min(6,d);d-=s;let nx=Math.min(WWD-8,Math.max(8,w.x+D.ux*s)),ny=wcl(w.y+D.uy*s*.72);const bk=(x,y)=>ob.find(o=>{const a=eD(x,y,o);return a<1&&a<eD(w.x,w.y,o)-1e-9});let b=bk(nx,ny);
+    if(b&&b.u&&!D.slide&&FWS[b.u]){mvHit(FWS[b.u],w.face||1);w.dsh=null;break}
+    if(b){const sy=w.y>=b.y?1:-1;nx=w.x+D.ux*s*.35;ny=wcl(w.y+sy*s);if(bk(nx,ny)){w.dsh=null;sfx('thud');fxThud(w.x+(w.face||1)*22,w.y-30-(w.jz||0));break}}
+    w.x=nx;w.y=ny}
+  if(q>=1)w.dsh=null;return true}
+/* 돌진에 부딪힌 친구: 주먹과 같은 길로 알려요 */
+function mvHit(P,f){const w=S.walk,now=performance.now();w.pu_t=now;w.pdir=f;w.pu=Date.now();w.pt=P.f;P.hu_t=now;P.gl=0;P.x=Math.min(WWD-8,Math.max(8,P.x+f*26));if(!P.air){P.air=true;P.jv=190;P.jz=(P.jz||0)+.01}sfx('hit');fxHit(w.x+f*34,w.y-46-(w.jz||0),1);posSend(1)}
+/* 순간이동: 자리를 바로 옮기고, 카메라는 부드럽게 따라와요 */
+function mvBlink(p,i){const w=S.walk,A={x:w.x,y:w.y,z:w.jz||0},c0=camX(w.map);Object.assign(w,{x:p[0],y:p[1],base:'',bdx:null,mv:false,iv:null,dsh:null,bz:0,co:0});if(!w.air&&A.z>0){w.air=true;w.jv=0}w.co=c0-camX(w.map);w.bl_t=performance.now();
+  mvFx(S.me,i,A,{x:w.x,y:w.y,z:w.jz||0});mvSend('bl');wPaint();wStart();wActs(1)}
+
+/* ---------- 콕 눌러서 가기 ---------- */
+function mvAim(){S.aim=1;document.body.classList.add('aim');toast('가고 싶은 곳을 콕 눌러요!');clearTimeout(S.aimT);S.aimT=setTimeout(mvAimOff,8000);const b=document.getElementById('mvb');if(b)b.classList.add('on')}
+function mvAimOff(){S.aim=0;clearTimeout(S.aimT);document.body.classList.remove('aim');const b=document.getElementById('mvb');if(b)b.classList.remove('on')}
+function mvAimAt(x,y){const w=walkInit(),i=tiers(S.me).step,M=MVS[i-1];mvAimOff();if(!M||!M.k||!mvCan(w)||w.lp||mvCh(M,i)<1)return;const p=mvFree(x,y);if(!p)return sfx('nope');if(Math.abs(p[0]-w.x)>6)w.face=p[0]>w.x?1:-1;mvBlink(p,i);mvUse(M,i)}
+addEventListener('pointerdown',e=>{if(!S.aim)return;const sv=document.getElementById('wsvg'),t=e.target;if(!sv||!t||!sv.contains(t))return;const m=sv.getScreenCTM();if(!m)return;e.preventDefault();e.stopImmediatePropagation();S.aimC=performance.now();const q=sv.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const p=q.matrixTransform(m.inverse());mvAimAt(p.x,p.y)},{capture:true,passive:false});
+addEventListener('click',e=>{if(S.aimC&&performance.now()-S.aimC<900){S.aimC=0;const sv=document.getElementById('wsvg');if(sv&&sv.contains(e.target)){e.stopImmediatePropagation();e.preventDefault()}}},true);
+
+/* ---------- 차원문: 어디로든 ---------- */
+const mvHere=(map,ti)=>{const w=S.walk;return w.map===map&&(w.zone==='trip'?w.trp:0)===(ti||0)};
+function mvDoor(){const w=S.walk,R=[],row=(v,e,t,s)=>R.push(`<button type="button" class="btn mvrow" data-act="mvTo" data-v="${esc(v)}"><span>${e}</span><b>${esc(t)}</b><small>${esc(s)}</small></button>`);
+  row('tap','📍','지금 있는 곳에서 콕 찍기','누르는 자리로');
+  for(const q of others()){const p=presOf(q.id);if(p.none||!p.map||p.away||(p.map!==S.me&&!allowOf(p.map).visit))continue;const ti=p.zn?+p.zn.slice(5):0,d=ti?tripDest(p.map,ti):null;row('f:'+q.id,'🫂',mname(q.id)+' 님 옆으로',d?d.nm:p.map===S.me?'우리 집 마당':mname(p.map)+'네 집')}
+  if(!mvHere(S.me,0))row('m:'+S.me+':0','🏠','우리 집','마당 한가운데');
+  for(const q of others())if(allowOf(q.id).visit&&!mvHere(q.id,0))row('m:'+q.id+':0','🏡',mname(q.id)+'네 집','놀러 가기');
+  for(const o of[...new Set([w.map,S.me])])for(const t of tripsOf(o)){const d=tripDest(o,t);if(d&&!mvHere(o,t))row('m:'+o+':'+t,'🌀',d.nm,o===S.me?'우리 여행지':mname(o)+' 님의 여행지')}
+  openSheet(`${shh('💎 차원문')}<p class="note" style="margin-top:2px">어디로 갈까요?</p><div class="mvl">${R.join('')}</div>`)}
+function mvTo(v){const w=walkInit(),i=tiers(S.me).step,M=MVS[i-1];closeSheet();if(v==='tap')return mvAim();if(!M||!M.k||!mvCan(w)||mvCh(M,i)<1)return;
+  let map,ti=0,x=360,y=350,f='';if(v.startsWith('f:')){f=v.slice(2);const p=presOf(f);if(p.none||!p.map||p.away)return toast('친구가 방금 자리를 떴어요.');map=p.map;ti=p.zn?+p.zn.slice(5):0;x=p.x-(p.pf||1)*40;y=p.y+1}else{const k=v.split(':');map=k[1];ti=+k[2]||0;if(ti){x=TPX+64;y=TPY+2}}
+  if(map!==S.me&&!allowOf(map).visit)return toast('지금은 갈 수 없어요.');mvUse(M,i);
+  if(mvHere(map,ti)){const p=mvFree(x,y);if(p)mvBlink(p,i)}
+  else{mvFx(S.me,i,{x:w.x,y:w.y,z:w.jz||0},{x:w.x,y:w.y,z:w.jz||0});if(w.zone==='trip')tripLeave();if(w.map!==map)wGo(map,360);if(w.map!==map)return;if(ti)tripEnter(ti);
+    const go=()=>{const p=mvFree(x,y);if(p){w.x=p[0];w.y=p[1];camX(w.map);w.bl_t=performance.now();wPaint();mvSend('bl');mvFx(S.me,i,{x:w.x,y:w.y,z:0},{x:w.x,y:w.y,z:0});wStart()}};w.x=x;w.y=wcl(y);setTimeout(go,260)}
+  if(f){w.face=presOf(f).x>w.x?1:-1;toast(`${mname(f)} 님 옆으로 뿅!`)}}
+
+/* ---------- 친구 화면에서 ---------- */
+function mvRemote(P,fp,k){const a=k.split(':'),st=tiers(P.f).step||10,see=S.tab==='home'&&!document.hidden;
+  if(a[1]==='bl'){const A={x:P.x,y:P.y,z:P.jz||0};Object.assign(P,{x:fp.x,y:fp.y,tx:fp.x,ty:fp.y,gl:0,lp:null,hd:null,mv:false,bl_t:performance.now()});if(see)mvFx(P.f,st,A,{x:P.x,y:P.y,z:P.jz||0})}
+  else if(a[1]==='ds'){P.fst=performance.now()+1100;if(see){sfx(st===7?'mvSlide':'mvDash');mvBurst(P.f,st,P.x,P.y-(P.jz||0),10,1)}}
+  else if(a[1]==='lp'&&+a[3]){P.lp=mvArcOf(a[2],P.x,P.y,P.jz||0,+a[3],+a[4]||P.y);P.hd={x:+a[3],y:+a[4]||P.y,fx:fp.x,fy:fp.y,t:performance.now()+3500};P.air=true;P.jv=0;P.gl=0;mvHold(P,fp);if(see){sfx('mvLeap');mvBurst(P.f,st,P.x,P.y-(P.jz||0),12)}}}
+/* 날아가는 동안엔 서버에 아직 출발한 자리가 적혀 있어요: 그동안은 내려앉을 자리를 목표로 */
+function mvHold(P,fp){const h=P.hd;if(!h)return;if(performance.now()<h.t&&Math.hypot(fp.x-h.fx,fp.y-h.fy)<2){P.tx=h.x;P.ty=h.y;P.tz=0}else P.hd=null}
+
+/* ---------- 번쩍·팡 그림 ---------- */
+function mvTmp(id,html,x,y,ms){if(!String(id).startsWith('pv'))return fxAdd(html,x,y,ms);const E=EF.E[id];if(!E)return;const g=efN('g',{transform:`translate(${x.toFixed(1)} ${y.toFixed(1)})`});g.innerHTML=html;E.fP.appendChild(g);setTimeout(()=>g.remove(),ms)}
+/* 잔상의 알갱이를 한꺼번에 사방으로 */
+function mvBurst(id,st,x,y,n,low){const E=EF.E[id],T=efT(st);if(!E||E.dead||E.off||!T||!T.em||EF.lite)return;E.cap=110;for(let i=0;i<n;i++){const e=T.em[i%T.em.length],o=e[2];if(o.flat)continue;const s=pk(e[0]),an=o.an||0,a=i/n*6.283+rr(-.2,.2),v=rr(50,120),k=o.grow?1:rr(1,1.4);
+  efPut(E,i%3?'f':'b',an?s+'0':s,{x:x+rr(-10,10),y:y+(low?rr(-22,-2):rr(-66,-14)),vx:Math.cos(a)*v,vy:Math.sin(a)*v*(low?.4:.8)-20,g:60,vr:o.spin?rr(-200,200):0,life:rr(.4,.8),s0:k,s1:.3,an,sn:s,fl:o.fl})}}
+function mvFx(id,st,A,B){const M=MVS[st-1]||MVS[9],c=M.c||'#8f6bff',E=EF.E[id],pv=String(id).startsWith('pv'),d=Math.hypot(B.x-A.x,B.y-A.y),ay=A.y-A.z,by=B.y-B.z,ring=`<g class="mvr" style="--c:${c}"><ellipse cy="-2" rx="32" ry="10"/><ellipse cy="-42" rx="20" ry="46"/></g>`;
+  if(!pv)sfx(M.k==='zap'?'mvZap':M.k==='tap'||M.k==='door'?'mvWarp':'mvBlink');
+  if(E&&!E.dead&&!E.off){E.lx=null;E.cap=110;const T=efT(st);if(d>30&&T)for(let i=0;i<5;i++){const q=i/5;efPut(E,'g',efGhost(E,{act:'',mv:1,air:false},T.gh?T.gh[i%T.gh.length]:null),{x:A.x+(B.x-A.x)*q,y:ay+(by-ay)*q,life:.26+q*.3,a:.3+q*.4,lin:1,up:1})}}
+  mvBurst(id,st,A.x,ay,9);mvBurst(id,st,B.x,by,15);
+  if(M.k==='zap'&&d>20){const P=[];for(let i=0;i<=7;i++){const q=i/7;P.push(`${((B.x-A.x)*q).toFixed(1)} ${((by-ay)*q-42+(i&&i<7?(i%2?-1:1)*rr(8,17):0)).toFixed(1)}`)}mvTmp(id,`<g class="mvz"><path class="a" d="M${P.join('L')}"/><path d="M${P.join('L')}"/></g>`,A.x,ay,420);
+    mvTmp(id,`<g class="mvz"><path class="a" d="M14 -230L-6 -150L10 -140L-8 -70L6 -62L0 0"/><path d="M14 -230L-6 -150L10 -140L-8 -70L6 -62L0 0"/></g>`,B.x,by,420)}
+  else if(M.k==='tap'){if(d>30){const N=Math.max(3,Math.min(7,Math.round(d/46))),P=[];for(let i=0;i<=N;i++){const q=i/N;P.push([(B.x-A.x)*q,(by-ay)*q-46+(i&&i<N?rr(-26,26):0)])}mvTmp(id,`<g class="mvs"><path d="M${P.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')}"/>${P.map(([x,y],i)=>`<path class="st" style="animation-delay:${i*35}ms" d="M${x.toFixed(1)} ${(y-8).toFixed(1)}l2.4 5.6 5.6 2.4 -5.6 2.4 -2.4 5.6 -2.4 -5.6 -5.6 -2.4 5.6 -2.4Z"/>`).join('')}</g>`,A.x,ay,900)}
+    for(const[x,y]of[[A.x,ay],[B.x,by]])mvTmp(id,`<rect class="mvp" style="--c:${c}" x="-12" y="-210" width="24" height="212"/>`,x,y,520)}
+  else if(M.k==='door')for(const[x,y]of[[A.x,ay],[B.x,by]])mvTmp(id,`<g class="mvd"><ellipse cy="-44" rx="30" ry="52" fill="#2a1458"/><ellipse cy="-44" rx="30" ry="52" fill="none" stroke="#5fe0ff" stroke-width="6"/><ellipse cy="-44" rx="23" ry="44" fill="none" stroke="#ff8fd8" stroke-width="4"/><ellipse cy="-44" rx="16" ry="34" fill="none" stroke="#ffe14d" stroke-width="3"/></g>`,x,y,620);
+  mvTmp(id,ring,A.x,ay,460);if(d>20)mvTmp(id,ring,B.x,by,460)}
+
+/* ---------- 상점 미리보기에서 시범 ---------- */
+function mvDemo(sv,w,dt,st,run){const id='pv'+sv.dataset.p,M=run?MVS[st-1]:null,key=id+st+run;if(w.dk!==key)Object.assign(w,{dk:key,lp:null,ds:0,dm:1.1,dn:0,lk:0,rp:0,nj:1,jz:0,air:false});if(!M)return 1;
+  if(w.ds>0)w.ds-=dt;if(w.lk>0)w.lk-=dt;if(M.ramp)w.rp=w.rp>4.4?0:w.rp+dt;
+  const sp=(M.sp+(M.ramp?Math.min(.8,w.rp*.25):0))*(w.lk>0?1.8:1)*(w.ds>0?3.6:1);w.dm-=dt;if(w.dm>0||w.lp||w.air)return sp;
+  const f=w.face,room=d=>w.x+f*d>58&&w.x+f*d<302,hop=x=>{const A={x:w.x,y:w.y,z:0};w.x=x;mvFx(id,st,A,{x,y:w.y,z:0})};w.dm=2.3;
+  if(M.luck){w.lk=1.1;mvBurst(id,st,w.x,w.y,10)}else if(M.cap||M.bnc){w.air=true;w.jv=360;w.nj=1}
+  else if(M.k==='bl'){if(room(110))hop(w.x+f*110);else w.dm=.12}
+  else if(M.k==='zap'){if(room(80)){hop(w.x+f*80);w.dn=(w.dn+1)%3;w.dm=w.dn?.26:2.1}else w.dm=.1}
+  else if(M.k==='tap'||M.k==='door'||M.k==='rose'){let x=w.x>180?rr(64,130):rr(230,296);hop(x)}
+  else if(M.k==='slide'||M.k==='fire'){if(room(150)){w.ds=.32;mvBurst(id,st,w.x,w.y,10,1)}else w.dm=.12}
+  else if(M.k==='rb'||M.k==='wind'){if(room(150)){w.lp=mvArcOf(M.k,w.x,w.y,0,w.x+f*150,w.y,.55);w.air=true;mvBurst(id,st,w.x,w.y,10)}else w.dm=.12}
+  return sp}
+/* 상점에 적는 말 */
+const mvLine=(k,i)=>{const M=k==='step'?MVS[i-1]:MVU[i];return M?`${M.e} ${esc(M.n)}${M.sp?` · 속도 ${mvPct(M.sp)}${M.ramp?'~90%':''}`:''}`:''};
+const mvSpec=(k,i)=>{const M=k==='step'?MVS[i-1]:MVU[i];return M?`<p class="mvsp"><b>${M.e} ${esc(M.n)}</b> ${esc(M.d)}${M.k?'<br><small>홈에서 점프 위에 생기는 버튼으로 써요. 걸어 다닐 때만 돼요.</small>':''}</p>`:''};
+
 /* ---------- 상점 미리보기: 걸어 다니고 점프하는 나 ---------- */
 function efPv(o,k,i,p){p=p||'s';const T=tiers(o),st=k==='step'?i||T.step:T.step,au=k==='aura'?i||T.aura:T.aura,nt=S.fpDay!==1;const C=nt?['#1b1740','#3a2b74','#7a4fa8','#4a4470','#5a5384']:['#7fc4f5','#b5e0fb','#e6f5ff','#9fd08a','#b4dd9c'];
   const ch=pxCharSVG(o,{night:0,T,shoes:T.trip>=1,pic:picOf(o),cid:'fpv-pic'+p,frames:CHAR_FR});
   return`<div class="gsc fxpv"><svg class="scn pxs fpv" id="fpv-${p}" data-p="${p}" data-o="${esc(o)}" data-s="${st||0}" data-a="${au||0}" viewBox="0 0 360 210" role="img" aria-label="이펙트 미리보기"><defs><linearGradient id="fpsky-${p}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C[0]}"/><stop offset=".6" stop-color="${C[1]}"/><stop offset="1" stop-color="${C[2]}"/></linearGradient></defs><rect width="360" height="210" fill="url(#fpsky-${p})"/>${nt?[[30,24],[74,58],[120,18],[168,44],[214,16],[262,52],[306,22],[340,66],[52,96],[322,104]].map(([a,b],n)=>`<rect class="star2${n%3?'':' tw'}" x="${a}" y="${b}" width="2" height="2"/>`).join(''):''}<rect y="160" width="360" height="50" fill="${C[3]}"/><rect y="160" width="360" height="3" fill="${C[4]}"/><g id="efb-pv${p}" class="efl"></g><g id="fpw-${p}" class="wk fpw" transform="translate(180 184)"><ellipse class="wshd" cx="0" cy="1.2" rx="15" ry="3.8"/><g class="jmp"><g class="figw">${ch}</g></g></g><g id="eff-pv${p}" class="efl"></g></svg>${i?`<span class="gnew">미리보기 · ${esc(tierName(o,k,i))}</span>`:''}<button type="button" class="fpn" data-act="fpDay" aria-label="미리보기 배경 바꾸기">${nt?'☀️':'🌙'}</button></div>`}
 const FP={x:180,y:184,jz:0,jv:0,face:1,mv:false,air:false,act:'',t:0,ph:0};
-function efPvStep(sv,dt,run){const w=FP;w.t+=dt;const V=132;
-  if(run){/* 잔상: 왔다 갔다 걸으면서 보여 줘요 */w.mv=true;w.x+=w.face*V*dt;if(w.x>306){w.x=306;w.face=-1}if(w.x<54){w.x=54;w.face=1;w.air=true;w.jv=300}}
-  else{/* 이펙트: 서 있다가 잠깐 걷고 한 번 뛰기 */w.ph=w.t%8.4;const tx=w.ph<3.4?180:w.ph<4.6?250:w.ph<6.4?110:180;const d=tx-w.x;w.mv=Math.abs(d)>2;if(w.mv){w.face=Math.sign(d);w.x+=Math.sign(d)*Math.min(Math.abs(d),V*.8*dt)}if(!w.air&&w.ph>2.2&&w.ph<2.2+dt*1.5){w.air=true;w.jv=330}}
-  if(w.air){w.jv-=980*dt;w.jz+=w.jv*dt;if(w.jz<=0&&w.jv<0){w.jz=0;w.air=false}}
+function efPvStep(sv,dt,run){const w=FP;w.t+=dt;const V=132,pp=mvPx(+sv.dataset.s,+sv.dataset.a),sp=mvDemo(sv,w,dt,+sv.dataset.s||0,run);if(w.lp){mvArc(w,dt);if(!w.lp){w.air=true;w.jv=-150}}else 
+  if(run){/* 잔상: 왔다 갔다 걸으면서 보여 줘요 */w.mv=true;w.x+=w.face*V*sp*dt;if(w.x>306){w.x=306;w.face=-1}if(w.x<54){w.x=54;w.face=1;w.air=true;w.jv=300;w.nj=9}}
+  else{/* 이펙트: 서 있다가 잠깐 걷고 한 번 뛰기 */w.ph=w.t%8.4;const tx=w.ph<3.4?180:w.ph<4.6?250:w.ph<6.4?110:180;const d=tx-w.x;w.mv=Math.abs(d)>2;if(w.mv){w.face=Math.sign(d);w.x+=Math.sign(d)*Math.min(Math.abs(d),V*.8*dt)}if(!w.air&&w.ph>1.6&&w.ph<1.6+dt*1.5){w.air=true;w.jv=330;w.nj=1}}
+  if(w.air&&!w.lp){if(w.jv<20&&(w.nj||1)<pp.j){w.nj=(w.nj||1)+1;w.jv=270}w.jv=mvFall(pp,w,1,dt);w.jz+=w.jv*dt;if(w.jz<=0&&w.jv<0){const vi=w.jv;w.jz=0;w.air=false;mvBnc(pp,w,vi)}}
   const el=sv.querySelector('.fpw');if(el){el.setAttribute('transform',`translate(${w.x.toFixed(1)} ${w.y})`);const c='wk fpw'+(w.mv&&!w.air?' walk':'')+(w.air?' air':'');if(el.getAttribute('class')!==c)el.setAttribute('class',c);jPaint(el,w,1)}return w}
 /* 상점 썸네일: 작은 그림을 모아서 */
 function efThumb(k,i){const X=k==='step'?efT(i):efA(i);if(!X)return null;const L=X.th,d=(x,n,cx,cy)=>{const q=EFD[n];if(!q)return;x.save();x.translate(Math.round(cx-q[0]/2),Math.round(cy-q[1]/2));q[2](x,q[0],q[1]);x.restore()};
@@ -7099,8 +7298,8 @@ function efThumb(k,i){const X=k==='step'?efT(i):efA(i);if(!X)return null;const L
   return pxMake('eft:'+k+i,30,22,x=>{d(x,L[1],6,7);d(x,L[2],24,7);d(x,L[0],15,13)})}
 /* 상점 설명 줄·카드 */
 const efStr=(k,i)=>Math.min(5,1+rarOf(k,i)+(PRICE[k][i-1]>=4000?1:0));
-const effShopLine=(k,i)=>`<i class="vmini">${vMiniBar('화려',efStr(k,i),'c')}</i><i class="vspx">${k==='step'?'👣 움직일 때 남아요':'✨ 늘 몸에 붙어 있어요'}</i>`;
-const effSpecHTML=(k,i)=>`<div class="vcard r${rarOf(k,i)}"><div class="vst">${statBar('화려',efStr(k,i),'bc')}</div><p class="vspl">${k==='step'?'👣 걷거나 뛰면 지나간 자리에 남아요. 착지할 때는 <b>팡</b> 터져요.':'✨ 서 있어도 앉아도 <b>늘</b> 보여요.'} 친구 화면에서도 똑같이 보여요.</p></div>`;
+const effShopLine=(k,i)=>`<i class="vmini">${vMiniBar('화려',efStr(k,i),'c')}</i><i class="vspx">${mvLine(k,i)||'✨ 늘 몸에 붙어 있어요'}</i>`;
+const effSpecHTML=(k,i)=>`<div class="vcard r${rarOf(k,i)}"><div class="vst">${statBar('화려',efStr(k,i),'bc')}${k==='step'?statBar('속도',Math.max(1,Math.min(5,Math.round((MVS[i-1].sp-1)*10*(MVS[i-1].ramp?5:1)))),'bs'):''}</div>${mvSpec(k,i)}<p class="vspl">${k==='step'?'👣 걷거나 뛰면 지나간 자리에 남아요. 착지할 때는 <b>팡</b> 터져요.':'✨ 서 있어도 앉아도 <b>늘</b> 보여요.'} 친구 화면에서도 똑같이 보여요.</p></div>`;
 /* ========== 행동: 앉기 · 눕기 · 주먹질(맞으면 밀려나고 퍽!) ========== */
 const POSE=new Set(['sit','lie']);
 /* 효과 그리기: 마당 위 효과 칸(#wfx)에 잠깐 붙였다 지워요 */
@@ -7144,7 +7343,7 @@ addEventListener('click',e=>{if(e.isTrusted&&e.detail>0&&e.target.closest&&e.tar
 setInterval(()=>{const w=S.walk;if(w&&w.act==='lie'&&S.tab==='home'&&!document.hidden&&performance.now()-(w.pose_t||0)>2600)sfx('snore')},3600);
 
 /* 장소가 바뀔 때: 화면을 순간 어둡게 덮었다가 새 장소가 그려지면 서서히 밝혀요(그림 바뀌는 순간 번쩍임 가리기) */
-function sceneSwap(){const h=document.querySelector('.hero'),c=document.getElementById('swapfx');if(!h||!c)return;const r=h.getBoundingClientRect();Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});c.classList.remove('on');void c.offsetWidth;c.classList.add('on');clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove('on'),700)}
+function sceneSwap(){if(S.walk)mvStop(S.walk);if(S.aim)mvAimOff();const h=document.querySelector('.hero'),c=document.getElementById('swapfx');if(!h||!c)return;const r=h.getBoundingClientRect();Object.assign(c.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});c.classList.remove('on');void c.offsetWidth;c.classList.add('on');clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove('on'),700)}
 /* ========== 꾸미기: 마당의 산 물건·표지판을 손가락으로 끌어 옮겨요 ========== */
 const LAY_Y0=192;
 /* 처음(기본) 자리: 장면에서 원래 그리던 기준점 */
@@ -7441,6 +7640,15 @@ const SFX={
   portal(c,o,t){sN(c,o,t,{dur:.75,type:'lowpass',f:300,f2:6000,q:5,vol:.12,a:.1});[523,659,784,1047,1319,1568].forEach((f,i)=>sT(c,o,t+.05+i*.07,{f,dur:.2,type:'triangle',vol:.08}));sT(c,o,t+.5,{f:1047,dur:.55,vol:.05});sT(c,o,t+.5,{f:1319,dur:.55,vol:.045})},
   portalOut(c,o,t){sN(c,o,t,{dur:.6,type:'lowpass',f:5000,f2:350,q:5,vol:.11,a:.03});[1568,1319,1047,784,659,523].forEach((f,i)=>sT(c,o,t+i*.06,{f,dur:.18,type:'triangle',vol:.07}))},
   travel(c,o,t){sN(c,o,t,{dur:.3,f:700,f2:2600,q:.8,vol:.07,a:.06});sT(c,o,t+.2,{f:784,dur:.22,vol:.1});sT(c,o,t+.32,{f:1175,dur:.35,vol:.1})},
+  /* 이동 기술 */
+  mvBlink(c,o,t){sN(c,o,t,{dur:.16,f:3200,f2:500,q:1.2,vol:.14,a:.004});sT(c,o,t,{f:820,f2:170,dur:.13,type:'triangle',vol:.14});sT(c,o,t+.1,{f:420,f2:1500,dur:.13,vol:.13,a:.004});sN(c,o,t+.1,{dur:.12,f:900,f2:3400,q:1.1,vol:.08,a:.01})},
+  mvZap(c,o,t){sT(c,o,t,{f:1900,f2:160,dur:.14,type:'square',vol:.07,lp:4200,a:.001});for(const d of[0,.035,.08,.12])sN(c,o,t+d,{dur:.03,type:'highpass',f:3600,vol:.14,a:.001});sT(c,o,t+.02,{f:120,f2:50,dur:.22,vol:.16,a:.002})},
+  mvDash(c,o,t){sN(c,o,t,{dur:.42,type:'lowpass',f:380,f2:3600,q:1.5,vol:.2,a:.02});sT(c,o,t,{f:85,f2:260,dur:.36,type:'sawtooth',vol:.1,lp:900,a:.02})},
+  mvSlide(c,o,t){sN(c,o,t,{dur:.5,f:700,f2:2600,q:.9,vol:.14,a:.04});for(const[d,f]of[[.08,900],[.17,1250],[.27,1050],[.38,1500]])sT(c,o,t+d,{f,f2:f*1.6,dur:.06,vol:.06,a:.003})},
+  mvLeap(c,o,t){sN(c,o,t,{dur:.4,f:500,f2:2600,q:.8,vol:.08,a:.05});[523,659,784,1047,1319].forEach((f,i)=>sT(c,o,t+i*.06,{f,dur:.2,type:'triangle',vol:.09}))},
+  mvWarp(c,o,t){sN(c,o,t,{dur:.35,type:'lowpass',f:400,f2:6000,q:5,vol:.1,a:.06});[784,1175,1568,2093,2637].forEach((f,i)=>sT(c,o,t+i*.045,{f,dur:.24,vol:.08,a:.003}));sT(c,o,t+.26,{f:3136,dur:.4,vol:.03})},
+  mvBoing(c,o,t){sT(c,o,t,{f:250,f2:640,dur:.16,vol:.16,vib:30,vibF:26,a:.004})},
+  mvLuck(c,o,t){[1047,1319,1568,2093].forEach((f,i)=>sT(c,o,t+i*.05,{f,dur:.2,type:'square',vol:.045,lp:4200,a:.002}))},
   bell(c,o,t){for(const[f,dt]of[[659,0],[523,.32]]){sT(c,o,t+dt,{f,dur:.6,vol:.13,a:.003});sT(c,o,t+dt,{f:f*2.76,dur:.25,vol:.02})}},
   /* 보상: 동전 · 띠링띠링 · 레벨 업 · 구매 */
   coin(c,o,t,p){const k=(p&&p.k)||1;sT(c,o,t,{f:988*k,dur:.07,type:'square',vol:.06,lp:4000,a:.002});sT(c,o,t+.065,{f:1319*k,dur:.28,type:'square',vol:.06,lp:4000,a:.002})},
@@ -7482,7 +7690,7 @@ function stepSurf(w){if((w.jz||0)>1)return'wood';if(w.zone==='trip'){const d=cur
   const s=skyNow().season;return s==='winter'?'snow':s==='autumn'?'leaf':'grass'}
 
 /* 버튼 누를 때: 따로 소리가 있는 동작은 거기서, 나머지는 3가지 중 알맞은 것 */
-const SND_OWN=new Set(['tSp','tripInfo','oSp','hLight','hBell','hSp','hBellTry','vHornTry','vRide','vOut','vHorn','vSp','wSit','wLie','wPunch','rbCk','wrapPk','wrapDone','bgmOn','bgmMode','bgmFix','ttlSet','tmGo','tmFinish','nudgeSend','sndOn','sndTry','ck','tdCk','tdMapCk','wJump','petPoke','chatPop','apDay','apAll','wShake','layEdit','laySave','tripGo','stp','gJudge','shBuy','wPoop','qSlip']);
+const SND_OWN=new Set(['tSp','tripInfo','oSp','hLight','hBell','hSp','hBellTry','vHornTry','vRide','vOut','vHorn','vSp','wSit','wLie','wPunch','rbCk','wrapPk','wrapDone','bgmOn','bgmMode','bgmFix','ttlSet','tmGo','tmFinish','nudgeSend','sndOn','sndTry','ck','tdCk','tdMapCk','wJump','petPoke','chatPop','apDay','apAll','wShake','layEdit','laySave','tripGo','stp','gJudge','shBuy','wPoop','qSlip','wMv','mvTo']);
 const SND_TICK=new Set(['tab','seg','fsub','wkPrev','wkNext','mPrev','mNext','day','pickDay']);
 document.addEventListener('click',e=>{if(!SND.on)return;const el=e.target.closest&&e.target.closest('button,[data-act],[role=button],summary,label.sw,.seg>*');if(!el||el.disabled)return;
   if(e.target.closest('#rwfx'))return;if(S.lay&&S.lay.on&&e.target.closest('#wsvg'))return;
@@ -7913,6 +8121,7 @@ document.addEventListener('click',e=>{
     case'vHornTry':sfx('hn_'+vehOf(+el.dataset.i||1).hn);break;
     case'vGoRide':closeSheet();setTab('home');setTimeout(()=>vehEnter(),350);break;
     case'vRide':case'vOut':case'vHorn':case'vSp':vehAct(a,o);break;
+    case'mvTo':mvTo(v);break;
     case'wSit':wPose('sit');break;
     case'wLie':wPose('lie');break;
     case'wPunch':wPunch();break;
