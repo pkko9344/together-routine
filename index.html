@@ -1146,7 +1146,7 @@ svg[data-act=pvSp]{cursor:pointer}
 .xmpp{margin-top:4px;padding:16px;border:2px solid #2a1838;border-radius:12px;background:#fffbea;box-shadow:0 3px 0 #2a1838;font:700 16px/1.6 Galmuri11,Pretendard,sans-serif;color:#4a2f1e;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;text-align:center}
 .xmta{width:100%;min-height:96px;padding:10px 12px;border:2px solid #2a1838;border-radius:10px;background:#fff;font:16px/1.5 Pretendard,sans-serif;resize:vertical}
 .scn .pxt.xmsh{fill:#ffffff;font-size:10px;letter-spacing:.06em}.scn .pxt.xmst{font-size:11px;fill:#4a2f1e}.scn .pxt.xmst.mu{fill:#a06a3a}.scn .pxt.xmnm{font-size:8px;fill:#c8102e}
-.scn .xmar{font-family:Gaegu,Pretendard,sans-serif;font-size:10.5px;font-weight:700;fill:#5a3d1e;stroke:none}.scn .pxt.xmys{font-size:10px;fill:#5a3d1e}
+.scn .xmar{font-family:Gaegu,Pretendard,sans-serif;font-size:10.5px;font-weight:700;fill:#5a3d1e;stroke:none}
 .xmsg,.xmtr,.xdl{cursor:pointer}.xmsg .hit,.xmtr .hit,.xdl .hit{fill:transparent;stroke:none}
 .xlb{animation:xltw 1.7s ease-in-out infinite}@keyframes xltw{0%,100%{opacity:1}50%{opacity:.3}}
 .xmtr.flash .xlb{animation-duration:.22s}.xmstg{animation:xmstg 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes xmstg{50%{transform:scale(1.35);opacity:.6}}
@@ -3000,7 +3000,6 @@ function sceneSVG(o,opt){
       if(fam>=6){const[px,py]=Pp.kid,dau=m.kid==='daughter';pl('kid',pxShadow(px,py,11)+`<g class="idle" transform="translate(${px} ${py})">${pxCharSVG(o,{night:nt,fo:null,noEmo:1,kid:1,frames:[pose==='stand'?'st':'wave'],hair:dau?'':'short',pony:dau,skirt:dau,T:{}})}</g>`)}
       if(VFm.e)pl('famE',pxShadow(Pp.famE[0],Pp.famE[1],14)+pxAt(pxEmoji(VFm.e,18,nt),Pp.famE[0],Pp.famE[1],'pet'));
       {const am=pxAmbient(W,WD,TT,nt);if(am)Z.push([268,am])}
-      if(xmOk(o))zp(246,xmYardSign(nt));
       if(S.walk&&S.walk.map===o)Z.push([S.walk.y,walkerSVG(o)],...efG(S.me,S.walk.y));
       for(const i of tripsOf(o)){const p=ydef(o,'pt'+i);pl('pt'+i,portalSVG(o,p[0],p[1],0,i))}pl('gb',goalBoard(o));pl('td',todoBoard(o));
       for(const[k,svg]of PL){const r=lyWrap(o,k,svg);if(r)Z.push(r)}
@@ -4916,7 +4915,6 @@ function setTitle(id){const m=S.members[S.me];if(!m||!canAct())return;const b=BA
    업데이트할 때마다 맨 위에 한 덩어리 추가: id 는 겹치지 않게(날짜+글자), n 은 한 줄씩.
    건의함에서 온 걸 처리했으면 done:['건의 번호'] 를 넣으면 보낸 사람에게 '반영됐어요'로 떠요 */
 const PATCH=[
-{id:'20261221a',d:'2026-12-21',ev:1,t:'🎄 크리스마스',n:['🎄 원희와 도솔이만 들어갈 수 있는 크리스마스 방이 생겼어요. 도솔이네 마당 오른쪽 끝으로 걸어가 보세요.','🧸 방 안에서는 정품 인형들이 모두 돌아다녀요. 누르면 한마디 해요.','📜 표지판과 🎁 선물 열기도 있어요. 트리를 누르면 반짝여요.']},
 {id:'20261217g',d:'2026-12-17',t:'살아 움직이는 미리보기',n:['🛍️ 상점에서 차, 집, 옷, 여행을 누르면 미리보기에서 특수 기능을 직접 보여 줘요. 화면을 누르면 소리도 나요.','🌀 여행은 내 캐릭터가 그곳을 걸어 다녀요.','🎩 모자, 투구, 복면, 후드가 얼굴을 가리지 않게 전부 다시 그렸어요.']},
 {id:'20261217f',d:'2026-12-17',t:'상점 화면 새 단장',n:['🛍️ 미리보기가 늘 위에 붙어 있어요. 아래 상품을 내리면서 누르면 바로 바뀌어요.','🔎 상품을 작게 모아서 한눈에 볼 수 있어요. 경적이나 능력치는 ⓘ를 눌러요.','👕 옷도 내 캐릭터가 입고 걷는 모습으로 볼 수 있어요.']},
 {id:'20261217e',d:'2026-12-17',t:'잔상마다 이동 기술',n:['👟 이제 잔상을 끼면 걸음이 빨라져요. 네잎클로버는 가끔 행운이 터지고, 별사탕은 통통 튀고, 음표는 걸을수록 빨라져요.','⚡ 버튼으로 쓰는 기술도 있어요. 미끄럼, 꽃바람, 점멸, 무지개다리, 깜짝 등장, 로켓 돌진, 번개 점멸! 잔상을 끼면 홈의 점프 위에 버튼이 생겨요.','🌌 은하수 산책은 누른 자리로, 보석 소나기는 친구 옆이나 여행지까지 순간이동해요.','🪽 날개 이펙트를 끼면 공중에서 또 뛰거나 천천히 내려와요.','👀 상점에서 물건을 누르면 기술을 미리 볼 수 있어요.']},
@@ -5050,7 +5048,7 @@ function viewHome(me0){
   {const nd=atF?'':nudgeCard(),fp=fPres(),ub=balloonsAt(S.me).filter(b=>b.unread).length,N=[];
     if(!atF){/* 우리 여행지에 가 있는 친구는 어디인지까지 */const TF=others().map(q=>presOf(q.id)).filter(x=>x.live&&x.map===S.me&&x.zn&&x.zn!==zk(w)),GS=V.guests.filter(x=>!TF.some(y=>y.id===x.from));for(const x of TF){const d=znDest(S.me,x.zn);if(d)N.push(`<span>${esc(mname(x.id))} 님은 지금 ‘${esc(d.nm)}’에 있어요</span>`)}if(GS.length)N.push(`<span>${esc(GS.map(x=>mname(x.from)).join(', '))} 님이 우리 집에 와 있어요</span>`);if(ub)N.push(`<span>🎈 새 말풍선 ${ub}개</span>`);if(V.poops.length)N.push(`<span class="warn">${I.poop}똥 ${V.poops.length}개 · 걸어가서 치워요</span>`);if(qTodo())N.push(`<button type="button" class="hnq" data-act="qGo">💬 오늘의 질문이 도착했어요 ›</button>`);{const dt=dollTix();if(dt)N.push(`<button type="button" class="hnq" data-act="dollMachine">🎰 인형뽑기 ${dt}번 할 수 있어요 ›</button>`)}{const rn=rcNew();if(rn.length)N.push(`<button type="button" class="hnq" data-act="rcGo">💜 ${esc(nmV(rn[rn.length-1].by))} 님이 습관을 추천했어요 ›</button>`)}if(S.canWrite){const ax=acXp(S.me,t);if(ax<ACT_CAP)N.push(`<button type="button" class="hnq" data-act="acSheet">🎁 활동 ${ax}/${ACT_CAP} ›</button>`)}}
     else if(fp&&fp.map===S.me)N.push(`<span>${esc(mname(o))} 님은 ${fp.live?'지금 우리 집에 가 있어요':'우리 집에 있어요'}</span>`);
-    else if(fp&&fp.map===o&&fp.zn&&fp.zn!==zk(S.walk)){const d=znDest(o,fp.zn);if(d)N.push(`<span>${esc(mname(o))} 님은 ${fp.live?'지금 ':''}‘${esc(d.nm)}’에 있어요${inTrip()||S.walk.zone==='xmas'?'':fp.zn==='xmas'?' · 마당 오른쪽 끝으로':' · 포탈로 가 봐요'}</span>`)}
+    else if(fp&&fp.map===o&&fp.zn&&fp.zn!==zk(S.walk)){const d=znDest(o,fp.zn);if(d)N.push(`<span>${esc(mname(o))} 님은 ${fp.live?'지금 ':''}‘${esc(d.nm)}’에 있어요${inTrip()||S.walk.zone==='xmas'?'':fp.zn==='xmas'?'':' · 포탈로 가 봐요'}</span>`)}
     else if(fp&&fp.away&&fp.id===o)N.push(`<span>${esc(mname(o))} 님은 지금 외출 중이에요</span>`);
     const nt=N.length?`<div class="hn">${N.join('')}</div>`:'';if(nd||nt)h+=`<div class="hmid">${nd}${nt}</div>`}
   h+=`</div>`;
@@ -7313,9 +7311,6 @@ function xmasSVG(o){const cx=camX(o),wh=evWH(),ds=evDS(),nm=id=>String(mname(id)
   g+=`<g id="wz">${Z.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')}</g>`;
   g+=`<g id="wfx"></g><g id="wbl"></g><g id="wbb">${wBubLayer(o)}</g><g id="wpb"></g>`;
   return`<svg class="scn pxs xmas" viewBox="${cx.toFixed(1)} -120 360 640" id="wsvg" preserveAspectRatio="xMidYMax slice" role="img" aria-label="크리스마스 방">${g}</svg>`}
-/* 도솔이네 마당 오른쪽: 방으로 가는 표지판(두 사람에게만) */
-function xmYardSign(nt){const bw=46,x0=704-(bw+4)*2,y0=212,cx=x0+bw;return`<g class="xmys"><rect x="${cx-3}" y="${y0+16}" width="6" height="${246-y0-16}" fill="#8b5e36"/><rect x="${cx-3}" y="${y0+16}" width="2" height="${246-y0-16}" fill="#b07a46"/>${pxXY(pxArrowBoard(bw,1,nt),x0,y0)}${pxXY(pxXmCap(bw),x0-2,y0-6)}<path d="M${x0+6} ${y0+13}l5 -8l5 8z" fill="#2b8a48"/><rect x="${x0+10}" y="${y0+3}" width="2" height="2" fill="#ffd23f"/>${pxSignTxt(cx+7,y0+13,'크리스마스 방','xmys')}</g>`}
-function pxXmCap(bw){return pxMake('xmcap'+bw,bw+4,5,(x)=>{for(let i=0;i<bw+4;i+=4)pE(x,i+2,3,2.6,2,'#ffffff');pR(x,0,3,bw+2,2,'#ffffff');pD(x,bw-6,0,'#ffffff')},{})}
 
 /* ---------- 방에서: 선물 · 트리 ---------- */
 const XG=['메리 크리스마스! 🎄','선물이다! 🎁','산타 할아버지 다녀가셨나 봐','따뜻한 겨울 보내자 ☃️','올해도 고생 많았어','눈 오는 날엔 붕어빵이지','하나 더 열어 볼까?','반짝반짝 ✨','같이 있어서 좋다','소원 하나 빌어 볼까?'];
@@ -7478,7 +7473,6 @@ function mvDoor(){const w=S.walk,R=[],row=(v,e,t,s)=>R.push(`<button type="butto
   row('tap','📍','지금 있는 곳에서 콕 찍기','누르는 자리로');
   for(const q of others()){const p=presOf(q.id);if(p.none||!p.map||p.away||(p.map!==S.me&&!allowOf(p.map).visit))continue;const ti=p.zn?+p.zn.slice(5):0,d=ti?tripDest(p.map,ti):null;row('f:'+q.id,'🫂',mname(q.id)+' 님 옆으로',p.zn==='xmas'?'크리스마스 방':d?d.nm:p.map===S.me?'우리 집 마당':mname(p.map)+'네 집')}
   if(!mvHere(S.me,0))row('m:'+S.me+':0','🏠','우리 집','마당 한가운데');
-  if(xmOk(evDS())&&!mvHere(evDS(),'x'))row('m:'+evDS()+':x','🎄','크리스마스 방',String(mname(evDS())).slice(0,3)+'네 옆');
   for(const q of others())if(allowOf(q.id).visit&&!mvHere(q.id,0))row('m:'+q.id+':0','🏡',mname(q.id)+'네 집','놀러 가기');
   for(const o of[...new Set([w.map,S.me])])for(const t of tripsOf(o)){const d=tripDest(o,t);if(d&&!mvHere(o,t))row('m:'+o+':'+t,'🌀',d.nm,o===S.me?'우리 여행지':mname(o)+' 님의 여행지')}
   openSheet(`${shh('💎 차원문')}<p class="note" style="margin-top:2px">어디로 갈까요?</p><div class="mvl">${R.join('')}</div>`)}
