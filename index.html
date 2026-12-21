@@ -1156,6 +1156,11 @@ svg[data-act=pvSp]{cursor:pointer}
 .xmcd{transform-box:fill-box;transform-origin:50% 100%;animation:xmcd .9s ease-in-out infinite alternate}@keyframes xmcd{to{transform:scale(.86,1.14)}}
 .xmsp{transform-box:fill-box;transform-origin:center;animation:xmsp 4s ease-in-out infinite}@keyframes xmsp{0%,70%,100%{opacity:0;transform:scale(.3)}80%{opacity:1;transform:scale(1)}}
 .xmstm path{animation:xmstm 2.4s ease-out infinite}.xmstm path+path{animation-delay:-1.2s}@keyframes xmstm{0%{opacity:0;transform:translateY(6px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-10px)}}
+.xmhg{transform-box:view-box;animation:xmhg 3.2s ease-in-out infinite alternate}@keyframes xmhg{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.xmray{transform-box:view-box;animation:xmray 16s linear infinite}@keyframes xmray{to{transform:rotate(360deg)}}
+.xmbk{opacity:0;animation:xmbk 9s linear infinite}@keyframes xmbk{0%{opacity:0;transform:translate(0,0)}15%{opacity:.85}80%{opacity:.5}100%{opacity:0;transform:translate(8px,-96px)}}
+.xmmb{animation:xmmb 5s ease-in-out infinite alternate}@keyframes xmmb{from{opacity:.6}to{opacity:1}}
+.scn .pxt.xmfr2{font-size:9px;fill:#b3263a}
 .fxpv{position:relative}.fxpv svg{display:block;width:100%;height:auto}.fpn{position:absolute;right:8px;top:8px;width:38px;height:38px;border-radius:12px;border:2px solid #2a1838;background:#fffaf0;font-size:18px;line-height:1}.fxsw{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:700}.fxsw span{flex:1}.fxsw small{display:block;font-size:11.5px;font-weight:400;color:var(--mu)}.fxsw .chip{min-height:36px;font-size:13px}.efl{pointer-events:none}
 .audl{display:grid;gap:7px;margin-top:10px}.audr{display:grid;grid-template-columns:34px minmax(0,1fr) 22px;gap:10px;align-items:center;width:100%;min-height:56px;padding:8px 12px;border:2px solid var(--ln);border-radius:14px;background:var(--bg);text-align:left;color:var(--ink)}.audr>:first-child{justify-self:center}.audr b{font-size:15px}.audr small{display:block;font-size:12px;color:var(--mu);line-height:1.4;word-break:keep-all}.audr i{display:grid;place-items:center;color:light-dark(#3f8a5c,#8fd1a8)}.audr i svg.i{width:20px;height:20px}.audr.on{border-color:light-dark(#5fae82,#4d8a67);background:light-dark(#eef8f1,#1d2a22)}.aui{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--tint)}.aui svg.i{width:18px;height:18px}
 .qwho{margin:8px 0 5px;font-size:12.5px;color:#6f6559}.jx .pv em{font-style:normal;font-size:11px;font-weight:700;margin-left:2px}
@@ -5796,7 +5801,7 @@ function qRe(){if(document.querySelector('#sheet .qpop'))qPopSheet();else if(doc
 document.addEventListener('visibilitychange',()=>{if(document.hidden){qHidAt=Date.now();return}
   if(qHidAt&&Date.now()-qHidAt>3*60e3){qPopWant=true;qPopSoon(2400)}});
 /* ---------- 홈 월드: 조이스틱으로 걸어 다니기 · 오른쪽 끝으로 가면 친구 집 · 서로의 실시간 위치 · 부딪힘 · 말풍선 ---------- */
-const WWD=720,WY0=200,WY0T=262,WY1=414,WSPD=140,WFY=346,XY0=280;
+const WWD=720,WY0=200,WY0T=262,WY1=414,WSPD=140,WFY=346,XY0=280,XW=560;
 const wsc=y=>1;
 const isNt=()=>{const t=skyNow().tod;return t==='evening'||t==='night'};
 /* 집 마당은 게시판 발밑(y 200)까지 올라갈 수 있어요. 여행지는 예전처럼 262부터 */
@@ -5830,7 +5835,7 @@ function walkInit(){let w=S.walk;if(!w)w=S.walk={map:S.me,zone:'',x:216,y:350,mv
     if(p&&w.x===216&&w.y===350&&(p.map===S.me||os.includes(p.map))){walkPut(w,p);setTimeout(wStart,400)}}
   if(!w.map||(w.map!==S.me&&!others().some(q=>q.id===w.map))){w.map=S.me;w.zone=''}if(w.zone==='xmas'&&S.ready&&S.ready.members&&!xmOk(w.map)){Object.assign(w,{zone:'',x:WWD-30,tg:null,jz:0,base:'',air:false,jv:0,sk:''});fwClear();setTimeout(()=>posSend(1),60)}if(w.zone==='trip'&&!curTrip()){/* 있던 여행지를 주인이 치웠으면 마당으로 */Object.assign(w,{zone:'',trp:0,tg:null,jz:0,base:'',air:false,jv:0,sk:''});fwClear();setTimeout(()=>posSend(1),60)}return w}
 /* 카메라: 캐릭터가 화면 가운데 구역(130~230)을 벗어날 때만 따라가요 */
-const camX=o=>{if(S.lay&&S.lay.on&&o===S.me)return S.lay.cam||0;const w=S.walk;if(!w||w.map!==o)return 0;let c=w.cam||0;const sx=w.x-c;if(sx>230)c=w.x-230;else if(sx<130)c=w.x-130;c=Math.max(0,Math.min(WWD-360,c));w.cam=c;return c+(w.co||0)/* 순간이동한 뒤 화면이 따라오는 중 */};
+const camX=o=>{if(S.lay&&S.lay.on&&o===S.me)return S.lay.cam||0;const w=S.walk;if(!w||w.map!==o)return 0;let c=w.cam||0;const sx=w.x-c;if(sx>230)c=w.x-230;else if(sx<130)c=w.x-130;c=Math.max(0,Math.min((w.zone==='xmas'?XW:WWD)-360,c));w.cam=c;return c+(w.co||0)/* 순간이동한 뒤 화면이 따라오는 중 */};
 const poopXY=v=>{const fx=Math.min(1,Math.max(0,+v.x||0));return{x:v.wx!=null?Math.min(WWD-12,Math.max(12,+v.wx)):24+fx*(WWD-48),y:v.wy!=null?+v.wy:300+Math.round(fx*1000)%22}};
 /* 머리 위 말풍선(오늘 상태) */
 const wBub=txt=>pxBubble(txt,0,-114,'wbub');
@@ -6072,7 +6077,7 @@ function wTick(ts){
     else if(moving&&!w.air){w.sd=(w.sd||0)+md;if(w.sd>=34){w.sd=0;sfx('step',{s:stepSurf(w)})}}
     if(w.tg){w.stk=moving?0:(w.stk||0)+dt;if(w.stk>.35){const tg=w.tg;w.tg=null;w.stk=0;wBlocked(tg)}}
     if(w.zone==='trip')w.x=Math.min(WWD-8,Math.max(8,w.x));
-    else if(w.zone==='xmas'){if(w.x<8){xmLeave();return}if(w.x>WWD-8){w.zone='';if(nbEdge0(w,'r'))return;w.zone='xmas';w.x=WWD-8}}
+    else if(w.zone==='xmas'){if(w.x<8){xmLeave();return}w.x=Math.min(XW-8,w.x)}
     else{if(w.x>WWD-8){if(nbEdge(w,'r'))return;w.x=WWD-8}
     if(w.x<8){if(nbEdge(w,'l'))return;w.x=8}}
     if(moving&&tripCheck(w))return}
@@ -7195,11 +7200,11 @@ function xmLeave(quiet){const w=walkInit();if(w.zone!=='xmas')return;if(!quiet)s
 function zoneOut(){const w=S.walk;if(!w)return;if(w.zone==='trip')tripLeave();else if(w.zone==='xmas')xmLeave(1)}
 const znDest=(o,zn)=>zn==='xmas'?(evMe()?{nm:'크리스마스 방'}:null):tripDest(o,+String(zn||'').slice(5));
 
-/* ---------- 방 안 물건 자리 ---------- */
-const XWY=104,XWIN=[14,478],XFP=362,XSG=[212,300],XTR=[640,302],XCH=[486,302],XTB=[546,320],XRUG=[382,350];
-const XGF=[[590,312,0],[704,312,1],[616,328,2],[676,332,3],[702,342,4]];
+/* ---------- 방 안 물건 자리 (폭 XW, 오른쪽 끝은 벽) ---------- */
+const XWY=92,XWX=6,XBD=[214,278],XFP=372,XTR=[482,306],XCH=[70,288],XTB=[116,298],XRUG=[372,344];
+const XGF=[[428,312,0],[538,304,1],[448,328,2],[518,330,3],[546,322,4]];
 const XGS=[[16,14,'#d22f2f','#f2c94c'],[14,12,'#2b8a48','#e2302e'],[12,16,'#3b6ea5','#f4f4f4'],[18,10,'#ff8fb1','#8f5bd6'],[12,10,'#f2c94c','#d22f2f']];
-function xmObs(){return memo('xmob',()=>[{x:XSG[0],y:XSG[1],rx:78,ry:8,h:999,k:'xs'},{x:XTR[0],y:XTR[1],rx:62,ry:12,h:999,k:'xt'},{x:XCH[0],y:XCH[1],rx:28,ry:9,h:28,k:'xc'},{x:XTB[0],y:XTB[1],rx:24,ry:7,h:36,k:'xb'},
+function xmObs(){return memo('xmob',()=>[{x:XTR[0],y:XTR[1],rx:56,ry:12,h:999,k:'xt'},{x:XCH[0],y:XCH[1],rx:28,ry:8,h:28,k:'xc'},{x:XTB[0],y:XTB[1],rx:16,ry:6,h:34,k:'xb'},
   ...XGF.map(([x,y,k],i)=>({x,y,rx:XGS[k][0]+2,ry:6,h:XGS[k][1]*2,k:'xg'+i}))])}
 
 /* ---------- 도트 그림 ---------- */
@@ -7219,9 +7224,9 @@ function pxXmFP(){return pxMake('xmfp',68,58,(x)=>{const W=68;
 function pxXmFire(f){return pxMake('xmfire'+f,28,20,(x)=>{const o=f?1:-1;
   pR(x,3,15,22,3,'#6b4228');pL(x,4,18,22,13,'#8a5a3a',2);pL(x,24,18,6,13,'#5a3820',2);
   pP(x,[[5,16],[9+o,3],[12,10],[14,0+(f?2:0)],[17,9],[20-o,2],[23,16]],EMI('#ff6a1f'));pP(x,[[8,16],[11,7],[14,4+(f?1:0)],[17,8],[20,16]],EMI('#ffb02e'));pP(x,[[11,16],[14,9],[17,16]],EMI('#fff1a8'))},{ol:0})}
-function pxXmStock(f){return pxMake('xmst'+f,13,21,(x)=>{const r='#d22f2f';pR(x,1,0,10,5,'#f4f4f4');pR(x,1,4,10,1,'#d7d7d7');pR(x,2,5,8,10,r);
+function pxXmStock(f){return pxMake('xmst'+f,13,21,(x)=>{const r=f?'#2b8a48':'#d22f2f';pR(x,1,0,10,5,'#f4f4f4');pR(x,1,4,10,1,'#d7d7d7');pR(x,2,5,8,10,r);
   if(f){pP(x,[[2,13],[10,13],[12,17],[12,20],[3,20],[2,17]],r);pR(x,9,17,3,3,'#f4f4f4')}else{pP(x,[[2,13],[10,13],[10,17],[9,20],[0,20],[0,17]],r);pR(x,0,17,3,3,'#f4f4f4')}
-  for(let y=7;y<14;y+=3)pR(x,3,y,6,1,'#2b8a48')},{})}
+  for(let y=7;y<14;y+=3)pR(x,3,y,6,1,f?'#e2302e':'#2b8a48');pC(x,6,10,1.6,'#ffd23f')},{})}
 function pxXmWreath(){return pxMake('xmwr',28,30,(x)=>{for(let k=0;k<16;k++){const a=k/16*6.283;pC(x,14+Math.cos(a)*9.5,14+Math.sin(a)*9.5,4,k%2?'#2b8a48':'#1d6636')}
   for(const[a,b]of[[6,8],[21,9],[9,21],[20,20],[14,4]]){pC(x,a,b,1.4,'#e2302e')}pE(x,9,25,4,2.6,'#d22f2f');pE(x,19,25,4,2.6,'#d22f2f');pC(x,14,25,2,'#a51c1c');pL(x,13,26,10,30,'#d22f2f',2);pL(x,15,26,18,30,'#d22f2f',2)},{})}
 function pxXmWin(){return pxMake('xmwin',50,46,(x)=>{const F='#f3e6c8';pR(x,2,0,46,43,F);pR(x,2,0,46,1,'#ffffff');x.clearRect(5,3,20,18);x.clearRect(27,3,19,18);x.clearRect(5,23,20,18);x.clearRect(27,23,19,18);
@@ -7238,70 +7243,104 @@ function pxXmTable(){return pxMake('xmtb',26,26,(x)=>{pE(x,13,11,12,3,'#8a5a3a')
   pE(x,13,9,4,1.3,'#ffffff');pR(x,12,6,2,3,'#c98450');pD(x,11,7,'#c98450');pD(x,14,7,'#c98450');pD(x,12,6,'#ffffff')},{})}
 function pxXmGift(k){const[w,h,b,r]=XGS[k];return pxMake('xmgf'+k,w,h+3,(x)=>{pR(x,0,6,w,h-3,b);pR(x,0,6,w,1,lt(b,.3));pR(x,0,4,w,3,lt(b,.12));pR(x,Math.floor(w/2)-1,4,2,h-1,r);pR(x,0,Math.floor((h+6)/2),w,2,r);
   pE(x,w/2-3,2.4,3,2,r);pE(x,w/2+3,2.4,3,2,r);pR(x,w/2-1,2,2,2,dk(r,.2))},{})}
-function pxXmSign(){return pxMake('xmsg',76,63,(x)=>{const W=76,H=54,fr='#a8703f',pp='#fffbea';
-  pR(x,8,H-2,4,11,'#8a5a32');pR(x,8,H-2,1,11,'#b07a46');pR(x,W-12,H-2,4,11,'#8a5a32');pR(x,W-12,H-2,1,11,'#b07a46');
-  pR(x,0,3,W,H-3,fr);pR(x,0,3,W,1,'#c98f5a');pR(x,3,6,W-6,H-9,pp);for(let y=24;y<H-4;y+=8)pR(x,4,y,W-8,1,'#efe6cc');
-  pR(x,3,6,W-6,9,'#c8102e');pR(x,3,14,W-6,1,'#8f0b20');for(let i=6;i<W-4;i+=7)pD(x,i,7,'#f2c94c');
-  for(let i=1;i<W;i+=5)pE(x,i+1.5,2.8,3.3,2.2,'#ffffff');pR(x,0,2,W,2,'#ffffff');
-  pE(x,7,5,4,2,'#2b8a48');pE(x,13,5.5,4,2,'#1d6636');pC(x,10,5,1.6,'#e2302e');pC(x,12,3.4,1.4,'#e2302e');
-  pE(x,W-11,5,3,2,'#e2302e');pE(x,W-5,5,3,2,'#e2302e');pR(x,W-9,4,2,3,'#a51c1c')},{})}
+/* 벽난로 위 하트 액자 · 창에 매단 별 */
+function pxXmFrame(){return pxMake('xmfr',16,14,(x)=>{pR(x,0,0,16,14,'#d4a64a');pR(x,0,0,16,1,'#f2d27a');pR(x,2,2,12,10,'#ffd9e2');pR(x,2,2,12,1,'#ffeef2');
+  pC(x,6,6,2.2,'#e2302e');pC(x,10,6,2.2,'#e2302e');pP(x,[[3.8,6.6],[12.2,6.6],[8,11]],'#e2302e');pD(x,5,5,'#ffffff');pR(x,6,14,4,1,'#9c7428')},{})}
+function pxXmHStar(){return pxMake('xmhs',11,11,(x)=>{const P=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?2.4:5.4;P.push([5.5+Math.cos(a)*r,5.8+Math.sin(a)*r])}pP(x,P,EMI('#ffd23f'));pD(x,5,5,EMI('#fff6d0'))},{})}
+/* 큰 표지판: 나무 틀 · 금색 테 · 빨간 리본 머리 · 겨우살이 */
+function pxXmBoard(){return pxMake('xmbd2',88,100,(x)=>{const W=88,H=92,fr='#8a5a32',gd='#d4a64a',pp='#fffbea';
+  for(const lx of[10,W-14]){pR(x,lx,H-2,4,10,'#6b4228');pR(x,lx,H-2,1,10,'#9a6a42')}
+  pR(x,0,3,W,H-3,fr);pR(x,0,3,W,1,'#b07a46');pR(x,2,5,W-4,H-7,gd);pR(x,2,5,W-4,1,'#f2d27a');pR(x,3,6,W-6,H-9,pp);
+  for(let y=26;y<H-6;y+=7)pR(x,5,y,W-10,1,'#f3ead2');
+  pR(x,3,8,W-6,10,'#c8102e');pR(x,3,17,W-6,1,'#8f0b20');pR(x,3,8,W-6,1,'#e2483d');for(let i=6;i<W-4;i+=6)pD(x,i,9,'#f2c94c');
+  pE(x,0,13,3,5,'#c8102e');pE(x,W,13,3,5,'#c8102e');
+  for(let i=1;i<W;i+=5)pE(x,i+1.5,3.2,3.3,2.4,'#ffffff');pR(x,0,2,W,2,'#ffffff');
+  pE(x,W/2-7,2.6,5,2.4,'#2b8a48');pE(x,W/2+7,2.6,5,2.4,'#1d6636');pE(x,W/2-4,0.8,4,2,'#45ad62');pC(x,W/2-2,4,1.4,'#ffffff');pC(x,W/2+1,3,1.4,'#ffffff');pC(x,W/2+3,4.6,1.2,'#ffffff');
+  pE(x,W/2-4,6.5,3.2,2.2,'#e2302e');pE(x,W/2+4,6.5,3.2,2.2,'#e2302e');pR(x,W/2-1,5.5,3,3,'#a51c1c');
+  pC(x,W-12,H-12,2,'#ff8fb1');pC(x,W-9,H-12,2,'#ff8fb1');pP(x,[[W-14,H-11.5],[W-7,H-11.5],[W-10.5,H-7]],'#ff8fb1')},{})}
 
 /* ---------- 표지판 글 ---------- */
 function xmText(){const m=S.members[evWH()]||{};return String((m.xm&&m.xm.t)||'')}
-function xmWrap(t,maxW,fs,n){const out=[];for(const para of String(t).split('\n')){let ln='';for(const ch of para){if(txW(ln+ch,fs)>maxW){out.push(ln);ln=ch===' '?'':ch}else ln+=ch}out.push(ln)}
+function xmWrap(t,maxW,fs,n){const out=[],P='.,!?~…)」』’”:;';
+  for(const para of String(t).split('\n')){let ln='';
+    for(const wd of para.split(' ')){const c=ln?ln+' '+wd:wd;if(txW(c,fs)<=maxW||!ln&&!wd){ln=c;continue}if(ln)out.push(ln);ln='';
+      for(const ch of wd){if(ln&&txW(ln+ch,fs)>maxW&&!P.includes(ch)){out.push(ln);ln=ch}else ln+=ch}}
+    out.push(ln)}
   while(out.length&&!out[out.length-1].trim())out.pop();if(out.length>n){out.length=n;let l=out[n-1];while(l&&txW(l+'…',fs)>maxW)l=l.slice(0,-1);out[n-1]=l+'…'}return out}
-function xmSignSVG(){const[cx,by]=XSG,x0=cx-76,y0=by-126,me=S.me===evWH(),t=xmText(),L=t.trim()?xmWrap(t,128,11,4):[me?'눌러서 표지판에 쓰기 ›':'메리 크리스마스!'],y1=y0+44+Math.max(0,(4-L.length))*8;
-  return`<g class="xmsg" data-act="xmSign" role="button" aria-label="크리스마스 표지판 ${me?'쓰기':'읽기'}"><rect class="hit" x="${x0-4}" y="${y0-4}" width="160" height="${by-y0+8}"/>${pxShadow(cx,by,74)}${pxXY(pxXmSign(),x0,y0)}<text class="pxt xmsh" x="${cx}" y="${y0+24}" text-anchor="middle">MERRY CHRISTMAS</text>${L.map((l,i)=>`<text class="pxt xmst${t.trim()?'':' mu'}" x="${cx}" y="${y1+i*16}" text-anchor="middle">${esc(l)}</text>`).join('')}</g>`}
+/* 글이 다 들어가게 글자 크기를 골라요 */
+function xmFit(t,maxW,maxH){for(const fs of[13,12,11,10,9]){const lh=Math.round(fs*1.32*10)/10,n=Math.floor(maxH/lh),L=xmWrap(t,maxW,fs,99);if(L.length<=n)return{fs,lh,L}}const lh=11.8;return{fs:9,lh,L:xmWrap(t,maxW,9,Math.floor(maxH/lh))}}
+function xmSignSVG(){const[cx,by]=XBD,x0=cx-88,y0=by-200,me=S.me===evWH(),t=xmText(),has=!!t.trim(),top=y0+40,bot=y0+(has?164:176),F=has?xmFit(t,146,bot-top):{fs:12,lh:17,L:me?['눌러서 표지판에','글을 써 주세요 ›']:['메리 크리스마스!']},
+    ty=top+(bot-top-F.L.length*F.lh)/2+F.fs*.86,lp=[];
+  for(let k=0;k<=12;k++)lp.push([x0+6+k*14,y0+4]);for(let k=1;k<=10;k++){lp.push([x0+1,y0+4+k*16]);lp.push([x0+175,y0+4+k*16])}
+  return`<g class="xmsg" data-act="xmSign" role="button" aria-label="크리스마스 표지판 ${me?'쓰기':'읽기'}"><rect class="hit" x="${x0-4}" y="${y0-4}" width="184" height="${by-y0+8}"/>${pxShadow(cx,by,82)}<ellipse cx="${cx}" cy="${y0+100}" rx="120" ry="110" fill="url(#xmgb)"/>${pxXY(pxXmBoard(),x0,y0)}
+<text class="pxt xmsh" x="${cx}" y="${y0+31}" text-anchor="middle">MERRY CHRISTMAS</text>${F.L.map((l,i)=>`<text class="pxt xmst${has?'':' mu'}" x="${cx}" y="${(ty+i*F.lh).toFixed(1)}" text-anchor="middle" style="font-size:${F.fs}px">${esc(l)}</text>`).join('')}
+${has?`<text class="pxt xmfr2" x="${x0+144}" y="${y0+172}" text-anchor="end">From. ${esc(String(mname(evWH())||'').replace(/\s/g,'').slice(-2))}</text>`:''}${xmLights(lp,1)}</g>`}
 function xmSignSheet(){const me=S.me===evWH()&&S.canWrite,t=xmText();
-  openSheet(`${shh('🎄 크리스마스 표지판')}<div class="xmpp">${t.trim()?esc(t).replace(/\n/g,'<br>'):'<span class="mu">아직 아무것도 안 적혀 있어요</span>'}</div>${me?`<p class="lbl" style="margin:14px 0 6px">표지판에 쓰기</p><textarea id="xmta" class="xmta" maxlength="120" rows="4" placeholder="표지판에 남길 말">${esc(t)}</textarea><div class="vbts"><button type="button" class="btn pri" data-act="xmSave">표지판에 걸기</button></div><p class="mu sm2">120자까지 · 줄바꿈도 돼요 · 도솔이 화면에도 바로 보여요</p>`:''}`)}
+  openSheet(`${shh('🎄 크리스마스 표지판')}<div class="xmpp">${t.trim()?esc(t).replace(/\n/g,'<br>'):'<span class="mu">아직 아무것도 안 적혀 있어요</span>'}</div>${me?`<p class="lbl" style="margin:14px 0 6px">표지판에 쓰기</p><textarea id="xmta" class="xmta" maxlength="120" rows="4" placeholder="표지판에 남길 말">${esc(t)}</textarea><div class="vbts"><button type="button" class="btn pri" data-act="xmSave">표지판에 걸기</button></div><p class="mu sm2">120자까지 · 줄바꿈도 돼요 · 글이 길면 글자가 작아져서 다 보여요</p>`:''}`)}
 function xmSave(){const el=document.getElementById('xmta'),m=S.members[S.me];if(!el||!m||S.me!==evWH()||!canAct())return;const v=String(el.value||'').replace(/\r/g,'').slice(0,120);
   put('members/'+S.me,{...m,xm:{t:v,at:Date.now()}});RC={};schedule();closeSheet();sfx('ding2');toast(v.trim()?'표지판에 걸었어요.':'표지판을 비웠어요.')}
 
 /* ---------- 방 그림 ---------- */
-function xmLights(pts,cls){const C=['#ff4d4d','#ffd23f','#4fd17a','#5fb4ff','#ff8fd8'];return pts.map(([x,y],i)=>{const c=C[i%5],d=((i*37)%17)/10;return`<g class="xlb" style="animation-delay:-${d.toFixed(1)}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="${c}" opacity=".35"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${cls?2.6:3.2}" fill="${c}"/><rect x="${(x-1.5).toFixed(1)}" y="${(y-5).toFixed(1)}" width="3" height="2.5" fill="#2a1838"/></g>`}).join('')}
+function xmLights(pts,sm,warm){const C=warm?['#ffe9a8','#fff4d6','#ffd27a']:['#ff4d4d','#ffd23f','#4fd17a','#5fb4ff','#ff8fd8'];return pts.map(([x,y],i)=>{const c=C[i%C.length],d=((i*37)%17)/10;return`<g class="xlb" style="animation-delay:-${d.toFixed(1)}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sm?5.5:7}" fill="${c}" opacity=".32"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sm?2.3:3.2}" fill="${c}"/>${sm?'':`<rect x="${(x-1.5).toFixed(1)}" y="${(y-5).toFixed(1)}" width="3" height="2.5" fill="#2a1838"/>`}</g>`}).join('')}
 const xmQ=(a,c,b,t)=>(1-t)*(1-t)*a+2*(1-t)*t*c+t*t*b;
+/* 늘어진 전구 줄: 고리 사이를 Q 곡선으로 */
+function xmSwag(x0,x1,step,y,sag,per,col,w,warm){let d='',pts=[];for(let x=x0;x<x1;x+=step){const c0=[x+step/2,y+sag*2];d+=`M${x} ${y}Q${c0[0]} ${c0[1]} ${x+step} ${y}`;for(let k=1;k<=per;k++){const t=k/(per+1);pts.push([xmQ(x,c0[0],x+step,t),xmQ(y,c0[1],y,t)+(warm?2:5)])}}
+  return`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`+(warm?'':`<path d="${d}" fill="none" stroke="#45ad62" stroke-width="${w*.45}" stroke-dasharray="2 4"/>`)+xmLights(pts,warm,warm)}
 function xmWinSVG(wx,i){const ix=wx+8,iy=XWY+4,R=rng(77+i*31);let s=`<g clip-path="url(#xmcw${i})"><rect x="${ix}" y="${iy}" width="86" height="80" fill="url(#xmsk)"/>`;
-  for(let k=0;k<7;k++)s+=`<rect class="xmtw" x="${(ix+4+R()*78).toFixed(0)}" y="${(iy+3+R()*30).toFixed(0)}" width="2" height="2" fill="#fff6d0" style="animation-delay:-${(R()*3).toFixed(1)}s"/>`;
-  s+=`<circle cx="${ix+64}" cy="${iy+18}" r="13" fill="#fff6d0" opacity=".18"/><circle cx="${ix+64}" cy="${iy+18}" r="7" fill="#fff6d0"/><circle cx="${ix+61}" cy="${iy+16}" r="2" fill="#efe2b0"/>`;
+  for(let k=0;k<9;k++)s+=`<rect class="xmtw" x="${(ix+4+R()*78).toFixed(0)}" y="${(iy+3+R()*30).toFixed(0)}" width="2" height="2" fill="#fff6d0" style="animation-delay:-${(R()*3).toFixed(1)}s"/>`;
+  s+=`<circle cx="${ix+64}" cy="${iy+18}" r="16" fill="#fff6d0" opacity=".16"/><circle cx="${ix+64}" cy="${iy+18}" r="7" fill="#fff6d0"/><circle cx="${ix+61}" cy="${iy+16}" r="2" fill="#efe2b0"/>`;
   s+=`<path d="M${ix} ${iy+62}Q${ix+24} ${iy+50} ${ix+46} ${iy+60}T${ix+90} ${iy+56}V${iy+84}H${ix}Z" fill="#dfe9fb"/><path d="M${ix} ${iy+70}Q${ix+30} ${iy+62} ${ix+60} ${iy+70}T${ix+90} ${iy+68}V${iy+84}H${ix}Z" fill="#f4f8ff"/>`;
   for(const[a,b,h]of[[14,63,16],[26,60,22],[70,61,18],[80,64,12]])s+=`<path d="M${ix+a} ${iy+b-h}l${h*.35} ${h}h${-h*.7}Z" fill="#2c4f5e"/><path d="M${ix+a} ${iy+b-h}l${h*.18} ${h*.42}h${-h*.36}Z" fill="#ffffff"/>`;
-  s+=`<g fill="#ffffff">`;for(let k=0;k<14;k++){const sz=R()<.3?3:2;s+=`<rect class="xmsf" x="${(ix+R()*86).toFixed(0)}" y="${iy-8}" width="${sz}" height="${sz}" style="animation-delay:-${(R()*6).toFixed(1)}s;animation-duration:${(4.5+R()*3).toFixed(1)}s"/>`}s+=`</g></g>`;
-  s+=pxXY(pxXmWin(),wx,XWY)+`<rect x="${wx-20}" y="${XWY-14}" width="144" height="4" fill="#6b4228"/><circle cx="${wx-20}" cy="${XWY-12}" r="3.5" fill="#f2c94c"/><circle cx="${wx+124}" cy="${XWY-12}" r="3.5" fill="#f2c94c"/>`+pxXY(pxXmCur(0),wx-14,XWY-10)+pxXY(pxXmCur(1),wx+92,XWY-10);
+  /* 멀리 불 켜진 작은 집 */
+  s+=`<rect x="${ix+40}" y="${iy+56}" width="14" height="10" fill="#6b4a5a"/><path d="M${ix+38} ${iy+57}l9 -8l9 8z" fill="#ffffff"/><rect x="${ix+44}" y="${iy+59}" width="3" height="3" fill="#ffd27a"/><rect x="${ix+49}" y="${iy+59}" width="3" height="3" fill="#ffd27a"/>`;
+  s+=`<g fill="#ffffff">`;for(let k=0;k<18;k++){const sz=R()<.3?3:2;s+=`<rect class="xmsf" x="${(ix+R()*86).toFixed(0)}" y="${iy-8}" width="${sz}" height="${sz}" style="animation-delay:-${(R()*6).toFixed(1)}s;animation-duration:${(4.5+R()*3).toFixed(1)}s"/>`}s+=`</g></g>`;
+  s+=pxXY(pxXmWin(),wx,XWY)+`<rect x="${wx-14}" y="${XWY-12}" width="128" height="4" fill="#6b4228"/><circle cx="${wx-14}" cy="${XWY-10}" r="3.5" fill="#f2c94c"/><circle cx="${wx+114}" cy="${XWY-10}" r="3.5" fill="#f2c94c"/>`;
+  /* 창에 매단 금별 */
+  for(const[sx,len,d]of[[wx+30,30,0],[wx+56,18,.8],[wx+78,36,1.6]])s+=`<g class="xmhg" style="animation-delay:-${d}s;transform-origin:${sx}px ${XWY-8}px"><path d="M${sx} ${XWY-8}V${XWY-8+len}" stroke="#f2d27a" stroke-width="1"/>${pxAt(pxXmHStar(),sx,XWY-8+len+20)}</g>`;
+  s+=pxXY(pxXmCur(0),wx-8,XWY-8)+pxXY(pxXmCur(1),wx+90,XWY-8);
+  /* 커튼 봉 따라 따뜻한 전구 */
+  s+=xmSwag(wx-12,wx+112,31,XWY-9,4,3,'#3a2a1c',1.4,1);
   return s}
-function xmasSVG(o){const cx=camX(o),wh=evWH(),ds=evDS(),nm=id=>String(mname(id)||'').replace(/\s/g,'').slice(-2);
-  let g=`<defs><radialGradient id="xmgw"><stop offset="0" stop-color="#ffb347" stop-opacity=".6"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient><radialGradient id="xmgt"><stop offset="0" stop-color="#fff1a8" stop-opacity=".45"/><stop offset="1" stop-color="#fff1a8" stop-opacity="0"/></radialGradient>
-<pattern id="xmwp" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#2c5a4b"/><rect width="12" height="32" fill="#326453"/><rect x="21" y="14" width="3" height="3" fill="#d9b04c" opacity=".55"/></pattern>
-<linearGradient id="xmsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101a42"/><stop offset="1" stop-color="#3b5196"/></linearGradient>${XWIN.map((wx,i)=>`<clipPath id="xmcw${i}"><rect x="${wx+8}" y="${XWY+4}" width="86" height="80"/></clipPath>`).join('')}</defs>`;
+function xmasSVG(o){const cx=camX(o),wh=evWH(),ds=evDS(),nm=id=>String(mname(id)||'').replace(/\s/g,'').slice(-2),W2=XW+40;
+  let g=`<defs><radialGradient id="xmgw"><stop offset="0" stop-color="#ffb347" stop-opacity=".62"/><stop offset=".55" stop-color="#ff8a3d" stop-opacity=".16"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+<radialGradient id="xmgt"><stop offset="0" stop-color="#fff1a8" stop-opacity=".5"/><stop offset="1" stop-color="#fff1a8" stop-opacity="0"/></radialGradient><radialGradient id="xmgb"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".32"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient>
+<radialGradient id="xmgm"><stop offset="0" stop-color="#cfe0ff" stop-opacity=".34"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient><radialGradient id="xmbk"><stop offset="0" stop-color="#fff3c4" stop-opacity=".9"/><stop offset=".5" stop-color="#ffd27a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+<linearGradient id="xmdm" x1="0" y1="-140" x2="0" y2="540" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#12061a" stop-opacity=".55"/><stop offset=".3" stop-color="#12061a" stop-opacity=".3"/><stop offset=".62" stop-color="#12061a" stop-opacity=".1"/><stop offset="1" stop-color="#12061a" stop-opacity=".34"/></linearGradient>
+<linearGradient id="xmmb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4d8ff" stop-opacity=".16"/><stop offset="1" stop-color="#dfe9ff" stop-opacity="0"/></linearGradient>
+<pattern id="xmwp" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#5a1f30"/><rect width="10" height="24" fill="#62233a"/><path d="M17 7l3.5 5-3.5 5-3.5-5z" fill="#d4a64a" opacity=".4"/></pattern>
+<linearGradient id="xmsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1538"/><stop offset="1" stop-color="#3b5196"/></linearGradient><clipPath id="xmcw0"><rect x="${XWX+8}" y="${XWY+4}" width="86" height="80"/></clipPath></defs>`;
   /* 벽 · 몰딩 · 징두리 · 바닥 */
-  g+=`<g shape-rendering="crispEdges"><rect x="-20" y="-140" width="760" height="404" fill="url(#xmwp)"/><rect x="-20" y="56" width="760" height="9" fill="#ead8b2"/><rect x="-20" y="65" width="760" height="3" fill="#b89a6a"/>
-<rect x="-20" y="200" width="760" height="64" fill="#7a4a2e"/>${Array.from({length:13},(_,k)=>`<rect x="${-8+k*60}" y="212" width="48" height="38" fill="#6e4229"/><rect x="${-8+k*60}" y="212" width="48" height="2" fill="#5a3420"/><rect x="${-8+k*60}" y="248" width="48" height="2" fill="#8c5a38"/>`).join('')}
-<rect x="-20" y="196" width="760" height="8" fill="#c99a5c"/><rect x="-20" y="196" width="760" height="2" fill="#e6bf85"/><rect x="-20" y="254" width="760" height="10" fill="#4f2f1c"/>
-<rect x="-20" y="264" width="760" height="280" fill="#b97a4c"/>${Array.from({length:16},(_,r)=>{const y=264+r*18;return`<rect x="-20" y="${y}" width="760" height="2" fill="#9a5f37"/><rect x="-20" y="${y+2}" width="760" height="1" fill="#c98a5a"/>${Array.from({length:7},(_,k)=>`<rect x="${(r%3)*40+k*120-10}" y="${y}" width="2" height="18" fill="#9a5f37"/>`).join('')}`}).join('')}
-<rect x="-20" y="264" width="760" height="10" fill="#2a1838" opacity=".16"/></g>`;
-  /* 창문 */
-  g+=XWIN.map((wx,i)=>xmWinSVG(wx,i)).join('');
-  /* 벽난로 · 화환 · 양말 · 초 */
-  g+=`<ellipse class="xmgl" cx="${XFP}" cy="262" rx="170" ry="80" fill="url(#xmgw)"/>`+pxAt(pxXmFP(),XFP,272)+`<g class="xmfa">${pxAt(pxXmFire(0),XFP,264)}</g><g class="xmfb">${pxAt(pxXmFire(1),XFP,264)}</g>`;
-  g+=pxAt(pxXmWreath(),XFP,146);
-  for(const[k,x,id]of[[0,XFP-53,wh],[1,XFP+53,ds]])g+=pxXY(pxXmStock(k),x-12,166)+`<text class="pxt xmnm" x="${x}" y="${176}" text-anchor="middle">${esc(nm(id))}</text>`;
-  for(const x of[XFP-60,XFP+60])g+=`<rect x="${x-3}" y="134" width="6" height="20" fill="#f3e3c3"/><rect x="${x-3}" y="134" width="2" height="20" fill="#ffffff"/><rect x="${x-6}" y="152" width="12" height="3" fill="#f2c94c"/><g class="xmcd"><ellipse cx="${x}" cy="129" rx="2.6" ry="4.4" fill="#ffd23f"/><ellipse cx="${x}" cy="130" rx="1.2" ry="2" fill="#fff6d0"/><circle cx="${x}" cy="129" r="9" fill="#ffd23f" opacity=".22"/></g>`;
-  {const P=[[XFP-70,158],[XFP,158],[XFP+70,158]];let d=`M${P[0][0]} ${P[0][1]}`,pts=[];for(let k=0;k<2;k++){const a=P[k],b=P[k+1],c0=[(a[0]+b[0])/2,a[1]+16];d+=`Q${c0[0]} ${c0[1]} ${b[0]} ${b[1]}`;for(const t of[.2,.5,.8])pts.push([xmQ(a[0],c0[0],b[0],t),xmQ(a[1],c0[1],b[1],t)+3])}
-    g+=`<path d="${d}" fill="none" stroke="#1d6636" stroke-width="7" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#2b8a48" stroke-width="4" stroke-dasharray="3 3"/>${xmLights(pts,1)}`}
-  /* 천장 가랜드 + 전구 */
-  {let d='',pts=[],bows='';for(let x=-20;x<740;x+=80){const c0=[x+40,112];d+=`M${x} 72Q${c0[0]} ${c0[1]} ${x+80} 72`;for(const t of[.18,.38,.62,.82])pts.push([xmQ(x,c0[0],x+80,t),xmQ(72,c0[1],72,t)+5]);bows+=`<g transform="translate(${x} 72)"><path d="M0 0l-8 -5v10z M0 0l8 -5v10z" fill="#d22f2f" stroke="#2a1838" stroke-width="1"/><rect x="-2.5" y="-2.5" width="5" height="5" fill="#a51c1c"/><path d="M-1 2l-4 9M1 2l4 9" stroke="#d22f2f" stroke-width="2.4"/></g>`}
-    g+=`<path d="${d}" fill="none" stroke="#1d6636" stroke-width="9" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#45ad62" stroke-width="4" stroke-dasharray="2 4"/>${xmLights(pts)}${bows}`}
-  /* 왼쪽 끝: 마당으로 가는 표지판 */
-  {const t='← '+String(mname(ds)||'').slice(0,3)+'네 마당',sw=Math.max(70,txW(t,10.5)+22);g+=`<rect x="38" y="238" width="5" height="26" fill="#8b5e36"/><path d="M6 222H${6+sw}V240H6Z" fill="#e9c48c" stroke="#2a1838" stroke-width="1.4"/><path d="M6 222H${6+sw}" stroke="#ffffff" stroke-width="3"/><text class="xmar" x="${6+sw/2}" y="235" text-anchor="middle">${esc(t)}</text>`}
-  /* 러그 · 트리 빛 */
-  g+=`<g transform="translate(${XRUG[0]} ${XRUG[1]})"><ellipse rx="120" ry="28" fill="#7d1a28"/><ellipse rx="113" ry="25" fill="#c8102e"/><ellipse rx="104" ry="22" fill="none" stroke="#f2c94c" stroke-width="2" stroke-dasharray="6 5"/><ellipse rx="92" ry="18" fill="#f3e3c3"/><ellipse rx="84" ry="16" fill="#2b8a48"/><ellipse rx="60" ry="11" fill="#c8102e"/><ellipse rx="40" ry="7" fill="#f3e3c3"/><ellipse rx="30" ry="5" fill="#c8102e"/></g>`;
-  g+=`<ellipse class="xmgt" cx="${XTR[0]}" cy="200" rx="110" ry="130" fill="url(#xmgt)"/>`;
-  /* 반짝이 */
-  {const R=rng(1225);for(let k=0;k<12;k++)g+=`<path class="xmsp" d="M0 -4v8M-4 0h8" stroke="#fff3b0" stroke-width="1.6" transform="translate(${(20+R()*680).toFixed(0)} ${(120+R()*120).toFixed(0)})" style="animation-delay:-${(R()*4).toFixed(1)}s"/>`}
+  g+=`<g shape-rendering="crispEdges"><rect x="-20" y="-140" width="${W2}" height="166" fill="#3a1420"/><rect x="-20" y="26" width="${W2}" height="238" fill="url(#xmwp)"/><rect x="-20" y="24" width="${W2}" height="9" fill="#ead8b2"/><rect x="-20" y="24" width="${W2}" height="2" fill="#fff4dc"/><rect x="-20" y="33" width="${W2}" height="3" fill="#b89a6a"/>
+<rect x="-20" y="200" width="${W2}" height="64" fill="#5a3524"/>${Array.from({length:Math.ceil(W2/60)},(_,k)=>`<rect x="${-8+k*60}" y="212" width="48" height="38" fill="#4e2e1f"/><rect x="${-8+k*60}" y="212" width="48" height="2" fill="#3e2418"/><rect x="${-8+k*60}" y="248" width="48" height="2" fill="#734630"/>`).join('')}
+<rect x="-20" y="196" width="${W2}" height="8" fill="#b8874e"/><rect x="-20" y="196" width="${W2}" height="2" fill="#e0b47a"/><rect x="-20" y="254" width="${W2}" height="10" fill="#3e2418"/>
+<rect x="-20" y="264" width="${W2}" height="280" fill="#b97a4c"/>${Array.from({length:16},(_,r)=>{const y=264+r*18;return`<rect x="-20" y="${y}" width="${W2}" height="2" fill="#9a5f37"/><rect x="-20" y="${y+2}" width="${W2}" height="1" fill="#c98a5a"/>${Array.from({length:6},(_,k)=>`<rect x="${(r%3)*40+k*120-10}" y="${y}" width="2" height="18" fill="#9a5f37"/>`).join('')}`}).join('')}
+<rect x="-20" y="264" width="${W2}" height="10" fill="#2a1838" opacity=".2"/></g>`;
+  /* 저녁 불빛: 바탕만 살짝 어둡게 */
+  g+=`<rect x="-20" y="-140" width="${W2}" height="684" fill="url(#xmdm)"/>`;
+  /* 러그(하트 무늬) */
+  g+=`<g transform="translate(${XRUG[0]} ${XRUG[1]})"><ellipse rx="114" ry="27" fill="#6d1424"/><ellipse rx="108" ry="24" fill="#c8102e"/><ellipse rx="99" ry="21" fill="none" stroke="#f2c94c" stroke-width="2" stroke-dasharray="6 5"/><ellipse rx="86" ry="17" fill="#f3e3c3"/><ellipse rx="78" ry="15" fill="#2b8a48"/><ellipse rx="56" ry="10.5" fill="#c8102e"/>
+<path d="M0 6C-4 1 -26 -1 -16 -7C-10 -10 -3 -8 0 -4C3 -8 10 -10 16 -7C26 -1 4 1 0 6Z" fill="#ffd9e2"/><path d="M0 3C-3 0 -15 -1 -10 -5C-6 -7 -2 -5 0 -3C2 -5 6 -7 10 -5C15 -1 3 0 0 3Z" fill="#ff8fb1"/></g>`;
+  /* 천장 가랜드 */
+  {let bows='';for(let x=-20;x<XW+20;x+=80)bows+=`<g transform="translate(${x} 40)"><path d="M0 0l-8 -5v10z M0 0l8 -5v10z" fill="#d22f2f" stroke="#2a1838" stroke-width="1"/><rect x="-2.5" y="-2.5" width="5" height="5" fill="#a51c1c"/><path d="M-1 2l-4 9M1 2l4 9" stroke="#d22f2f" stroke-width="2.4"/></g>`;
+    g+=xmSwag(-20,XW+20,80,40,15,4,'#1d6636',9)+xmSwag(20,XW+20,80,44,9,5,'#3a2a1c',1.2,1)+bows}
+  /* 창문 + 달빛 */
+  g+=`<ellipse cx="${XWX+56}" cy="${XWY+46}" rx="90" ry="76" fill="url(#xmgm)"/>`+xmWinSVG(XWX,0)+`<path d="M${XWX+14} ${XWY+88}H${XWX+96}L${XWX+190} 360H${XWX+90}Z" fill="url(#xmmb)" class="xmmb"/>`;
+  /* 벽난로 · 화환 · 양말 · 초 · 하트 액자 */
+  g+=`<ellipse class="xmgl" cx="${XFP}" cy="258" rx="190" ry="96" fill="url(#xmgw)"/>`+pxAt(pxXmFP(),XFP,272)+`<g class="xmfa">${pxAt(pxXmFire(0),XFP,264)}</g><g class="xmfb">${pxAt(pxXmFire(1),XFP,264)}</g>`;
+  g+=pxAt(pxXmWreath(),XFP,146)+pxAt(pxXmFrame(),XFP,156);
+  for(const[k,x,id]of[[0,XFP-44,wh],[1,XFP+44,ds]])g+=pxXY(pxXmStock(k),x-12,166)+`<text class="pxt xmnm" x="${x}" y="${176}" text-anchor="middle">${esc(nm(id))}</text>`;
+  for(const x of[XFP-60,XFP-24,XFP+24,XFP+60]){const h=x===XFP-24||x===XFP+24?12:20;g+=`<rect x="${x-3}" y="${154-h}" width="6" height="${h}" fill="#f3e3c3"/><rect x="${x-3}" y="${154-h}" width="2" height="${h}" fill="#ffffff"/><rect x="${x-6}" y="152" width="12" height="3" fill="#f2c94c"/><g class="xmcd" style="animation-delay:-${(x%7)/10}s"><circle cx="${x}" cy="${149-h}" r="10" fill="#ffd23f" opacity=".2"/><ellipse cx="${x}" cy="${149-h}" rx="2.6" ry="4.4" fill="#ffd23f"/><ellipse cx="${x}" cy="${150-h}" rx="1.2" ry="2" fill="#fff6d0"/></g>`}
+  g+=xmSwag(XFP-70,XFP+70,70,158,8,3,'#1d6636',7);
+  /* 왼쪽 벽: 마당으로 가는 작은 팻말 */
+  {const t='← '+String(mname(ds)||'').slice(0,3)+'네 마당',sw=Math.max(70,txW(t,10.5)+22);g+=`<path d="M4 202H${4+sw}V218H4Z" fill="#e9c48c" stroke="#2a1838" stroke-width="1.4"/><path d="M4 202H${4+sw}" stroke="#fff4dc" stroke-width="2"/><text class="xmar" x="${4+sw/2}" y="214" text-anchor="middle">${esc(t)}</text>`}
+  /* 트리 빛 · 벽 반짝이 */
+  g+=`<ellipse class="xmgt" cx="${XTR[0]}" cy="210" rx="120" ry="140" fill="url(#xmgt)"/>`;
+  {const R=rng(1225);for(let k=0;k<10;k++)g+=`<path class="xmsp" d="M0 -4v8M-4 0h8" stroke="#fff3b0" stroke-width="1.6" transform="translate(${(10+R()*(XW-20)).toFixed(0)} ${(60+R()*130).toFixed(0)})" style="animation-delay:-${(R()*4).toFixed(1)}s"/>`}
   /* 앞뒤가 있는 것들(y로 정렬) */
   const Z=[],zg=(y,h)=>Z.push([y,`<g data-z="${y}">${h}</g>`]);
-  zg(XSG[1],xmSignSVG());
+  zg(XBD[1],xmSignSVG());
   {const[tx,ty]=XTR,X=p=>tx-82+(p+1)*2,Y=p=>ty-198+(p+1)*2,pts=[];for(const[t,b,h]of[[3,30,14],[19,50,22],[37,70,30],[55,90,38]])for(const f of[.5,.86]){const yy=t+(b-t)*f,hw=h*f*.86;for(let a=-hw;a<=hw;a+=7)pts.push([X(40+a+((yy|0)%2?2:0)),Y(yy)])}
-    zg(ty,`<g class="xmtr" data-act="xmTree" role="button" aria-label="트리 반짝"><rect class="hit" x="${tx-80}" y="${ty-200}" width="160" height="202"/>${pxShadow(tx,ty,58)}${pxAt(pxXmTree(),tx,ty)}${xmLights(pts,1)}<circle class="xmstg" cx="${tx}" cy="${ty-194}" r="26" fill="url(#xmgt)"/>${pxAt(pxXmStar(),tx,ty-178)}</g>`)}
+    zg(ty,`<g class="xmtr" data-act="xmTree" role="button" aria-label="트리 반짝"><rect class="hit" x="${tx-80}" y="${ty-214}" width="160" height="216"/>${pxShadow(tx,ty,58)}${pxAt(pxXmTree(),tx,ty)}${xmLights(pts,1)}<g class="xmray" style="transform-origin:${tx}px ${ty-194}px">${[0,45,90,135].map(a=>`<rect x="${tx-1}" y="${ty-218}" width="2" height="48" fill="#fff1a8" opacity=".5" transform="rotate(${a} ${tx} ${ty-194})"/>`).join('')}</g><circle class="xmstg" cx="${tx}" cy="${ty-194}" r="28" fill="url(#xmgt)"/>${pxAt(pxXmStar(),tx,ty-178)}</g>`)}
   zg(XCH[1],pxShadow(XCH[0],XCH[1],26)+pxAt(pxXmChair(),XCH[0],XCH[1]));
   zg(XTB[1],pxShadow(XTB[0],XTB[1],22)+pxAt(pxXmTable(),XTB[0],XTB[1])+`<g class="xmstm">${[-10,10].map(d=>`<path d="M${XTB[0]+d} ${XTB[1]-58}q-3 -5 0 -10q3 -5 0 -10" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".7"/>`).join('')}</g>`);
   for(const[x,y,k]of XGF)zg(y,pxShadow(x,y,XGS[k][0]+2)+pxAt(pxXmGift(k),x,y));
@@ -7309,6 +7348,10 @@ function xmasSVG(o){const cx=camX(o),wh=evWH(),ds=evDS(),nm=id=>String(mname(id)
   if(S.walk&&S.walk.map===o)Z.push([S.walk.y,walkerSVG(o)],...efG(S.me,S.walk.y));
   Z.push(...fwalkersSVG(o,zk(S.walk)));
   g+=`<g id="wz">${Z.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')}</g>`;
+  /* 떠오르는 불빛 · 하트 */
+  {const R=rng(2412);let b='<g class="xmbks" pointer-events="none">';for(let k=0;k<16;k++){const x=(R()*XW).toFixed(0),y=(150+R()*230).toFixed(0),r=(2+R()*4).toFixed(1);b+=`<circle class="xmbk" cx="${x}" cy="${y}" r="${r}" fill="url(#xmbk)" style="animation-delay:-${(R()*9).toFixed(1)}s;animation-duration:${(7+R()*5).toFixed(1)}s"/>`}
+    for(let k=0;k<7;k++){const x=(20+R()*(XW-40)).toFixed(0),y=(200+R()*150).toFixed(0);b+=`<path class="xmbk xmht" d="M${x} ${y}m0 3l-3.5-3.5a2 2 0 0 1 3.5-2.5a2 2 0 0 1 3.5 2.5z" fill="${k%2?'#ff8fb1':'#ff5a7a'}" style="animation-delay:-${(R()*10).toFixed(1)}s;animation-duration:${(8+R()*5).toFixed(1)}s"/>`}
+    g+=b+'</g>'}
   g+=`<g id="wfx"></g><g id="wbl"></g><g id="wbb">${wBubLayer(o)}</g><g id="wpb"></g>`;
   return`<svg class="scn pxs xmas" viewBox="${cx.toFixed(1)} -120 360 640" id="wsvg" preserveAspectRatio="xMidYMax slice" role="img" aria-label="크리스마스 방">${g}</svg>`}
 
@@ -7324,8 +7367,8 @@ function xmTree(){sfx('xmTree');const c={x:XTR[0],y:XTR[1],w:160,h:200,f:1};vSpa
    위치를 시간으로 정해서(같은 시각엔 같은 자리) 원희·도솔 화면에서 같은 곳에 있어요 */
 const XD={raf:0,lt:0,say:0,zt:0};
 function xdList(){const n=Math.max(DOLLS.real||0,Object.keys(DOLLR).length);return Array.from({length:n},(_,i)=>i+1)}
-function xdFree(x,y){if(x<36||x>WWD-30||y<XY0+4||y>WY1-4)return false;for(const q of xmObs())if(((x-q.x)/(q.rx+14))**2+((y-q.y)/(q.ry+12))**2<1)return false;return true}
-function xdSpot(n,k){const R=rng(((n*7919)^(k*104729))>>>0);for(let a=0;a<20;a++){const x=40+R()*640,y=XY0+8+R()*(WY1-XY0-16);if(xdFree(x,y))return[x,y]}return[80+n*30,360]}
+function xdFree(x,y){if(x<30||x>XW-30||y<XY0+4||y>WY1-4)return false;if(x>XBD[0]-96&&x<XBD[0]+96&&y<XY0+44)return false;for(const q of xmObs())if(((x-q.x)/(q.rx+14))**2+((y-q.y)/(q.ry+12))**2<1)return false;return true}
+function xdSpot(n,k){const R=rng(((n*7919)^(k*104729))>>>0);for(let a=0;a<20;a++){const hx=40+((n-1)%13)*(XW-80)/12,x=Math.min(XW-30,Math.max(30,hx+(R()*2-1)*140)),y=XY0+8+R()*(WY1-XY0-16);if(xdFree(x,y))return[x,y]}return[80+n*30,360]}
 /* 한 칸 길: 가운데 물건을 지나면 그 앞으로 돌아서 */
 const XDP={};
 function xdPath(n,k){const key=n+':'+k;if(XDP[key])return XDP[key];const a=xdSpot(n,k),b=xdSpot(n,k+1),P=[a];
