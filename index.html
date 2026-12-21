@@ -5703,7 +5703,13 @@ function nbPair(a,b){const ma=S.members[a]||{},mb=S.members[b]||{},A=ma.nb||{},B
 /* 내 왼쪽·오른쪽 이웃(한쪽에 한 명). 같은 쪽에 여럿이면 나중에 정한 사람, 남은 친구는 빈 쪽으로 */
 function nbMine(){return memo('nbm',()=>{const L=[],R=[];for(const p of others()){const q=nbPair(S.me,p.id);(q.s==='l'?L:R).push([q.t,p.id])}
   const srt=a=>a.sort((x,y)=>y[0]-x[0]);srt(L);srt(R);let l=L.length?L.shift()[1]:'',r=R.length?R.shift()[1]:'';const rest=[...R,...L].map(x=>x[1]);
-  if(!r&&rest.length)r=rest.shift();if(!l&&rest.length)l=rest.shift();return{l,r,rest}})}
+  if(!r&&rest.length)r=rest.shift();if(!l&&rest.length)l=rest.shift();
+  /* 원희·도솔: 도솔이네 오른쪽 끝엔 크리스마스 방이 있어서 두 사람 화면 모두 '원희네 ◀▶ 도솔이네 ▶ 방' 순서로 고정해요.
+     (도솔이 화면에서 원희가 오른쪽에 붙으면 오른쪽 끝이 방으로 이어져 원희네로 못 가요) */
+  {const a=evWH(),b=evDS();const f=S.me===a?b:a;if(a&&b&&(S.me===a||S.me===b)&&others().some(p=>p.id===f)){const d=S.me===a?'r':'l';
+    if(l===f)l='';if(r===f)r='';const i=rest.indexOf(f);if(i>=0)rest.splice(i,1);
+    const was=d==='r'?r:l;if(was){if(d==='r'&&!l)l=was;else if(d==='l'&&!r)r=was;else rest.push(was)}if(d==='r')r=f;else l=f}}
+  return{l,r,rest}})}
 /* 친구 집이 내 마당의 어느 쪽인지 */
 const nbSide=f=>{const n=nbMine();return f===n.l?'l':'r'};
 /* 마당 끝까지 걸어가면 */
