@@ -6099,7 +6099,14 @@ function rideFace(el,j){if(!j.ride)return;const f=j.face||1;if(el._rf===f+':'+j.
   for(const v of el.querySelectorAll('.rdv,.rdb'))v.setAttribute('transform',`scale(${f} 1)`);if(t){const m=/translate\(([-\d.]+) ([-\d.]+)\)/.exec(t.getAttribute('transform')||'');if(m)t.setAttribute('transform',`translate(${f*2*q[0]} ${m[2]})`)}}
 /* 겹친 순서: 앞(아래쪽)에 선 사람이 뒤에 선 사람을 가려요 */
 function wZ(){const L=document.getElementById('wz');if(!L)return;const ch=Array.from(L.children),z=n=>n.id==='walker'?S.walk.y+(S.walk.jz||0)*2:n.dataset&&n.dataset.e?efZ(n):n.dataset&&n.dataset.f&&FWS[n.dataset.f]?FWS[n.dataset.f].y+(FWS[n.dataset.f].jz||0)*2:+n.getAttribute('data-z')||0;
-  for(let i=1;i<ch.length;i++)if(z(ch[i-1])>z(ch[i])){ch.sort((a,b)=>z(a)-z(b));for(const n of ch)L.appendChild(n);return}}
+  const zs=ch.map(z),n=ch.length;let bad=false;for(let i=1;i<n;i++)if(zs[i-1]>zs[i]){bad=true;break}if(!bad)return;
+  /* 순서를 맞출 때 움직이는 것(캐릭터·인형·효과)만 옮기고 가만히 있는 물건은 그대로 둬요.
+     노드를 옮기면 그 안의 반짝임 애니메이션이 처음부터 다시 돌아서 화면이 깜빡여요 */
+  const idx=ch.map((_,i)=>i).sort((a,b)=>zs[a]-zs[b]||a-b),pos=[];idx.forEach((c,k)=>pos[c]=k);
+  const wt=ch.map(d=>d.id==='walker'||/^(xw-|fwalker)/.test(d.id||'')?3:/^(xd|efb-|eff-)/.test(d.id||'')||(d.dataset&&(d.dataset.e||d.dataset.f))?1:20),best=[],prv=[];
+  for(let i=0;i<n;i++){best[i]=wt[i];prv[i]=-1;for(let j=0;j<i;j++)if(pos[j]<pos[i]&&best[j]+wt[i]>best[i]){best[i]=best[j]+wt[i];prv[i]=j}}
+  let e=0;for(let i=1;i<n;i++)if(best[i]>best[e])e=i;const keep=new Set();for(let i=e;i>=0;i=prv[i])keep.add(ch[i]);
+  let ref=null;for(let k=n-1;k>=0;k--){const d=ch[idx[k]];if(!keep.has(d))L.insertBefore(d,ref);ref=d}}
 function wPaint(){
   const w=S.walk,el=document.getElementById('walker'),sv=document.getElementById('wsvg');if(!el||!sv)return;
   const sc=wsc(w.y);el.setAttribute('transform',`translate(${w.x.toFixed(1)} ${w.y.toFixed(1)}) scale(${sc.toFixed(3)})`);
@@ -7281,7 +7288,9 @@ function xmSave(){const el=document.getElementById('xmta'),m=S.members[S.me];if(
   put('members/'+S.me,{...m,xm:{t:v,at:Date.now()}});RC={};schedule();closeSheet();sfx('ding2');toast(v.trim()?'표지판에 걸었어요.':'표지판을 비웠어요.')}
 
 /* ---------- 방 그림 ---------- */
-function xmLights(pts,sm,warm){const C=warm?['#ffe9a8','#fff4d6','#ffd27a']:['#ff4d4d','#ffd23f','#4fd17a','#5fb4ff','#ff8fd8'];return pts.map(([x,y],i)=>{const c=C[i%C.length],d=((i*37)%17)/10;return`<g class="xlb" style="animation-delay:-${d.toFixed(1)}s"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sm?5.5:7}" fill="${c}" opacity=".32"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sm?2.3:3.2}" fill="${c}"/>${sm?'':`<rect x="${(x-1.5).toFixed(1)}" y="${(y-5).toFixed(1)}" width="3" height="2.5" fill="#2a1838"/>`}</g>`}).join('')}
+function xmLights(pts,sm,warm){const C=warm?['#ffe9a8','#fff4d6','#ffd27a']:['#ff4d4d','#ffd23f','#4fd17a','#5fb4ff','#ff8fd8'],G=[[],[],[]];
+  pts.forEach(([x,y],i)=>{const c=C[i%C.length];G[i%3].push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sm?5.5:7}" fill="${c}" opacity=".32"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sm?2.3:3.2}" fill="${c}"/>${sm?'':`<rect x="${(x-1.5).toFixed(1)}" y="${(y-5).toFixed(1)}" width="3" height="2.5" fill="#2a1838"/>`}`)});
+  return G.map((g,k)=>g.length?`<g class="xlb" style="animation-delay:-${(k*.57).toFixed(2)}s">${g.join('')}</g>`:'').join('')}
 const xmQ=(a,c,b,t)=>(1-t)*(1-t)*a+2*(1-t)*t*c+t*t*b;
 /* 늘어진 전구 줄: 고리 사이를 Q 곡선으로 */
 function xmSwag(x0,x1,step,y,sag,per,col,w,warm){let d='',pts=[];for(let x=x0;x<x1;x+=step){const c0=[x+step/2,y+sag*2];d+=`M${x} ${y}Q${c0[0]} ${c0[1]} ${x+step} ${y}`;for(let k=1;k<=per;k++){const t=k/(per+1);pts.push([xmQ(x,c0[0],x+step,t),xmQ(y,c0[1],y,t)+(warm?2:5)])}}
@@ -7293,7 +7302,7 @@ function xmWinSVG(wx,i){const ix=wx+8,iy=XWY+4,R=rng(77+i*31);let s=`<g clip-pat
   for(const[a,b,h]of[[14,63,16],[26,60,22],[70,61,18],[80,64,12]])s+=`<path d="M${ix+a} ${iy+b-h}l${h*.35} ${h}h${-h*.7}Z" fill="#2c4f5e"/><path d="M${ix+a} ${iy+b-h}l${h*.18} ${h*.42}h${-h*.36}Z" fill="#ffffff"/>`;
   /* 멀리 불 켜진 작은 집 */
   s+=`<rect x="${ix+40}" y="${iy+56}" width="14" height="10" fill="#6b4a5a"/><path d="M${ix+38} ${iy+57}l9 -8l9 8z" fill="#ffffff"/><rect x="${ix+44}" y="${iy+59}" width="3" height="3" fill="#ffd27a"/><rect x="${ix+49}" y="${iy+59}" width="3" height="3" fill="#ffd27a"/>`;
-  s+=`<g fill="#ffffff">`;for(let k=0;k<18;k++){const sz=R()<.3?3:2;s+=`<rect class="xmsf" x="${(ix+R()*86).toFixed(0)}" y="${iy-8}" width="${sz}" height="${sz}" style="animation-delay:-${(R()*6).toFixed(1)}s;animation-duration:${(4.5+R()*3).toFixed(1)}s"/>`}s+=`</g></g>`;
+  s+=`<g fill="#ffffff">`;for(let k=0;k<12;k++){const sz=R()<.3?3:2;s+=`<rect class="xmsf" x="${(ix+R()*86).toFixed(0)}" y="${iy-8}" width="${sz}" height="${sz}" style="animation-delay:-${(R()*6).toFixed(1)}s;animation-duration:${(4.5+R()*3).toFixed(1)}s"/>`}s+=`</g></g>`;
   s+=pxXY(pxXmWin(),wx,XWY)+`<rect x="${wx-14}" y="${XWY-12}" width="128" height="4" fill="#6b4228"/><circle cx="${wx-14}" cy="${XWY-10}" r="3.5" fill="#f2c94c"/><circle cx="${wx+114}" cy="${XWY-10}" r="3.5" fill="#f2c94c"/>`;
   /* 창에 매단 금별 */
   for(const[sx,len,d]of[[wx+30,30,0],[wx+56,18,.8],[wx+78,36,1.6]])s+=`<g class="xmhg" style="animation-delay:-${d}s;transform-origin:${sx}px ${XWY-8}px"><path d="M${sx} ${XWY-8}V${XWY-8+len}" stroke="#f2d27a" stroke-width="1"/>${pxAt(pxXmHStar(),sx,XWY-8+len+20)}</g>`;
@@ -7335,22 +7344,25 @@ function xmasSVG(o){const cx=camX(o),wh=evWH(),ds=evDS(),nm=id=>String(mname(id)
   {const t='← '+String(mname(ds)||'').slice(0,3)+'네 마당',sw=Math.max(70,txW(t,10.5)+22);g+=`<path d="M4 202H${4+sw}V218H4Z" fill="#e9c48c" stroke="#2a1838" stroke-width="1.4"/><path d="M4 202H${4+sw}" stroke="#fff4dc" stroke-width="2"/><text class="xmar" x="${4+sw/2}" y="214" text-anchor="middle">${esc(t)}</text>`}
   /* 트리 빛 · 벽 반짝이 */
   g+=`<ellipse class="xmgt" cx="${XTR[0]}" cy="210" rx="120" ry="140" fill="url(#xmgt)"/>`;
-  {const R=rng(1225);for(let k=0;k<10;k++)g+=`<path class="xmsp" d="M0 -4v8M-4 0h8" stroke="#fff3b0" stroke-width="1.6" transform="translate(${(10+R()*(XW-20)).toFixed(0)} ${(60+R()*130).toFixed(0)})" style="animation-delay:-${(R()*4).toFixed(1)}s"/>`}
+  {const R=rng(1225);for(let k=0;k<6;k++)g+=`<path class="xmsp" d="M0 -4v8M-4 0h8" stroke="#fff3b0" stroke-width="1.6" transform="translate(${(10+R()*(XW-20)).toFixed(0)} ${(60+R()*130).toFixed(0)})" style="animation-delay:-${(R()*4).toFixed(1)}s"/>`}
   /* 앞뒤가 있는 것들(y로 정렬) */
-  const Z=[],zg=(y,h)=>Z.push([y,`<g data-z="${y}">${h}</g>`]);
-  zg(XBD[1],xmSignSVG());
+  const Z=[],zg=(y,h,id)=>Z.push([y,`<g id="${id}" data-z="${y}">${h}</g>`]);
+  zg(XBD[1],xmSignSVG(),'xzbd');
   {const[tx,ty]=XTR,X=p=>tx-82+(p+1)*2,Y=p=>ty-198+(p+1)*2,pts=[];for(const[t,b,h]of[[3,30,14],[19,50,22],[37,70,30],[55,90,38]])for(const f of[.5,.86]){const yy=t+(b-t)*f,hw=h*f*.86;for(let a=-hw;a<=hw;a+=7)pts.push([X(40+a+((yy|0)%2?2:0)),Y(yy)])}
-    zg(ty,`<g class="xmtr" data-act="xmTree" role="button" aria-label="트리 반짝"><rect class="hit" x="${tx-80}" y="${ty-214}" width="160" height="216"/>${pxShadow(tx,ty,58)}${pxAt(pxXmTree(),tx,ty)}${xmLights(pts,1)}<g class="xmray" style="transform-origin:${tx}px ${ty-194}px">${[0,45,90,135].map(a=>`<rect x="${tx-1}" y="${ty-218}" width="2" height="48" fill="#fff1a8" opacity=".5" transform="rotate(${a} ${tx} ${ty-194})"/>`).join('')}</g><circle class="xmstg" cx="${tx}" cy="${ty-194}" r="28" fill="url(#xmgt)"/>${pxAt(pxXmStar(),tx,ty-178)}</g>`)}
-  zg(XCH[1],pxShadow(XCH[0],XCH[1],26)+pxAt(pxXmChair(),XCH[0],XCH[1]));
-  zg(XTB[1],pxShadow(XTB[0],XTB[1],22)+pxAt(pxXmTable(),XTB[0],XTB[1])+`<g class="xmstm">${[-10,10].map(d=>`<path d="M${XTB[0]+d} ${XTB[1]-58}q-3 -5 0 -10q3 -5 0 -10" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".7"/>`).join('')}</g>`);
-  for(const[x,y,k]of XGF)zg(y,pxShadow(x,y,XGS[k][0]+2)+pxAt(pxXmGift(k),x,y));
+    zg(ty,`<g class="xmtr" data-act="xmTree" role="button" aria-label="트리 반짝"><rect class="hit" x="${tx-80}" y="${ty-214}" width="160" height="216"/>${pxShadow(tx,ty,58)}${pxAt(pxXmTree(),tx,ty)}${xmLights(pts,1)}<g class="xmray" style="transform-origin:${tx}px ${ty-194}px">${[0,45,90,135].map(a=>`<rect x="${tx-1}" y="${ty-218}" width="2" height="48" fill="#fff1a8" opacity=".5" transform="rotate(${a} ${tx} ${ty-194})"/>`).join('')}</g><circle class="xmstg" cx="${tx}" cy="${ty-194}" r="28" fill="url(#xmgt)"/>${pxAt(pxXmStar(),tx,ty-178)}</g>`,'xztr')}
+  zg(XCH[1],pxShadow(XCH[0],XCH[1],26)+pxAt(pxXmChair(),XCH[0],XCH[1]),'xzch');
+  zg(XTB[1],pxShadow(XTB[0],XTB[1],22)+pxAt(pxXmTable(),XTB[0],XTB[1])+`<g class="xmstm">${[-10,10].map(d=>`<path d="M${XTB[0]+d} ${XTB[1]-58}q-3 -5 0 -10q3 -5 0 -10" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".7"/>`).join('')}</g>`,'xztb');
+  XGF.forEach(([x,y,k],i)=>zg(y,pxShadow(x,y,XGS[k][0]+2)+pxAt(pxXmGift(k),x,y),'xzg'+i));
   Z.push(...xdSVGs());
   if(S.walk&&S.walk.map===o)Z.push([S.walk.y,walkerSVG(o)],...efG(S.me,S.walk.y));
   Z.push(...fwalkersSVG(o,zk(S.walk)));
-  g+=`<g id="wz">${Z.sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('')}</g>`;
+  {const cur=document.querySelector('#wsvg.xmas #wz'),di={},idOf=h=>{const m=/^<g\b[^>]*?\sid="([^"]+)"/.exec(h);return m?m[1]:''};if(cur)Array.from(cur.children).forEach((n,i)=>{if(n.id)di[n.id]=i});
+    const A=[],B=[];for(const it of Z){const id=idOf(it[1]);(id&&di[id]!=null?A:B).push([it[0],it[1],id])}A.sort((a,b)=>di[a[2]]-di[b[2]]);B.sort((a,b)=>a[0]-b[0]);
+    const out=[];let i=0,j=0;while(i<A.length||j<B.length){if(j>=B.length||(i<A.length&&A[i][0]<=B[j][0]))out.push(A[i++][1]);else out.push(B[j++][1])}
+    g+=`<g id="wz">${out.join('')}</g>`}
   /* 떠오르는 불빛 · 하트 */
-  {const R=rng(2412);let b='<g class="xmbks" pointer-events="none">';for(let k=0;k<16;k++){const x=(R()*XW).toFixed(0),y=(150+R()*230).toFixed(0),r=(2+R()*4).toFixed(1);b+=`<circle class="xmbk" cx="${x}" cy="${y}" r="${r}" fill="url(#xmbk)" style="animation-delay:-${(R()*9).toFixed(1)}s;animation-duration:${(7+R()*5).toFixed(1)}s"/>`}
-    for(let k=0;k<7;k++){const x=(20+R()*(XW-40)).toFixed(0),y=(200+R()*150).toFixed(0);b+=`<path class="xmbk xmht" d="M${x} ${y}m0 3l-3.5-3.5a2 2 0 0 1 3.5-2.5a2 2 0 0 1 3.5 2.5z" fill="${k%2?'#ff8fb1':'#ff5a7a'}" style="animation-delay:-${(R()*10).toFixed(1)}s;animation-duration:${(8+R()*5).toFixed(1)}s"/>`}
+  {const R=rng(2412);let b='<g class="xmbks" pointer-events="none">';for(let k=0;k<11;k++){const x=(R()*XW).toFixed(0),y=(150+R()*230).toFixed(0),r=(2+R()*4).toFixed(1);b+=`<circle class="xmbk" cx="${x}" cy="${y}" r="${r}" fill="url(#xmbk)" style="animation-delay:-${(R()*9).toFixed(1)}s;animation-duration:${(7+R()*5).toFixed(1)}s"/>`}
+    for(let k=0;k<5;k++){const x=(20+R()*(XW-40)).toFixed(0),y=(200+R()*150).toFixed(0);b+=`<path class="xmbk xmht" d="M${x} ${y}m0 3l-3.5-3.5a2 2 0 0 1 3.5-2.5a2 2 0 0 1 3.5 2.5z" fill="${k%2?'#ff8fb1':'#ff5a7a'}" style="animation-delay:-${(R()*10).toFixed(1)}s;animation-duration:${(8+R()*5).toFixed(1)}s"/>`}
     g+=b+'</g>'}
   g+=`<g id="wfx"></g><g id="wbl"></g><g id="wbb">${wBubLayer(o)}</g><g id="wpb"></g>`;
   return`<svg class="scn pxs xmas" viewBox="${cx.toFixed(1)} -120 360 640" id="wsvg" preserveAspectRatio="xMidYMax slice" role="img" aria-label="크리스마스 방">${g}</svg>`}
