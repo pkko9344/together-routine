@@ -4935,7 +4935,7 @@ function setTitle(id){const m=S.members[S.me];if(!m||!canAct())return;const b=BA
    업데이트할 때마다 맨 위에 한 덩어리 추가: id 는 겹치지 않게(날짜+글자), n 은 한 줄씩.
    건의함에서 온 걸 처리했으면 done:['건의 번호'] 를 넣으면 보낸 사람에게 '반영됐어요'로 떠요 */
 const PATCH=[
-{id:'20261223b',d:'2026-12-23',t:'물놀이 손질',n:['🏊 물속에서 헤엄칠 땐 잔상과 이펙트가 잠깐 쉬어요. 물 밖으로 나오면 다시 나와요.']},
+{id:'20261223b',d:'2026-12-23',t:'물놀이 손질',n:['🏊 물 위에서는 헤엄치다 점프해도 잔상과 이펙트가 잠깐 쉬어요. 물 밖으로 나오면 다시 나와요.']},
 {id:'20261223a',d:'2026-12-23',t:'🏊 물놀이',n:['🌊 바다, 강, 호수처럼 물이 있는 여행지에서 위쪽 물가로 걸어 들어가면 헤엄쳐요. 멀리 갈수록 작아져요.','♨️ 온천 마을 노천탕과 타지마할 물길에도 들어갈 수 있어요.','🫧 해저 도시에선 둥실둥실 떠다녀요.']},
 {id:'20261217g',d:'2026-12-17',t:'살아 움직이는 미리보기',n:['🛍️ 상점에서 차, 집, 옷, 여행을 누르면 미리보기에서 특수 기능을 직접 보여 줘요. 화면을 누르면 소리도 나요.','🌀 여행은 내 캐릭터가 그곳을 걸어 다녀요.','🎩 모자, 투구, 복면, 후드가 얼굴을 가리지 않게 전부 다시 그렸어요.']},
 {id:'20261217f',d:'2026-12-17',t:'상점 화면 새 단장',n:['🛍️ 미리보기가 늘 위에 붙어 있어요. 아래 상품을 내리면서 누르면 바로 바뀌어요.','🔎 상품을 작게 모아서 한눈에 볼 수 있어요. 경적이나 능력치는 ⓘ를 눌러요.','👕 옷도 내 캐릭터가 입고 걷는 모습으로 볼 수 있어요.']},
@@ -7197,8 +7197,8 @@ function efLoop(ts){EF.raf=0;const H=efHosts();if(!H.length){EF.E={};return}
   for(const[id,B,F,o,st,au,pv]of H){let E=EF.E[id];if(!E||E.B!==B||E.F!==F||E.st!==st||E.au!==au||E.o!==o)E=EF.E[id]=efMake(id,B,F,o,st,au);E.cap=EF.lite?18:H.length>2?30:46;
     if((shut&&!pv)||E.dead)continue;try{const w=pv?efPvStep(pv,dt,st&&!au):efWho(o);if(!w)continue;
     /* 화면 밖에 있으면 쉬어요 */
-    /* 물속에서 헤엄칠 땐 몸이 작아지고 물 위로만 보여서 잔상·이펙트는 쉬어요 */
-    if(!pv){const c=camX(S.walk.map),off=w.x<c-110||w.x>c+470||(w._sw||0)>.04;if(off!==E.off){E.off=off;B.style.display=F.style.display=off?'none':'';if(off){for(const p of E.ps){p.n.style.display='none';p.P.push(p.n)}E.ps.length=0;E.lx=null}}if(off)continue}
+    /* 물 위에선(헤엄치다 점프해도) 몸이 작아져서 잔상·이펙트는 쉬어요 */
+    if(!pv){const c=camX(S.walk.map),off=w.x<c-110||w.x>c+470||(w._swa||0)>.04;if(off!==E.off){E.off=off;B.style.display=F.style.display=off?'none':'';if(off){for(const p of E.ps){p.n.style.display='none';p.P.push(p.n)}E.ps.length=0;E.lx=null}}if(off)continue}
     efRun(E,efBody(w),dt);if(calm)for(let k=0;k<30;k++)efRun(E,efBody(w),.04)}catch(e){console.error('[ef]',e);E.dead=1;B.textContent='';F.textContent=''}}
   for(const k in EF.E)if(!H.some(h=>h[0]===k))delete EF.E[k];
   if(!calm)EF.raf=requestAnimationFrame(efLoop)}
@@ -7224,8 +7224,8 @@ function swDepth(s,x,y){if(!s)return 0;if(s.t==='band')return Math.max(0,Math.mi
 /* 멀리 헤엄쳐 갈수록 작아져요 */
 function swScale(y){const s=swNow();return s&&s.t==='band'&&y<s.y1?Math.max(.6,1-(s.y1-y)*.009):1}
 /* 캐릭터 상태 클래스(나·친구) + 깊이 기억 */
-function swCls(J){if(!J||!(J===S.walk||J.f))return'';const s=swNow();if(!s){J._sw=0;J._fl=0;return''}
-  if(s.t==='all'){J._sw=0;J._fl=1;return' flt'}J._fl=0;const d=J.ride||(J.air&&(J.jz||0)>4)?0:swDepth(s,J.x,J.y);J._sw=d;return d>.04?' swim'+(s.hot?' swhot':''):''}
+function swCls(J){if(!J||!(J===S.walk||J.f))return'';const s=swNow();if(!s){J._sw=J._swa=0;J._fl=0;return''}
+  if(s.t==='all'){J._sw=J._swa=0;J._fl=1;return' flt'}J._fl=0;const a=J.ride?0:swDepth(s,J.x,J.y),d=J.air&&(J.jz||0)>4?0:a;J._swa=a;J._sw=d;return d>.04?' swim'+(s.hot?' swhot':''):''}
 const swSink=(J,d)=>d*(swNow()&&swNow().hot?24:31)*(POSE.has(J.act)?.55:1);
 const swSpd=w=>w._fl?.85:(w._sw||0)>.3?.62:1;
 /* 그리기: 물선 위만 보이게 자르는 묶음 · 몸 내리기 · 물결 */
