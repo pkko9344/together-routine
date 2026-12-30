@@ -4947,6 +4947,7 @@ function setTitle(id){const m=S.members[S.me];if(!m||!canAct())return;const b=BA
    업데이트할 때마다 맨 위에 한 덩어리 추가: id 는 겹치지 않게(날짜+글자), n 은 한 줄씩.
    건의함에서 온 걸 처리했으면 done:['건의 번호'] 를 넣으면 보낸 사람에게 '반영됐어요'로 떠요 */
 const PATCH=[
+{id:'20261231a',d:'2026-12-31',t:'🧹 마당 덜 지저분하게',n:['🍂 낙엽·잔가지는 3시간에 하나씩, 많아야 5개까지만 쌓여요.','🌿 약속을 못 지켜서 자라는 잡초·마른 잎도 절반으로 줄었어요.']},
 {id:'20261230a',d:'2026-12-30',t:'🦶 발 밟기',n:['🦶 친구 바로 옆에 가면 생기는 "발 밟기"를 누르면 친구 발 위에 쏙 올라서요. 친구가 걸으면 둘이 뒤뚱뒤뚱 같이 가요.','👣 올라선 채로 "꾹꾹"을 누르면 발을 꾹 밟아요. 조이스틱을 움직이면 내려와요.','🫨 내 발 위에 누가 올라오면 "털어내기"로 내려보낼 수 있어요.']},
 {id:'20261229b',d:'2026-12-29',t:'🌿 잡초도 쓸어요',n:['🌿 약속을 못 지켜서 마당에 자란 잡초·마른 잎도 그 위에서 🧹 빗자루질하면 쓸려 나가요. 계속 방치하면 다음 날 또 자라요.']},
 {id:'20261229a',d:'2026-12-29',t:'🧹 마당 쓸기 · 🎈 여행지 풍선',n:['🍂 마당에 낙엽·잔가지·솔방울 같은 게 조금씩 쌓여요(계절마다 달라요). 그 위에 서서 🧹 빗자루질을 누르면 쓸려 나가요.','🎈 친구 여행지(와 방)에서도 말풍선을 띄울 수 있어요. 풍선은 띄운 그 자리에 떠 있어요.']},
@@ -7287,9 +7288,9 @@ const FTSH=()=>`<g class="ftfeet">${pxAt(pxFtShoes(),0,1)}<path class="ftpr" d="
 function ftFace(w,moving){if(moving||w.ft)return;const Q=ftOnMe(S.me).find(Q=>ftT(Q)===w);if(!Q)return;const f=Q.x>w.x?1:-1;if(w.face!==f){w.face=f;posSend(0)}}
 
 
-/* ========== 마당 낙엽: 시간이 지나면 하나씩 쌓이고(40분에 하나, 최근 16칸까지 · 오래된 건 바람에 날아가요), 그 위에서 빗자루질하면 치워져요 ==========
+/* ========== 마당 낙엽: 시간이 지나면 하나씩 쌓이고(3시간에 하나, 최근 5칸까지 · 오래된 건 바람에 날아가요), 그 위에서 빗자루질하면 치워져요 ==========
    쌓이는 자리는 집 주인 아이디와 시간으로 정해져서 누가 봐도 같아요. 치운 것은 주인 members 문서의 lv.c(시간 칸 번호)에 적어요 */
-const LV_MS=40*6e4,LV_MAX=16,LV_R=44;
+const LV_MS=180*6e4,LV_MAX=5,LV_R=44;
 const lvSlot=()=>Math.floor(Date.now()/LV_MS);
 function lvSeed(o){let h=2166136261;for(const ch of String(o))h=Math.imul(h^ch.charCodeAt(0),16777619);return h>>>0}
 function lvKind(sea,R){const W={winter:[['leaf',4],['twig',3],['cone',3]],spring:[['petal',5],['leaf',1],['twig',2]],summer:[['grass',4],['leaf',2],['twig',2]],autumn:[['leaf',7],['twig',2],['acorn',1]]}[sea]||[['leaf',1]];
@@ -7941,9 +7942,9 @@ function pxWeed(v,night){return pxMake('weed:'+v,9,8,(x)=>{const c=v%2?'#4a7a32'
 function pxDryLeaf(v,night){return pxMake('dry:'+v,6,4,(x)=>{const c=['#a0743e','#8b5e34','#b88a4a'][v%3];pR(x,1,1,4,2,c);pD(x,0,2,c);pD(x,5,1,c);pD(x,2,1,'#6b4428')},{night:night?2:0})}
 function pxGloomCloud(night){return pxMake('gloom',40,16,(x)=>{const c='#8d8ea3',d='#6f7088';pE(x,12,9,10,6,c);pE(x,24,7,11,7,c);pE(x,32,10,7,5,c);pR(x,4,10,32,5,c);pR(x,4,13,32,2,d)},{night:night?2:0})}
 /* 방치 흔적(잡초·마른 잎) 자리. 오늘 빗자루로 쓴 것(members.lv.w, 날짜 lv.wd)은 빠져요. 내일도 방치 중이면 다시 자라요 */
-function witherItems(o,WW){const lv=witherLv(o);if(!lv)return[];const N=[0,7,13,20][lv],m=S.members[o]||{},gone=new Set(m.lv&&m.lv.wd===today()&&Array.isArray(m.lv.w)?m.lv.w:[]),W=WW||WWD,L=[];
+function witherItems(o,WW){const lv=witherLv(o);if(!lv)return[];const N=[0,3,6,10][lv],ND=[0,0,3,5][lv],m=S.members[o]||{},gone=new Set(m.lv&&m.lv.wd===today()&&Array.isArray(m.lv.w)?m.lv.w:[]),W=WW||WWD,L=[];
   for(let i=0;i<N;i++)if(!gone.has('w'+i))L.push({id:'w'+i,t:'weed',v:i,x:Math.round(20+hsh(i*13+5)*(W-40)),y:Math.round(270+hsh(i*7+11)*140)});
-  if(lv>=2)for(let i=0;i<N;i++)if(!gone.has('d'+i))L.push({id:'d'+i,t:'dry',v:i,x:Math.round(20+hsh(i*17+3)*(W-40)),y:Math.round(268+hsh(i*5+19)*144)});return L}
+  for(let i=0;i<ND;i++)if(!gone.has('d'+i))L.push({id:'d'+i,t:'dry',v:i,x:Math.round(20+hsh(i*17+3)*(W-40)),y:Math.round(268+hsh(i*5+19)*144)});return L}
 function witherSVG(o,WW,nt){const lv=witherLv(o);if(!lv)return'';let g='';
   for(const p of witherItems(o,WW))g+=`<g class="wdp" data-w="${p.id}">${pxAt(p.t==='weed'?pxWeed(p.v,nt):pxDryLeaf(p.v,nt),p.x,p.y)}</g>`;
   return`<g class="wither">${lv>=2?`<rect class="wtint l${lv}" x="0" y="250" width="${WW}" height="190"/>`:''}${g}</g>`}
